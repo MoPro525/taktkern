@@ -1,0 +1,58 @@
+[
+ {
+  "id": 222684,
+  "name": "Vinyl Dust Loop Static 01",
+  "urheber": "unfa",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/unfa/sounds/222684/",
+  "erstellt": "2014-03-12T01:26:32Z",
+  "dauer": 60,
+  "samplerate": 48000,
+  "bitdepth": 24,
+  "kanaele": 2,
+  "typ": "flac",
+  "bytes": 8858575
+ },
+ {
+  "id": 266786,
+  "name": "Vinyl snap, crackle and pop redux",
+  "urheber": "deleted_user_2906614",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/deleted_user_2906614/sounds/266786/",
+  "erstellt": "2015-03-13T00:15:21Z",
+  "dauer": 62.0058,
+  "samplerate": 44100,
+  "bitdepth": 16,
+  "kanaele": 2,
+  "typ": "flac",
+  "bytes": 4201386
+ },
+ {
+  "id": 637931,
+  "name": "vinyl record crackle nice stereo.flac",
+  "urheber": "kyles",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/kyles/sounds/637931/",
+  "erstellt": "2022-06-09T18:36:18Z",
+  "dauer": 74.6667,
+  "samplerate": 48000,
+  "bitdepth": 24,
+  "kanaele": 2,
+  "typ": "flac",
+  "bytes": 12746522
+ },
+ {
+  "id": 464396,
+  "name": "FX_Vinyl_Crackle.wav",
+  "urheber": "michael_grinnell",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/michael_grinnell/sounds/464396/",
+  "erstellt": "2019-03-23T21:32:15Z",
+  "dauer": 85.3333,
+  "samplerate": 44100,
+  "bitdepth": 24,
+  "kanaele": 2,
+  "typ": "wav",
+  "bytes": 22579244
+ }
+]

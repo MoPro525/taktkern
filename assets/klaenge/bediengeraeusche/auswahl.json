@@ -1,0 +1,103 @@
+[
+ {
+  "ereignis": "taste",
+  "dateien": [
+   "taste/764661-dunkler_1.wav"
+  ],
+  "titel": "mechanical keyboard click",
+  "urheber": "getwecked",
+  "quelle": "https://freesound.org/s/764661/",
+  "lizenz": "CC0 1.0",
+  "bearbeitung": "Tiefpass 2,6 kHz, +4 dB bei 180 Hz"
+ },
+ {
+  "ereignis": "regler",
+  "dateien": [
+   "regler/643563-heller_1.wav",
+   "regler/643563-heller_2.wav",
+   "regler/643563-heller_3.wav",
+   "regler/643563-heller_4.wav"
+  ],
+  "titel": "Radial knob clicks turning dial",
+  "urheber": "el_boss",
+  "quelle": "https://freesound.org/s/643563/",
+  "lizenz": "CC0 1.0",
+  "bearbeitung": "Höhen +5 dB ab 3 kHz"
+ },
+ {
+  "ereignis": "rad",
+  "dateien": [
+   "rad/244651_1.wav",
+   "rad/244651_2.wav",
+   "rad/244651_3.wav",
+   "rad/244651_4.wav"
+  ],
+  "titel": "Mouse - Clicks & Scroll Wheel",
+  "urheber": "mrfineppine",
+  "quelle": "https://freesound.org/s/244651/",
+  "lizenz": "CC0 1.0",
+  "bearbeitung": ""
+ },
+ {
+  "ereignis": "schieber",
+  "dateien": [
+   "schieber/844544-sehrsoft_1.wav",
+   "schieber/844544-sehrsoft_2.wav",
+   "schieber/844544-sehrsoft_3.wav"
+  ],
+  "titel": "Steel Switches and Buttons Steampunk/Dieselpunk",
+  "urheber": "SoundsofTheMachine",
+  "quelle": "https://freesound.org/s/844544/",
+  "lizenz": "CC0 1.0",
+  "bearbeitung": "Tiefpass 3,2 kHz, −10 dB"
+ },
+ {
+  "ereignis": "gleiten",
+  "dateien": [
+   "gleiten/817578_1.wav"
+  ],
+  "titel": "slideCard03",
+  "urheber": "SilverDubloons",
+  "quelle": "https://freesound.org/s/817578/",
+  "lizenz": "CC0 1.0",
+  "bearbeitung": "Hörfassung nur 22 kHz"
+ },
+ {
+  "ereignis": "hebel",
+  "dateien": [
+   "hebel/759792_1.wav",
+   "hebel/759792_2.wav",
+   "hebel/759792_3.wav"
+  ],
+  "titel": "Switch On and Off (Spark amp)",
+  "urheber": "Tribunal01",
+  "quelle": "https://freesound.org/s/759792/",
+  "lizenz": "CC0 1.0",
+  "bearbeitung": ""
+ },
+ {
+  "ereignis": "motor",
+  "dateien": [
+   "motor/118200_1.wav",
+   "motor/118200_2.wav"
+  ],
+  "titel": "Canon 60D Autofocus",
+  "urheber": "MegaPenguin13",
+  "quelle": "https://freesound.org/s/118200/",
+  "lizenz": "CC0 1.0",
+  "bearbeitung": "leise (−34 dBFS RMS)"
+ },
+ {
+  "ereignis": "pad",
+  "dateien": [
+   "pad/704862_1.wav",
+   "pad/704862_2.wav",
+   "pad/704862_3.wav"
+  ],
+  "titel": "Finger Tapping Phone",
+  "urheber": "jentlemen",
+  "quelle": "https://freesound.org/s/704862/",
+  "lizenz": "CC0 1.0",
+  "bearbeitung": ""
+ }
+]

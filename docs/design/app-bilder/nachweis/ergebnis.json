@@ -1,0 +1,219 @@
+{
+ "passung": {
+  "innen": {
+   "mittel": 2.12,
+   "p99": 29.7,
+   "ueber8": 5.01
+  },
+  "regler-1": {
+   "mittel": 1.72,
+   "p99": 9.3,
+   "ueber8": 1.27
+  },
+  "regler-2": {
+   "mittel": 2.13,
+   "p99": 17.3,
+   "ueber8": 2.18
+  },
+  "regler-3": {
+   "mittel": 1.98,
+   "p99": 15,
+   "ueber8": 2.03
+  },
+  "regler-4": {
+   "mittel": 1.6,
+   "p99": 10,
+   "ueber8": 1.44
+  },
+  "master": {
+   "mittel": 0.95,
+   "p99": 6,
+   "ueber8": 0.47
+  },
+  "auswahlrad": {
+   "mittel": 3.25,
+   "p99": 107.3,
+   "ueber8": 3.54
+  },
+  "fader-ansicht": {
+   "mittel": 0.95,
+   "p99": 9.3,
+   "ueber8": 1.26
+  },
+  "fader-seite": {
+   "mittel": 0.81,
+   "p99": 10,
+   "ueber8": 1.48
+  },
+  "shift": {
+   "mittel": 1.02,
+   "p99": 12.3,
+   "ueber8": 1.72
+  },
+  "play": {
+   "mittel": 1.45,
+   "p99": 7,
+   "ueber8": 0.65
+  },
+  "rec": {
+   "mittel": 1.58,
+   "p99": 6.7,
+   "ueber8": 0.49
+  },
+  "zurueck": {
+   "mittel": 2.32,
+   "p99": 11.3,
+   "ueber8": 1.75
+  },
+  "vor": {
+   "mittel": 2.31,
+   "p99": 11.3,
+   "ueber8": 1.92
+  },
+  "set": {
+   "mittel": 1.42,
+   "p99": 8.3,
+   "ueber8": 1.02
+  },
+  "spiel": {
+   "mittel": 1.53,
+   "p99": 6.7,
+   "ueber8": 0.3
+  },
+  "akkord": {
+   "mittel": 1.61,
+   "p99": 7,
+   "ueber8": 0.34
+  },
+  "bearbeiten": {
+   "mittel": 1.53,
+   "p99": 7,
+   "ueber8": 0.36
+  },
+  "stumm": {
+   "mittel": 1.46,
+   "p99": 7,
+   "ueber8": 0.66
+  },
+  "drums": {
+   "mittel": 1.67,
+   "p99": 7,
+   "ueber8": 0.39
+  },
+  "fx": {
+   "mittel": 1.72,
+   "p99": 7,
+   "ueber8": 0.39
+  },
+  "sound": {
+   "mittel": 1.64,
+   "p99": 7.3,
+   "ueber8": 0.51
+  },
+  "mix": {
+   "mittel": 1.59,
+   "p99": 7.7,
+   "ueber8": 0.78
+  },
+  "pad-1": {
+   "mittel": 2.31,
+   "p99": 26,
+   "ueber8": 5.68
+  },
+  "pad-2": {
+   "mittel": 5.23,
+   "p99": 36.7,
+   "ueber8": 12.14
+  },
+  "pad-3": {
+   "mittel": 6.28,
+   "p99": 45.3,
+   "ueber8": 16.3
+  },
+  "pad-4": {
+   "mittel": 4.87,
+   "p99": 44,
+   "ueber8": 13.53
+  },
+  "pad-5": {
+   "mittel": 3.99,
+   "p99": 37.7,
+   "ueber8": 13.99
+  },
+  "pad-6": {
+   "mittel": 7.39,
+   "p99": 44.7,
+   "ueber8": 23.12
+  },
+  "pad-7": {
+   "mittel": 8.38,
+   "p99": 52.7,
+   "ueber8": 26.35
+  },
+  "pad-8": {
+   "mittel": 6.55,
+   "p99": 49.7,
+   "ueber8": 20.52
+  },
+  "pad-9": {
+   "mittel": 5.83,
+   "p99": 42,
+   "ueber8": 21.63
+  },
+  "pad-10": {
+   "mittel": 7.99,
+   "p99": 46.3,
+   "ueber8": 26.68
+  },
+  "pad-11": {
+   "mittel": 8.94,
+   "p99": 53,
+   "ueber8": 29.38
+  },
+  "pad-12": {
+   "mittel": 7.86,
+   "p99": 56.7,
+   "ueber8": 25.86
+  },
+  "pad-13": {
+   "mittel": 7.57,
+   "p99": 45,
+   "ueber8": 24.4
+  },
+  "pad-14": {
+   "mittel": 6.58,
+   "p99": 47,
+   "ueber8": 24.31
+  },
+  "pad-15": {
+   "mittel": 7.74,
+   "p99": 51,
+   "ueber8": 26.63
+  },
+  "pad-16": {
+   "mittel": 8.98,
+   "p99": 65,
+   "ueber8": 34.61
+  }
+ },
+ "bewegung": {
+  "regler3Rasten": 6,
+  "master": 60,
+  "radBild": 2,
+  "fader": {
+   "fader-ansicht": 104,
+   "fader-seite": 48
+  },
+  "faderErwartet": {
+   "fader-ansicht": 104,
+   "fader-seite": 48
+  },
+  "shiftStart": false,
+  "shiftNachErsterBeruehrung": true,
+  "shiftNachZweiterBeruehrung": false,
+  "spielGedrueckt": true,
+  "setGedrueckt": true,
+  "playGedrueckt": true
+ },
+ "fehler": []
+}

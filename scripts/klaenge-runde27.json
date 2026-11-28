@@ -1,0 +1,31 @@
+{
+ "_lies_mich": "Rezepte für scripts/klaenge-bauen.py, Runde 27 (31.10.2026): Tine E-Piano und Reed E-Piano aus eigener Synthese (scripts/epiano-synth.py) als Ersatz für das entfernte mda ePiano und den Wurlitzer von Greg Sullivan (Willi 2026-10-31). Die WAVs unter assets/originale/_Runde27-Synth sind nicht in Git, das Skript erzeugt sie neu.",
+ "instrumente": [
+  {
+   "id": "tk-tine-epiano",
+   "name": "Tine E-Piano",
+   "variant": "modeled",
+   "category": "E-Pianos",
+   "release": 0.4,
+   "quelle": "_Runde27-Synth/tine",
+   "muster": "^(\\d+)\\.wav$",
+   "raster": [28, 100, 1],
+   "schleife": false,
+   "max_s": 8,
+   "credit": "taktkern"
+  },
+  {
+   "id": "tk-reed-epiano",
+   "name": "Reed E-Piano",
+   "variant": "modeled",
+   "category": "E-Pianos",
+   "release": 0.4,
+   "quelle": "_Runde27-Synth/reed",
+   "muster": "^(\\d+)\\.wav$",
+   "raster": [33, 96, 1],
+   "schleife": false,
+   "max_s": 8,
+   "credit": "taktkern"
+  }
+ ]
+}

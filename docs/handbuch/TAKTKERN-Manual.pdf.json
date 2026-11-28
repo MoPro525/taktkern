@@ -1,0 +1,8 @@
+{
+  "quellen": [
+    "docs/handbuch/TAKTKERN-Manual.md",
+    "docs/handbuch/handbuch-html.mjs",
+    "docs/handbuch/pdf.mjs"
+  ],
+  "sha256": "c67ba9d34c01234ec55a1e94c255f2b47afdbde2247b3a369ff179adb2563f83"
+}

@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Maschine v10</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit; color:inherit; cursor:pointer}
+a{color:inherit}a:hover{color:inherit}
+.gbx3-wheel-input{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize}
+</style>
+</helmet>
+<div style="width:390px; height:844px; box-sizing:border-box; position:relative; padding:54px 14px 32px; background:#CFD0CC; color:#1B1B1A; font-family:'Martian Mono', monospace; display:flex; flex-direction:column; gap:7px; overflow:hidden">
+<svg width="390" height="844" style="position:absolute; left:0; top:0; pointer-events:none; opacity:0.16" aria-hidden="true"><filter id="gbx3n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0"></feColorMatrix></filter><rect width="390" height="844" filter="url(#gbx3n)"></rect></svg>
+<svg width="390" height="844" style="position:absolute; left:0; top:0; pointer-events:none" aria-hidden="true">
+<g fill="#AEB0AB" stroke="#8C8E89" stroke-width="1"><circle cx="16" cy="40" r="5"></circle><circle cx="374" cy="40" r="5"></circle><circle cx="16" cy="826" r="5"></circle><circle cx="374" cy="826" r="5"></circle></g>
+<g stroke="#6E706B" stroke-width="1.4" stroke-linecap="round"><path d="M13 37 L19 43 M19 37 L13 43"></path><path d="M371 37 L377 43 M377 37 L371 43"></path><path d="M13 823 L19 829 M19 823 L13 829"></path><path d="M371 823 L377 829 M377 823 L371 829"></path></g>
+</svg>
+
+<div style="position:relative; height:46px; display:flex; align-items:center; gap:7px">
+<!--FEST--><button aria-label="Play / Stop" onClick="{{togglePlay}}" style="width:44px; height:42px; border:none; border-radius:6px; background:#353633; box-shadow:0 4px 0 #161715, 0 7px 9px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -6px 10px rgba(0,0,0,0.25); display:flex; align-items:center; justify-content:center"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M1 1 L12 7.5 L1 14 Z" fill="{{playColor}}"></path></svg></button>
+<button aria-label="Aufnahme" onPointerDown="{{recDown}}" onPointerUp="{{recUp}}" onPointerLeave="{{recLeave}}" style="width:44px; height:42px; border:none; border-radius:6px; background:#353633; box-shadow:0 4px 0 #161715, 0 7px 9px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -6px 10px rgba(0,0,0,0.25); display:flex; align-items:center; justify-content:center"><span style="width:11px; height:11px; border-radius:50%; background:{{recColor}}; box-shadow:{{recGlow}}; display:block"></span></button><!--/FEST-->
+<div style="flex:1; height:46px; box-sizing:border-box; border-radius:6px; padding:3px; background:#9C9E99; box-shadow:inset 0 1px 2px rgba(0,0,0,0.5), 0 1px 0 #EEEFEC">
+<div style="height:100%; box-sizing:border-box; border-radius:4px; background:#191B19; box-shadow:inset 0 3px 6px rgba(0,0,0,0.8); display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 8px; color:#ECE7DA">
+<div style="display:flex; align-items:baseline; gap:3px"><span style="font-size:20px; font-weight:600">{{bpm}}</span><span style="font-size:9px; letter-spacing:1px; color:#8F8D85">BPM</span></div>
+<div style="line-height:1.2"><div style="font-size:9px; letter-spacing:1px; color:#8F8D85">SZENE</div><div style="font-size:11px; font-weight:600">{{sceneLabel}}</div></div>
+<div style="line-height:1.2"><div style="font-size:9px; letter-spacing:1px; color:#8F8D85; white-space:nowrap">{{keyLabel}}</div><div style="font-size:11px; font-weight:600; white-space:nowrap">{{chordLabel}}</div></div>
+</div>
+</div>
+<!--FEST--><div style="width:40px; height:46px; flex:none; position:relative; display:flex; align-items:center; justify-content:center">
+<input class="gbx3-wheel-input" type="range" min="0" max="100" step="1" value="{{masterV}}" onChange="{{onMaster}}" aria-label="Master-Lautstärke">
+<svg width="40" height="42" viewBox="0 0 42 44" aria-hidden="true"><ellipse cx="21" cy="25" rx="19" ry="18" fill="rgba(0,0,0,0.22)"></ellipse><circle cx="21" cy="21" r="19" fill="#ABADA8"></circle><circle cx="21" cy="21" r="17" fill="#2B2C29" stroke="#141513" stroke-width="3" stroke-dasharray="1.4 1.4"></circle><circle cx="21" cy="20" r="12.5" fill="#3B3C38"></circle><line x1="21" y1="9.5" x2="21" y2="15" stroke="#FF5A1F" stroke-width="2.6" stroke-linecap="round" transform="rotate({{masterRot}} 21 20)"></line></svg>
+</div><!--/FEST-->
+<div style="width:30px; height:42px; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:3px; align-content:center" aria-hidden="true">
+<sc-for list="{{grille}}" as="h" hint-placeholder-count="20"><span style="width:4px; height:4px; border-radius:50%; background:#2A2B28; box-shadow:0 1px 0 #EEEFEC; display:block"></span></sc-for>
+</div>
+</div>
+
+<!--FEST--><div style="position:relative; height:22px; display:flex; align-items:center; gap:8px">
+<span style="font-size:7px; font-weight:600; letter-spacing:1px; color:#4A4C47; text-shadow:0 1px 0 #EEEFEC">ANSICHT</span>
+<div style="position:relative; width:150px; height:20px; border-radius:10px; background:#232421; box-shadow:inset 0 2px 4px rgba(0,0,0,0.7), 0 1px 0 #EEEFEC">
+<span style="position:absolute; top:2px; left:calc(2px + {{viewTop}}% * 0.97); width:48px; height:16px; border-radius:8px; background:#3B3C38; box-shadow:0 2px 0 #121311, inset 0 1px 0 rgba(255,255,255,0.18); display:block"></span>
+<div style="position:absolute; inset:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); pointer-events:none">
+<span style="display:flex; align-items:center; justify-content:center; font-size:7px; font-weight:600; letter-spacing:0.5px; color:#C9C6BD">SPUR</span>
+<span style="display:flex; align-items:center; justify-content:center; font-size:7px; font-weight:600; letter-spacing:0.5px; color:#C9C6BD">ALLE</span>
+<span style="display:flex; align-items:center; justify-content:center; font-size:7px; font-weight:600; letter-spacing:0.5px; color:#C9C6BD">SONG</span>
+</div>
+<input class="gbx3-wheel-input" type="range" min="0" max="2" step="1" value="{{viewThumb}}" onChange="{{onViewSlide}}" aria-label="ANSICHT-Schieber: Spur, Alle, Song" style="cursor:grab">
+</div>
+</div><!--/FEST-->
+
+<div style="position:relative; height:250px; box-sizing:border-box; border-radius:8px; padding:4px; background:#9C9E99; box-shadow:inset 0 1px 3px rgba(0,0,0,0.55), 0 1px 0 #EEEFEC">
+<div style="height:100%; box-sizing:border-box; border-radius:5px; background:#191B19; box-shadow:inset 0 4px 9px rgba(0,0,0,0.85); padding:7px 8px 7px 6px; display:flex; flex-direction:column; gap:4px; color:#ECE7DA">
+<div style="height:18px; flex:none; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; border-bottom:1px solid #33352F; padding-bottom:3px">
+<span style="justify-self:start; color:#8F8D85; font-size:9px; letter-spacing:1px">{{viewName}}</span>
+<span style="font-size:11px; font-weight:600; white-space:nowrap">{{trackLabel}}</span>
+<span style="justify-self:end; font-size:9px; letter-spacing:1px; color:#8F8D85">PADS <span style="color:#ECE7DA">{{padFn}}</span></span>
+</div>
+<div style="height:12px; flex:none; display:flex; justify-content:space-between; align-items:center; font-size:9px; letter-spacing:1px; color:#8F8D85; white-space:nowrap"><span>{{ctxLeft}}</span><span style="color:#ECE7DA">{{ctxRight}}</span></div>
+<div style="flex:1; position:relative; display:flex; flex-direction:column; min-height:0">
+<sc-if value="{{showSeq}}" hint-placeholder-val="{{ true }}">
+<div style="flex:1; display:flex; flex-direction:column; justify-content:space-between">
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="8">
+<div style="display:flex; align-items:center; gap:5px; height:19px; opacity:{{row.opacity}}">
+<span style="width:12px; font-size:9px; letter-spacing:1px; letter-spacing:0; text-align:right; color:{{row.numColor}}">{{row.num}}</span>
+<sc-for list="{{row.groups}}" as="grp" hint-placeholder-count="4">
+<div style="flex:1; display:flex; gap:2px; height:100%">
+<sc-for list="{{grp.cells}}" as="cell" hint-placeholder-count="4">
+<button aria-label="{{cell.label}}" onClick="{{cell.pick}}" style="flex:1; min-width:0; position:relative; border:none; padding:0; border-radius:1px; background:{{cell.bg}}; box-shadow:{{cell.shadow}}"><span style="position:absolute; left:{{cell.tl}}px; right:{{cell.tr}}px; height:4px; top:{{cell.tickTop}}px; background:{{cell.tickBg}}; transform:translateX({{cell.mx}}px); display:{{cell.tickDisplay}}"></span><span style="position:absolute; right:1px; top:1px; width:3px; height:3px; background:#FF5A1F; display:{{cell.lockD}}"></span><span style="position:absolute; left:1px; bottom:0; font-size:9px; line-height:1; color:#8F8D85">{{cell.condT}}</span><span style="position:absolute; left:0; width:10px; height:2px; top:{{cell.gTop}}px; background:{{cell.tickColor}}; transform-origin:0 50%; transform:rotate({{cell.gAng}}deg); display:{{cell.gDisplay}}"></span></button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{showAll}}" hint-placeholder-val="{{ false }}">
+<div style="flex:1; display:flex; flex-direction:column; justify-content:space-between">
+<sc-for list="{{allRows}}" as="ar" hint-placeholder-count="16">
+<button onClick="{{ar.pick}}" aria-label="{{ar.aria}}" style="height:10px; display:flex; align-items:center; gap:4px; border:none; padding:0 2px; background:{{ar.bg}}; opacity:{{ar.opacity}}; color:{{ar.fg}}">
+<span style="width:66px; flex:none; font-size:9px; letter-spacing:0; text-align:left; white-space:nowrap; overflow:hidden">{{ar.label}}</span><span style="width:9px; flex:none; font-size:9px; font-weight:600">{{ar.flag}}</span>
+<sc-for list="{{ar.cells}}" as="ac" hint-placeholder-count="16">
+<span style="flex:1; height:7px; margin-left:{{ac.ml}}px; background:{{ac.bg}}; box-shadow:{{ac.shadow}}; display:block"></span>
+</sc-for>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{showSong}}" hint-placeholder-val="{{ false }}">
+<div style="flex:1; display:flex; flex-direction:column; gap:3px">
+<sc-for list="{{blocks}}" as="bl" hint-placeholder-count="6">
+<button onClick="{{bl.pick}}" style="height:22px; flex:none; display:flex; align-items:center; gap:8px; padding:0 6px; border:none; position:relative; background:{{bl.bg}}; color:{{bl.fg}}; font-size:11px; text-align:left">
+<span style="position:absolute; left:0; top:0; bottom:0; width:{{bl.prog}}%; background:rgba(236,231,218,0.16); display:block"></span>
+<span style="width:14px; font-size:9px; letter-spacing:1px; letter-spacing:0; opacity:0.7; position:relative">{{bl.n}}</span>
+<span style="width:14px; font-weight:600; position:relative">{{bl.letter}}</span>
+<span style="flex:1; position:relative">{{bl.name}}</span>
+<span style="font-size:9px; letter-spacing:1px; position:relative">{{bl.fill}}</span>
+<span style="width:30px; text-align:right; position:relative">{{bl.reps}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{showList}}" hint-placeholder-val="{{ false }}">
+<div style="flex:1; display:flex; flex-direction:column; gap:2px">
+<sc-for list="{{listRows}}" as="li" hint-placeholder-count="6">
+<div style="height:20px; flex:none; display:flex; align-items:center; gap:8px; padding:0 6px; font-size:11px; background:{{li.bg}}; color:{{li.fg}}">
+<span style="width:10px; font-size:9px; letter-spacing:1px">{{li.mark}}</span><span style="flex:1; white-space:nowrap; overflow:hidden">{{li.name}}</span><span style="font-size:9px; letter-spacing:1px; opacity:0.75">{{li.tag}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{showName}}" hint-placeholder-val="{{ false }}">
+<div style="flex:1; display:flex; align-items:center; justify-content:center">
+<div style="display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:3px; width:100%">
+<sc-for list="{{nameChars}}" as="nc" hint-placeholder-count="12"><span style="height:34px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:600; background:{{nc.bg}}; color:{{nc.fg}}">{{nc.ch}}</span></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); min-width:120px; max-width:90%; padding:8px 12px; background:#ECE7DA; color:#191B19; text-align:center; box-shadow:0 0 0 2px #191B19">
+<div style="font-size:9px; letter-spacing:1px; color:#5A5C57">{{toastLabel}}</div>
+<div style="font-size:16px; font-weight:600; line-height:1.2">{{toastVal}}</div>
+</div>
+</sc-if>
+</div>
+<div style="height:32px; flex:none; border-top:1px solid #33352F; padding-top:3px; display:flex; gap:6px">
+<div style="width:62px; flex:none; display:flex; align-items:center"><span style="font-size:9px; letter-spacing:0.5px; color:#ECE7DA; line-height:1.2">{{pageName}}</span></div>
+<div style="flex:1; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px">
+<sc-for list="{{encs}}" as="ef" hint-placeholder-count="4">
+<div style="display:flex; flex-direction:column; justify-content:center; gap:2px; min-width:0">
+<span style="font-size:9px; letter-spacing:1px; letter-spacing:0.5px; color:#8F8D85; white-space:nowrap; overflow:hidden">{{ef.label}}</span>
+<span style="font-size:11px; font-weight:600; white-space:nowrap">{{ef.val}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+
+<!--FEST--><div style="position:relative; height:103px; display:flex; gap:6px">
+<div style="width:62px; flex:none; position:relative; display:flex; flex-direction:column; justify-content:center">
+<div style="position:absolute; left:4px; top:50%; margin-top:-50px; width:12px; height:100px; border-radius:6px; background:#232421; box-shadow:inset 0 2px 4px rgba(0,0,0,0.7), 0 1px 0 #EEEFEC"></div>
+<span style="position:absolute; left:1px; top:calc(50% - 50px + {{pageTopPx}}px + 1px); width:18px; height:14px; border-radius:4px; background:#3B3C38; box-shadow:0 2px 0 #121311, inset 0 1px 0 rgba(255,255,255,0.18); display:block"></span>
+<div style="position:relative; display:flex; flex-direction:column; pointer-events:none">
+<span style="height:16px; display:flex; align-items:center; padding-left:22px; font-size:7px; font-weight:600; letter-spacing:0.5px; color:#3E403B; text-shadow:0 1px 0 #EEEFEC">KLANG</span>
+<span style="height:16px; display:flex; align-items:center; padding-left:22px; font-size:7px; font-weight:600; letter-spacing:0.5px; color:#3E403B; text-shadow:0 1px 0 #EEEFEC">NOTE</span>
+<span style="height:16px; display:flex; align-items:center; padding-left:22px; font-size:7px; font-weight:600; letter-spacing:0.5px; color:#3E403B; text-shadow:0 1px 0 #EEEFEC">TIMING</span>
+<span style="height:16px; display:flex; align-items:center; padding-left:22px; font-size:7px; font-weight:600; letter-spacing:0.5px; color:#3E403B; text-shadow:0 1px 0 #EEEFEC">LOCK</span>
+<span style="height:16px; display:flex; align-items:center; padding-left:22px; font-size:7px; font-weight:600; letter-spacing:0.5px; color:#3E403B; text-shadow:0 1px 0 #EEEFEC">SPUR</span>
+<span style="height:16px; display:flex; align-items:center; padding-left:22px; font-size:7px; font-weight:600; letter-spacing:0.5px; color:#3E403B; text-shadow:0 1px 0 #EEEFEC">MODUS</span>
+</div>
+<input type="range" min="0" max="5" step="1" value="{{pageThumb}}" onChange="{{onPageSlide}}" aria-label="SEITE-Schieber: Klang, Note, Timing, Lock, Spur, Modus" style="position:absolute; left:50%; top:50%; width:100px; height:62px; margin:0; opacity:0; cursor:grab; transform:translate(-50%, -50%) rotate(90deg)">
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:7px; min-width:0">
+<div style="position:relative; height:46px; display:flex; align-items:center; gap:7px">
+<button aria-label="Zurück" onClick="{{prev}}" style="width:38px; height:40px; border:none; border-radius:6px; background:#353633; color:#E9E9E6; box-shadow:0 4px 0 #161715, 0 6px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.16); font-size:11px">◀</button>
+<div style="flex:1; height:46px; position:relative; border-radius:7px; background:#232421; box-shadow:inset 0 3px 7px rgba(0,0,0,0.75), 0 1px 0 #EEEFEC; padding:6px 10px; box-sizing:border-box">
+<div style="position:relative; height:100%; border-radius:3px; overflow:hidden; background:linear-gradient(to right, #0F100E 0%, #393A36 18%, #6A6B66 48%, #5C5D58 55%, #393A36 82%, #0F100E 100%); box-shadow:0 0 0 1px #0B0C0A">
+<sc-for list="{{ribs}}" as="rib" hint-placeholder-count="26">
+<span style="position:absolute; top:0; bottom:0; width:2px; left:{{rib.left}}%; background:#151614; opacity:{{rib.op}}; box-shadow:1px 0 0 rgba(255,255,255,0.12); display:block"></span>
+</sc-for>
+<span style="position:absolute; top:-1px; left:50%; margin-left:-4px; width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-top:6px solid #FF5A1F; display:block"></span>
+</div>
+<input class="gbx3-wheel-input" type="range" min="0" max="{{wheelMax}}" step="1" value="{{wheelVal}}" onChange="{{onWheel}}" aria-label="Rad: Steps oder Sounds durchblättern">
+</div>
+<button aria-label="Vor" onClick="{{next}}" style="width:38px; height:40px; border:none; border-radius:6px; background:#353633; color:#E9E9E6; box-shadow:0 4px 0 #161715, 0 6px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.16); font-size:11px">▶</button>
+<button aria-label="Setzen oder laden" onClick="{{toggle}}" style="width:46px; height:40px; border:none; border-radius:6px; background:#FF5A1F; color:#1B1B1A; box-shadow:0 4px 0 #A8360C, 0 6px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -5px 8px rgba(120,30,0,0.25); font-size:9px; font-weight:600; letter-spacing:1px">SET</button>
+</div>
+<div style="position:relative; height:50px; display:flex">
+<div style="flex:1; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:4px">
+<sc-for list="{{encs}}" as="enc" hint-placeholder-count="4">
+<div style="display:flex; align-items:center; justify-content:center; gap:4px; position:relative">
+<input class="gbx3-wheel-input" type="range" min="{{enc.min}}" max="{{enc.max}}" step="1" value="{{enc.v}}" onChange="{{enc.change}}" aria-label="{{enc.aria}}">
+<svg width="46" height="48" viewBox="0 0 42 44" aria-hidden="true"><ellipse cx="21" cy="25" rx="19" ry="18" fill="rgba(0,0,0,0.22)"></ellipse><circle cx="21" cy="21" r="19" fill="#ABADA8"></circle><circle cx="21" cy="21" r="17" fill="#2B2C29" stroke="#141513" stroke-width="3" stroke-dasharray="1.4 1.4" transform="rotate({{enc.rot}} 21 21)"></circle><circle cx="21" cy="20" r="12.5" fill="#3B3C38"></circle><circle cx="21" cy="20" r="12.5" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="1"></circle><line x1="21" y1="9.5" x2="21" y2="14" stroke="#F0EEE8" stroke-width="2.4" stroke-linecap="round" transform="rotate({{enc.rot}} 21 20)"></line></svg>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+
+<div style="position:relative; height:84px; display:flex; flex-direction:column; gap:7px">
+<div style="flex:1; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:7px">
+<sc-for list="{{fkTop}}" as="fk" hint-placeholder-count="5">
+<button aria-label="{{fk.aria}}" onPointerDown="{{fk.down}}" onPointerUp="{{fk.up}}" onPointerLeave="{{fk.leave}}" style="height:100%; border:none; border-radius:6px; background:#353633; transform:translateY({{fk.dy}}px); box-shadow:{{fk.shadow}}; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:3px; padding:0 2px 6px; color:#E9E9E6"><span style="font-size:7.5px; font-weight:600; letter-spacing:0.5px; line-height:1">{{fk.label}}</span><span style="font-size:6.5px; letter-spacing:0.3px; line-height:1; color:#E07A4A; min-height:6.5px">{{fk.shiftLabel}}</span><span style="width:6px; height:6px; margin-top:2px; border-radius:50%; background:{{fk.led}}; box-shadow:{{fk.ledGlow}}; display:block"></span></button>
+</sc-for>
+</div>
+<div style="flex:1; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:7px">
+<sc-for list="{{fkBottom}}" as="fk" hint-placeholder-count="5">
+<button aria-label="{{fk.aria}}" onPointerDown="{{fk.down}}" onPointerUp="{{fk.up}}" onPointerLeave="{{fk.leave}}" style="height:100%; border:none; border-radius:6px; background:#353633; transform:translateY({{fk.dy}}px); box-shadow:{{fk.shadow}}; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:3px; padding:0 2px 6px; color:#E9E9E6"><span style="font-size:7.5px; font-weight:600; letter-spacing:0.5px; line-height:1">{{fk.label}}</span><span style="font-size:6.5px; letter-spacing:0.3px; line-height:1; color:#E07A4A; min-height:6.5px">{{fk.shiftLabel}}</span><span style="width:6px; height:6px; margin-top:2px; border-radius:50%; background:{{fk.led}}; box-shadow:{{fk.ledGlow}}; display:block"></span></button>
+</sc-for>
+</div>
+</div>
+
+<!--/FEST-->
+<div style="position:relative; flex:1; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); grid-template-rows:repeat({{padRows}}, minmax(0, 1fr)); gap:7px; padding:7px; border-radius:9px; background:#BDBEBA; box-shadow:inset 0 2px 4px rgba(0,0,0,0.3), 0 1px 0 #EEEFEC">
+<sc-for list="{{pads}}" as="pad" hint-placeholder-count="16">
+<button onPointerDown="{{pad.down}}" onPointerUp="{{pad.up}}" onPointerLeave="{{pad.up}}" style="border:none; border-radius:7px; background:{{pad.bg}}; color:{{pad.fg}}; box-shadow:{{pad.shadow}}; transform:translateY({{pad.dy}}px); display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; padding:6px 7px; text-align:left; position:relative; touch-action:none; user-select:none; -webkit-user-select:none"><span style="position:absolute; top:6px; right:6px; width:6px; height:6px; border-radius:50%; background:{{pad.led}}; box-shadow:{{pad.ledGlow}}; display:{{pad.ledDisplay}}"></span><span style="font-size:7px; letter-spacing:1px; opacity:0.75">{{pad.tag}}</span><span style="font-size:{{pad.size}}px; font-weight:600">{{pad.main}}<span style="font-size:8px; font-weight:400">{{pad.sub}}</span></span></button>
+</sc-for>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+var OR = '#FF5A1F';
+var NOTES = [['A','2'],['H','2'],['C','3'],['D','3'],['E','3'],['F','3'],['G','3'],['A','3'],['H','3'],['C','4'],['D','4'],['E','4'],['F','4'],['G','4'],['A','4'],['H','4']];
+var BASS = [[0,0,2],[3,0,1],[6,4,2],[8,0,1],[11,9,3],[14,7,2],[16,0,2],[19,0,1],[22,4,2],[26,11,2],[28,9,4],[32,7,2],[35,7,1],[38,11,4],[42,14,4,6],[46,11,2],[48,9,3],[51,9,1],[54,4,2],[56,0,8,4],[64,0,2],[67,0,1],[70,4,2],[72,0,1],[75,9,3],[78,7,2],[80,7,4],[84,7,2],[88,11,2],[90,14,4,5]];
+function hits(arr) { return arr.map(function (i) { return [i, 7, 1]; }); }
+var TRACKS = [
+  { name: 'KICK', type: 'drum', len: 16, seq: hits([0, 4, 8, 12]) },
+  { name: 'SNARE', type: 'drum', len: 16, seq: hits([4, 12]) },
+  { name: 'CLAP', type: 'drum', len: 32, seq: hits([12, 28, 30]) },
+  { name: 'HAT ZU', type: 'drum', len: 16, seq: hits([0, 2, 4, 6, 8, 10, 12, 14]) },
+  { name: 'HAT AUF', type: 'drum', len: 12, seq: hits([2, 8]) },
+  { name: 'TOM', type: 'drum', len: 32, seq: hits([27, 29, 30]) },
+  { name: 'RIM', type: 'drum', len: 16, seq: hits([3, 11]) },
+  { name: 'PERC', type: 'drum', len: 24, seq: hits([5, 13, 21]) },
+  { name: 'BASS', type: 'melo', len: 96, seq: BASS },
+  { name: 'AKKORDE', type: 'melo', len: 64, seq: [[0, 7, 8], [16, 5, 8], [32, 9, 8], [48, 7, 8]] },
+  { name: 'LEAD', type: 'melo', len: 32, seq: [[2, 11, 2], [6, 12, 1], [8, 14, 4], [18, 11, 2], [22, 9, 6]] },
+  { name: 'FLÄCHE', type: 'melo', len: 128, seq: [[0, 7, 32], [32, 5, 32], [64, 9, 32], [96, 7, 32]] },
+  { name: 'ARP', type: 'melo', len: 16, seq: [[0, 7, 1], [2, 9, 1], [4, 11, 1], [6, 14, 1], [8, 11, 1], [10, 9, 1], [12, 7, 1], [14, 4, 1]] },
+  { name: '— LEER', type: 'leer', len: 16, seq: [] },
+  { name: '— LEER', type: 'leer', len: 16, seq: [] },
+  { name: '— LEER', type: 'leer', len: 16, seq: [] }
+];
+var SOUND0 = ['Kick Staub', 'Snare Staub', 'Clap Staub', 'Hat Staub', 'Hat offen', 'Tom tief', 'Rim', 'Shaker', 'Säure', 'E-Piano Staub', 'Pluck Glas', 'Nebel', 'Puls Hell', '', '', ''];
+var CATS = ['DRUMS', 'BASS', 'KEYS', 'SYNTH', 'FLÄCHEN', 'LEADS', 'FX', 'EIGENE'];
+var SOUNDS = {
+  DRUMS: ['Kit Staub', 'Kit Beton', 'Kit Holzkiste', 'Kit Band 70er', 'Kit Klicker', 'Kit Tiefgarage'],
+  BASS: ['Sub Rund', 'Gummi', 'Säure', 'Holz', 'Brumm', 'Fuzz', 'Pulsbreite', 'Tief & Trocken'],
+  KEYS: ['E-Piano Staub', 'Flügel weich', 'Orgel kalt', 'Kalimba', 'Spieluhr'],
+  SYNTH: ['Pluck Glas', 'Saw Stapel', 'Puls Hell', 'Chord Memo'],
+  'FLÄCHEN': ['Nebel', 'Band warm', 'Chor Luft', 'Strings alt'],
+  LEADS: ['Pfeife', 'Quadrat', 'Kreischer'],
+  FX: ['Rauschen', 'Riser', 'Vinyl', 'Zap'],
+  EIGENE: ['(später: eigene Samples)']
+};
+var PFX = ['STOTTERN 1/8', 'STOTTERN 1/16', 'TAPE-STOP', 'RÜCKWÄRTS', 'FILTER TIEF', 'FILTER HOCH', 'LO-FI', 'VINYL', 'HALL-WURF', 'ECHO-WURF', 'GRANULAR', 'PITCH ↓', 'PITCH ↑', 'GATE', 'ZERREN', 'PUMPEN'];
+var SFX = ['MEHR RAUM', 'WÄRMER', 'DRECKIG', 'BREITER', 'WEICHER', 'LO-FI', 'PUMPEN', 'ECHO', 'HELLER', 'DUMPFER', 'TAPE', 'KAPUTT', 'NAH', 'WEIT', 'SCHMATZ', 'FUNKELN'];
+var CHORDS = ['Am', 'H°', 'C', 'Dm', 'Em', 'F', 'G', 'Am7'];
+var FOLGEN = ['Am F C G', 'Am Dm Em', 'F G Am', 'Am G F G', 'Dm Am', 'C G Am F', 'Am Em', 'F C Dm'];
+var UP = '0 4px 0 #161715, 0 7px 9px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -6px 10px rgba(0,0,0,0.25)';
+var DOWN = '0 1px 0 #161715, 0 1px 2px rgba(0,0,0,0.3), inset 0 2px 4px rgba(0,0,0,0.55)';
+var LIGHT = '0 4px 0 #9B9D98, 0 6px 9px rgba(0,0,0,0.2), inset 0 -3px 6px rgba(0,0,0,0.07), inset 0 2px 0 rgba(255,255,255,0.85)';
+var DARK = '0 4px 0 #0B0C0A, 0 6px 9px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.13), inset 0 -4px 8px rgba(0,0,0,0.3)';
+var ORG = '0 4px 0 #A8360C, 0 6px 9px rgba(0,0,0,0.22), inset 0 2px 0 rgba(255,255,255,0.35), inset 0 -4px 8px rgba(120,30,0,0.2)';
+var HIT = '0 1px 0 #9B9D98, inset 0 3px 6px rgba(0,0,0,0.25)';
+var HITO = '0 1px 0 #A8360C, inset 0 3px 6px rgba(80,20,0,0.35)';
+var LED_ON = '0 0 0 2px rgba(255,90,31,0.25)';
+function role(i) {
+  var n = NOTES[i][0];
+  if (n === 'A') return 'root';
+  if (n === 'C' || n === 'E') return 'chord';
+  if (i === 5) return 'tip';
+  return 'scale';
+}
+function padStyle(r) {
+  return { root: ['#FF5A1F', '#1B1B1A', ORG, 'GRUND'], chord: ['#2A2B28', '#EDEDEA', DARK, 'AKKORD'], tip: ['#EAEAE6', '#1B1B1A', LIGHT + ', inset 0 0 0 3px ' + OR, 'TIPP'], scale: ['#EAEAE6', '#1B1B1A', LIGHT, ''] }[r];
+}
+function tickTop(p) { return 2 + (15 - p) * 0.85; }
+function owners(notes) {
+  var own = [];
+  for (var i = 0; i < 128; i++) if (notes[i]) for (var k = 0; k < notes[i].len && i + k < 128; k++) own[i + k] = i;
+  return own;
+}
+function emptyNotes() { var n = []; for (var i = 0; i < 128; i++) n.push(null); return n; }
+var SCENES = [
+  { l: 'A', name: 'INTRO', on: [3, 11, 12] },
+  { l: 'B', name: 'STROPHE', on: [0, 1, 3, 6, 8, 11] },
+  { l: 'C', name: 'REFRAIN', on: [0, 1, 2, 3, 4, 6, 7, 8, 9, 12] },
+  { l: 'D', name: 'BREAK', on: [9, 11, 12] },
+  { l: 'E', name: 'DROP', on: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+  { l: 'F', name: 'OUTRO', on: [3, 11] },
+  { l: 'G', name: '— LEER', on: null },
+  { l: 'H', name: '— LEER', on: null }
+];
+var SONG_ACTIONS = ['+ BLOCK', 'LÖSCHEN', 'NACH OBEN', 'NACH UNTEN', 'JAM-AUFN.', 'SONG ▶', 'FILL', 'BLOCK KOPIEREN'];
+// Jede Funktionstaste hat zwei Ebenen: [ohne SHIFT, mit SHIFT]. null = keine Pad-Funktion auf dieser Ebene.
+var KEY_MODES = { STUMM: ['stumm', 'solo'], SZENE: ['szene', 'song'], FILL: [null, 'wuerfeln'], SPIEL: ['spiel', 'arp'], DRUMS: ['drums', 'kit'], AKKORD: ['akkord', 'tonart'], FX: ['spurfx', 'fx'], SOUND: ['sound', 'hilfe'], PROJEKT: ['projekt', 'setup'] };
+function keyOfMode(m) { for (var k in KEY_MODES) if (KEY_MODES[k].indexOf(m) >= 0) return k; return null; }
+// SHIFT schaltet die Ebene um: die aktive Funktion springt auf das Gegenstück derselben Taste (falls vorhanden).
+function counterpart(m, shift) { var k = keyOfMode(m); if (!k) return m; var x = KEY_MODES[k][shift ? 1 : 0]; return x || m; }
+var STYLES = [
+  { n: 'HIP-HOP', bpm: 90, swing: 22 }, { n: 'BOOM BAP', bpm: 92, swing: 30 }, { n: 'LO-FI', bpm: 80, swing: 28 },
+  { n: 'TRAP', bpm: 140, swing: 0 }, { n: 'HOUSE', bpm: 124, swing: 10 }, { n: 'TECHNO', bpm: 130, swing: 0 },
+  { n: 'DNB', bpm: 174, swing: 0 }, { n: 'AMBIENT', bpm: 70, swing: 0 }, { n: 'FREI', bpm: 122, swing: 0 }
+];
+// Stil-Regeln fürs Würfeln: je Drum-Rolle feste Pflicht-Steps und mögliche Zusatz-Steps (16er-Raster), Ratchet-Neigung.
+var RULES = {
+  'HIP-HOP': { KICK: [[0], [3, 7, 8, 10, 11]], SNARE: [[4, 12], [15]], 'HAT ZU': [[0, 4, 8, 12], [2, 6, 10, 14]], CLAP: [[], [12]], dens: 0.35, melo: [0, 3, 6, 8, 10, 14] },
+  'BOOM BAP': { KICK: [[0, 10], [3, 7, 9, 14]], SNARE: [[4, 12], [7, 15]], 'HAT ZU': [[0, 2, 4, 6, 8, 10, 12, 14], [3, 11]], CLAP: [[], [12]], dens: 0.3, melo: [0, 6, 8, 10] },
+  'LO-FI': { KICK: [[0], [6, 9, 10]], SNARE: [[4, 12], []], 'HAT ZU': [[0, 4, 8, 12], [2, 6, 10, 14]], CLAP: [[], []], dens: 0.25, melo: [0, 8, 12] },
+  'TRAP': { KICK: [[0], [6, 10, 13]], SNARE: [[8], []], 'HAT ZU': [[0, 2, 4, 6, 8, 10, 12, 14], [1, 3, 5, 7, 9, 11, 13, 15]], CLAP: [[8], []], dens: 0.3, rat: 0.35, melo: [0, 6, 10] },
+  'HOUSE': { KICK: [[0, 4, 8, 12], []], SNARE: [[], [4, 12]], 'HAT ZU': [[2, 6, 10, 14], [0, 4, 8, 12]], CLAP: [[4, 12], []], dens: 0.4, melo: [0, 3, 6, 10, 12] },
+  'TECHNO': { KICK: [[0, 4, 8, 12], []], SNARE: [[], [12]], 'HAT ZU': [[2, 6, 10, 14], [1, 5, 9, 13]], CLAP: [[], [4, 12]], dens: 0.35, melo: [0, 2, 4, 6, 8, 10, 12, 14] },
+  'DNB': { KICK: [[0, 10], [6]], SNARE: [[4, 12], [7, 14]], 'HAT ZU': [[0, 2, 4, 6, 8, 10, 12, 14], []], CLAP: [[], []], dens: 0.45, melo: [0, 4, 8, 12] },
+  'AMBIENT': { KICK: [[], [0]], SNARE: [[], []], 'HAT ZU': [[], [0, 8]], CLAP: [[], []], dens: 0.1, melo: [0, 8] },
+  'FREI': { KICK: [[], [0, 2, 4, 6, 8, 10, 12, 14]], SNARE: [[], [4, 12, 6, 14]], 'HAT ZU': [[], [0, 2, 4, 6, 8, 10, 12, 14]], CLAP: [[], [4, 12]], dens: 0.4, melo: [0, 2, 4, 6, 8, 10, 12, 14] }
+};
+var CONDS = ['IMMER', 'JEDES 2.', 'JEDES 4.', 'NUR FILL', 'NICHT FILL'];
+var COND_MARK = ['', '½', '¼', 'F', '-F'];
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+var ROOTS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'H'];
+var SCALES = ['MOLL', 'DUR', 'DORISCH', 'PENTA'];
+var SCENE_ACTIONS = ['KOPIEREN', 'EINFÜGEN', 'LEEREN', 'JAM-AUFN.', 'MORPH ←', 'MORPH →', 'FILL', 'SONG ▶'];
+var KIT_ACTIONS = ['SAMPLE WÄHLEN', 'VORHÖREN', 'KIT SPEICHERN', 'KIT LADEN', 'SLOT KOPIEREN', 'SLOT EINFÜGEN', 'SLOT LEEREN', 'ZUFALLS-KIT'];
+var SAMPLE_KINDS = ['STAUB', 'BETON', 'HOLZ', 'TAPE', 'CLUB', 'VINYL', '808'];
+function samplesFor(name) { var base = name.charAt(0) + name.slice(1).toLowerCase(); return SAMPLE_KINDS.map(function (k) { return base + ' ' + k.charAt(0) + k.slice(1).toLowerCase(); }); }
+var CHORD_TONES = { 'Am': ['A', 'C', 'E'], 'H°': ['H', 'D', 'F'], 'C': ['C', 'E', 'G'], 'Dm': ['D', 'F', 'A'], 'Em': ['E', 'G', 'H'], 'F': ['F', 'A', 'C'], 'G': ['G', 'H', 'D'], 'Am7': ['A', 'C', 'E', 'G'] };
+var ALPH = ' ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ0123456789-';
+var T9 = ['ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ', 'ÄÖÜ', '123', '456', '7890', 'LEER', 'LÖSCHEN', 'ZUFALL', 'FERTIG'];
+var RANDOM_NAMES = ['NEBELBANK', 'KUPFERDACH', 'NACHTBUS', 'STAUBLICHT', 'HAFENKRAN', 'BETONGARTEN', 'RAUSCHWALD', 'SPÄTSCHICHT'];
+var METER = ['4/4', '3/4', '6/8'];
+var REC_LEN = ['1 TAKT', '2 TAKTE', '4 TAKTE', '8 TAKTE', 'SPUR'];
+var TEMPO_F = ['½×', '1×', '2×'];
+var LAGE = ['TIEF', 'MITTEL', 'HOCH'];
+var LIST_OVERLAYS = ['sound', 'projekt', 'setup', 'samples', 'kits', 'projekte', 'chords', 'wizStil', 'wizTempo'];
+// SEITE-Schieber: sechs feste, aufgedruckte Stellungen. MODUS = Regler der gerade aktiven Funktion.
+var PAGES_FIXED = ['klang', 'note', 'timing', 'lock', 'spur', 'modus'];
+var MODUS_OF = { kit: 'kit', akkord: 'akkord', projekt: 'projekt', setup: 'setup', song: 'song', arp: 'arp' };
+var SETUP_ITEMS = [
+  { n: 'PAD-EMPFINDL.', v: ['1', '2', '3', '4', '5'], d: 2 }, { n: 'VORZÄHLER', v: ['AUS', '1 TAKT', '2 TAKTE'], d: 0 },
+  { n: 'METRO-KLANG', v: ['KLICK', 'HOLZ', 'BEEP'], d: 0 }, { n: 'HELLIGKEIT', v: ['1', '2', '3', '4', '5'], d: 3 },
+  { n: 'AUDIO-PUFFER', v: ['64', '128', '256', '512'], d: 1 }, { n: 'TASTEN-LICHT', v: ['AUS', 'NORMAL', 'HELL'], d: 1 },
+  { n: 'AUTO-SPEICHERN', v: ['AUS', 'AN'], d: 1 }, { n: 'WERKSEINST.', v: ['—'], d: 0 }
+];
+var PROJ_PADS = ['NAME', 'STIL', 'SPEICHERN', 'LADEN', 'NEU', 'EXPORT WAV', 'EXPORT STEMS', 'TAP TEMPO'];
+var HELP_TOPICS = ['spiel', 'drums', 'stumm', 'solo', 'szene', 'song', 'akkord', 'tonart', 'spurfx', 'fx', 'sound', 'arp', 'kit', 'wuerfeln', 'projekt', 'bedienung'];
+var DICE = ['RHYTHMUS', 'MELODIE', 'VARIATION', 'DICHTE +', 'DICHTE −', 'NUR DIESE SPUR', 'ALLE SPUREN', 'RÜCKGÄNGIG'];
+var KEYS_TOP = [['SHIFT', ''], ['PROJEKT', 'SETUP'], ['STUMM', 'SOLO'], ['SZENE', 'SONG'], ['FILL', 'WÜRFELN']];
+var KEYS_BOTTOM = [['SPIEL', 'ARP'], ['DRUMS', 'KIT'], ['AKKORD', 'TONART'], ['FX', 'PUNCH-IN'], ['SOUND', 'HILFE']];
+var VIEWS = ['spur', 'alle', 'song'];
+function songAt(blocks, bars) {
+  var total = 0; blocks.forEach(function (b) { total += b[1]; });
+  if (!total) return { idx: 0, rep: 0, total: 0 };
+  var x = bars % total;
+  for (var i = 0; i < blocks.length; i++) { if (x < blocks[i][1]) return { idx: i, rep: x, total: total }; x -= blocks[i][1]; }
+  return { idx: 0, rep: 0, total: total };
+}
+function barsBefore(blocks, k) { var n = 0; for (var i = 0; i < k; i++) n += blocks[i][1]; return n; }
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var tracks = TRACKS.map(function (t, i) {
+      var notes = emptyNotes();
+      t.seq.forEach(function (n) { notes[n[0]] = { p: n[1], len: n[2], g: n[3] || 0, v: 100, prob: 100, rat: 1, mik: 0, cond: 0, oct: 0, lk: {} }; });
+      return { name: t.name, type: t.type, len: t.len, notes: notes, sound: SOUND0[i], chain: i === 8 ? ['MEHR RAUM', 'WÄRMER'] : [], arp: false,
+        tf: 1, vol: 80, fol: t.type === 'melo' && t.name !== 'FLÄCHE', kvol: 80, ktune: 0, kdec: 50, kpan: 0,
+        knobs: { FILTER: 62, DECAY: 40, SWING: i === 3 ? 18 : 0, HALL: 25 } };
+    });
+    // Stummschaltung lebt in der Szene: mute[i] = true heißt in dieser Szene stumm.
+    var scenes = SCENES.map(function (sc) {
+      var mute = {}; if (sc.on) for (var i = 0; i < 16; i++) if (sc.on.indexOf(i) < 0) mute[i] = true;
+      return { l: sc.l, name: sc.name, mute: mute };
+    });
+    this.state = { tracks: tracks, scenes: scenes, sel: 8, view: 'spur', padMode: 'spiel', overlay: null, page: 'klang', prevPage: 'klang',
+      cursor: 42, cat: 1, sel2: 2, hit: -1, held: {}, latch: {}, hold: null, pressed: null, shift: false,
+      playing: false, ovHide: false, g: 0, rec: false, korr: 100, recMode: 0, note: '', solo: {}, fill: false,
+      scene: 1, queued: null, blocks: [[0, 2, 0], [1, 4, 0], [2, 4, 1], [3, 2, 0], [4, 4, 1], [5, 2, 0]], bsel: 0, songMode: false, songStart: 0, jam: false, jamFrom: 0, morph: 0,
+      arpRate: 2, arpOct: 1, arpMode: 0, arpGate: 50, krot: [0, 0, 0, 0], arpNotes: {}, root: 9, scale: 0, toast: null, style: 0, bpm: 90, diceAll: false, dice: [], diceAt: -1, seed: 7, projSel: 0,
+      master: 80, gswing: 0, metro: 60, meter: 0, recLen: 4,
+      chords: [{ c: 0, len: 2, inv: 0, lage: 1, st: 3 }, { c: 5, len: 1, inv: 0, lage: 1, st: 3 }, { c: 2, len: 1, inv: 0, lage: 1, st: 3 }, { c: 6, len: 2, inv: 0, lage: 1, st: 3 }], csel: 0,
+      kits: ['KIT STAUB', 'KIT BETON', 'KIT HOLZKISTE'], kitName: 'KIT STAUB', kitSel: 0, smpSel: 0, slotClip: null,
+      projName: 'BEAT 01', projects: [{ name: 'BEAT 01', style: 0, bpm: 90 }, { name: 'NACHTBUS', style: 5, bpm: 130 }, { name: 'STAUBLICHT', style: 2, bpm: 80 }], plSel: 0,
+      newConfirm: false, nameEd: null, wiz: null, wizStyle: 0, sceneClip: null,
+      setup: SETUP_ITEMS.map(function (x) { return x.d; }), setupSel: 0, helpTopic: 'bedienung', recHold: false, resetConfirm: false };
+    this._tap = {}; this._buf = [];
+  }
+  componentWillUnmount() { clearInterval(this._clock); }
+  say(msg, label) { var self = this; this.setState({ toast: { l: label || '', v: msg } }); clearTimeout(this._nT); this._nT = setTimeout(function () { self.setState({ toast: null }); }, 1400); }
+  updTrack(i, fn) { var tracks = this.state.tracks.slice(), t = Object.assign({}, tracks[i]); fn(t); tracks[i] = t; this.setState({ tracks: tracks }); }
+  putNote(ti, start, patch) {
+    var self = this, notes0 = this.state.tracks[ti].notes[start];
+    this.updTrack(ti, function (t) {
+      if (!notes0 && self.state.fill && patch.cond === undefined) patch = Object.assign({ cond: 3 }, patch);
+      var notes = t.notes.slice(), n = notes[start] ? Object.assign({}, notes[start], patch) : Object.assign({ p: 0, len: 1, g: 0, v: 100, prob: 100, rat: 1, mik: 0, cond: 0, oct: 0, lk: {} }, patch);
+      n.len = Math.max(1, Math.min(n.len, 128 - start));
+      for (var k = 1; k < n.len; k++) notes[start + k] = null;
+      var own = owners(notes);
+      if (own[start] !== undefined && own[start] !== start) { var o = Object.assign({}, notes[own[start]]); o.len = start - own[start]; notes[own[start]] = o; }
+      notes[start] = n; t.notes = notes;
+    });
+  }
+  delNote(ti, start) { this.updTrack(ti, function (t) { var n = t.notes.slice(); n[start] = null; t.notes = n; }); }
+  // Würfeln nach Stil-Regeln (deterministisch über einen Zähler-Seed, keine KI).
+  roll(kind) {
+    var st = this.state, style = STYLES[st.style].n, R = RULES[style], rand = rng(st.seed * 7919 + kind.length);
+    var targets = st.diceAll ? st.tracks.map(function (t, i) { return i; }).filter(function (i) { return st.tracks[i].type !== 'leer'; }) : [st.sel];
+    var before = {}, after = {}, tracks = st.tracks.slice();
+    targets.forEach(function (ti) {
+      var t = Object.assign({}, tracks[ti]), notes = t.notes.slice(); before[ti] = t.notes;
+      var bars = Math.min(2, Math.ceil(t.len / 16)), base = function () { return { p: 7, len: 1, g: 0, v: 100, prob: 100, rat: 1, mik: 0, cond: 0, oct: 0, lk: {} }; };
+      var role = R[t.name] || [[], R.melo || []];
+      if (kind === 'RHYTHMUS') {
+        for (var i = 0; i < 128; i++) notes[i] = null;
+        for (var b = 0; b < Math.ceil(t.len / 16); b++) {
+          var must = t.type === 'drum' ? role[0] : [], may = t.type === 'drum' ? role[1] : R.melo;
+          must.forEach(function (x) { var n = base(); if (R.rat && t.name === 'HAT ZU' && rand() < R.rat) n.rat = 2 + Math.floor(rand() * 2); notes[b * 16 + x] = n; });
+          may.forEach(function (x) { if (rand() < R.dens) { var n = base(); if (t.type === 'melo') { n.p = Math.floor(rand() * 10); n.len = 1 + Math.floor(rand() * 2); } notes[b * 16 + x] = notes[b * 16 + x] || n; } });
+        }
+      } else if (kind === 'MELODIE') {
+        var last = 7;
+        notes = notes.map(function (n) { if (!n || t.type === 'drum') return n; last = Math.max(0, Math.min(14, last + Math.round((rand() - 0.5) * 6))); return Object.assign({}, n, { p: last }); });
+      } else if (kind === 'VARIATION') {
+        for (var k = 0; k < 2; k++) { var x = Math.floor(rand() * Math.min(t.len, 128)); if (notes[x]) notes[x] = null; else if (rand() < 0.6) { var n2 = base(); if (t.type === 'melo') n2.p = Math.floor(rand() * 12); notes[x] = n2; } }
+      } else if (kind === 'DICHTE +' || kind === 'DICHTE −') {
+        var free = [], used = [];
+        for (var y = 0; y < t.len && y < 128; y++) (notes[y] ? used : free).push(y);
+        var pool = kind === 'DICHTE +' ? free : used, pick = pool[Math.floor(rand() * pool.length)];
+        if (pick !== undefined) notes[pick] = kind === 'DICHTE +' ? Object.assign(base(), t.type === 'melo' ? { p: Math.floor(rand() * 12) } : {}) : null;
+      }
+      t.notes = notes; tracks[ti] = t; after[ti] = notes;
+    });
+    var dice = st.dice.slice(0, st.diceAt + 1); dice.push({ kind: kind, before: before, after: after }); if (dice.length > 8) dice.shift();
+    this.setState({ tracks: tracks, dice: dice, diceAt: dice.length - 1, seed: st.seed + 1 });
+    this.say(kind, 'GEWÜRFELT · ' + style + (st.diceAll ? ' · ALLE' : ''));
+  }
+  applySnap(snap) { var tracks = this.state.tracks.slice(); Object.keys(snap).forEach(function (ti) { var t = Object.assign({}, tracks[ti]); t.notes = snap[ti]; tracks[ti] = t; }); this.setState({ tracks: tracks }); }
+  flash(i) { var self = this; this.setState({ hit: i }); clearTimeout(this._t); this._t = setTimeout(function () { self.setState({ hit: -1 }); }, 150); }
+  setCursor(v) {
+    var st = this.state; v = Math.max(0, Math.min(127, v));
+    if (st.hold !== null) this.putNote(st.sel, st.hold, { len: Math.max(1, v - st.hold + 1) });
+    this.setState({ cursor: v });
+  }
+  startClock() {
+    var self = this;
+    clearInterval(this._clock);
+    this._clock = setInterval(function () {
+      var st = self.state, ng = st.g + 1, patch = { g: ng };
+      if (ng % 16 === 0 && st.queued !== null) {
+        if (st.jam) { patch.blocks = st.blocks.concat([[st.scene, Math.max(1, Math.round((ng - st.jamFrom) / 16)), 0]]); patch.jamFrom = ng; }
+        patch.scene = st.queued; patch.queued = null;
+      }
+      self.setState(patch);
+    }, Math.round(60000 / self.state.bpm / 4));
+  }
+  play(fromStart) {
+    var st = this.state;
+    if (st.playing && !fromStart) { clearInterval(this._clock); this.setState({ playing: false }); return; }
+    if (!st.playing && !fromStart && st.g === this._stoppedAt && st.g !== 0) { this.setState({ g: 0, songStart: 0 }); this._stoppedAt = 0; this.say('ANFANG', 'ZURÜCK AN DEN'); return; }
+    this.setState(fromStart ? { playing: true, g: 0, songStart: 0 } : { playing: true });
+    this.startClock();
+  }
+  // Ein gespielter Ton: Step-Eingabe (gestoppt), nur spielen (läuft) oder aufnehmen (läuft + REC).
+  playNote(ti, p) {
+    var st = this.state, t = st.tracks[ti];
+    if (!st.playing) return 'step';
+    var pos = st.g % t.len;
+    if (st.rec) { if (!t.notes[pos]) this.putNote(ti, pos, { p: p, len: 1 }); return 'rec'; }
+    this._buf.push({ ti: ti, pos: pos, p: p }); if (this._buf.length > 64) this._buf.shift();
+    return 'live';
+  }
+  renderVals() {
+    var self = this, st = this.state, cur = st.cursor, curBar = Math.floor(cur / 16);
+    var T = st.tracks, tr = T[st.sel], notes = tr.notes, own = owners(notes);
+    var curStart = own[cur] !== undefined ? own[cur] : null, curNote = curStart !== null ? notes[curStart] : null;
+    var list = SOUNDS[CATS[st.cat]];
+    var anySolo = Object.keys(st.solo).length > 0;
+    var sp = songAt(st.blocks, Math.floor(Math.max(0, st.g - st.songStart) / 16));
+    var songOn = st.songMode && st.blocks.length > 0;
+    var sceneNow = songOn ? st.blocks[sp.idx][0] : st.scene, SC = st.scenes[sceneNow];
+    function pos(t) { return st.g % t.len; }
+    function audible(i) { return !SC.mute[i] && (!anySolo || !!st.solo[i]); }
+    function active(i) { if (!st.playing || !audible(i)) return false; return !!T[i].notes[pos(T[i])]; }
+    // Listen von SOUND/SPUR-FX liegen über dem Display, bis ANSICHT gedrückt wird (ANSICHT bestimmt immer das Display).
+    var overlay = st.overlay ? st.overlay : (!st.ovHide && st.padMode === 'sound' ? 'sound' : (!st.ovHide && st.padMode === 'spurfx' ? 'spurfx' : (!st.ovHide && st.padMode === 'akkord' ? 'chords' : (!st.ovHide && { projekt: 1, setup: 1, hilfe: 1 }[st.padMode] ? st.padMode : null))));
+    var playPos = pos(tr);
+    var chordTotal = 0; st.chords.forEach(function (c) { chordTotal += c.len; });
+    var chordBar = st.playing ? Math.floor(st.g / 16) : curBar, cIdx = 0;
+    if (chordTotal) { var xb = chordBar % chordTotal; for (var ci = 0; ci < st.chords.length; ci++) { if (xb < st.chords[ci].len) { cIdx = ci; break; } xb -= st.chords[ci].len; } }
+    var chordNow = st.chords.length ? CHORDS[st.chords[cIdx].c] : '—', chordNext = st.chords.length ? CHORDS[st.chords[(cIdx + 1) % st.chords.length].c] : '—';
+    var keyRoot = ROOTS[st.root], tonesNow = CHORD_TONES[chordNow] || [], tipLetter = (CHORD_TONES[chordNext] || [''])[0];
+    var role = function (i) { var n = NOTES[i][0]; if (n === keyRoot) return 'root'; if (tonesNow.indexOf(n) >= 0) return 'chord'; if (n === tipLetter && i >= 4 && i <= 10) return 'tip'; return 'scale'; };
+    // ---------- Display: SPUR ----------
+    var rows = [];
+    for (var r = 0; r < 8; r++) {
+      var groups = [];
+      for (var g = 0; g < 4; g++) {
+        var cells = [];
+        for (var c = 0; c < 4; c++) {
+          (function (idx, c) {
+            var o = own[idx], isCur = idx === cur, isPlay = st.playing && idx === playPos, sh = [];
+            if (isCur) sh.push('inset 0 0 0 2px ' + OR);
+            if (isPlay && !isCur) sh.push('inset 0 -2px 0 ' + '#ECE7DA');
+            var cell = { label: 'Takt ' + (Math.floor(idx / 16) + 1) + ' Step ' + (idx % 16 + 1), bg: c === 0 ? '#383934' : '#2E302B', shadow: sh.length ? sh.join(', ') : 'none',
+              tickDisplay: 'none', tickTop: 0, tl: 2, tr: 2, tickColor: '#ECE7DA', tickBg: '#ECE7DA', mx: 0, lockD: 'none', condT: '', gDisplay: 'none', gTop: 0, gAng: 0, pick: function () { self.setState({ cursor: idx }); } };
+            if (o !== undefined) {
+              var n = notes[o], last = idx === o + n.len - 1;
+              cell.tickDisplay = 'block'; cell.tickTop = tickTop(n.p).toFixed(1); cell.tl = idx === o ? 2 : 0; cell.tr = last ? 2 : (c === 3 ? -5 : -2);
+              var silent = (n.cond === 3 && !st.fill) || (n.cond === 4 && st.fill);
+              cell.tickColor = o === curStart ? OR : (silent ? '#5E605A' : '#ECE7DA');
+              cell.tickBg = idx === o && n.rat > 1 ? 'repeating-linear-gradient(90deg, ' + cell.tickColor + ' 0 2px, transparent 2px ' + (n.rat === 2 ? 5 : n.rat === 3 ? 4 : 3) + 'px)' : cell.tickColor;
+              if (idx === o) { cell.mx = (n.mik / 100 * 8).toFixed(1); cell.lockD = Object.keys(n.lk || {}).length ? 'block' : 'none'; cell.condT = COND_MARK[n.cond || 0]; }
+              if (idx === o && n.g > 0 && own[o - 1] !== undefined) {
+                var pt = tickTop(notes[own[o - 1]].p) + 1, ct = tickTop(n.p) + 1;
+                cell.gDisplay = 'block'; cell.gTop = pt.toFixed(1); cell.gAng = (Math.atan2(ct - pt, 8) * 180 / Math.PI).toFixed(1); cell.tl = 7;
+              }
+            }
+            cells.push(cell);
+          })(r * 16 + g * 4 + c, c);
+        }
+        groups.push({ cells: cells });
+      }
+      rows.push({ num: String(r + 1), numColor: r === curBar ? OR : '#8F8D85', opacity: r * 16 >= tr.len ? 0.3 : 1, groups: groups });
+    }
+    // ---------- Display: ALLE ----------
+    var allRows = T.map(function (t, i) {
+      var p = pos(t), barStart = Math.floor(p / 16) * 16, o2 = owners(t.notes), cells = [];
+      for (var k = 0; k < 16; k++) {
+        var idx = barStart + k, inLen = idx < t.len, on = inLen && o2[idx] !== undefined, isP = st.playing && idx === p;
+        cells.push({ ml: k > 0 && k % 4 === 0 ? 3 : 0, bg: !inLen ? 'transparent' : (i === st.sel ? (on ? '#191B19' : '#C9C4B7') : (on ? (t.type === 'drum' ? '#ECE7DA' : '#B9B4A8') : (k % 4 === 0 ? '#383934' : '#2E302B'))), shadow: isP && inLen ? 'inset 0 -2px 0 ' + (i === st.sel ? '#191B19' : '#ECE7DA') : 'none' });
+      }
+      return { label: String(i + 1).padStart(2, '0') + ' ' + t.name + (t.len % 16 ? ' /' + t.len : ''), flag: st.solo[i] ? 'S' : (SC.mute[i] ? 'M' : ''),
+        aria: 'Spur ' + (i + 1) + ' öffnen', cells: cells, opacity: audible(i) ? 1 : 0.35,
+        bg: i === st.sel ? '#ECE7DA' : 'transparent', fg: i === st.sel ? '#191B19' : (t.type === 'leer' ? '#6A6B64' : '#ECE7DA'),
+        pick: function () { self.setState({ sel: i, view: 'spur' }); } };
+    });
+    // ---------- Display: SONG ----------
+    var totalBars = 0; st.blocks.forEach(function (b) { totalBars += b[1]; });
+    var bTop = Math.max(0, Math.min(st.bsel - 2, st.blocks.length - 6));
+    var blocks = st.blocks.slice(bTop, bTop + 6).map(function (b, k) {
+      var j = bTop + k, isSel = j === st.bsel, isPlay = songOn && st.playing && j === sp.idx, sc = st.scenes[b[0]];
+      var barProg = (Math.max(0, st.g - st.songStart) % 16) / 16;
+      return { n: String(j + 1), letter: sc.l, name: sc.name, reps: '×' + b[1], fill: b[2] ? 'FILL' : '',
+        bg: isSel ? '#ECE7DA' : 'transparent', fg: isSel ? '#191B19' : '#ECE7DA', prog: isPlay ? (((sp.rep + barProg) / b[1]) * 100).toFixed(1) : 0,
+        pick: function () { self.setState({ bsel: j }); } };
+    });
+    var nextScene = st.scenes[st.blocks.length ? st.blocks[(sp.idx + 1) % st.blocks.length][0] : sceneNow].l;
+    // ---------- Regler-Seiten ----------
+    var bk = st.blocks[st.bsel];
+    function setBlock(j, v) { var b = st.blocks.slice(); var x = b[st.bsel].slice(); x[j] = v; b[st.bsel] = x; self.setState({ blocks: b }); }
+    var modusPage = MODUS_OF[st.padMode] || (st.view === 'song' ? 'song' : (st.overlay === 'wizTempo' ? 'projekt' : null));
+    var slotPage = PAGES_FIXED.indexOf(st.page) >= 0 ? st.page : 'klang';
+    var page = st.recHold ? 'rec' : (slotPage === 'modus' ? (modusPage || 'leer') : slotPage);
+    var pages = PAGES_FIXED;
+    var encDefs, dash = function (ks) { return ks.map(function (k) { return [k, '—', 0, 0, 1, function () {}]; }); };
+    if (page === 'note') {
+      encDefs = curNote ? [
+        ['LÄNGE', curNote.len + ' ST', curNote.len, 1, 32, function (v) { self.putNote(st.sel, curStart, { len: v }); }],
+        ['GLIDE', curNote.g ? curNote.g + '' : 'AUS', curNote.g, 0, 10, function (v) { self.putNote(st.sel, curStart, { g: v }); }],
+        ['VELO', curNote.v + '', curNote.v, 1, 127, function (v) { self.putNote(st.sel, curStart, { v: v }); }],
+        ['OKTAVE', (curNote.oct > 0 ? '+' : '') + curNote.oct, curNote.oct, -2, 2, function (v) { self.putNote(st.sel, curStart, { oct: v }); }]
+      ] : dash(['LÄNGE', 'GLIDE', 'VELO', 'OKTAVE']);
+    } else if (page === 'timing') {
+      encDefs = curNote ? [
+        ['RATCHET', curNote.rat + '×', curNote.rat, 1, 4, function (v) { self.putNote(st.sel, curStart, { rat: v }); }],
+        ['MIKRO', (curNote.mik > 0 ? '+' : '') + curNote.mik + '%', curNote.mik, -50, 50, function (v) { self.putNote(st.sel, curStart, { mik: v }); }],
+        ['BEDINGUNG', CONDS[curNote.cond], curNote.cond, 0, 4, function (v) { self.putNote(st.sel, curStart, { cond: v }); }],
+        ['CHANCE', curNote.prob + '%', curNote.prob, 0, 100, function (v) { self.putNote(st.sel, curStart, { prob: v }); }]
+      ] : dash(['RATCHET', 'MIKRO', 'BEDINGUNG', 'CHANCE']);
+    } else if (page === 'lock') {
+      // Lock-Wert ganz links = kein Lock (Step folgt der Spur)
+      var lockDef = function (key, name, lo, hi, fmt) {
+        var has = curNote.lk[key] !== undefined, val = has ? curNote.lk[key] : lo - 1;
+        return [name, has ? fmt(val) : '—', val, lo - 1, hi, function (v) { var lk = Object.assign({}, curNote.lk); if (v < lo) delete lk[key]; else lk[key] = v; self.putNote(st.sel, curStart, { lk: lk }); }];
+      };
+      encDefs = curNote ? [
+        lockDef('f', 'FILTER', 0, 100, String), lockDef('d', 'DECAY', 0, 100, String), lockDef('h', 'HALL', 0, 100, String),
+        lockDef('t', 'TONHÖHE', -12, 12, function (v) { return (v > 0 ? '+' : '') + v; })
+      ] : dash(['FILTER', 'DECAY', 'HALL', 'TONHÖHE']);
+    } else if (page === 'song') {
+      encDefs = bk ? [
+        ['SZENE', st.scenes[bk[0]].l, bk[0], 0, 7, function (v) { setBlock(0, v); }],
+        ['WIEDERH.', '×' + bk[1], bk[1], 1, 16, function (v) { setBlock(1, v); }],
+        ['FILL', bk[2] ? 'AN' : 'AUS', bk[2], 0, 1, function (v) { setBlock(2, v); }],
+        ['MORPH', st.morph + '%', st.morph, 0, 100, function (v) { self.setState({ morph: v }); }]
+      ] : dash(['SZENE', 'WIEDERH.', 'FILL', 'MORPH']);
+    } else if (page === 'arp') {
+      var AM = ['HOCH', 'RUNTER', 'AUF+AB', 'ZUFALL'], AR = ['1/4', '1/8', '1/16', '1/32'];
+      encDefs = [
+        ['MODUS', AM[st.arpMode], st.arpMode, 0, 3, function (v) { self.setState({ arpMode: v }); }],
+        ['TEMPO', AR[st.arpRate], st.arpRate, 0, 3, function (v) { self.setState({ arpRate: v }); }],
+        ['OKTAVEN', st.arpOct + '', st.arpOct, 1, 3, function (v) { self.setState({ arpOct: v }); }],
+        ['GATE', st.arpGate + '%', st.arpGate, 10, 100, function (v) { self.setState({ arpGate: v }); }]
+      ];
+    } else if (page === 'rec') {
+      encDefs = [
+        ['KORREKTUR', st.korr + '%', st.korr, 0, 100, function (v) { self.setState({ korr: v }); }],
+        ['MODUS', st.recMode ? 'ERSETZEN' : 'DAZU', st.recMode, 0, 1, function (v) { self.setState({ recMode: v }); }],
+        ['VORZÄHLER', 'AUS', 0, 0, 1, function () {}],
+        ['AUFN.-LÄNGE', REC_LEN[st.recLen], st.recLen, 0, 4, function (v) { self.setState({ recLen: v }); }]
+      ];
+    } else if (page === 'spur') {
+      encDefs = [
+        ['LÄNGE', tr.len + ' ST', tr.len, 1, 128, function (v) { self.updTrack(st.sel, function (t) { t.len = v; }); }],
+        ['TEMPO', TEMPO_F[tr.tf], tr.tf, 0, 2, function (v) { self.updTrack(st.sel, function (t) { t.tf = v; }); }],
+        ['LAUTST.', tr.vol + '', tr.vol, 0, 100, function (v) { self.updTrack(st.sel, function (t) { t.vol = v; }); }],
+        ['FOLGT AKK.', tr.fol ? 'AN' : 'AUS', tr.fol ? 1 : 0, 0, 1, function (v) { self.updTrack(st.sel, function (t) { t.fol = !!v; }); }]
+      ];
+    } else if (page === 'kit') {
+      encDefs = tr.type === 'drum' ? [
+        ['LAUTST.', tr.kvol + '', tr.kvol, 0, 100, function (v) { self.updTrack(st.sel, function (t) { t.kvol = v; }); }],
+        ['STIMMUNG', (tr.ktune > 0 ? '+' : '') + tr.ktune, tr.ktune, -12, 12, function (v) { self.updTrack(st.sel, function (t) { t.ktune = v; }); }],
+        ['DECAY', tr.kdec + '', tr.kdec, 0, 100, function (v) { self.updTrack(st.sel, function (t) { t.kdec = v; }); }],
+        ['PAN', tr.kpan === 0 ? 'MITTE' : (tr.kpan < 0 ? 'L' + (-tr.kpan) : 'R' + tr.kpan), tr.kpan, -50, 50, function (v) { self.updTrack(st.sel, function (t) { t.kpan = v; }); }]
+      ] : dash(['LAUTST.', 'STIMMUNG', 'DECAY', 'PAN']);
+    } else if (page === 'akkord') {
+      var cb = st.chords[st.csel];
+      var setC = function (k, v) { var ch = st.chords.slice(); var x = Object.assign({}, ch[st.csel]); x[k] = v; ch[st.csel] = x; self.setState({ chords: ch }); };
+      encDefs = cb ? [
+        ['LÄNGE', cb.len + (cb.len === 1 ? ' TAKT' : ' TAKTE'), cb.len, 1, 8, function (v) { setC('len', v); }],
+        ['UMKEHRUNG', cb.inv ? cb.inv + '.' : 'GRUND', cb.inv, 0, 2, function (v) { setC('inv', v); }],
+        ['LAGE', LAGE[cb.lage], cb.lage, 0, 2, function (v) { setC('lage', v); }],
+        ['STIMMEN', cb.st + '', cb.st, 3, 5, function (v) { setC('st', v); }]
+      ] : dash(['LÄNGE', 'UMKEHRUNG', 'LAGE', 'STIMMEN']);
+    } else if (page === 'setup') {
+      var si0 = SETUP_ITEMS[st.setupSel], sv = st.setup[st.setupSel];
+      encDefs = [['WERT · ' + si0.n, si0.v[sv], sv, 0, Math.max(1, si0.v.length - 1), function (v) { var x = st.setup.slice(); x[st.setupSel] = Math.min(v, si0.v.length - 1); self.setState({ setup: x }); }]].concat(dash(['—', '—', '—']));
+    } else if (page === 'leer') {
+      encDefs = dash(['—', '—', '—', '—']);
+    } else if (page === 'projekt') {
+      encDefs = [
+        ['TEMPO', st.bpm + ' BPM', st.bpm, 60, 200, function (v) { self.setState({ bpm: v }); }],
+        ['SWING', st.gswing + '%', st.gswing, 0, 60, function (v) { self.setState({ gswing: v }); }],
+        ['METRONOM', st.metro ? st.metro + '' : 'AUS', st.metro, 0, 100, function (v) { self.setState({ metro: v }); }],
+        ['TAKTART', METER[st.meter], st.meter, 0, 2, function (v) { self.setState({ meter: v }); }]
+      ];
+    } else {
+      encDefs = ['FILTER', 'DECAY', 'SWING', 'HALL'].map(function (k) {
+        return [k, tr.knobs[k] + (k === 'SWING' ? '%' : ''), tr.knobs[k], 0, 100, function (v) { self.updTrack(st.sel, function (t) { var kn = Object.assign({}, t.knobs); kn[k] = v; t.knobs = kn; }); }];
+      });
+    }
+    var encs = encDefs.map(function (e) {
+      var pct = (e[2] - e[3]) / ((e[4] - e[3]) || 1), a = (-135 + 270 * pct) * Math.PI / 180;
+      var ki = encDefs.indexOf(e);
+      return { num: String(ki + 1), aria: 'Regler ' + (ki + 1) + ': ' + e[0], label: e[0], val: e[1], v: e[2], min: e[3], max: e[4], pct: Math.round(pct * 100),
+        labColor: page === 'klang' ? '#ECE7DA' : OR, rot: st.krot[ki],
+        change: function (ev) {
+          var nv = Number(ev.target.value), kr = self.state.krot.slice();
+          kr[ki] = (kr[ki] + (nv - e[2]) / ((e[4] - e[3]) || 1) * 300) % 360; self.setState({ krot: kr });
+          e[5](nv);
+          self.setState({ toast: { l: e[0], k: ki } }); clearTimeout(self._nT); self._nT = setTimeout(function () { self.setState({ toast: null }); }, 1200);
+        } };
+    });
+    var PAGE_NAMES = { klang: 'KLANG', note: 'NOTE', timing: 'TIMING', lock: 'LOCK', spur: 'SPUR', kit: 'KIT', akkord: 'AKKORD', projekt: 'PROJEKT', setup: 'SETUP', leer: '—', song: 'SONG', arp: 'ARP', rec: 'REC' };
+    // ---------- Tasten ----------
+    function setMode(m) {
+      var p = { padMode: m, overlay: null, ovHide: false, nameEd: null, wiz: null, newConfirm: false };
+      if (m === 'hilfe') p.helpTopic = HELP_TOPICS.indexOf(st.padMode) >= 0 ? st.padMode : 'bedienung';
+      self.setState(p);
+    }
+    function keyOn(k) {
+      if (k === 'SHIFT') return st.shift;
+      if (overlay === 'name') return false; // Eingabe-Modus: Pads sind Tastatur, keine Pad-Taste aktiv
+      if (k === 'FILL') return st.fill || st.padMode === 'wuerfeln';
+      return !!KEY_MODES[k] && KEY_MODES[k].indexOf(st.padMode) >= 0;
+    }
+    function mkKey(def) {
+      var k = def[0], on = keyOn(k), down = st.pressed === k;
+      return { label: k, shiftLabel: def[1], slash: def[1] ? ' / ' + def[1] : '', aria: k + (def[1] ? ' (Shift: ' + def[1] + ')' : ''),
+        led: on ? OR : '#4E504A', ledGlow: on ? LED_ON : 'inset 0 1px 1px rgba(0,0,0,0.6)', dy: down ? 3 : 0, shadow: down ? DOWN : UP,
+        down: function () {
+          self.setState({ pressed: k });
+          if (k === 'FILL' && !st.shift) self.setState({ fill: true });
+        },
+        up: function () {
+          self.setState({ pressed: null });
+          if (k === 'SHIFT') {
+            var ns = !st.shift, nm = counterpart(st.padMode, ns);
+            if (nm !== st.padMode) setMode(nm);
+            self.setState({ shift: ns }); return;
+          }
+          if (k === 'FILL') { self.setState({ fill: false }); if (st.shift) setMode('wuerfeln'); return; }
+          var m = KEY_MODES[k] && KEY_MODES[k][st.shift ? 1 : 0];
+          if (m) setMode(m);
+        },
+        leave: function () { if (st.pressed === k) self.setState({ pressed: null }); if (k === 'FILL') self.setState({ fill: false }); }
+      };
+    }
+    var fkTop = KEYS_TOP.map(mkKey), fkBottom = KEYS_BOTTOM.map(mkKey);
+    // ---------- Pads ----------
+    var pads = [], padRows = 4;
+    function noop() {}
+    function base(o) { return Object.assign({ led: OR, ledGlow: LED_ON, ledDisplay: 'none', dy: 0, sub: '', size: 18, up: noop }, o); }
+    var PAD_NAMES0 = { spiel: 'SPIEL', drums: 'DRUMS', stumm: 'STUMM', solo: 'SOLO', szene: 'SZENE', song: 'SONG', akkord: 'AKKORD', tonart: 'TONART', spurfx: 'SPUR-FX', fx: 'PUNCH-IN', sound: 'SOUND', arp: 'ARP', kit: 'KIT', wuerfeln: 'WÜRFELN', projekt: 'PROJEKT', setup: 'SETUP', hilfe: 'HILFE' };
+    var drumIdx = []; T.forEach(function (t, i) { if (t.type === 'drum') drumIdx.push(i); });
+    function trackPad(i, tag, bg, fg, sh, onDown) { var t = T[i]; if (i === st.sel) sh += ', inset 0 0 0 3px ' + OR; return base({ bg: bg, fg: fg, shadow: sh, tag: tag, main: t.name, size: 9, ledDisplay: active(i) ? 'block' : 'none', down: onDown }); }
+    function kitPads(writeCursor) {
+      padRows = 2;
+      drumIdx.slice(0, 8).forEach(function (ti, j) {
+        var h = st.hit === j, t = T[ti], isSel = ti === st.sel && writeCursor;
+        pads.push(base({ bg: h ? '#FF5A1F' : (isSel ? '#FFD9C9' : (j < 2 ? '#2A2B28' : '#DADAD5')), fg: h || isSel || j >= 2 ? '#1B1B1A' : '#EDEDEA', shadow: h ? HITO : (j < 2 && !isSel ? DARK : LIGHT), dy: h ? 3 : 0,
+          tag: writeCursor ? 'SPIEL · KIT' : 'DRUMS · LIVE', main: t.name, size: 15, ledDisplay: active(ti) ? 'block' : 'none',
+          down: function () {
+            self.flash(j);
+            if (writeCursor) self.setState({ sel: ti });
+            var how = self.playNote(ti, 7);
+            if (how === 'step' && writeCursor && !T[ti].notes[cur]) self.putNote(ti, cur, { p: 7, len: 1 });
+          } }));
+      });
+    }
+    function nameSet(chars, pos) { self.setState({ nameEd: Object.assign({}, st.nameEd, { chars: chars, pos: pos }) }); }
+    function nameDone() {
+      var nm = st.nameEd.chars.join('').trim() || 'OHNE NAME';
+      if (st.nameEd.mode === 'rename') { self.setState({ projName: nm, nameEd: null, overlay: 'projekt' }); self.say(nm, 'UMBENANNT'); }
+      else self.setState({ nameEd: null, wiz: { name: nm }, overlay: 'wizStil', wizStyle: st.style });
+    }
+    if (overlay === 'name') {
+      T9.forEach(function (grp, gi) {
+        var isAct = gi >= 12, h = st.hit === 900 + gi;
+        pads.push(base({ bg: h ? '#FF5A1F' : (isAct ? '#2A2B28' : '#EAEAE6'), fg: h ? '#1B1B1A' : (isAct ? '#EDEDEA' : '#1B1B1A'), shadow: h ? HITO : (isAct ? DARK : LIGHT), dy: h ? 3 : 0, tag: isAct ? 'NAME' : '', main: grp, size: isAct ? 9 : 14,
+          down: function () {
+            self.flash(900 + gi);
+            var ch = st.nameEd.chars.slice(), p = st.nameEd.pos, now = Date.now();
+            if (grp === 'FERTIG') { nameDone(); return; }
+            if (grp === 'ZUFALL') { var rn = RANDOM_NAMES[(st.seed + gi) % RANDOM_NAMES.length]; self.setState({ seed: st.seed + 1 }); nameSet((rn + '            ').slice(0, 12).split(''), Math.min(11, rn.length)); self._t9g = null; return; }
+            if (grp === 'LEER') { ch[p] = ' '; nameSet(ch, Math.min(11, p + 1)); self._t9g = null; return; }
+            if (grp === 'LÖSCHEN') { if (ch[p] === ' ' && p > 0) p--; ch[p] = ' '; nameSet(ch, p); self._t9g = null; return; }
+            if (self._t9g === gi && now - self._t9t < 900) { var k2 = grp.indexOf(ch[p]); ch[p] = grp.charAt((k2 + 1) % grp.length); nameSet(ch, p); }
+            else { if (self._t9typed) p = Math.min(11, p + 1); ch[p] = grp.charAt(0); nameSet(ch, p); }
+            self._t9g = gi; self._t9t = now; self._t9typed = true;
+          } }));
+      });
+    } else if (st.padMode === 'projekt') {
+      PROJ_PADS.forEach(function (a, ai) {
+        var h = st.hit === 1000 + ai, warn = a === 'NEU' && st.newConfirm;
+        pads.push(base({ bg: h || warn ? '#FF5A1F' : '#EAEAE6', fg: '#1B1B1A', shadow: h ? HITO : (warn ? ORG : LIGHT), dy: h ? 3 : 0, tag: a === 'NEU' && warn ? 'NOCHMAL = NEU' : 'PROJEKT', main: a, size: 9,
+          down: function () { self.flash(1000 + ai); projAction(a); } }));
+      });
+      for (var pi = 0; pi < 8; pi++) (function (pi) {
+        var p = st.projects[pi], h = st.hit === 1100 + pi, isNow = p && p.name === st.projName;
+        pads.push(base({ bg: !p ? '#2A2B28' : (isNow || h ? '#FF5A1F' : '#2A2B28'), fg: p && (isNow || h) ? '#1B1B1A' : (p ? '#EDEDEA' : '#6A6B64'), shadow: h ? HITO : (isNow ? ORG : DARK), dy: h ? 3 : 0, tag: p ? STYLES[p.style].n : 'FREI', main: p ? p.name : '—', size: 9,
+          down: function () { if (!p) return; self.flash(1100 + pi); self.setState({ projName: p.name, style: p.style, bpm: p.bpm }); self.say(p.name, 'GELADEN'); } }));
+      })(pi);
+    } else if (st.padMode === 'setup') {
+      padRows = 2;
+      SETUP_ITEMS.forEach(function (x, xi) {
+        var on = xi === st.setupSel;
+        pads.push(base({ bg: on ? '#FF5A1F' : '#EAEAE6', fg: '#1B1B1A', shadow: on ? ORG : LIGHT, tag: x.v[st.setup[xi]], main: x.n, size: 9, down: function () { self.setState({ setupSel: xi, resetConfirm: false }); } }));
+      });
+    } else if (st.padMode === 'hilfe') {
+      HELP_TOPICS.forEach(function (t, ti) {
+        var on = t === st.helpTopic;
+        pads.push(base({ bg: on ? '#FF5A1F' : (t === 'bedienung' ? '#2A2B28' : '#EAEAE6'), fg: on || t !== 'bedienung' ? '#1B1B1A' : '#EDEDEA', shadow: on ? ORG : (t === 'bedienung' ? DARK : LIGHT), tag: 'HILFE', main: t === 'bedienung' ? 'BEDIENUNG' : PAD_NAMES0[t], size: 9,
+          down: function () { self.setState({ helpTopic: t }); } }));
+      });
+    } else if (st.padMode === 'stumm') {
+      T.forEach(function (t, i) {
+        var m = !!SC.mute[i];
+        pads.push(trackPad(i, m ? 'STUMM · SZENE ' + SC.l : 'AN', m ? '#2A2B28' : '#EAEAE6', m ? '#8F8D85' : '#1B1B1A', m ? DARK : LIGHT, function () {
+          var sc = st.scenes.slice(), x = Object.assign({}, sc[sceneNow]), mu = Object.assign({}, x.mute);
+          if (mu[i]) delete mu[i]; else mu[i] = true; x.mute = mu; sc[sceneNow] = x; self.setState({ scenes: sc });
+        }));
+      });
+    } else if (st.padMode === 'solo') {
+      T.forEach(function (t, i) {
+        var so = !!st.solo[i];
+        pads.push(trackPad(i, so ? 'SOLO' : (anySolo ? '—' : 'SOLO?'), so ? '#FF5A1F' : '#EAEAE6', '#1B1B1A', so ? ORG : LIGHT, function () {
+          var x = Object.assign({}, st.solo); if (x[i]) delete x[i]; else x[i] = true; self.setState({ solo: x });
+        }));
+      });
+    } else if (st.padMode === 'szene') {
+      st.scenes.forEach(function (sc, si) {
+        var isNow = si === sceneNow, isQ = st.queued === si, sh = isNow ? ORG : LIGHT; if (isQ) sh += ', inset 0 0 0 3px ' + OR;
+        pads.push(base({ bg: isNow ? '#FF5A1F' : (SCENES[si].on ? '#EAEAE6' : '#D2D2CD'), fg: '#1B1B1A', shadow: sh, tag: 'SZENE ' + sc.l + (isQ ? ' · NÄCHSTE' : ''), main: sc.name, size: 10,
+          down: function () { if (st.playing) self.setState({ queued: si, songMode: false }); else self.setState({ scene: si, queued: null, songMode: false }); } }));
+      });
+      SCENE_ACTIONS.forEach(function (a, ai) {
+        var on = (a === 'JAM-AUFN.' && st.jam) || (a === 'SONG ▶' && st.songMode), h = st.hit === 400 + ai;
+        pads.push(base({ bg: on || h ? '#FF5A1F' : '#2A2B28', fg: on || h ? '#1B1B1A' : '#EDEDEA', shadow: h ? HITO : (on ? ORG : DARK), dy: h ? 3 : 0, tag: 'SZENE', main: a, size: 9,
+          down: function () {
+            self.flash(400 + ai);
+            if (a === 'JAM-AUFN.') self.setState({ jam: !st.jam, jamFrom: st.g - (st.g % 16) });
+            else if (a === 'SONG ▶') self.setState({ songMode: !st.songMode, songStart: st.g - (st.g % 16), queued: null });
+            else if (a === 'KOPIEREN') { self.setState({ sceneClip: Object.assign({}, SC.mute) }); self.say('SZENE ' + SC.l, 'KOPIERT'); }
+            else if (a === 'EINFÜGEN') { if (!st.sceneClip) { self.say('LEER', 'ZWISCHENABLAGE'); return; } var sc1 = st.scenes.slice(); sc1[sceneNow] = Object.assign({}, sc1[sceneNow], { mute: Object.assign({}, st.sceneClip) }); self.setState({ scenes: sc1 }); self.say('SZENE ' + SC.l, 'EINGEFÜGT'); }
+            else if (a === 'LEEREN') { var sc2 = st.scenes.slice(), mu = {}; for (var q2 = 0; q2 < 16; q2++) mu[q2] = true; sc2[sceneNow] = Object.assign({}, sc2[sceneNow], { mute: mu }); self.setState({ scenes: sc2 }); self.say('SZENE ' + SC.l, 'GELEERT'); }
+            else if (a === 'MORPH ←' || a === 'MORPH →') { var mo = Math.max(0, Math.min(100, st.morph + (a === 'MORPH →' ? 25 : -25))); self.setState({ morph: mo }); self.say(mo + '%', 'MORPH ' + SC.l + ' → ' + nextScene); }
+            else if (a === 'FILL') { if (bk) { setBlock(2, bk[2] ? 0 : 1); self.say(bk[2] ? 'AUS' : 'AN', 'FILL · BLOCK ' + (st.bsel + 1)); } }
+          } }));
+      });
+    } else if (st.padMode === 'song') {
+      for (var bi = 0; bi < 8; bi++) {
+        (function (bi) {
+          var b = st.blocks[bi], isSel = bi === st.bsel, isPlay = songOn && st.playing && bi === sp.idx;
+          if (!b) { pads.push(base({ bg: '#D2D2CD', fg: '#8F8D85', shadow: LIGHT, tag: 'BLOCK ' + (bi + 1), main: '—', size: 10, down: noop })); return; }
+          var sh = isPlay ? ORG : LIGHT; if (isSel) sh += ', inset 0 0 0 3px ' + OR;
+          pads.push(base({ bg: isPlay ? '#FF5A1F' : '#EAEAE6', fg: '#1B1B1A', shadow: sh, tag: 'BLOCK ' + (bi + 1) + ' · ×' + b[1], main: st.scenes[b[0]].l + ' ' + st.scenes[b[0]].name, size: 9,
+            down: function () { self.setState({ bsel: bi }); } }));
+        })(bi);
+      }
+      SONG_ACTIONS.forEach(function (a, ai) {
+        var on = (a === 'JAM-AUFN.' && st.jam) || (a === 'SONG ▶' && st.songMode) || (a === 'FILL' && bk && bk[2]), h = st.hit === 300 + ai;
+        pads.push(base({ bg: on || h ? '#FF5A1F' : '#2A2B28', fg: on || h ? '#1B1B1A' : '#EDEDEA', shadow: h ? HITO : (on ? ORG : DARK), dy: h ? 3 : 0, tag: 'SONG', main: a, size: 9,
+          down: function () {
+            var b = st.blocks.slice(), k = st.bsel; self.flash(300 + ai);
+            if (a === '+ BLOCK') { b.splice(k + 1, 0, [sceneNow, 4, 0]); self.setState({ blocks: b, bsel: Math.min(k + 1, b.length - 1) }); }
+            if (a === 'LÖSCHEN' && b.length) { b.splice(k, 1); self.setState({ blocks: b, bsel: Math.max(0, Math.min(k, b.length - 1)) }); }
+            if (a === 'NACH OBEN' && k > 0) { var t1 = b[k - 1]; b[k - 1] = b[k]; b[k] = t1; self.setState({ blocks: b, bsel: k - 1 }); }
+            if (a === 'NACH UNTEN' && k < b.length - 1) { var t2 = b[k + 1]; b[k + 1] = b[k]; b[k] = t2; self.setState({ blocks: b, bsel: k + 1 }); }
+            if (a === 'JAM-AUFN.') self.setState({ jam: !st.jam, jamFrom: st.g - (st.g % 16) });
+            if (a === 'SONG ▶') self.setState({ songMode: !st.songMode, songStart: st.g - (st.g % 16), queued: null });
+            if (a === 'FILL' && bk) setBlock(2, bk[2] ? 0 : 1);
+            if (a === 'BLOCK KOPIEREN' && bk) { b.splice(k + 1, 0, bk.slice()); self.setState({ blocks: b, bsel: k + 1 }); }
+          } }));
+      });
+    } else if (st.padMode === 'spiel' && tr.type === 'drum') {
+      kitPads(true);
+    } else if (st.padMode === 'spiel') {
+      [12, 13, 14, 15, 8, 9, 10, 11, 4, 5, 6, 7, 0, 1, 2, 3].forEach(function (i) {
+        var d = padStyle(role(i)), n = NOTES[i], dn = (st.hold !== null && notes[st.hold] && notes[st.hold].p === i) || st.hit === 500 + i;
+        pads.push(base({ bg: d[0], fg: d[1], shadow: dn ? HIT : d[2], dy: dn ? 3 : 0, tag: d[3], main: n[0], sub: n[1],
+          down: function () {
+            var how = self.playNote(st.sel, i);
+            if (how !== 'step') { self.flash(500 + i); return; }
+            var start = curStart !== null ? curStart : cur; self.putNote(st.sel, start, { p: i }); self.setState({ hold: start });
+          },
+          up: function () { if (self.state.hold === null) return; var h = self.state.hold, nn = self.state.tracks[self.state.sel].notes[h]; self.setState({ hold: null, cursor: Math.min(127, h + (nn ? nn.len : 1)) }); } }));
+      });
+    } else if (st.padMode === 'arp') {
+      [12, 13, 14, 15, 8, 9, 10, 11, 4, 5, 6, 7, 0, 1, 2, 3].forEach(function (i) {
+        var on = !!st.arpNotes[i], n = NOTES[i], r = role(i);
+        pads.push(base({ bg: on ? '#FF5A1F' : (r === 'root' ? '#FFD9C9' : '#EAEAE6'), fg: '#1B1B1A', shadow: on ? ORG : LIGHT, tag: on ? 'IM ARP' : 'ARP', main: n[0], sub: n[1],
+          down: function () { var a = Object.assign({}, st.arpNotes); if (a[i]) delete a[i]; else a[i] = true; self.setState({ arpNotes: a }); } }));
+      });
+    } else if (st.padMode === 'kit') {
+      drumIdx.slice(0, 8).forEach(function (ti, j) {
+        var isSel = ti === st.sel;
+        pads.push(base({ bg: isSel ? '#FF5A1F' : '#EAEAE6', fg: '#1B1B1A', shadow: isSel ? ORG : LIGHT, tag: 'SLOT · ' + T[ti].name, main: T[ti].sound || '—', size: 9,
+          down: function () { self.setState({ sel: ti }); } }));
+      });
+      KIT_ACTIONS.forEach(function (a, ai) {
+        var h = st.hit === 600 + ai;
+        pads.push(base({ bg: h ? '#FF5A1F' : '#2A2B28', fg: h ? '#1B1B1A' : '#EDEDEA', shadow: h ? HITO : DARK, dy: h ? 3 : 0, tag: 'KIT', main: a, size: 9,
+          down: function () {
+            self.flash(600 + ai);
+            var slot = tr.type === 'drum' ? st.sel : drumIdx[0];
+            if (a === 'SAMPLE WÄHLEN') { var lst = samplesFor(T[slot].name); self.setState({ sel: slot, overlay: 'samples', smpSel: Math.max(0, lst.indexOf(T[slot].sound)) }); }
+            else if (a === 'VORHÖREN') self.say(T[slot].sound || '—', 'VORHÖREN');
+            else if (a === 'KIT SPEICHERN') { var nm = 'KIT ' + String(st.kits.length + 1).padStart(2, '0'); self.setState({ kits: st.kits.concat([nm]), kitName: nm }); self.say(nm, 'GESPEICHERT'); }
+            else if (a === 'KIT LADEN') self.setState({ overlay: 'kits', kitSel: Math.max(0, st.kits.indexOf(st.kitName)) });
+            else if (a === 'SLOT KOPIEREN') { var t0 = T[slot]; self.setState({ slotClip: { sound: t0.sound, kvol: t0.kvol, ktune: t0.ktune, kdec: t0.kdec, kpan: t0.kpan } }); self.say(T[slot].name, 'SLOT KOPIERT'); }
+            else if (a === 'SLOT EINFÜGEN') { if (st.slotClip) { self.updTrack(slot, function (t) { Object.assign(t, st.slotClip); }); self.say(T[slot].name, 'EINGEFÜGT'); } else self.say('LEER', 'ZWISCHENABLAGE'); }
+            else if (a === 'SLOT LEEREN') { self.updTrack(slot, function (t) { t.sound = ''; }); self.say(T[slot].name, 'SLOT GELEERT'); }
+            else if (a === 'ZUFALLS-KIT') {
+              var tracks = st.tracks.slice(), r = rng(st.seed * 31 + st.style);
+              drumIdx.slice(0, 8).forEach(function (ti2) { var lst2 = samplesFor(tracks[ti2].name); var t2 = Object.assign({}, tracks[ti2]); t2.sound = lst2[Math.floor(r() * lst2.length)]; tracks[ti2] = t2; });
+              self.setState({ tracks: tracks, seed: st.seed + 1, kitName: 'ZUFALL ' + STYLES[st.style].n }); self.say(STYLES[st.style].n, 'ZUFALLS-KIT');
+            }
+          } }));
+      });
+    } else if (st.padMode === 'tonart') {
+      ROOTS.forEach(function (r, ri) { var on = ri === st.root; pads.push(base({ bg: on ? '#FF5A1F' : '#EAEAE6', fg: '#1B1B1A', shadow: on ? ORG : LIGHT, tag: 'GRUNDTON', main: r, size: 16, down: function () { self.setState({ root: ri }); } })); });
+      SCALES.forEach(function (sc, si) { var on = si === st.scale; pads.push(base({ bg: on ? '#FF5A1F' : '#2A2B28', fg: on ? '#1B1B1A' : '#EDEDEA', shadow: on ? ORG : DARK, tag: 'SKALA', main: sc, size: 10, down: function () { self.setState({ scale: si }); } })); });
+    } else if (st.padMode === 'wuerfeln') {
+      DICE.forEach(function (a, ai) {
+        var on = (a === 'NUR DIESE SPUR' && !st.diceAll) || (a === 'ALLE SPUREN' && st.diceAll), h = st.hit === 700 + ai;
+        pads.push(base({ bg: h || on ? '#FF5A1F' : '#EAEAE6', fg: '#1B1B1A', shadow: h ? HITO : (on ? ORG : LIGHT), dy: h ? 3 : 0, tag: ai < 5 ? 'WÜRFELN · ' + STYLES[st.style].n : 'WÜRFELN', main: a, size: 9,
+          down: function () {
+            self.flash(700 + ai);
+            if (a === 'NUR DIESE SPUR') self.setState({ diceAll: false });
+            else if (a === 'ALLE SPUREN') self.setState({ diceAll: true });
+            else if (a === 'RÜCKGÄNGIG') { var d = st.dice[st.diceAt]; if (d) { self.applySnap(d.before); self.setState({ diceAt: st.diceAt - 1 }); self.say(d.kind, 'RÜCKGÄNGIG'); } }
+            else self.roll(a);
+          } }));
+      });
+      for (var wi = 0; wi < 8; wi++) (function (wi) {
+        var d = st.dice[wi], isNow = wi === st.diceAt, h = st.hit === 800 + wi;
+        pads.push(base({ bg: !d ? '#2A2B28' : (isNow || h ? '#FF5A1F' : '#DADAD5'), fg: d && !isNow ? '#1B1B1A' : (d ? '#1B1B1A' : '#6A6B64'), shadow: h ? HITO : (isNow ? ORG : (d ? LIGHT : DARK)), dy: h ? 3 : 0,
+          tag: 'WURF ' + (wi + 1), main: d ? d.kind : '—', size: 9,
+          down: function () { if (!d) return; self.flash(800 + wi); self.applySnap(d.after); self.setState({ diceAt: wi }); self.say(d.kind, 'WURF ' + (wi + 1)); } }));
+      })(wi);
+    } else if (st.padMode === 'drums') {
+      kitPads(false);
+    } else if (st.padMode === 'fx') {
+      PFX.forEach(function (f, j) {
+        var held = !!st.held[j], lat = !!st.latch[j], on = held || lat;
+        pads.push(base({ bg: on ? '#FF5A1F' : '#2A2B28', fg: on ? '#1B1B1A' : '#EDEDEA', shadow: held ? HITO : (on ? ORG : DARK), dy: held ? 3 : 0, tag: lat ? 'FEST' : 'HALTEN', main: f, size: 9,
+          down: function () { var now = Date.now(), h = Object.assign({}, self.state.held); h[j] = true; var l = Object.assign({}, self.state.latch); if (now - (self._tap[j] || 0) < 320) l[j] = !l[j]; self._tap[j] = now; self.setState({ held: h, latch: l }); },
+          up: function () { var h = Object.assign({}, self.state.held); delete h[j]; self.setState({ held: h }); } }));
+      });
+    } else if (st.padMode === 'spurfx') {
+      SFX.forEach(function (f) {
+        var on = tr.chain.indexOf(f) >= 0;
+        pads.push(base({ bg: on ? '#2A2B28' : '#EAEAE6', fg: on ? '#EDEDEA' : '#1B1B1A', shadow: on ? DARK : LIGHT, tag: on ? 'AKTIV' : 'SPUR', main: f, size: 9,
+          down: function () { self.updTrack(st.sel, function (t) { var ch = t.chain.slice(), i = ch.indexOf(f); if (i >= 0) ch.splice(i, 1); else if (ch.length < 3) ch.push(f); t.chain = ch; }); } }));
+      });
+    } else if (st.padMode === 'akkord') {
+      var cbk = st.chords[st.csel];
+      CHORDS.forEach(function (c, j) {
+        var h = st.hit === 100 + j, on = cbk && cbk.c === j;
+        pads.push(base({ bg: h || on ? '#FF5A1F' : '#EAEAE6', fg: '#1B1B1A', shadow: h ? HITO : (on ? ORG : LIGHT), dy: h ? 3 : 0, tag: 'AKKORD', main: c, size: 16,
+          down: function () { self.flash(100 + j); if (!st.chords.length) { self.setState({ chords: [{ c: j, len: 1, inv: 0, lage: 1, st: 3 }], csel: 0 }); return; } var ch = st.chords.slice(); ch[st.csel] = Object.assign({}, ch[st.csel], { c: j }); self.setState({ chords: ch }); } }));
+      });
+      FOLGEN.slice(0, 7).forEach(function (f, j) {
+        var h = st.hit === 200 + j;
+        pads.push(base({ bg: h ? '#FF5A1F' : '#2A2B28', fg: h ? '#1B1B1A' : '#EDEDEA', shadow: h ? HITO : DARK, dy: h ? 3 : 0, tag: 'FOLGE ' + (j + 1), main: f, size: 9,
+          down: function () {
+            self.flash(200 + j);
+            var names = f.split(' '), lens = names.length === 2 ? [2, 2] : names.length === 3 ? [2, 1, 1] : names.map(function () { return 1; });
+            self.setState({ chords: names.map(function (nm, k) { return { c: Math.max(0, CHORDS.indexOf(nm)), len: lens[k], inv: 0, lage: 1, st: 3 }; }), csel: 0 });
+            self.say(f, 'AKKORDSPUR');
+          } }));
+      });
+      var hd = st.hit === 207;
+      pads.push(base({ bg: hd ? '#FF5A1F' : '#2A2B28', fg: hd ? '#1B1B1A' : '#EDEDEA', shadow: hd ? HITO : DARK, dy: hd ? 3 : 0, tag: 'AKKORDSPUR', main: 'BLOCK LÖSCHEN', size: 9,
+        down: function () { self.flash(207); if (!st.chords.length) return; var ch = st.chords.slice(); ch.splice(st.csel, 1); self.setState({ chords: ch, csel: Math.max(0, Math.min(st.csel, ch.length - 1)) }); } }));
+    } else if (st.padMode === 'sound') {
+      CATS.forEach(function (cname, ci) { var on = ci === st.cat; pads.push(base({ bg: on ? '#FF5A1F' : '#2A2B28', fg: on ? '#1B1B1A' : '#EDEDEA', shadow: on ? ORG : DARK, tag: 'KATEGORIE', main: cname, size: 10, down: function () { self.setState({ cat: ci, sel2: 0 }); } })); });
+      ['Säure', 'Kit Staub', 'E-Piano Staub', 'Nebel', 'Pluck Glas', 'Sub Rund', 'Vinyl', 'Orgel kalt'].forEach(function (n) {
+        pads.push(base({ bg: '#EAEAE6', fg: '#1B1B1A', shadow: LIGHT, tag: 'ZULETZT', main: n, size: 9, down: function () { self.updTrack(st.sel, function (t) { t.sound = n; }); } }));
+      });
+    }
+    // ---------- Listen ----------
+    var top = Math.max(0, Math.min(st.sel2 - 2, list.length - 6));
+    var soundRows = list.slice(top, top + 6).map(function (n, k) { var i = top + k, isSel = i === st.sel2, isLoaded = n === tr.sound; return { name: n, mark: isLoaded ? '●' : '', tag: isLoaded ? 'GELADEN' : '', bg: isSel ? '#ECE7DA' : 'transparent', fg: isSel ? '#191B19' : '#ECE7DA' }; });
+    var chain = [0, 1, 2].map(function (i) { var f = tr.chain[i]; return { mark: String(i + 1), name: f || '— leer —', tag: f ? ['60%', '35%', '50%'][i] : '', bg: 'transparent', fg: f ? '#ECE7DA' : '#6A6B64' }; });
+    var PROJ = ['NAME: ' + st.projName, 'STIL: ' + STYLES[st.style].n + ' · ' + st.bpm + ' BPM', 'SPEICHERN', 'LADEN', 'NEUES PROJEKT', 'EXPORT WAV', 'EXPORT STEMS'];
+    function win(items, sel, mk) { var t0 = Math.max(0, Math.min(sel - 2, items.length - 6)); return items.slice(t0, t0 + 6).map(function (it, k) { var i = t0 + k, on = i === sel, m = mk ? mk(it, i) : {}; return { mark: m.mark || '', name: m.name || it, tag: m.tag || '', bg: on ? '#ECE7DA' : 'transparent', fg: on ? '#191B19' : '#ECE7DA' }; }); }
+    function projAction(a) {
+      if (a === 'NAME') { var nm0 = (st.projName + '            ').slice(0, 12).split(''); self._t9typed = false; self._t9g = null; self.setState({ overlay: 'name', nameEd: { chars: nm0, pos: Math.min(11, st.projName.length), mode: 'rename' } }); return; }
+      if (a === 'STIL') { var ns = (st.style + 1) % STYLES.length; self.setState({ style: ns, bpm: STYLES[ns].bpm }); self.say(STYLES[ns].n + ' · ' + STYLES[ns].bpm + ' BPM', 'STIL'); return; }
+      if (a === 'SPEICHERN') { var pl = st.projects.filter(function (p) { return p.name !== st.projName; }); pl.unshift({ name: st.projName, style: st.style, bpm: st.bpm }); self.setState({ projects: pl }); self.say(st.projName, 'GESPEICHERT'); return; }
+      if (a === 'LADEN') { self.setState({ overlay: 'projekte', plSel: 0 }); return; }
+      if (a === 'NEU') {
+        if (!st.newConfirm) { self.setState({ newConfirm: true }); self.say('NOCHMAL', 'NEUES PROJEKT?'); return; }
+        var rn0 = RANDOM_NAMES[st.seed % RANDOM_NAMES.length]; self._t9typed = false; self._t9g = null;
+        self.setState({ newConfirm: false, seed: st.seed + 1, overlay: 'name', nameEd: { chars: (rn0 + '            ').slice(0, 12).split(''), pos: Math.min(11, rn0.length), mode: 'new' } }); return;
+      }
+      if (a === 'TAP TEMPO') { var now = Date.now(), last = self._tap0 || 0; self._tap0 = now; if (now - last > 200 && now - last < 1500) { var b = Math.round(60000 / (now - last)); self.setState({ bpm: b }); self.say(b + ' BPM', 'TAP TEMPO'); } else self.say('WEITER TIPPEN', 'TAP TEMPO'); return; }
+      self.say(st.projName + (a === 'EXPORT WAV' ? '.WAV' : ' · 16 SPUREN'), a + ' · TEILEN');
+    }
+    var smpList = samplesFor(tr.name);
+    var LISTS = {
+      sound: { items: list, sel: st.sel2, key: 'sel2', left: 'SOUND · ' + CATS[st.cat], mk: function (n) { return n === tr.sound ? { mark: '●', tag: 'GELADEN' } : {}; },
+        set: function () { self.updTrack(st.sel, function (t) { t.sound = list[st.sel2]; }); self.say(list[st.sel2], 'GELADEN'); } },
+      projekt: { items: PROJ, sel: st.projSel, key: 'projSel', left: 'PROJEKT · ' + st.projName, set: function () { projAction(['NAME', 'STIL', 'SPEICHERN', 'LADEN', 'NEU', 'EXPORT WAV', 'EXPORT STEMS'][st.projSel]); } },
+      setup: { items: SETUP_ITEMS.map(function (x) { return x.n; }), sel: st.setupSel, key: 'setupSel', left: 'SETUP · GERÄT', mk: function (n, i) { return { tag: SETUP_ITEMS[i].v[st.setup[i]] }; },
+        set: function () {
+          if (st.setupSel === 7) { if (!st.resetConfirm) { self.setState({ resetConfirm: true }); self.say('NOCHMAL SET', 'WERKSEINSTELLUNG?'); return; } self.setState({ setup: SETUP_ITEMS.map(function (x) { return x.d; }), resetConfirm: false }); self.say('ZURÜCKGESETZT', 'SETUP'); return; }
+          var x = st.setup.slice(); x[st.setupSel] = (x[st.setupSel] + 1) % SETUP_ITEMS[st.setupSel].v.length; self.setState({ setup: x });
+        } },
+      samples: { items: smpList, sel: st.smpSel, key: 'smpSel', left: 'SAMPLE · ' + tr.name, mk: function (n) { return n === tr.sound ? { mark: '●', tag: 'GELADEN' } : {}; },
+        set: function () { var nm = smpList[st.smpSel]; self.updTrack(st.sel, function (t) { t.sound = nm; }); self.say(nm, 'IN SLOT ' + tr.name); } },
+      kits: { items: st.kits, sel: st.kitSel, key: 'kitSel', left: 'KITS', mk: function (n) { return n === st.kitName ? { mark: '●', tag: 'GELADEN' } : {}; },
+        set: function () { self.setState({ kitName: st.kits[st.kitSel] }); self.say(st.kits[st.kitSel], 'KIT GELADEN'); } },
+      projekte: { items: st.projects.map(function (p) { return p.name; }), sel: st.plSel, key: 'plSel', left: 'PROJEKT LADEN', mk: function (n, i) { return { tag: STYLES[st.projects[i].style].n + ' · ' + st.projects[i].bpm, mark: n === st.projName ? '●' : '' }; },
+        set: function () { var p = st.projects[st.plSel]; self.setState({ projName: p.name, style: p.style, bpm: p.bpm, overlay: 'projekt' }); self.say(p.name, 'GELADEN'); } },
+      chords: { items: st.chords.map(function (c) { return CHORDS[c.c]; }), sel: st.csel, key: 'csel', left: 'AKKORDSPUR · ' + keyRoot + ' ' + SCALES[st.scale],
+        mk: function (n, i) { var c = st.chords[i]; return { mark: String(i + 1), name: n, tag: c.len + (c.len === 1 ? ' TAKT' : ' TAKTE') + (i === cIdx && st.playing ? ' ▸' : '') }; },
+        set: function () { var ch = st.chords.slice(); ch.splice(st.csel + 1, 0, Object.assign({}, ch[st.csel] || { c: 0, len: 1, inv: 0, lage: 1, st: 3 })); self.setState({ chords: ch, csel: Math.min(st.csel + 1, ch.length - 1) }); } },
+      wizStil: { items: STYLES.map(function (x) { return x.n; }), sel: st.wizStyle, key: 'wizStyle', left: 'NEUES PROJEKT · 2/3 STIL', mk: function (n, i) { return { tag: STYLES[i].bpm + ' BPM' }; },
+        set: function () { self.setState({ style: st.wizStyle, bpm: STYLES[st.wizStyle].bpm, overlay: 'wizTempo' }); } },
+      wizTempo: { items: ['NAME: ' + (st.wiz ? st.wiz.name : ''), 'STIL: ' + STYLES[st.style].n, 'TEMPO: ' + st.bpm + ' BPM'], sel: 2, key: null, left: 'NEUES PROJEKT · 3/3 TEMPO', val: st.bpm - 60, max: 140, setVal: function (v) { self.setState({ bpm: 60 + v }); },
+        set: function () {
+          var tracks = st.tracks.map(function (t) { return Object.assign({}, t, { notes: emptyNotes() }); });
+          var nm = st.wiz.name;
+          self.setState({ projName: nm, tracks: tracks, wiz: null, overlay: null, dice: [], diceAt: -1 }); self.say(nm, 'NEUES PROJEKT');
+        } }
+    };
+    var LC = LISTS[overlay] || null;
+    var soundRows = LISTS.sound ? win(list, st.sel2, LISTS.sound.mk) : [];
+    var chain = [0, 1, 2].map(function (i) { var f = tr.chain[i]; return { mark: String(i + 1), name: f || '— leer —', tag: f ? ['60%', '35%', '50%'][i] : '', bg: 'transparent', fg: f ? '#ECE7DA' : '#6A6B64' }; });
+    var projRows = win(PROJ, st.projSel);
+    var wheelCtx = overlay === 'name' ? 'name' : LC ? 'list' : (!overlay && st.view === 'song' ? 'song' : (!overlay && st.view === 'alle' ? 'track' : 'cursor'));
+    var ribsVal = wheelCtx === 'name' ? ALPH.indexOf(st.nameEd.chars[st.nameEd.pos]) : wheelCtx === 'list' ? (LC.setVal ? LC.val : LC.sel) : (wheelCtx === 'song' ? st.bsel : (wheelCtx === 'track' ? st.sel : cur)), ribs = [], N = 26, phase = (ribsVal * 0.23) % (Math.PI / N);
+    for (var k = 0; k < N; k++) { var th = (k / N) * Math.PI + phase; if (th <= 0 || th >= Math.PI) continue; ribs.push({ left: (50 - 50 * Math.cos(th)).toFixed(2), op: (0.2 + 0.8 * Math.sin(th)).toFixed(2) }); }
+    var grille = []; for (var q = 0; q < 20; q++) grille.push({});
+    // ---------- Statuszeile ----------
+    var cpos = (curBar + 1) + '.' + String(cur % 16 + 1).padStart(2, '0');
+    var PAD_NAMES = { spiel: 'SPIEL', drums: 'DRUMS', stumm: 'STUMM', solo: 'SOLO', szene: 'SZENE', song: 'SONG', akkord: 'AKKORD', tonart: 'TONART', spurfx: 'SPUR-FX', fx: 'PUNCH-IN', sound: 'SOUND', arp: 'ARP', kit: 'KIT', wuerfeln: 'WÜRFELN', projekt: 'PROJEKT', setup: 'SETUP', hilfe: 'HILFE' };
+    var noteTxt = curNote ? (tr.type === 'drum' ? 'SCHLAG' : NOTES[curNote.p][0] + NOTES[curNote.p][1] + (curNote.len > 1 ? '  ×' + curNote.len : '')) : '—';
+    var nMute = Object.keys(SC.mute).length, nSolo = Object.keys(st.solo).length;
+    var ctxLeft, ctxRight;
+    if (overlay === 'name') { ctxLeft = st.nameEd.mode === 'new' ? 'NEUES PROJEKT · 1/3 NAME' : 'NAME ÄNDERN'; ctxRight = 'STELLE ' + (st.nameEd.pos + 1); }
+    else if (LC) { ctxLeft = LC.left; ctxRight = LC.key ? (LC.sel + 1) + '/' + LC.items.length : ''; }
+    else if (overlay === 'spurfx') { ctxLeft = 'SPUR-EFFEKTE'; ctxRight = tr.chain.length + '/3'; }
+    else if (overlay === 'hilfe') { ctxLeft = 'HILFE · ' + (st.helpTopic === 'bedienung' ? 'BEDIENUNG' : PAD_NAMES[st.helpTopic]); ctxRight = ''; }
+    else if (st.view === 'alle') { ctxLeft = 'SZENE ' + SC.l + ' · ' + nMute + ' STUMM'; ctxRight = nSolo ? nSolo + ' SOLO' : ''; }
+    else if (st.view === 'song') { ctxLeft = st.blocks.length + ' BLÖCKE · ' + totalBars + ' TAKTE' + (st.jam ? ' · ● JAM' : ''); ctxRight = songOn && st.playing ? 'BLOCK ' + (sp.idx + 1) + ' · ' + (sp.rep + 1) + '/' + st.blocks[sp.idx][1] : 'LOOP ' + SC.l; }
+    else { ctxLeft = 'TAKT ' + (curBar + 1) + ' · STEP ' + (cur % 16 + 1) + ' · LÄNGE ' + tr.len; ctxRight = noteTxt; }
+    var PAD_HELP = { spiel: ['Gestoppt: Ton auf Cursor', 'Läuft: nur spielen', 'Mit REC: aufnehmen'], drums: ['Kit live spielen', 'Mit REC: aufnehmen'], stumm: ['Spur in dieser Szene', 'stumm / an'], solo: ['Nur diese Spuren hören'], szene: ['Oben: Szene wechseln', 'Unten: Szenen-Aktionen'], song: ['Oben: Block wählen', 'Unten: Song-Aktionen'], akkord: ['Oben: Akkord für Block', 'Unten: Folge / löschen'], tonart: ['Grundton und Skala'], spurfx: ['Effekt dazu / weg', 'Höchstens 3 pro Spur'], fx: ['Halten = an', '2× tippen = fest'], sound: ['Oben: Kategorie', 'Unten: zuletzt benutzt'], arp: ['Töne einrasten'], kit: ['Oben: Slot wählen', 'Unten: Sample, Kit, Slot'], wuerfeln: ['Oben: würfeln im Stil', 'Unten: letzte 8 Würfe'], projekt: ['Oben: Name, Stil, Speichern,', 'Laden, Neu, Export, Tap', 'Unten: Projekte laden'], setup: ['Pad wählt Einstellung', 'Regler 1 (MODUS) / SET: Wert'], hilfe: ['Pad wählt Thema'],
+      bedienung: ['ANSICHT-Schieber: Display', 'SEITE-Schieber: Regler', 'MODUS: Regler der Funktion', 'Rad wählt · SET führt aus', 'SHIFT: orange Funktionen', 'REC halten: REC-Regler'] };
+    var WHEEL_HELP = { list: ['Eintrag wählen', 'Ausführen / laden'], name: ['Buchstabe wählen', 'Fertig'], cursor: ['Cursor durch Steps', 'Note an / aus'], track: ['Spur wählen', 'Spur öffnen'], song: ['Block wählen', 'Ab Block abspielen'], sound: ['Sound wählen', 'Sound laden'] };
+    var hl = [];
+    var topic = st.helpTopic || 'bedienung';
+    PAD_HELP[topic].forEach(function (t, i) { hl.push([i ? '' : (topic === 'bedienung' ? '' : 'PADS'), t]); });
+    var hilfeRows = hl.map(function (r) { return { mark: '', name: (r[0] + '        ').slice(0, 8) + r[1], tag: '', bg: 'transparent', fg: '#ECE7DA' }; });
+    var listRows = LC ? win(LC.items, LC.sel, LC.mk) : overlay === 'spurfx' ? chain : overlay === 'hilfe' ? hilfeRows : [];
+    var nameChars = st.nameEd ? st.nameEd.chars.map(function (c, i) { var on = i === st.nameEd.pos; return { ch: c === ' ' ? '·' : c, bg: on ? '#ECE7DA' : '#2E302B', fg: on ? '#191B19' : (c === ' ' ? '#5E605A' : '#ECE7DA') }; }) : [];
+    var toastLabel = '', toastVal = '';
+    if (st.toast) { if (st.toast.k !== undefined) { toastLabel = encs[st.toast.k].label; toastVal = encs[st.toast.k].val; } else { toastLabel = st.toast.l; toastVal = st.toast.v; } }
+    function setView(v) { self.setState({ view: v, overlay: null, ovHide: true, nameEd: null, wiz: null, newConfirm: false, resetConfirm: false }); }
+    function mv(d) {
+      if (wheelCtx === 'name') { self._t9g = null; self._t9typed = false; self.setState({ nameEd: Object.assign({}, st.nameEd, { pos: Math.max(0, Math.min(11, st.nameEd.pos + d)) }) }); }
+      else if (wheelCtx === 'list') { if (LC.setVal) LC.setVal(Math.max(0, Math.min(LC.max, LC.val + d))); else if (LC.key) { var o = {}; o[LC.key] = Math.max(0, Math.min(LC.items.length - 1, LC.sel + d)); o.newConfirm = false; self.setState(o); } }
+      else if (wheelCtx === 'song') self.setState({ bsel: Math.max(0, Math.min(st.blocks.length - 1, st.bsel + d)) });
+      else if (wheelCtx === 'track') self.setState({ sel: Math.max(0, Math.min(15, st.sel + d)) });
+      else self.setCursor(cur + d);
+    }
+    return {
+      togglePlay: function () { if (st.shift) { self.play(true); return; } if (st.playing) self._stoppedAt = st.g; self.play(false); },
+      playColor: st.playing ? OR : '#E9E9E6', bpm: st.bpm,
+      keyLabel: keyRoot + ' ' + SCALES[st.scale], chordLabel: chordNow + ' → ' + chordNext,
+      masterRot: (-135 + 270 * st.master / 100).toFixed(1), masterV: st.master,
+      onMaster: function (e) { var v = Number(e.target.value); self.setState({ master: v }); self.say(v + '', 'MASTER'); },
+      showName: overlay === 'name', nameChars: nameChars,
+      recColor: st.rec ? '#FF3D12' : '#6E2A16', recGlow: st.rec ? '0 0 0 2px #5A2410, 0 0 0 4px rgba(255,61,18,0.25)' : '0 0 0 2px #3A1A10',
+      recDown: function () { self._rDown = Date.now(); clearTimeout(self._rT); self._rT = setTimeout(function () { self._rLong = true; self.setState({ rec: true, recHold: true }); }, 450); self._rLong = false; },
+      recUp: function () {
+        clearTimeout(self._rT); if (self._rLong) { self.setState({ recHold: false }); return; }
+        if (st.shift) { var n = 0; self._buf.forEach(function (b) { if (!self.state.tracks[b.ti].notes[b.pos]) { self.putNote(b.ti, b.pos, { p: b.p, len: 1 }); n++; } }); self._buf = []; self.say(n + ' NOTEN', 'CAPTURE'); return; }
+        self.setState({ rec: !st.rec });
+      },
+      recLeave: function () { clearTimeout(self._rT); if (st.recHold) self.setState({ recHold: false }); },
+      sceneLabel: SC.l + (st.queued !== null ? ' → ' + st.scenes[st.queued].l : ''),
+      pageName: st.recHold ? 'REC' : (slotPage === 'modus' ? 'MODUS · ' + PAGE_NAMES[page] : PAGE_NAMES[page]),
+      viewThumb: VIEWS.indexOf(st.view), pageThumb: PAGES_FIXED.indexOf(slotPage),
+      viewTop: (VIEWS.indexOf(st.view) * 33.333).toFixed(2), pageTopPx: PAGES_FIXED.indexOf(slotPage) * 16,
+      onViewSlide: function (e) { setView(VIEWS[Number(e.target.value)]); },
+      onPageSlide: function (e) { self.setState({ page: PAGES_FIXED[Number(e.target.value)] }); },
+      view0: function () { setView('spur'); }, view1: function () { setView('alle'); }, view2: function () { setView('song'); },
+      page0: function () { self.setState({ page: 'klang' }); }, page1: function () { self.setState({ page: 'note' }); }, page2: function () { self.setState({ page: 'timing' }); },
+      page3: function () { self.setState({ page: 'lock' }); }, page4: function () { self.setState({ page: 'spur' }); }, page5: function () { self.setState({ page: 'modus' }); },
+      showSeq: !overlay && st.view === 'spur', showAll: !overlay && st.view === 'alle', showSong: !overlay && st.view === 'song',
+      showSound: overlay === 'sound', showSpurFx: overlay === 'spurfx', showProjekt: overlay === 'projekt', showHilfe: overlay === 'hilfe',
+      showList: !!overlay && overlay !== 'name', listRows: listRows, showToast: !!st.toast, toastLabel: toastLabel, toastVal: toastVal,
+      viewName: st.view.toUpperCase(),
+      trackLabel: String(st.sel + 1).padStart(2, '0') + ' ' + tr.name, padFn: PAD_NAMES[st.padMode] + (st.fill ? ' · FILL' : ''), ctxLeft: ctxLeft, ctxRight: ctxRight,
+      rows: rows, allRows: allRows, blocks: blocks, ribs: ribs, encs: encs, fkTop: fkTop, fkBottom: fkBottom, pads: pads, padRows: padRows, grille: grille,
+      songPos: songOn && st.playing ? 'BLOCK ' + (sp.idx + 1) + ' · TAKT ' + (sp.rep + 1) + '/' + st.blocks[sp.idx][1] : 'LOOP ' + SC.l,
+      morphLabel: st.morph > 0 ? 'MORPH ' + SC.l + '→' + nextScene + ' ' + st.morph + '%' : '',
+      soundRows: soundRows, chain: chain, chainCount: tr.chain.length, projRows: projRows,
+      catName: CATS[st.cat], listPos: (st.sel2 + 1) + '/' + list.length,
+      trackNum: String(st.sel + 1).padStart(2, '0'), trackName: tr.name, trackSound: tr.sound,
+      wheelMax: wheelCtx === 'name' ? ALPH.length - 1 : wheelCtx === 'list' ? (LC.setVal ? LC.max : Math.max(0, LC.items.length - 1)) : (wheelCtx === 'song' ? Math.max(0, st.blocks.length - 1) : (wheelCtx === 'track' ? 15 : 127)), wheelVal: ribsVal,
+      onWheel: function (e) { var v = Number(e.target.value); if (wheelCtx === 'name') { var ch = st.nameEd.chars.slice(); ch[st.nameEd.pos] = ALPH.charAt(v); self.setState({ nameEd: Object.assign({}, st.nameEd, { chars: ch }) }); return; } if (wheelCtx === 'list') { if (LC.setVal) { LC.setVal(v); return; } if (LC.key) { var o = {}; o[LC.key] = v; o.newConfirm = false; o.resetConfirm = false; self.setState(o); } return; } if (wheelCtx === 'song') self.setState({ bsel: v }); else if (wheelCtx === 'track') self.setState({ sel: v }); else self.setCursor(v); },
+      prev: function () { mv(-1); }, next: function () { mv(1); },
+      toggle: function () {
+        if (wheelCtx === 'name') { nameDone(); return; }
+        if (wheelCtx === 'list') { LC.set(); return; }
+        if (wheelCtx === 'track') { self.setState({ view: 'spur' }); self.say(String(st.sel + 1).padStart(2, '0') + ' ' + tr.name, 'SPUR GEÖFFNET'); return; }
+        if (wheelCtx === 'song') {
+          if (!st.blocks.length) return;
+          var gb = st.g - (st.g % 16);
+          self.setState({ songMode: true, songStart: gb - barsBefore(st.blocks, st.bsel) * 16, queued: null });
+          if (!st.playing) self.play(false);
+          self.say('AB BLOCK ' + (st.bsel + 1), 'SONG'); return;
+        }
+        if (curStart !== null) self.delNote(st.sel, curStart); else self.putNote(st.sel, cur, { p: tr.type === 'drum' ? 7 : 0, len: 1 });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

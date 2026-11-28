@@ -1,0 +1,21 @@
+[package]
+name = "groovebox-engine"
+description = "Klangmotor der Groovebox: Sampler, Sequencer, Offline-Render. Reines Rust, keine Oberfläche."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[lib]
+name = "motor"
+
+[dependencies]
+# AAC in MP4 (die Klangbibliothek), seit Lauf 15 WAV, AIFF, MP3, FLAC (eigene Samples, IMPORTIEREN); reines Rust, läuft auch auf dem Raspberry Pi.
+symphonia = { version = "0.6.1", default-features = false, features = ["aac", "isomp4", "wav", "aiff", "pcm", "mp3", "flac"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Lock-freie Übergabe zwischen Bedienung und Audio-Thread (AGENTS.md, Rust-Regeln).
+rtrb = "0.4"
+
+[dev-dependencies]
+# Bricht im Test ab, wenn der Render-Pfad Speicher anfordert oder freigibt.
+assert_no_alloc = "1.1"

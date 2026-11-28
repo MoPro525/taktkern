@@ -1,0 +1,16 @@
+{
+  "license": "CC0 1.0",
+  "license_url": "https://docs.ambientcg.com/license/",
+  "assets": [
+    {
+      "id": "Plastic010",
+      "source": "https://ambientcg.com/view?id=Plastic010",
+      "download": "https://ambientcg.com/get?file=Plastic010_1K-JPG.zip"
+    },
+    {
+      "id": "Metal032",
+      "source": "https://ambientcg.com/view?id=Metal032",
+      "download": "https://ambientcg.com/get?file=Metal032_1K-JPG.zip"
+    }
+  ]
+}

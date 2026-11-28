@@ -1,0 +1,40 @@
+# Cargo-Workspace der Groovebox: Klangmotor (reines Rust) und App (Tauri 2).
+# Der Spike bleibt mit eigener Cargo.toml außen vor; swift-rs ist eine gepatchte Kopie, kein eigener Code.
+[workspace]
+resolver = "3"
+members = ["engine", "app/src-tauri"]
+exclude = ["spikes", "app/src-tauri/vendor/swift-rs"]
+
+[workspace.package]
+version = "1.1.0"
+edition = "2024"
+authors = ["Willi Mocker"]
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+# Tests des Klangmotors rendern viel Audio; ohne Optimierung dauert das unnötig lange.
+[profile.dev.package.groovebox-engine]
+opt-level = 2
+[profile.dev.package.symphonia-codec-aac]
+opt-level = 3
+[profile.dev.package.symphonia-format-isomp4]
+opt-level = 3
+[profile.dev.package.symphonia-core]
+opt-level = 3
+[profile.dev.package.symphonia-common]
+opt-level = 3
+
+# Xcode 27 gibt nicht-öffentlichen @_cdecl-Funktionen im Release-Build lokale Sichtbarkeit → iOS-Release linkt nicht
+# (_retain_object, _release_object, _string_from_bytes fehlen; swift-rs#81, tauri#16130). Tauri pinnt die Swift-Seite
+# von swift-rs auf 1.0.7, darum hilft der Swift-Fix in swift-rs 1.0.9 nicht. Lösung: offizielles swift-rs 1.0.9 als
+# Kopie in app/src-tauri/vendor/ mit der 3-Zeilen-Änderung aus swift-rs#82 im build.rs (markiert mit „Projekt 029“).
+# Entfernen, sobald swift-rs das veröffentlicht. Braucht zusätzlich `rustup component add llvm-tools`.
+# (Übernommen aus spikes/latenz-test/src-tauri/Cargo.toml; Patches gelten nur im Workspace-Root.)
+[patch.crates-io]
+swift-rs = { path = "app/src-tauri/vendor/swift-rs" }

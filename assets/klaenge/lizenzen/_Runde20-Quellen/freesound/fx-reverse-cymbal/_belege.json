@@ -1,0 +1,47 @@
+[
+ {
+  "datei": "fx-reverse-cymbal/244812-rev-cymb-1.wav",
+  "id": 244812,
+  "name": "Rev Cymb 1.wav",
+  "urheber": "JarredGibb",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/JarredGibb/sounds/244812/",
+  "erstellt": "2014-08-16T09:06:00Z",
+  "dauer": 12.0,
+  "samplerate": 48000.0,
+  "bitdepth": 24,
+  "kanaele": 2,
+  "bytes": 3456050,
+  "pack": "https://freesound.org/apiv2/packs/15100/"
+ },
+ {
+  "datei": "fx-reverse-cymbal/244814-rev-cymb-10.wav",
+  "id": 244814,
+  "name": "Rev Cymb 10.wav",
+  "urheber": "JarredGibb",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/JarredGibb/sounds/244814/",
+  "erstellt": "2014-08-16T09:06:01Z",
+  "dauer": 12.0,
+  "samplerate": 48000.0,
+  "bitdepth": 24,
+  "kanaele": 2,
+  "bytes": 3456050,
+  "pack": "https://freesound.org/apiv2/packs/15100/"
+ },
+ {
+  "datei": "fx-reverse-cymbal/244818-rev-cymb-12.wav",
+  "id": 244818,
+  "name": "Rev Cymb 12.wav",
+  "urheber": "JarredGibb",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/JarredGibb/sounds/244818/",
+  "erstellt": "2014-08-16T09:06:02Z",
+  "dauer": 12.0,
+  "samplerate": 48000.0,
+  "bitdepth": 24,
+  "kanaele": 2,
+  "bytes": 3456050,
+  "pack": "https://freesound.org/apiv2/packs/15100/"
+ }
+]

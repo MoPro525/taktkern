@@ -1,0 +1,292 @@
+{
+ "_lies_mich": "Rezepte für scripts/klaenge-bauen.py, Runde 23 (Klangpalette, 25.10.2026). Quellen: modularsamples/publicsamples auf GitHub (Unlicense) sowie Tetra „Plink Plonk“ und die Phonk-Cowbell von Freesound (CC0, über Willis Konto geladen), Originale unter assets/originale/_Runde23-Quellen (nicht in Git). versatz = gemessener minus nominaler Ton in Halbtönen.",
+ "instrumente": [
+  {
+   "id": "ms-z1-plinky",
+   "name": "Digital-Pluck",
+   "variant": "Korg Z1 „Plinky“",
+   "category": "Synth-Plucks",
+   "release": 0.3,
+   "quelle": "_Runde23-Quellen/Korg-Z1/Plinky",
+   "muster": "-(\\d+)-127",
+   "versatz": -12,
+   "raster": [
+    24,
+    84,
+    3
+   ],
+   "schleife": false,
+   "max_s": 6,
+   "credit": "modularsamples-github"
+  },
+  {
+   "id": "ms-k3-tinkleworld",
+   "name": "Glas-Keys",
+   "variant": "Kawai K3 „Tinkleworld“",
+   "category": "Synth-Plucks",
+   "release": 0.6,
+   "quelle": "_Runde23-Quellen/Kawai-K3/Tinkleworld",
+   "muster": "-(\\d+)-127",
+   "versatz": 0,
+   "raster": [
+    24,
+    96,
+    3
+   ],
+   "schleife": false,
+   "max_s": 8,
+   "credit": "modularsamples-github"
+  },
+  {
+   "id": "ms-tetra-plink-plonk",
+   "name": "Kurz-Pluck",
+   "variant": "DSI Tetra „Plink Plonk“",
+   "category": "Synth-Plucks",
+   "release": 0.3,
+   "quelle": "_Runde23-Quellen/freesound/tetra-plink-plonk",
+   "muster": "-(\\d+)-127",
+   "versatz": -10,
+   "raster": [
+    27,
+    84,
+    3
+   ],
+   "schleife": false,
+   "max_s": 3,
+   "credit": "modularsamples"
+  },
+  {
+   "id": "ms-sh2-wow-bass",
+   "name": "Wow-Bass",
+   "variant": "Roland SH-2 „Wow Bass“",
+   "category": "Synth-Bässe",
+   "release": 0.25,
+   "defaults": {
+    "topMidi": 52,
+    "monophonic": true
+   },
+   "quelle": "_Runde23-Quellen/Roland-SH-2/Wow Bass",
+   "muster": "^(\\d+)",
+   "versatz": -36,
+   "raster": [
+    24,
+    51,
+    3
+   ],
+   "credit": "modularsamples-github",
+   "schleife_bereich": [
+    0.3,
+    0.75
+   ]
+  },
+  {
+   "id": "ms-k3-wobble-bass",
+   "name": "Wobble-Bass",
+   "variant": "Kawai K3 „Bass Wobble“, Wobble eingebacken",
+   "category": "Synth-Bässe",
+   "release": 0.25,
+   "defaults": {
+    "topMidi": 52,
+    "monophonic": true
+   },
+   "quelle": "_Runde23-Quellen/Kawai-K3/Bass Wobble",
+   "muster": "-(\\d+)-127",
+   "versatz": -24,
+   "raster": [
+    24,
+    72,
+    3
+   ],
+   "credit": "modularsamples-github",
+   "schleife_min_s": 0.25,
+   "schleife_max_s": 1.6,
+   "schleife_bereich": [
+    0.25,
+    0.85
+   ]
+  },
+  {
+   "id": "ms-z1-fm-noise-bass",
+   "name": "FM-Rauschbass",
+   "variant": "Korg Z1 „FM Noise Bass“",
+   "category": "Synth-Bässe",
+   "release": 0.2,
+   "defaults": {
+    "topMidi": 52,
+    "monophonic": true
+   },
+   "quelle": "_Runde23-Quellen/Korg-Z1/FM Noise Bass",
+   "muster": "-(\\d+)-127",
+   "versatz": -12,
+   "raster": [
+    24,
+    72,
+    3
+   ],
+   "schleife": false,
+   "max_s": 3,
+   "credit": "modularsamples-github"
+  },
+  {
+   "id": "ms-microwave-pad",
+   "name": "Wavetable-Fläche",
+   "variant": "Waldorf Microwave XT „xt with filter“",
+   "category": "Synth-Pads",
+   "release": 1.5,
+   "quelle": "_Runde23-Quellen/Misc-Synth-Samples/Microwave xt with filter",
+   "muster": "-(\\d+)-127",
+   "versatz": -12,
+   "raster": [
+    24,
+    84,
+    3
+   ],
+   "credit": "modularsamples-github"
+  },
+  {
+   "id": "ms-chroma-moonbeamz",
+   "name": "Schwebende Fläche",
+   "variant": "Fender Chroma Polaris „Moon Beamz“",
+   "category": "Synth-Pads",
+   "release": 1.5,
+   "quelle": "_Runde23-Quellen/Fender-Chroma-Polaris/MoonBeamz",
+   "tasten": {
+    "MoonBeamz-WG2B.aif": 24,
+    "MoonBeamz-YRQQ.aif": 25,
+    "MoonBeamz-BCHQ.aif": 26,
+    "MoonBeamz-6OM1.aif": 27,
+    "MoonBeamz-NJV1.aif": 28,
+    "MoonBeamz-WNAT.aif": 29,
+    "MoonBeamz-04VF.aif": 30,
+    "MoonBeamz-7III.aif": 31,
+    "MoonBeamz-ZWZ6.aif": 32,
+    "MoonBeamz-1BAP.aif": 33,
+    "MoonBeamz-54ZL.aif": 34,
+    "MoonBeamz-XOIB.aif": 35,
+    "MoonBeamz-KVVH.aif": 36,
+    "MoonBeamz-NUFR.aif": 37,
+    "MoonBeamz-ZP8C.aif": 38,
+    "MoonBeamz-OYU7.aif": 39,
+    "MoonBeamz-46YR.aif": 40,
+    "MoonBeamz-Q3CX.aif": 41,
+    "MoonBeamz-MLZN.aif": 42,
+    "MoonBeamz-690R.aif": 43,
+    "MoonBeamz-J5Q8.aif": 44,
+    "MoonBeamz-9LYS.aif": 45,
+    "MoonBeamz-XZ4E.aif": 46,
+    "MoonBeamz-ZNQI.aif": 47,
+    "MoonBeamz-P8W0.aif": 48,
+    "MoonBeamz-5H4N.aif": 49,
+    "MoonBeamz-X6YC.aif": 50,
+    "MoonBeamz-WA3C.aif": 51,
+    "MoonBeamz-V0VM.aif": 52,
+    "MoonBeamz-ER16.aif": 53,
+    "MoonBeamz-3Z16.aif": 54,
+    "MoonBeamz-KGA0.aif": 55,
+    "MoonBeamz-MPJ2.aif": 56,
+    "MoonBeamz-D6NI.aif": 57,
+    "MoonBeamz-HISI.aif": 58,
+    "MoonBeamz-D6E9.aif": 59,
+    "MoonBeamz-PZ5E.aif": 60,
+    "MoonBeamz-LHIL.aif": 61,
+    "MoonBeamz-O2E2.aif": 62,
+    "MoonBeamz-N273.aif": 63,
+    "MoonBeamz-TDLK.aif": 64,
+    "MoonBeamz-82SC.aif": 65,
+    "MoonBeamz-ZBCP.aif": 66,
+    "MoonBeamz-VXT4.aif": 67,
+    "MoonBeamz-E87J.aif": 68,
+    "MoonBeamz-YQ52.aif": 69,
+    "MoonBeamz-EWCT.aif": 70,
+    "MoonBeamz-311R.aif": 71,
+    "MoonBeamz-FBZN.aif": 72,
+    "MoonBeamz-1Q0L.aif": 73,
+    "MoonBeamz-C7E2.aif": 74,
+    "MoonBeamz-2CP4.aif": 75,
+    "MoonBeamz-SP8T.aif": 76,
+    "MoonBeamz-JMLJ.aif": 77,
+    "MoonBeamz-X1XT.aif": 78,
+    "MoonBeamz-FIQI.aif": 79,
+    "MoonBeamz-A2NC.aif": 80,
+    "MoonBeamz-E2WO.aif": 81,
+    "MoonBeamz-MI3J.aif": 82,
+    "MoonBeamz-CHXE.aif": 83,
+    "MoonBeamz-GLT0.aif": 84
+   },
+   "versatz": 0,
+   "raster": [
+    24,
+    96,
+    3
+   ],
+   "credit": "modularsamples-github"
+  },
+  {
+   "id": "ms-metasynth-moonpad",
+   "name": "Spektral-Akkord",
+   "variant": "Metasynth „moonpad“, Akkord (D-Dur-Pentatonik) aus einer Aufnahme",
+   "category": "Synth-Pads",
+   "release": 1.5,
+   "quelle": "_Runde23-Quellen/Metasynth-Loops",
+   "raster": [
+    62,
+    62,
+    1
+   ],
+   "credit": "modularsamples-github",
+   "fester_ton": 62
+  },
+  {
+   "id": "ms-chroma-wow-lead",
+   "name": "Wow-Lead",
+   "variant": "Fender Chroma Polaris „Wow Lead“",
+   "category": "Synth-Leads",
+   "release": 0.5,
+   "quelle": "_Runde23-Quellen/Fender-Chroma-Polaris/WowLead",
+   "muster": "^(\\d+)",
+   "versatz": 0,
+   "raster": [
+    24,
+    84,
+    3
+   ],
+   "credit": "modularsamples-github"
+  },
+  {
+   "id": "ms-jd800-techno",
+   "name": "90er-Techno-Lead",
+   "variant": "Roland JD-800 „90’s Techno Machine“",
+   "category": "Synth-Leads",
+   "release": 0.5,
+   "quelle": "_Runde23-Quellen/Roland-JD-800/90s Techno Machine",
+   "muster": "-(\\d+)-127",
+   "versatz": 0,
+   "raster": [
+    36,
+    96,
+    3
+   ],
+   "credit": "modularsamples-github"
+  },
+  {
+   "id": "cf-phonk-cowbell",
+   "name": "Phonk-Cowbell",
+   "variant": "CAT-FOX_ALEX, eine Aufnahme",
+   "category": "Mallets",
+   "release": 0.3,
+   "quelle": "_Runde23-Quellen/freesound",
+   "tasten": {
+    "860423__cat-fox_alex__phonk-cowbell-1-b.flac": 71
+   },
+   "versatz": 0,
+   "raster": [
+    71,
+    71,
+    1
+   ],
+   "schleife": false,
+   "max_s": 4,
+   "credit": "cat-fox-alex-cowbell"
+  }
+ ]
+}

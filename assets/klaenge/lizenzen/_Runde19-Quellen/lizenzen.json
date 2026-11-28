@@ -1,0 +1,206 @@
+[
+ {
+  "instrument": "ms-z1-bell-pad",
+  "name": "Glas-Pad (Korg Z1 „Bell Pad 1\")",
+  "gruppe": "Synth-Pads",
+  "ersetztPreset": "syn-pad-glass",
+  "quelle": "modularsamples (freesound) — Hardware-Synthesizer, Note für Note",
+  "urheber": "modularsamples",
+  "pack": "https://freesound.org/people/modularsamples/packs/17395/",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "_lizenzbelege/freesound-lizenzen-synths.json",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "modularsamples/z1-bell-pad"
+  ],
+  "hinweis": "Zwei Anschlagstärken je Ton im Pack (127 und 32, im Originaldateinamen benannt); genommen ist 127, die zweite liegt unter z1-bell-pad/andere-schichten/. Der Oktav-Versatz −12 ist in kartieren.mjs FESTGESETZT und nicht automatisch bestimmt: Bei einem Glockenklang liest der Grundton-Schätzer in der unteren Hälfte exakt −12,00 und in der oberen exakt ±0,00. Entschieden hat der Teiltonpegel — in C3.wav steht 65,4 Hz (Etikett/2) bei 0,0 dB, die etikettierten 130,8 Hz 8,3 dB darunter."
+ },
+ {
+  "instrument": "ms-jx8p-dark-pad",
+  "name": "Dunkle Fläche (Roland JX-8P „Dark Pad Chorus\")",
+  "gruppe": "Synth-Pads",
+  "ersetztPreset": "syn-pad-dark",
+  "quelle": "modularsamples (freesound) — Hardware-Synthesizer, Note für Note",
+  "urheber": "modularsamples",
+  "pack": "https://freesound.org/people/modularsamples/packs/17573/",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "_lizenzbelege/freesound-lizenzen-synths.json",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "modularsamples/jx8p-dark-pad-chorus"
+  ],
+  "hinweis": "Versatz −12 gemessen (Median −12,02, Spanne −12,10 bis −11,89) — dieselbe Fußlage wie beim Juno-6-Pad. 21 von 21 Tönen kartiert."
+ },
+ {
+  "instrument": "ms-juno6-pluck",
+  "name": "Zupfiger Pluck (Roland Juno-6 „Rich Pluck\")",
+  "gruppe": "Synth-Plucks",
+  "ersetztPreset": "syn-pluck-classic",
+  "quelle": "modularsamples (freesound) — Hardware-Synthesizer, Note für Note",
+  "urheber": "modularsamples",
+  "pack": "https://freesound.org/people/modularsamples/packs/17478/",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "_lizenzbelege/freesound-lizenzen-synths.json",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "modularsamples/juno6-rich-pluck"
+  ],
+  "hinweis": "Versatz 0 (Median −0,06). 20 von 21 Tönen kartiert; A6 misst einen Teilton und fällt heraus."
+ },
+ {
+  "instrument": "ms-z1-bell",
+  "name": "Glocken-Pluck (Korg Z1 „Slow Bell\")",
+  "gruppe": "Synth-Plucks",
+  "ersetztPreset": "syn-pluck-bell",
+  "quelle": "modularsamples (freesound) — Hardware-Synthesizer, Note für Note",
+  "urheber": "modularsamples",
+  "pack": "https://freesound.org/people/modularsamples/packs/17419/",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "_lizenzbelege/freesound-lizenzen-synths.json",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "modularsamples/z1-slow-bell"
+  ],
+  "hinweis": "Versatz −24 gemessen (Median −23,78). 17 von 21 Tönen kartiert — bei Glocken ist der Grundton physikalisch schwach, vier Dateien messen einen Teilton."
+ },
+ {
+  "instrument": "ms-jupiter4-organ",
+  "name": "House-Stab (Roland Jupiter-4 „Res Organ\")",
+  "gruppe": "Synth-Plucks",
+  "ersetztPreset": "syn-pluck-house",
+  "quelle": "modularsamples (freesound) — Hardware-Synthesizer, Note für Note",
+  "urheber": "modularsamples",
+  "pack": "https://freesound.org/people/modularsamples/packs/17518/",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "_lizenzbelege/freesound-lizenzen-synths.json",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "modularsamples/jupiter4-res-organ"
+  ],
+  "hinweis": "ABWEICHUNG von der Sichtungsliste: Dort stand der JX-3P „Rave Stabbing\" (17557). Dessen Dateien sind DUR-AKKORDE, keine Einzeltöne (gemessen: C5.aiff trägt C4, G4, C5 und E5; E4.aiff trägt E3, B3, E4 und G#4). Als gepitchtes Instrument unbrauchbar — jede Molltonart wäre damit unspielbar. Genommen ist die in der Sichtungsliste GELISTETE Alternative; sie kartiert mit Versatz −12 auf 0,13 Halbtöne genau, 17 von 17 Tönen. Der JX-3P liegt zum Nachhören trotzdem im Archiv."
+ },
+ {
+  "instrument": "ms-monopoly-bass",
+  "name": "Fetter Bass (Korg Mono/Poly „Big Bass\")",
+  "gruppe": "Synth-Bässe",
+  "ersetztPreset": "syn-bass-fat",
+  "quelle": "modularsamples (freesound) — Hardware-Synthesizer, Note für Note",
+  "urheber": "modularsamples",
+  "pack": "https://freesound.org/people/modularsamples/packs/17332/",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "_lizenzbelege/freesound-lizenzen-synths.json",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "modularsamples/monopoly-big-bass"
+  ],
+  "hinweis": "ABWEICHUNG von der Sichtungsliste: Dort stand „Big Willy Bass\" (17334). Dessen Klang liegt 17,67 Halbtöne unter seinem Etikett — KEIN Oktav-Versatz, sondern eine Oktave plus 5,7 Halbtöne, über alle 21 Töne gleich (Spanne −17,45 bis −18,06). kartieren.mjs verwarf deshalb alle 21. Genommen ist die gelistete Alternative; sie kartiert mit Versatz −24 auf 0,07 Halbtöne genau, 13 von 13 Tönen. Der Ordner monopoly-big-willy-bass bleibt zum Nachprüfen im Archiv."
+ },
+ {
+  "instrument": "ms-sh2-acid-bass",
+  "name": "Acid-Bass (Roland SH-2 „Rezzy Saw\")",
+  "gruppe": "Synth-Bässe",
+  "ersetztPreset": "syn-bass-acid",
+  "quelle": "modularsamples (freesound) — Hardware-Synthesizer, Note für Note",
+  "urheber": "modularsamples",
+  "pack": "https://freesound.org/people/modularsamples/packs/17602/",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "_lizenzbelege/freesound-lizenzen-synths.json",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "modularsamples/sh2-rezzy-saw"
+  ],
+  "hinweis": "Vier Velocity-Schichten je Ton, ohne Kennung im Dateinamen; genommen ist die hellste (Messprotokoll in sh2-rezzy-saw/_schichtwahl.json), die übrigen liegen unter andere-schichten/. Versatz −24 gemessen (Median −23,89), 13 von 13 Tönen. Keine echte TB-303 — ein SH-2 ist die ehrlichste Roland-Annäherung unter CC0."
+ },
+ {
+  "instrument": "ms-reese-bass",
+  "name": "Reese-Bass (Arturia Microbrute, 2× verstimmt)",
+  "gruppe": "Synth-Bässe",
+  "ersetztPreset": "syn-bass-reese",
+  "quelle": "modularsamples (freesound) — Hardware-Synthesizer, Note für Note",
+  "urheber": "modularsamples",
+  "pack": "https://freesound.org/people/modularsamples/packs/17240/",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "_lizenzbelege/freesound-lizenzen-synths.json",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "modularsamples/microbrute-dynamic-saw",
+   "gebaut/reese-microbrute"
+  ],
+  "hinweis": "GEBAUT, nicht geholt: zwei Schichten desselben Microbrute-Sägezahns, beim Rendern um ±22,5 Cent verstimmt (45 Cent Abstand, Pegel 1:1, kein zusätzliches Filter). Die Zahlen sind aus dem ersetzten Preset übernommen (fatsawtooth, count 4, spread 45). Rezept, Begründung und SHA-256 je Datei in gebaut/reese-microbrute/_rezept.json; der Render ist deterministisch (zweiter Lauf: 13 von 13 Dateien byte-identisch). 12 von 13 Tönen kartiert — C2 misst −0,51 Halbton und fällt knapp an der Toleranzgrenze heraus, weil die Schwebung selbst den gemessenen Grundton verschiebt."
+ },
+ {
+  "instrument": "ms-jupiter4-square",
+  "name": "Square-Lead (Roland Jupiter-4 „Square nerds\")",
+  "gruppe": "Synth-Leads",
+  "ersetztPreset": "syn-lead-square",
+  "quelle": "modularsamples (freesound) — Hardware-Synthesizer, Note für Note",
+  "urheber": "modularsamples",
+  "pack": "https://freesound.org/people/modularsamples/packs/17527/",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "_lizenzbelege/freesound-lizenzen-synths.json",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "modularsamples/jupiter4-square-nerds"
+  ],
+  "hinweis": "ABWEICHUNG von der Sichtungsliste: Dort stand der Microbrute „Dynamic Square\" (17241). Der reicht von MIDI 24 bis 60 und ist nach 0,85 s auf −40 dB abgefallen — ein Bass-Register, kein Lead. Genommen ist die gelistete Alternative: Versatz −24 gemessen (Median −23,92, Spanne 0,12 Halbtöne), klingende Lage MIDI 24–72, 17 von 17 Tönen. Der Microbrute-Ordner bleibt im Archiv."
+ },
+ {
+  "instrument": "ms-monopoly-lead",
+  "name": "Weiches Lead (Korg Mono/Poly „Sweet Lead\")",
+  "gruppe": "Synth-Leads",
+  "ersetztPreset": "syn-lead-soft",
+  "quelle": "modularsamples (freesound) — Hardware-Synthesizer, Note für Note",
+  "urheber": "modularsamples",
+  "pack": "https://freesound.org/people/modularsamples/packs/17383/",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "_lizenzbelege/freesound-lizenzen-synths.json",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "modularsamples/monopoly-sweet-lead"
+  ],
+  "hinweis": "Versatz 0 gemessen (Median −0,02), 21 von 21 Tönen. Zehn Sekunden gehaltener Ton, für eine Endlosschleife aufgenommen — deshalb endFade."
+ },
+ {
+  "instrument": "fp-choir-pad",
+  "name": "Chor-Fläche (FreePats, aus ZynAddSubFX)",
+  "gruppe": "Synth-Pads",
+  "ersetztPreset": "syn-pad-choir",
+  "quelle": "FreePats — Synthesizer-Kollektionen",
+  "urheber": "快乐爱的小精灵 (Elf of Happy and Love), bearbeitet von Roberto Zenvoid",
+  "pack": "https://github.com/freepats/synth-pad-choir",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "_lizenzbelege/freepats-synth-pad-choir-LICENSE.txt (CC0-1.0-Volltext) und -README.txt (nennt ZynAddSubFX als Erzeuger)",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "freepats-synth-pad-choir"
+  ],
+  "hinweis": "KEINE Hardware — der einzige Software-Klang dieser Runde, und in der Variante ausdrücklich so benannt. Die Sichtungsliste führt ihn als Kompromiss, weil unter CC0 keine echte Vox-Hardware gefunden wurde; die gelistete Hardware-Alternative (Roland HS-80 „Vs Pad\", Pack 17472) liegt zum Hörvergleich im Archiv unter modularsamples/hs80-vs-pad/. Karte aus der SFZ-Datei gelesen, nicht gemessen (zwölf Regionen im Tritonus-Abstand, Keycenter 36 bis 102); die Gegenmessung bestätigt sie auf ±0,09 Halbtöne. Die Dateien stehen in der Quelle über Vollaussteuerung (bis +2,3 dBFS als Fließkomma) — deshalb peakLimiter."
+ },
+ {
+  "instrument": null,
+  "name": "Geladen, aber NICHT verwendet",
+  "hinweis": "Diese Ordner sind über OAuth2 geholt und geprüft worden; sie stehen in keinem Instrument. Sie bleiben im Archiv, damit die Begründung nachprüfbar ist, statt nur behauptet zu sein.",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "_lizenzbelege/freesound-lizenzen-synths.json",
+  "quellordner": [
+   "modularsamples/jx3p-rave-stabbing — Dur-Akkorde statt Einzeltöne (Pack 17557)",
+   "modularsamples/monopoly-big-willy-bass — 17,67 Halbtöne unter Etikett, kein Oktav-Versatz (17334)",
+   "modularsamples/microbrute-dynamic-square — MIDI 24–60, Bass-Register statt Lead (17241)",
+   "modularsamples/cs30l-saw — zwei Oktaven unter Etikett, folgt unter MIDI 45 der Tastatur nicht mehr (17663)",
+   "modularsamples/minitaur-saw-basic — geprüft für syn-bass-sub, Rolle NICHT ersetzt (17449)",
+   "modularsamples/hs80-vs-pad — Hardware-Alternative zur Chor-Fläche, für den Hörvergleich (17472)"
+  ]
+ }
+]

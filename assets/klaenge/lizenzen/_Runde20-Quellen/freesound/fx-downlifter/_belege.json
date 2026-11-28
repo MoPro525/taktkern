@@ -1,0 +1,62 @@
+[
+ {
+  "datei": "fx-downlifter/172153-lunar-downlifter-fx-2.wav",
+  "id": 172153,
+  "name": "Lunar Downlifter FX 2.wav",
+  "urheber": "maqsim",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/maqsim/sounds/172153/",
+  "erstellt": "2012-12-20T13:06:16Z",
+  "dauer": 10.1635,
+  "samplerate": 48000.0,
+  "bitdepth": 16,
+  "kanaele": 2,
+  "bytes": 1951562,
+  "pack": "https://freesound.org/apiv2/packs/10756/"
+ },
+ {
+  "datei": "fx-downlifter/172152-lunar-downlifter-fx-3.wav",
+  "id": 172152,
+  "name": "Lunar Downlifter FX 3.wav",
+  "urheber": "maqsim",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/maqsim/sounds/172152/",
+  "erstellt": "2012-12-20T13:06:15Z",
+  "dauer": 14.7789,
+  "samplerate": 48000.0,
+  "bitdepth": 16,
+  "kanaele": 2,
+  "bytes": 2837718,
+  "pack": "https://freesound.org/apiv2/packs/10756/"
+ },
+ {
+  "datei": "fx-downlifter/172157-lunar-downlifter-fx-4.wav",
+  "id": 172157,
+  "name": "Lunar Downlifter FX 4.wav",
+  "urheber": "maqsim",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/maqsim/sounds/172157/",
+  "erstellt": "2012-12-20T13:51:09Z",
+  "dauer": 7.39423,
+  "samplerate": 48000.0,
+  "bitdepth": 16,
+  "kanaele": 2,
+  "bytes": 1419870,
+  "pack": "https://freesound.org/apiv2/packs/10756/"
+ },
+ {
+  "datei": "fx-downlifter/464398-fx-noise-riser-downlifter.wav",
+  "id": 464398,
+  "name": "FX_Noise_Riser_Downlifter.wav",
+  "urheber": "michael_grinnell",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/michael_grinnell/sounds/464398/",
+  "erstellt": "2019-03-23T21:32:16Z",
+  "dauer": 85.3333,
+  "samplerate": 44100.0,
+  "bitdepth": 24,
+  "kanaele": 2,
+  "bytes": 22579244,
+  "pack": "https://freesound.org/apiv2/packs/26262/"
+ }
+]

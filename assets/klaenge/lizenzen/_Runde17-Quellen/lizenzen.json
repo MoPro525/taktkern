@@ -1,0 +1,70 @@
+[
+  {
+    "instrument": "ss-808-bass",
+    "name": "808-Bass (Trap Vault)",
+    "gruppe": "Bass",
+    "stuetzstellen": 1,
+    "umfang": "MIDI 24 (C1), vom Sampler über die Tastatur gepitcht",
+    "quelle": "Signature Sounds — Trap Vault: 808's",
+    "urheber": "Signature Sounds (Phil)",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "_lizenzbelege/trap-vault-808s-produktseite.txt",
+    "namensnennungPflicht": false,
+    "quellordner": ["trap-vault-808-bass", "Trap 808 SignatureSounds.Org"],
+    "hinweis": "Ein Stützpunkt ist ein Messergebnis: Alle 17 Töne des Pakets liegen zwischen A0 und D1, es ist kein chromatisch aufgenommenes Instrument. Gewählt ist 808-03 (längster Ton mit 6,86 s, geringster Klirranteil mit 0,16, Grundton eindeutig auf C1 gemessen: 24,13). Der Ordner trap-vault-808-bass enthält eine Kopie dieser Datei, im Namen um den GEMESSENEN Ton ergänzt."
+  },
+  {
+    "instrument": "ss-bells",
+    "name": "Bells (Signature Sounds)",
+    "gruppe": "Mallets",
+    "stuetzstellen": 31,
+    "umfang": "MIDI 36–96 (C2–C7), Ganztonschritte aus 61 chromatischen Dateien",
+    "quelle": "Signature Sounds — Bell One Shot Kit",
+    "urheber": "Signature Sounds (Phil)",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "_lizenzbelege/bell-one-shot-kit-LICENSE.txt",
+    "namensnennungPflicht": false,
+    "quellordner": ["SS_Bell_One_Kit_Key_CC0"],
+    "hinweis": "Die Dateinamen liegen eine Oktave zu tief — gemessener Versatz +12. 60 der 61 Töne treffen ihren Grundton danach auf zwei Hundertstel genau; der einzige Ausreißer (B3) misst den 5. Teilton und liegt durch keepEvery:2 ohnehin nicht in der Auslieferung. Das Paket enthält 61 Dateien, die LICENSE-Datei listet 60 Namen in einer anderen (durchnummerierten) Benennung — die Lizenzaussage gilt ausdrücklich für das Paket."
+  },
+  {
+    "instrument": "mb-trap-drill-kit",
+    "name": "Trap & Drill (MBase 11 & Trap Vault)",
+    "gruppe": "Drums",
+    "stuetzstellen": 25,
+    "umfang": "12 Kick, 3 Snare, 2 Clap, 4 Hat, 4 Perc",
+    "quelle": "Look I Made A Thing (MBase 11), Signature Sounds (Trap Vault), freesound, Sonic Pi, waveplaySFX, gis_sweden",
+    "urheber": "mehrere — je Kit-Teil im Manifest als credit hinterlegt",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "_lizenzbelege/mbase11-youtube-beschreibung.txt, _lizenzbelege/trap-vault-808s-produktseite.txt, _lizenzbelege/freesound-lizenzen.json",
+    "namensnennungPflicht": false,
+    "quellordner": [
+      "MBase 11 - 808",
+      "MBase 11 - 808 Dist",
+      "MBase 11 - Clicky Dry",
+      "Mbase 11 - Clicky Verb",
+      "Trap 808 SignatureSounds.Org",
+      "freesound"
+    ],
+    "hinweis": "Neu ist der Unterbau (MBase-Kicks, Trap-Vault-808er, zwei freesound-Sub-Kicks, eine freesound-Trap-Snare); die Tops kommen aus dem vorhandenen CC0-Bestand — dasselbe Muster wie beim Hardstyle-Kit. Die 909-Ordner des MBase-Pakets sind bewusst UNGENUTZT und für die Kit-Ersatz-Runde reserviert. Die Clicky-Kits sind nachweislich verstimmt (C1 misst B0, C2 misst G#1); der Ersteller sagt das in der Paketbeschreibung selbst, für Kick-Transienten ohne Belang."
+  },
+  {
+    "instrument": null,
+    "name": "AUSGELASSEN — jRhodes3d",
+    "quelle": "github.com/sfzinstruments/jlearman.jRhodes3d",
+    "lizenz": "CC BY-NC 4.0 für die SAMPLES (CC0 nur für Steuerdateien und Hörbeispiele)",
+    "beleg": "_lizenzbelege/jrhodes3d-LICENSE.txt",
+    "grund": "Die Bibliothek führt CC0 und CC-BY, nie NC. Die Weitergabe der Samples in einer Anwendung ist genau der Fall, den die LICENSE unter NC stellt. Die Vorrecherche hatte das Repo als CC0 geführt — geprüft wurde am Original. Die Rhodes-Rolle bleibt offen."
+  },
+  {
+    "instrument": null,
+    "name": "AUSGELASSEN — Open Music Academy (Boom Bap & Trap)",
+    "quelle": "openmusic.academy/docs/C3eyNuhoVC4eofS2CcL4vv und /docs/Uck3C6peyJWWmVaqsvE4AH",
+    "lizenz": "CC0 1.0 (Lizenz war nicht das Problem)",
+    "beleg": "_lizenzbelege/oma-boombap-audio-inhalt.txt, _lizenzbelege/oma-trap-audio-inhalt.txt",
+    "grund": "Inhaltsprüfung: keine One-Shots, sondern Stems — 6 Spuren à 91,4 s (Boom Bap), 5 à 61 s (Trap), mit ffprobe gemessen. Damit Loop-Material, das auf das Chop-/Slice-Werkzeug wartet. Das geplante Boom-Bap-Kit entfällt; die Bedingung des Auftrags ist nicht erfüllt."
+  }
+]

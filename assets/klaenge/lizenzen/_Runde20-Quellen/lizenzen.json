@@ -1,0 +1,141 @@
+{
+ "runde": "Runde 20 — Elektronik-Signaturen",
+ "abgerufen": "2026-08-08T16:56:23Z",
+ "verfahren": "Jede Datei zweimal geprüft: einmal über die Pack-Abfrage beim Laden, einmal über die Sound-Seite danach. Beide Angaben stehen je Datei in _lizenzbelege/freesound-lizenzen-runde20.json.",
+ "freesoundDateien": 200,
+ "alleCC0": true,
+ "lizenzAbweichungen": [],
+ "nachKonto": {
+  "Anthousai": {
+   "dateien": 3,
+   "lizenzen": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "ordner": [
+    "freesound/fx-vinyl"
+   ]
+  },
+  "CAT-FOX_ALEX": {
+   "dateien": 12,
+   "lizenzen": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "ordner": [
+    "freesound/kicks-catfox"
+   ]
+  },
+  "Glitchedtones": {
+   "dateien": 6,
+   "lizenzen": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "ordner": [
+    "freesound/fx-laser"
+   ]
+  },
+  "JW_Audio": {
+   "dateien": 3,
+   "lizenzen": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "ordner": [
+    "freesound/fx-glitch"
+   ]
+  },
+  "JarredGibb": {
+   "dateien": 3,
+   "lizenzen": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "ordner": [
+    "freesound/fx-reverse-cymbal"
+   ]
+  },
+  "deadrobotmusic": {
+   "dateien": 3,
+   "lizenzen": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "ordner": [
+    "freesound/fx-glitch"
+   ]
+  },
+  "leonseptavaux": {
+   "dateien": 6,
+   "lizenzen": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "ordner": [
+    "freesound/fx-dub-siren"
+   ]
+  },
+  "maqsim": {
+   "dateien": 3,
+   "lizenzen": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "ordner": [
+    "freesound/fx-downlifter"
+   ]
+  },
+  "meganitro24": {
+   "dateien": 3,
+   "lizenzen": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "ordner": [
+    "freesound/kicks-meganitro"
+   ]
+  },
+  "michael_grinnell": {
+   "dateien": 2,
+   "lizenzen": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "ordner": [
+    "freesound/fx-downlifter",
+    "freesound/fx-vinyl"
+   ]
+  },
+  "modularsamples": {
+   "dateien": 122,
+   "lizenzen": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "ordner": [
+    "modularsamples/ax80-wobble-square",
+    "modularsamples/hs80-hoover",
+    "modularsamples/hs80-wide-open",
+    "modularsamples/juno6-pw-pluck",
+    "modularsamples/jupiter4-unison-pad",
+    "modularsamples/z1-plucky"
+   ]
+  },
+  "sgossner": {
+   "dateien": 31,
+   "lizenzen": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "ordner": [
+    "freesound/vsco-slitdrums"
+   ]
+  },
+  "staticpony1": {
+   "dateien": 3,
+   "lizenzen": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "ordner": [
+    "freesound/staticpony1-hoover"
+   ]
+  }
+ },
+ "nichtFreesound": {
+  "vcsl-slitdrum": {
+   "quelle": "github.com/sgossner/VCSL, Idiophones/Struck Idiophones/Slit Drum (Zweig master, Stand 2026-08-08)",
+   "lizenz": "CC0 1.0",
+   "beleg": "LICENSE im Repo-Root; VCSL steht seit Runde 12 als Quelle in der Bibliothek und ist dort schon belegt.",
+   "dateien": 6
+  }
+ }
+}

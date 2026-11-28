@@ -1,0 +1,1634 @@
+{
+ "format": "TAKTKERN App-Bilder (B32)",
+ "einheit": "App-Pixel im 600×858.993-Gehäuse (Rahmen.tsx skaliert das Ganze)",
+ "layout": "ipadHoch",
+ "flaeche": [
+  599.9999999999852,
+  858.9928057553744
+ ],
+ "massstab": 3.0,
+ "look": "AgX - High Contrast",
+ "farbvariante": "01-silber-cognac",
+ "quelle": "docs/design/breite-layouts/blender/taktkern-ipadHoch.blend (unverändert)",
+ "kamera": "orthografisch frontal, Bildpixel (0,0) = rect.x/rect.y; Licht der Studie fest",
+ "teile": [
+  {
+   "id": "gehaeuse",
+   "art": "hintergrund",
+   "ebene": 0,
+   "rect": [
+    0,
+    0,
+    599.9999999999852,
+    858.9928057553744
+   ],
+   "datei": "bilder/ipadHoch/3x/gehaeuse.png",
+   "inhalt": "Gehäuse mit leeren Mulden, Führungshülsen, Padwanne, Rändelringen der Regler, Faderbasen, festem Teil des SHIFT-Schalters, Schrauben, Lautsprecher, festen Gravuren, schwarzen Displayflächen; ohne bewegliche Teile, Displayinhalt und Leuchten. Ecken transparent."
+  },
+  {
+   "id": "master",
+   "art": "anschlag",
+   "ebene": 2,
+   "rect": [
+    445,
+    20,
+    65,
+    65
+   ],
+   "teil": [
+    458.8999999999926,
+    32.2633093525076,
+    36.2,
+    36.2
+   ],
+   "schattenrand": {
+    "links": 13.9,
+    "oben": 12.26,
+    "rechts": 14.9,
+    "unten": 16.54
+   },
+   "drehpunkt": {
+    "x": 476.9999999999926,
+    "y": 50.3633093525076
+   },
+   "datei": "bilder/3x/master-{nn}.png",
+   "bilder": 55,
+   "winkel": [
+    -135,
+    135
+   ],
+   "gradJeBild": 5,
+   "bildZuWert": "Bild = round(Wert × 0,54) für Wert 0 … 100; Bild 27 = 0° (Index 12 Uhr)"
+  },
+  {
+   "id": "regler-1",
+   "art": "endlos",
+   "ebene": 2,
+   "rect": [
+    185,
+    345,
+    70,
+    65
+   ],
+   "teil": [
+    196.2749999999926,
+    355.0483093525076,
+    41.45,
+    41.45
+   ],
+   "schattenrand": {
+    "links": 11.27,
+    "oben": 10.05,
+    "rechts": 17.28,
+    "unten": 13.5
+   },
+   "drehpunkt": {
+    "x": 216.99999999999258,
+    "y": 375.7733093525076
+   },
+   "datei": "bilder/3x/regler-1-{nn}.png",
+   "bilder": 24,
+   "gradJeBild": 15,
+   "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+   "bild0": "Index auf 12 Uhr"
+  },
+  {
+   "id": "regler-2",
+   "art": "endlos",
+   "ebene": 2,
+   "rect": [
+    255,
+    345,
+    70,
+    65
+   ],
+   "teil": [
+    265.5749999999926,
+    355.0483093525076,
+    41.45,
+    41.45
+   ],
+   "schattenrand": {
+    "links": 10.57,
+    "oben": 10.05,
+    "rechts": 17.98,
+    "unten": 13.5
+   },
+   "drehpunkt": {
+    "x": 286.2999999999926,
+    "y": 375.7733093525076
+   },
+   "datei": "bilder/3x/regler-2-{nn}.png",
+   "bilder": 24,
+   "gradJeBild": 15,
+   "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+   "bild0": "Index auf 12 Uhr"
+  },
+  {
+   "id": "regler-3",
+   "art": "endlos",
+   "ebene": 2,
+   "rect": [
+    320,
+    345,
+    70,
+    65
+   ],
+   "teil": [
+    334.67499999999256,
+    355.0483093525076,
+    41.45,
+    41.45
+   ],
+   "schattenrand": {
+    "links": 14.67,
+    "oben": 10.05,
+    "rechts": 13.88,
+    "unten": 13.5
+   },
+   "drehpunkt": {
+    "x": 355.3999999999926,
+    "y": 375.7733093525076
+   },
+   "datei": "bilder/3x/regler-3-{nn}.png",
+   "bilder": 24,
+   "gradJeBild": 15,
+   "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+   "bild0": "Index auf 12 Uhr"
+  },
+  {
+   "id": "regler-4",
+   "art": "endlos",
+   "ebene": 2,
+   "rect": [
+    395,
+    345,
+    65,
+    65
+   ],
+   "teil": [
+    405.4749999999926,
+    355.0483093525076,
+    41.45,
+    41.45
+   ],
+   "schattenrand": {
+    "links": 10.47,
+    "oben": 10.05,
+    "rechts": 13.08,
+    "unten": 13.5
+   },
+   "drehpunkt": {
+    "x": 426.1999999999926,
+    "y": 375.7733093525076
+   },
+   "datei": "bilder/3x/regler-4-{nn}.png",
+   "bilder": 24,
+   "gradJeBild": 15,
+   "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+   "bild0": "Index auf 12 Uhr"
+  },
+  {
+   "id": "auswahlrad",
+   "art": "walze",
+   "ebene": 2,
+   "rect": [
+    185.9999999999926,
+    398.8633093525077,
+    175,
+    70
+   ],
+   "teil": [
+    197.9999999999926,
+    411.8633093525077,
+    151,
+    46
+   ],
+   "datei": "bilder/3x/auswahlrad-{nn}.png",
+   "bilder": 8,
+   "rillen": 148,
+   "rillenabstandPx": 4.458,
+   "richtung": "Bild n+1 = Lauffläche wandert 1/8 Rille nach rechts; nach Bild 7 folgt wieder Bild 0",
+   "schattenrand": {
+    "links": 12.0,
+    "oben": 13.0,
+    "rechts": 12.0,
+    "unten": 11.0
+   }
+  },
+  {
+   "id": "fader-seite",
+   "art": "schieber",
+   "ebene": 2,
+   "rect": [
+    30,
+    85,
+    55,
+    75
+   ],
+   "datei": "bilder/ipadHoch/3x/fader-seite.png",
+   "achse": "y",
+   "stopps": [
+    111.16330935250761,
+    152.2433093525076,
+    193.3233093525076,
+    234.40330935250762,
+    275.48330935250766,
+    316.56330935250764
+   ],
+   "quer": 58.49999999999258,
+   "richtung": 1,
+   "stellungen": [
+    "TONE",
+    "NOTE",
+    "TIMING",
+    "LOCK",
+    "TRACK",
+    "MODE"
+   ],
+   "teil": [
+    50.49999999999258,
+    99.66330935250761,
+    16,
+    23
+   ],
+   "bezug": "rect gilt für Stellung 0; Stellung i verschiebt entlang der Achse um stopps[i] − stopps[0]",
+   "schattenrand": {
+    "links": 20.5,
+    "oben": 14.66,
+    "rechts": 18.5,
+    "unten": 37.34
+   }
+  },
+  {
+   "id": "fader-ansicht",
+   "art": "schieber",
+   "ebene": 2,
+   "rect": [
+    515,
+    85,
+    55,
+    75
+   ],
+   "datei": "bilder/ipadHoch/3x/fader-ansicht.png",
+   "achse": "y",
+   "stopps": [
+    111.16330935250761,
+    162.5133093525076,
+    213.86330935250763,
+    265.2133093525076,
+    316.56330935250764
+   ],
+   "quer": 541.4999999999926,
+   "richtung": -1,
+   "stellungen": [
+    "TRACK",
+    "ALL",
+    "SONG",
+    "PROJECT",
+    "SETUP"
+   ],
+   "teil": [
+    533.4999999999926,
+    99.66330935250761,
+    16,
+    23
+   ],
+   "bezug": "rect gilt für Stellung 0; Stellung i verschiebt entlang der Achse um stopps[i] − stopps[0]",
+   "schattenrand": {
+    "links": 18.5,
+    "oben": 14.66,
+    "rechts": 20.5,
+    "unten": 37.34
+   }
+  },
+  {
+   "id": "shift",
+   "art": "schalter",
+   "ebene": 2,
+   "rect": [
+    40,
+    460,
+    70,
+    140
+   ],
+   "teil": [
+    52.99999999999258,
+    482.12949640286683,
+    52,
+    84
+   ],
+   "zustaende": {
+    "aus": "bilder/ipadHoch/3x/shift-aus.png",
+    "an": "bilder/ipadHoch/3x/shift-an.png"
+   },
+   "hinweis": "SHIFT rastet ein: SHIFT schaltet an (Hebel unten) und bleibt an, bis erneutes SHIFT es ausschaltet (Hebel oben). Grundstellung aus. Gravur SHIFT unter der Fassung, im Gehäusebild"
+  },
+  {
+   "id": "play",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    35,
+    15,
+    75,
+    70
+   ],
+   "teil": [
+    48.99999999999258,
+    29.3633093525076,
+    44.0,
+    42.0
+   ],
+   "schattenrand": {
+    "links": 14.0,
+    "oben": 14.36,
+    "rechts": 17.0,
+    "unten": 13.64
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/ipadHoch/3x/play-oben.png",
+    "gedrueckt": "bilder/ipadHoch/3x/play-gedrueckt.png"
+   }
+  },
+  {
+   "id": "rec",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    85,
+    15,
+    75,
+    70
+   ],
+   "teil": [
+    99.99999999999258,
+    29.3633093525076,
+    44.0,
+    42.0
+   ],
+   "schattenrand": {
+    "links": 15.0,
+    "oben": 14.36,
+    "rechts": 16.0,
+    "unten": 13.64
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/ipadHoch/3x/rec-oben.png",
+    "gedrueckt": "bilder/ipadHoch/3x/rec-gedrueckt.png"
+   }
+  },
+  {
+   "id": "zurueck",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    140,
+    400,
+    65,
+    70
+   ],
+   "teil": [
+    152.99999999999258,
+    414.8633093525077,
+    38.0,
+    40.0
+   ],
+   "schattenrand": {
+    "links": 13.0,
+    "oben": 14.86,
+    "rechts": 14.0,
+    "unten": 15.14
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/ipadHoch/3x/zurueck-oben.png",
+    "gedrueckt": "bilder/ipadHoch/3x/zurueck-gedrueckt.png"
+   }
+  },
+  {
+   "id": "vor",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    340,
+    400,
+    70,
+    70
+   ],
+   "teil": [
+    355.9999999999926,
+    414.8633093525077,
+    38.0,
+    40.0
+   ],
+   "schattenrand": {
+    "links": 16.0,
+    "oben": 14.86,
+    "rechts": 16.0,
+    "unten": 15.14
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/ipadHoch/3x/vor-oben.png",
+    "gedrueckt": "bilder/ipadHoch/3x/vor-gedrueckt.png"
+   }
+  },
+  {
+   "id": "set",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    385,
+    400,
+    75,
+    70
+   ],
+   "teil": [
+    400.9999999999926,
+    414.8633093525077,
+    46.0,
+    40.0
+   ],
+   "schattenrand": {
+    "links": 16.0,
+    "oben": 14.86,
+    "rechts": 13.0,
+    "unten": 15.14
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/ipadHoch/3x/set-oben.png",
+    "gedrueckt": "bilder/ipadHoch/3x/set-gedrueckt.png"
+   }
+  },
+  {
+   "id": "spiel",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    105,
+    465,
+    130,
+    70
+   ],
+   "teil": [
+    118.99999999999258,
+    479.12949640286683,
+    102.0,
+    42.0
+   ],
+   "schattenrand": {
+    "links": 14.0,
+    "oben": 14.13,
+    "rechts": 14.0,
+    "unten": 13.87
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/ipadHoch/3x/spiel-oben.png",
+    "gedrueckt": "bilder/ipadHoch/3x/spiel-gedrueckt.png"
+   }
+  },
+  {
+   "id": "akkord",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    215,
+    465,
+    130,
+    70
+   ],
+   "teil": [
+    228.99999999999258,
+    479.12949640286683,
+    102.0,
+    42.0
+   ],
+   "schattenrand": {
+    "links": 14.0,
+    "oben": 14.13,
+    "rechts": 14.0,
+    "unten": 13.87
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/ipadHoch/3x/akkord-oben.png",
+    "gedrueckt": "bilder/ipadHoch/3x/akkord-gedrueckt.png"
+   }
+  },
+  {
+   "id": "bearbeiten",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    325,
+    465,
+    130,
+    70
+   ],
+   "teil": [
+    338.9999999999926,
+    479.12949640286683,
+    102.0,
+    42.0
+   ],
+   "schattenrand": {
+    "links": 14.0,
+    "oben": 14.13,
+    "rechts": 14.0,
+    "unten": 13.87
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/ipadHoch/3x/bearbeiten-oben.png",
+    "gedrueckt": "bilder/ipadHoch/3x/bearbeiten-gedrueckt.png"
+   }
+  },
+  {
+   "id": "stumm",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    435,
+    465,
+    130,
+    70
+   ],
+   "teil": [
+    448.9999999999926,
+    479.12949640286683,
+    102.0,
+    42.0
+   ],
+   "schattenrand": {
+    "links": 14.0,
+    "oben": 14.13,
+    "rechts": 14.0,
+    "unten": 13.87
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/ipadHoch/3x/stumm-oben.png",
+    "gedrueckt": "bilder/ipadHoch/3x/stumm-gedrueckt.png"
+   }
+  },
+  {
+   "id": "drums",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    105,
+    515,
+    130,
+    70
+   ],
+   "teil": [
+    118.99999999999258,
+    529.1294964028668,
+    102.0,
+    42.0
+   ],
+   "schattenrand": {
+    "links": 14.0,
+    "oben": 14.13,
+    "rechts": 14.0,
+    "unten": 13.87
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/ipadHoch/3x/drums-oben.png",
+    "gedrueckt": "bilder/ipadHoch/3x/drums-gedrueckt.png"
+   }
+  },
+  {
+   "id": "fx",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    215,
+    515,
+    130,
+    70
+   ],
+   "teil": [
+    228.99999999999258,
+    529.1294964028668,
+    102.0,
+    42.0
+   ],
+   "schattenrand": {
+    "links": 14.0,
+    "oben": 14.13,
+    "rechts": 14.0,
+    "unten": 13.87
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/ipadHoch/3x/fx-oben.png",
+    "gedrueckt": "bilder/ipadHoch/3x/fx-gedrueckt.png"
+   }
+  },
+  {
+   "id": "sound",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    325,
+    515,
+    130,
+    70
+   ],
+   "teil": [
+    338.9999999999926,
+    529.1294964028668,
+    102.0,
+    42.0
+   ],
+   "schattenrand": {
+    "links": 14.0,
+    "oben": 14.13,
+    "rechts": 14.0,
+    "unten": 13.87
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/ipadHoch/3x/sound-oben.png",
+    "gedrueckt": "bilder/ipadHoch/3x/sound-gedrueckt.png"
+   }
+  },
+  {
+   "id": "mix",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    435,
+    515,
+    130,
+    70
+   ],
+   "teil": [
+    448.9999999999926,
+    529.1294964028668,
+    102.0,
+    42.0
+   ],
+   "schattenrand": {
+    "links": 14.0,
+    "oben": 14.13,
+    "rechts": 14.0,
+    "unten": 13.87
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/ipadHoch/3x/mix-oben.png",
+    "gedrueckt": "bilder/ipadHoch/3x/mix-gedrueckt.png"
+   }
+  },
+  {
+   "id": "pad",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    40,
+    575,
+    150,
+    85
+   ],
+   "teil": [
+    54.035971223014045,
+    588.1654676258884,
+    118.48201438848926,
+    55.732014388489276
+   ],
+   "schattenrand": {
+    "links": 14.04,
+    "oben": 13.17,
+    "rechts": 17.48,
+    "unten": 16.1
+   },
+   "positionen": [
+    [
+     54.035971223014045,
+     588.1654676258884,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     178.51798561150332,
+     588.1654676258884,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     302.99999999999255,
+     588.1654676258884,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     427.4820143884819,
+     588.1654676258884,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     54.035971223014045,
+     649.8974820143776,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     178.51798561150332,
+     649.8974820143776,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     302.99999999999255,
+     649.8974820143776,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     427.4820143884819,
+     649.8974820143776,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     54.035971223014045,
+     711.6294964028668,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     178.51798561150332,
+     711.6294964028668,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     302.99999999999255,
+     711.6294964028668,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     427.4820143884819,
+     711.6294964028668,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     54.035971223014045,
+     773.3615107913562,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     178.51798561150332,
+     773.3615107913562,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     302.99999999999255,
+     773.3615107913562,
+     118.48201438848926,
+     55.732014388489276
+    ],
+    [
+     427.4820143884819,
+     773.3615107913562,
+     118.48201438848926,
+     55.732014388489276
+    ]
+   ],
+   "bezug": "Bilder gelten für Pad 1; Pad i verschiebt um positionen[i] − positionen[0]",
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "live (HTML mit CSS-Gravur), schrumpft gedrückt mit; Auswahlrahmen live (HTML)",
+   "zustaende": {
+    "dunkel": {
+     "oben": "bilder/ipadHoch/3x/pad-dunkel-oben.png",
+     "gedrueckt": "bilder/ipadHoch/3x/pad-dunkel-gedrueckt.png"
+    },
+    "hell": {
+     "oben": "bilder/ipadHoch/3x/pad-hell-oben.png",
+     "gedrueckt": "bilder/ipadHoch/3x/pad-hell-gedrueckt.png"
+    },
+    "hellorange": {
+     "oben": "bilder/ipadHoch/3x/pad-hellorange-oben.png",
+     "gedrueckt": "bilder/ipadHoch/3x/pad-hellorange-gedrueckt.png"
+    },
+    "orange": {
+     "oben": "bilder/ipadHoch/3x/pad-orange-oben.png",
+     "gedrueckt": "bilder/ipadHoch/3x/pad-orange-gedrueckt.png"
+    },
+    "gruen": {
+     "oben": "bilder/ipadHoch/3x/pad-gruen-oben.png",
+     "gedrueckt": "bilder/ipadHoch/3x/pad-gruen-gedrueckt.png"
+    },
+    "rot": {
+     "oben": "bilder/ipadHoch/3x/pad-rot-oben.png",
+     "gedrueckt": "bilder/ipadHoch/3x/pad-rot-gedrueckt.png"
+    }
+   }
+  }
+ ],
+ "live": {
+  "displays": {
+   "kopf": [
+    211.99999999999258,
+    28.8633093525076,
+    176,
+    46
+   ],
+   "haupt": [
+    118.9999999999926,
+    88.86330935250763,
+    362,
+    250
+   ],
+   "hinweis": "Inhalt HTML über der schwarzen Displayfläche des Gehäuses; Rahmen und Glas sind im Gehäuse"
+  },
+  "leds": {
+   "spiel": [
+    170.0,
+    514.13
+   ],
+   "akkord": [
+    280.0,
+    514.13
+   ],
+   "bearbeiten": [
+    390.0,
+    514.13
+   ],
+   "stumm": [
+    500.0,
+    514.13
+   ],
+   "drums": [
+    170.0,
+    564.13
+   ],
+   "fx": [
+    280.0,
+    564.13
+   ],
+   "sound": [
+    390.0,
+    564.13
+   ],
+   "mix": [
+    500.0,
+    564.13
+   ]
+  },
+  "lautsprecher": [
+   509.99999999999267,
+   30.3633093525076,
+   38,
+   43
+  ],
+  "rec_led": [
+   122.0,
+   50.36
+  ],
+  "pad_schrift": "je Pad im Umriss, padding 6/7 px wie design.ts (padTag 7 px oben, padHaupt unten)"
+ },
+ "referenz": "bilder/ipadHoch/referenz.png",
+ "messung": {
+  "gehaeuse": {
+   "randAlphaMax": 0.9137,
+   "inhaltPx": [
+    0,
+    0,
+    1800,
+    2577
+   ],
+   "bytes": 3767273,
+   "px": [
+    1800,
+    2577
+   ]
+  },
+  "fader-seite": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    33,
+    3,
+    129,
+    127
+   ],
+   "bytes": 14754,
+   "px": [
+    165,
+    225
+   ],
+   "abweichungMittel": 0.378,
+   "abweichungP99": 3.67
+  },
+  "fader-ansicht": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    35,
+    3,
+    132,
+    123
+   ],
+   "bytes": 14595,
+   "px": [
+    165,
+    225
+   ],
+   "abweichungMittel": 0.424,
+   "abweichungP99": 4.0
+  },
+  "shift-aus": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    35,
+    8,
+    162,
+    163
+   ],
+   "bytes": 17731,
+   "px": [
+    210,
+    420
+   ],
+   "abweichungMittel": 0.378,
+   "abweichungP99": 4.0
+  },
+  "shift-an": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    13,
+    163,
+    184,
+    311
+   ],
+   "bytes": 20863,
+   "px": [
+    210,
+    420
+   ],
+   "abweichungMittel": 0.346,
+   "abweichungP99": 3.67
+  },
+  "play-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    27,
+    34,
+    184,
+    174
+   ],
+   "bytes": 33733,
+   "px": [
+    225,
+    210
+   ],
+   "abweichungMittel": 0.444,
+   "abweichungP99": 3.67
+  },
+  "play-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    39,
+    40,
+    177,
+    172
+   ],
+   "bytes": 29350,
+   "px": [
+    225,
+    210
+   ],
+   "abweichungMittel": 0.136,
+   "abweichungP99": 2.67
+  },
+  "rec-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    14,
+    23,
+    187,
+    174
+   ],
+   "bytes": 34567,
+   "px": [
+    225,
+    210
+   ],
+   "abweichungMittel": 0.434,
+   "abweichungP99": 3.67
+  },
+  "rec-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    42,
+    40,
+    180,
+    172
+   ],
+   "bytes": 29166,
+   "px": [
+    225,
+    210
+   ],
+   "abweichungMittel": 0.144,
+   "abweichungP99": 2.67
+  },
+  "zurueck-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    24,
+    26,
+    163,
+    175
+   ],
+   "bytes": 30582,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.333,
+   "abweichungP99": 3.67
+  },
+  "zurueck-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    36,
+    42,
+    156,
+    167
+   ],
+   "bytes": 24797,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.123,
+   "abweichungP99": 2.33
+  },
+  "vor-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    37,
+    27,
+    188,
+    174
+   ],
+   "bytes": 29449,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.292,
+   "abweichungP99": 3.33
+  },
+  "vor-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    45,
+    42,
+    165,
+    166
+   ],
+   "bytes": 24458,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.114,
+   "abweichungP99": 2.0
+  },
+  "set-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    37,
+    27,
+    198,
+    172
+   ],
+   "bytes": 37563,
+   "px": [
+    225,
+    210
+   ],
+   "abweichungMittel": 0.362,
+   "abweichungP99": 3.33
+  },
+  "set-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    45,
+    42,
+    189,
+    167
+   ],
+   "bytes": 31281,
+   "px": [
+    225,
+    210
+   ],
+   "abweichungMittel": 0.138,
+   "abweichungP99": 1.92
+  },
+  "spiel-oben": {
+   "randAlphaMax": 0.0667,
+   "inhaltPx": [
+    27,
+    25,
+    390,
+    193
+   ],
+   "bytes": 76336,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.307,
+   "abweichungP99": 3.67
+  },
+  "spiel-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    39,
+    40,
+    351,
+    171
+   ],
+   "bytes": 63505,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.128,
+   "abweichungP99": 2.0
+  },
+  "akkord-oben": {
+   "randAlphaMax": 0.0784,
+   "inhaltPx": [
+    18,
+    25,
+    390,
+    192
+   ],
+   "bytes": 74315,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.297,
+   "abweichungP99": 3.67
+  },
+  "akkord-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    18,
+    39,
+    351,
+    171
+   ],
+   "bytes": 63083,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.117,
+   "abweichungP99": 1.67
+  },
+  "bearbeiten-oben": {
+   "randAlphaMax": 0.0706,
+   "inhaltPx": [
+    1,
+    26,
+    390,
+    206
+   ],
+   "bytes": 73386,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.3,
+   "abweichungP99": 3.67
+  },
+  "bearbeiten-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    39,
+    40,
+    351,
+    171
+   ],
+   "bytes": 62775,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.123,
+   "abweichungP99": 2.0
+  },
+  "stumm-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    1,
+    26,
+    362,
+    206
+   ],
+   "bytes": 73155,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.295,
+   "abweichungP99": 3.67
+  },
+  "stumm-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    39,
+    40,
+    351,
+    193
+   ],
+   "bytes": 62960,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.133,
+   "abweichungP99": 2.33
+  },
+  "drums-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    27,
+    26,
+    357,
+    181
+   ],
+   "bytes": 75380,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.295,
+   "abweichungP99": 3.33
+  },
+  "drums-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    39,
+    40,
+    351,
+    171
+   ],
+   "bytes": 62575,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.128,
+   "abweichungP99": 2.0
+  },
+  "fx-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    6,
+    26,
+    359,
+    180
+   ],
+   "bytes": 73370,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.293,
+   "abweichungP99": 3.67
+  },
+  "fx-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    39,
+    40,
+    351,
+    171
+   ],
+   "bytes": 61630,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.118,
+   "abweichungP99": 2.0
+  },
+  "sound-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    6,
+    15,
+    361,
+    207
+   ],
+   "bytes": 73532,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.288,
+   "abweichungP99": 3.67
+  },
+  "sound-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    39,
+    40,
+    351,
+    171
+   ],
+   "bytes": 61887,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.114,
+   "abweichungP99": 2.0
+  },
+  "mix-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    34,
+    27,
+    361,
+    207
+   ],
+   "bytes": 72425,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.282,
+   "abweichungP99": 3.33
+  },
+  "mix-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    39,
+    40,
+    351,
+    171
+   ],
+   "bytes": 61880,
+   "px": [
+    390,
+    210
+   ],
+   "abweichungMittel": 0.132,
+   "abweichungP99": 2.0
+  },
+  "pad-dunkel-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    26,
+    24,
+    419,
+    231
+   ],
+   "bytes": 106000,
+   "px": [
+    450,
+    255
+   ],
+   "abweichungMittel": 0.268,
+   "abweichungP99": 3.33
+  },
+  "pad-dunkel-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    52,
+    44,
+    387,
+    202
+   ],
+   "bytes": 81197,
+   "px": [
+    450,
+    255
+   ],
+   "abweichungMittel": 0.116,
+   "abweichungP99": 2.33
+  },
+  "pad-hell-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    26,
+    24,
+    402,
+    224
+   ],
+   "bytes": 94599,
+   "px": [
+    450,
+    255
+   ],
+   "abweichungMittel": 0.341,
+   "abweichungP99": 3.67
+  },
+  "pad-hell-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    52,
+    45,
+    387,
+    201
+   ],
+   "bytes": 73135,
+   "px": [
+    450,
+    255
+   ],
+   "abweichungMittel": 0.223,
+   "abweichungP99": 2.0
+  },
+  "pad-hellorange-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    26,
+    24,
+    419,
+    231
+   ],
+   "bytes": 97333,
+   "px": [
+    450,
+    255
+   ],
+   "abweichungMittel": 0.352,
+   "abweichungP99": 3.67
+  },
+  "pad-hellorange-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    52,
+    45,
+    387,
+    201
+   ],
+   "bytes": 75333,
+   "px": [
+    450,
+    255
+   ],
+   "abweichungMittel": 0.198,
+   "abweichungP99": 2.2
+  },
+  "pad-orange-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    26,
+    24,
+    419,
+    231
+   ],
+   "bytes": 114368,
+   "px": [
+    450,
+    255
+   ],
+   "abweichungMittel": 0.316,
+   "abweichungP99": 3.63
+  },
+  "pad-orange-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    52,
+    45,
+    397,
+    201
+   ],
+   "bytes": 92089,
+   "px": [
+    450,
+    255
+   ],
+   "abweichungMittel": 0.144,
+   "abweichungP99": 2.33
+  },
+  "pad-gruen-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    26,
+    24,
+    419,
+    231
+   ],
+   "bytes": 105196,
+   "px": [
+    450,
+    255
+   ],
+   "abweichungMittel": 0.272,
+   "abweichungP99": 3.33
+  },
+  "pad-gruen-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    52,
+    45,
+    387,
+    202
+   ],
+   "bytes": 81972,
+   "px": [
+    450,
+    255
+   ],
+   "abweichungMittel": 0.123,
+   "abweichungP99": 2.0
+  },
+  "pad-rot-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    26,
+    24,
+    419,
+    231
+   ],
+   "bytes": 116396,
+   "px": [
+    450,
+    255
+   ],
+   "abweichungMittel": 0.315,
+   "abweichungP99": 3.58
+  },
+  "pad-rot-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    52,
+    45,
+    397,
+    201
+   ],
+   "bytes": 94743,
+   "px": [
+    450,
+    255
+   ],
+   "abweichungMittel": 0.142,
+   "abweichungP99": 2.33
+  },
+  "referenz": {
+   "randAlphaMax": 0.9137,
+   "inhaltPx": [
+    0,
+    0,
+    1800,
+    2577
+   ],
+   "bytes": 4345861,
+   "px": [
+    1800,
+    2577
+   ]
+  }
+ }
+}

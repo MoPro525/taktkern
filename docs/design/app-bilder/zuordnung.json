@@ -1,0 +1,4178 @@
+{
+ "format": "TAKTKERN App-Bilder (B32)",
+ "einheit": "App-Pixel im 390×844-Gehäuse (Rahmen.tsx skaliert das Ganze)",
+ "layout": "hoch",
+ "flaeche": [
+  390,
+  844
+ ],
+ "massstab": 3.0,
+ "look": "AgX - High Contrast",
+ "farbvariante": "01-silber-cognac",
+ "quelle": "docs/design/materialstudie/taktkern-materialstudie.blend (unverändert)",
+ "kamera": "orthografisch frontal, Bildpixel (0,0) = rect.x/rect.y; Licht der Studie fest",
+ "teile": [
+  {
+   "id": "gehaeuse",
+   "art": "hintergrund",
+   "ebene": 0,
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "datei": "bilder/3x/gehaeuse.png",
+   "inhalt": "Gehäuse mit leeren Mulden, Führungshülsen, Padwanne, Rändelringen der Regler, Faderbasen, festem Teil des SHIFT-Schalters, Schrauben, Lautsprecher, festen Gravuren, schwarzen Displayflächen; ohne bewegliche Teile, Displayinhalt und Leuchten. Ecken transparent."
+  },
+  {
+   "id": "master",
+   "art": "anschlag",
+   "ebene": 2,
+   "rect": [
+    285,
+    45,
+    65,
+    65
+   ],
+   "teil": [
+    298.4,
+    56.9,
+    36.2,
+    36.2
+   ],
+   "schattenrand": {
+    "links": 13.4,
+    "oben": 11.9,
+    "rechts": 15.4,
+    "unten": 16.9
+   },
+   "drehpunkt": {
+    "x": 316.5,
+    "y": 75
+   },
+   "datei": "bilder/3x/master-{nn}.png",
+   "bilder": 55,
+   "winkel": [
+    -135,
+    135
+   ],
+   "gradJeBild": 5,
+   "bildZuWert": "Bild = round(Wert × 0,54) für Wert 0 … 100; Bild 27 = 0° (Index 12 Uhr)"
+  },
+  {
+   "id": "regler-1",
+   "art": "endlos",
+   "ebene": 2,
+   "rect": [
+    80,
+    380,
+    70,
+    70
+   ],
+   "teil": [
+    91.275,
+    393.025,
+    41.45,
+    41.45
+   ],
+   "schattenrand": {
+    "links": 11.28,
+    "oben": 13.02,
+    "rechts": 17.27,
+    "unten": 15.53
+   },
+   "drehpunkt": {
+    "x": 112,
+    "y": 413.75
+   },
+   "datei": "bilder/3x/regler-1-{nn}.png",
+   "bilder": 24,
+   "gradJeBild": 15,
+   "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+   "bild0": "Index auf 12 Uhr"
+  },
+  {
+   "id": "regler-2",
+   "art": "endlos",
+   "ebene": 2,
+   "rect": [
+    150,
+    380,
+    70,
+    70
+   ],
+   "teil": [
+    160.57500000000002,
+    393.025,
+    41.45,
+    41.45
+   ],
+   "schattenrand": {
+    "links": 10.58,
+    "oben": 13.02,
+    "rechts": 17.97,
+    "unten": 15.53
+   },
+   "drehpunkt": {
+    "x": 181.3,
+    "y": 413.75
+   },
+   "datei": "bilder/3x/regler-2-{nn}.png",
+   "bilder": 24,
+   "gradJeBild": 15,
+   "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+   "bild0": "Index auf 12 Uhr"
+  },
+  {
+   "id": "regler-3",
+   "art": "endlos",
+   "ebene": 2,
+   "rect": [
+    215,
+    380,
+    70,
+    70
+   ],
+   "teil": [
+    229.675,
+    393.025,
+    41.45,
+    41.45
+   ],
+   "schattenrand": {
+    "links": 14.68,
+    "oben": 13.02,
+    "rechts": 13.87,
+    "unten": 15.53
+   },
+   "drehpunkt": {
+    "x": 250.4,
+    "y": 413.75
+   },
+   "datei": "bilder/3x/regler-3-{nn}.png",
+   "bilder": 24,
+   "gradJeBild": 15,
+   "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+   "bild0": "Index auf 12 Uhr"
+  },
+  {
+   "id": "regler-4",
+   "art": "endlos",
+   "ebene": 2,
+   "rect": [
+    290,
+    380,
+    65,
+    70
+   ],
+   "teil": [
+    300.47499999999997,
+    393.025,
+    41.45,
+    41.45
+   ],
+   "schattenrand": {
+    "links": 10.47,
+    "oben": 13.02,
+    "rechts": 13.08,
+    "unten": 15.53
+   },
+   "drehpunkt": {
+    "x": 321.2,
+    "y": 413.75
+   },
+   "datei": "bilder/3x/regler-4-{nn}.png",
+   "bilder": 24,
+   "gradJeBild": 15,
+   "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+   "bild0": "Index auf 12 Uhr"
+  },
+  {
+   "id": "auswahlrad",
+   "art": "walze",
+   "ebene": 2,
+   "rect": [
+    115.0,
+    434,
+    175,
+    70
+   ],
+   "teil": [
+    127.0,
+    447,
+    151,
+    46
+   ],
+   "datei": "bilder/3x/auswahlrad-{nn}.png",
+   "bilder": 8,
+   "rillen": 148,
+   "rillenabstandPx": 4.458,
+   "richtung": "Bild n+1 = Lauffläche wandert 1/8 Rille nach rechts; nach Bild 7 folgt wieder Bild 0",
+   "schattenrand": {
+    "links": 12.0,
+    "oben": 13,
+    "rechts": 12.0,
+    "unten": 11
+   }
+  },
+  {
+   "id": "fader-ansicht",
+   "art": "schieber",
+   "ebene": 2,
+   "rect": [
+    60,
+    100,
+    80,
+    40
+   ],
+   "datei": "bilder/3x/fader-ansicht.png",
+   "achse": "x",
+   "stopps": [
+    89.31,
+    141.31,
+    193.31,
+    245.31,
+    297.31
+   ],
+   "quer": 123,
+   "richtung": 1,
+   "stellungen": [
+    "TRACK",
+    "ALL",
+    "SONG",
+    "PROJECT",
+    "SETUP"
+   ],
+   "teil": [
+    75.31,
+    117,
+    28,
+    12
+   ],
+   "bezug": "rect gilt für Stellung 0; Stellung i verschiebt entlang der Achse um stopps[i] − stopps[0]",
+   "schattenrand": {
+    "links": 15.31,
+    "oben": 17,
+    "rechts": 36.69,
+    "unten": 11
+   }
+  },
+  {
+   "id": "fader-seite",
+   "art": "schieber",
+   "ebene": 2,
+   "rect": [
+    0,
+    380,
+    50,
+    70
+   ],
+   "datei": "bilder/3x/fader-seite.png",
+   "achse": "y",
+   "stopps": [
+    404.5,
+    420.5,
+    436.5,
+    452.5,
+    468.5,
+    484.5
+   ],
+   "quer": 24,
+   "richtung": 1,
+   "stellungen": [
+    "TONE",
+    "NOTE",
+    "TIMING",
+    "LOCK",
+    "TRACK",
+    "MODE"
+   ],
+   "teil": [
+    16,
+    393,
+    16,
+    23
+   ],
+   "bezug": "rect gilt für Stellung 0; Stellung i verschiebt entlang der Achse um stopps[i] − stopps[0]",
+   "schattenrand": {
+    "links": 16,
+    "oben": 13,
+    "rechts": 18,
+    "unten": 34
+   }
+  },
+  {
+   "id": "shift",
+   "art": "schalter",
+   "ebene": 2,
+   "rect": [
+    0,
+    480,
+    70,
+    145
+   ],
+   "teil": [
+    14,
+    503,
+    52,
+    84
+   ],
+   "zustaende": {
+    "aus": "bilder/3x/shift-aus.png",
+    "an": "bilder/3x/shift-an.png"
+   },
+   "hinweis": "SHIFT rastet ein: SHIFT schaltet an (Hebel unten) und bleibt an, bis erneutes SHIFT es ausschaltet (Hebel oben). Grundstellung aus. Gravur SHIFT unter der Fassung, im Gehäusebild"
+  },
+  {
+   "id": "play",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    0,
+    45,
+    75,
+    70
+   ],
+   "teil": [
+    14,
+    56,
+    44,
+    42
+   ],
+   "schattenrand": {
+    "links": 14,
+    "oben": 11,
+    "rechts": 17,
+    "unten": 17
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/3x/play-oben.png",
+    "gedrueckt": "bilder/3x/play-gedrueckt.png"
+   }
+  },
+  {
+   "id": "rec",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    50,
+    45,
+    75,
+    70
+   ],
+   "teil": [
+    65,
+    56,
+    44,
+    42
+   ],
+   "schattenrand": {
+    "links": 15,
+    "oben": 11,
+    "rechts": 16,
+    "unten": 17
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/3x/rec-oben.png",
+    "gedrueckt": "bilder/3x/rec-gedrueckt.png"
+   }
+  },
+  {
+   "id": "zurueck",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    70,
+    435,
+    65,
+    70
+   ],
+   "teil": [
+    82,
+    450,
+    38,
+    40
+   ],
+   "schattenrand": {
+    "links": 12,
+    "oben": 15,
+    "rechts": 15,
+    "unten": 15
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/3x/zurueck-oben.png",
+    "gedrueckt": "bilder/3x/zurueck-gedrueckt.png"
+   }
+  },
+  {
+   "id": "vor",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    270,
+    435,
+    70,
+    70
+   ],
+   "teil": [
+    285,
+    450,
+    38,
+    40
+   ],
+   "schattenrand": {
+    "links": 15,
+    "oben": 15,
+    "rechts": 17,
+    "unten": 15
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/3x/vor-oben.png",
+    "gedrueckt": "bilder/3x/vor-gedrueckt.png"
+   }
+  },
+  {
+   "id": "set",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    315,
+    435,
+    75,
+    70
+   ],
+   "teil": [
+    330,
+    450,
+    46,
+    40
+   ],
+   "schattenrand": {
+    "links": 15,
+    "oben": 15,
+    "rechts": 14,
+    "unten": 15
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/3x/set-oben.png",
+    "gedrueckt": "bilder/3x/set-gedrueckt.png"
+   }
+  },
+  {
+   "id": "spiel",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    60,
+    490,
+    100,
+    65
+   ],
+   "teil": [
+    73.0,
+    503.0,
+    70.5,
+    38.5
+   ],
+   "schattenrand": {
+    "links": 13.0,
+    "oben": 13.0,
+    "rechts": 16.5,
+    "unten": 13.5
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/3x/spiel-oben.png",
+    "gedrueckt": "bilder/3x/spiel-gedrueckt.png"
+   }
+  },
+  {
+   "id": "akkord",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    135,
+    490,
+    100,
+    65
+   ],
+   "teil": [
+    150.5,
+    503.0,
+    70.5,
+    38.5
+   ],
+   "schattenrand": {
+    "links": 15.5,
+    "oben": 13.0,
+    "rechts": 14.0,
+    "unten": 13.5
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/3x/akkord-oben.png",
+    "gedrueckt": "bilder/3x/akkord-gedrueckt.png"
+   }
+  },
+  {
+   "id": "bearbeiten",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    215,
+    490,
+    100,
+    65
+   ],
+   "teil": [
+    228.0,
+    503.0,
+    70.5,
+    38.5
+   ],
+   "schattenrand": {
+    "links": 13.0,
+    "oben": 13.0,
+    "rechts": 16.5,
+    "unten": 13.5
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/3x/bearbeiten-oben.png",
+    "gedrueckt": "bilder/3x/bearbeiten-gedrueckt.png"
+   }
+  },
+  {
+   "id": "stumm",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    290,
+    490,
+    100,
+    65
+   ],
+   "teil": [
+    305.5,
+    503.0,
+    70.5,
+    38.5
+   ],
+   "schattenrand": {
+    "links": 15.5,
+    "oben": 13.0,
+    "rechts": 14.0,
+    "unten": 13.5
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/3x/stumm-oben.png",
+    "gedrueckt": "bilder/3x/stumm-gedrueckt.png"
+   }
+  },
+  {
+   "id": "drums",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    60,
+    535,
+    100,
+    65
+   ],
+   "teil": [
+    73.0,
+    548.5,
+    70.5,
+    38.5
+   ],
+   "schattenrand": {
+    "links": 13.0,
+    "oben": 13.5,
+    "rechts": 16.5,
+    "unten": 13.0
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/3x/drums-oben.png",
+    "gedrueckt": "bilder/3x/drums-gedrueckt.png"
+   }
+  },
+  {
+   "id": "fx",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    135,
+    535,
+    100,
+    65
+   ],
+   "teil": [
+    150.5,
+    548.5,
+    70.5,
+    38.5
+   ],
+   "schattenrand": {
+    "links": 15.5,
+    "oben": 13.5,
+    "rechts": 14.0,
+    "unten": 13.0
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/3x/fx-oben.png",
+    "gedrueckt": "bilder/3x/fx-gedrueckt.png"
+   }
+  },
+  {
+   "id": "sound",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    215,
+    535,
+    100,
+    65
+   ],
+   "teil": [
+    228.0,
+    548.5,
+    70.5,
+    38.5
+   ],
+   "schattenrand": {
+    "links": 13.0,
+    "oben": 13.5,
+    "rechts": 16.5,
+    "unten": 13.0
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/3x/sound-oben.png",
+    "gedrueckt": "bilder/3x/sound-gedrueckt.png"
+   }
+  },
+  {
+   "id": "mix",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    290,
+    535,
+    100,
+    65
+   ],
+   "teil": [
+    305.5,
+    548.5,
+    70.5,
+    38.5
+   ],
+   "schattenrand": {
+    "links": 15.5,
+    "oben": 13.5,
+    "rechts": 14.0,
+    "unten": 13.0
+   },
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "fest im Bild",
+   "zustaende": {
+    "oben": "bilder/3x/mix-oben.png",
+    "gedrueckt": "bilder/3x/mix-gedrueckt.png"
+   }
+  },
+  {
+   "id": "pad",
+   "art": "taste",
+   "ebene": 2,
+   "rect": [
+    10,
+    590,
+    110,
+    70
+   ],
+   "teil": [
+    21,
+    601,
+    81.75,
+    45.75
+   ],
+   "schattenrand": {
+    "links": 11,
+    "oben": 11,
+    "rechts": 17.25,
+    "unten": 13.25
+   },
+   "positionen": [
+    [
+     21,
+     601,
+     81.75,
+     45.75
+    ],
+    [
+     109.75,
+     601,
+     81.75,
+     45.75
+    ],
+    [
+     198.5,
+     601,
+     81.75,
+     45.75
+    ],
+    [
+     287.25,
+     601,
+     81.75,
+     45.75
+    ],
+    [
+     21,
+     653.75,
+     81.75,
+     45.75
+    ],
+    [
+     109.75,
+     653.75,
+     81.75,
+     45.75
+    ],
+    [
+     198.5,
+     653.75,
+     81.75,
+     45.75
+    ],
+    [
+     287.25,
+     653.75,
+     81.75,
+     45.75
+    ],
+    [
+     21,
+     706.5,
+     81.75,
+     45.75
+    ],
+    [
+     109.75,
+     706.5,
+     81.75,
+     45.75
+    ],
+    [
+     198.5,
+     706.5,
+     81.75,
+     45.75
+    ],
+    [
+     287.25,
+     706.5,
+     81.75,
+     45.75
+    ],
+    [
+     21,
+     759.25,
+     81.75,
+     45.75
+    ],
+    [
+     109.75,
+     759.25,
+     81.75,
+     45.75
+    ],
+    [
+     198.5,
+     759.25,
+     81.75,
+     45.75
+    ],
+    [
+     287.25,
+     759.25,
+     81.75,
+     45.75
+    ]
+   ],
+   "bezug": "Bilder gelten für Pad 1; Pad i verschiebt um positionen[i] − positionen[0]",
+   "hub": 6,
+   "gedruecktSkalierung": 0.95,
+   "beschriftung": "live (HTML mit CSS-Gravur), schrumpft gedrückt mit; Auswahlrahmen live (HTML)",
+   "zustaende": {
+    "dunkel": {
+     "oben": "bilder/3x/pad-dunkel-oben.png",
+     "gedrueckt": "bilder/3x/pad-dunkel-gedrueckt.png"
+    },
+    "hell": {
+     "oben": "bilder/3x/pad-hell-oben.png",
+     "gedrueckt": "bilder/3x/pad-hell-gedrueckt.png"
+    },
+    "hellorange": {
+     "oben": "bilder/3x/pad-hellorange-oben.png",
+     "gedrueckt": "bilder/3x/pad-hellorange-gedrueckt.png"
+    },
+    "orange": {
+     "oben": "bilder/3x/pad-orange-oben.png",
+     "gedrueckt": "bilder/3x/pad-orange-gedrueckt.png"
+    },
+    "gruen": {
+     "oben": "bilder/3x/pad-gruen-oben.png",
+     "gedrueckt": "bilder/3x/pad-gruen-gedrueckt.png"
+    },
+    "rot": {
+     "oben": "bilder/3x/pad-rot-oben.png",
+     "gedrueckt": "bilder/3x/pad-rot-gedrueckt.png"
+    }
+   }
+  }
+ ],
+ "live": {
+  "displays": {
+   "kopf": [
+    116,
+    54,
+    176,
+    46
+   ],
+   "haupt": [
+    14,
+    136,
+    362,
+    250
+   ],
+   "hinweis": "Inhalt HTML über der schwarzen Displayfläche des Gehäuses; Rahmen und Glas sind im Gehäuse"
+  },
+  "leds": {
+   "spiel": [
+    108.25,
+    534.5
+   ],
+   "akkord": [
+    185.75,
+    534.5
+   ],
+   "bearbeiten": [
+    263.25,
+    534.5
+   ],
+   "stumm": [
+    340.75,
+    534.5
+   ],
+   "drums": [
+    108.25,
+    580.0
+   ],
+   "fx": [
+    185.75,
+    580.0
+   ],
+   "sound": [
+    263.25,
+    580.0
+   ],
+   "mix": [
+    340.75,
+    580.0
+   ]
+  },
+  "lautsprecher": [
+   341,
+   56,
+   38,
+   43
+  ],
+  "rec_led": [
+   87.0,
+   77.0
+  ],
+  "pad_schrift": "je Pad im Umriss, padding 6/7 px wie design.ts (padTag 7 px oben, padHaupt unten)"
+ },
+ "referenz": "bilder/referenz.png",
+ "messung": {
+  "gehaeuse": {
+   "randAlphaMax": 0.9059,
+   "inhaltPx": [
+    0,
+    0,
+    1170,
+    2532
+   ],
+   "bytes": 2452394,
+   "px": [
+    1170,
+    2532
+   ]
+  },
+  "master-00": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22059,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.626,
+   "abweichungP99": 4.0
+  },
+  "master-01": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22083,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.626,
+   "abweichungP99": 4.0
+  },
+  "master-02": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22130,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.627,
+   "abweichungP99": 4.0
+  },
+  "master-03": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22134,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.617,
+   "abweichungP99": 4.0
+  },
+  "master-04": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22208,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.622,
+   "abweichungP99": 4.0
+  },
+  "master-05": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22035,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.618,
+   "abweichungP99": 4.0
+  },
+  "master-06": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22215,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.621,
+   "abweichungP99": 4.0
+  },
+  "master-07": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22139,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.621,
+   "abweichungP99": 4.0
+  },
+  "master-08": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22132,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.62,
+   "abweichungP99": 4.0
+  },
+  "master-09": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22184,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.614,
+   "abweichungP99": 4.0
+  },
+  "master-10": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22237,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.621,
+   "abweichungP99": 4.0
+  },
+  "master-11": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22196,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.629,
+   "abweichungP99": 4.0
+  },
+  "master-12": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22037,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.633,
+   "abweichungP99": 4.0
+  },
+  "master-13": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22108,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.639,
+   "abweichungP99": 4.0
+  },
+  "master-14": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22181,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.65,
+   "abweichungP99": 4.0
+  },
+  "master-15": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22215,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.653,
+   "abweichungP99": 4.0
+  },
+  "master-16": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22224,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.657,
+   "abweichungP99": 4.0
+  },
+  "master-17": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22098,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.639,
+   "abweichungP99": 4.0
+  },
+  "master-18": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22195,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.64,
+   "abweichungP99": 4.0
+  },
+  "master-19": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22162,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.649,
+   "abweichungP99": 4.0
+  },
+  "master-20": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22196,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.661,
+   "abweichungP99": 4.0
+  },
+  "master-21": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22168,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.672,
+   "abweichungP99": 4.0
+  },
+  "master-22": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22169,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.67,
+   "abweichungP99": 4.0
+  },
+  "master-23": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22135,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.653,
+   "abweichungP99": 4.0
+  },
+  "master-24": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22208,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.636,
+   "abweichungP99": 4.0
+  },
+  "master-25": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22146,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.632,
+   "abweichungP99": 4.0
+  },
+  "master-26": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22238,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.607,
+   "abweichungP99": 4.0
+  },
+  "master-27": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22173,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.604,
+   "abweichungP99": 4.0
+  },
+  "master-28": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22395,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.605,
+   "abweichungP99": 4.0
+  },
+  "master-29": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22305,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.599,
+   "abweichungP99": 4.0
+  },
+  "master-30": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22334,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.594,
+   "abweichungP99": 4.0
+  },
+  "master-31": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22289,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.595,
+   "abweichungP99": 4.0
+  },
+  "master-32": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22167,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.599,
+   "abweichungP99": 4.0
+  },
+  "master-33": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22312,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.602,
+   "abweichungP99": 4.0
+  },
+  "master-34": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22190,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.608,
+   "abweichungP99": 4.0
+  },
+  "master-35": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22151,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.609,
+   "abweichungP99": 4.0
+  },
+  "master-36": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22085,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.609,
+   "abweichungP99": 4.0
+  },
+  "master-37": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22220,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.614,
+   "abweichungP99": 4.0
+  },
+  "master-38": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22187,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.625,
+   "abweichungP99": 4.0
+  },
+  "master-39": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22205,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.616,
+   "abweichungP99": 4.0
+  },
+  "master-40": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22043,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.622,
+   "abweichungP99": 4.0
+  },
+  "master-41": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22130,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.618,
+   "abweichungP99": 4.0
+  },
+  "master-42": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22291,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.629,
+   "abweichungP99": 4.0
+  },
+  "master-43": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22204,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.623,
+   "abweichungP99": 4.0
+  },
+  "master-44": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22282,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.623,
+   "abweichungP99": 4.0
+  },
+  "master-45": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22119,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.623,
+   "abweichungP99": 4.0
+  },
+  "master-46": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22088,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.629,
+   "abweichungP99": 4.0
+  },
+  "master-47": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22136,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.635,
+   "abweichungP99": 4.0
+  },
+  "master-48": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22122,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.634,
+   "abweichungP99": 4.0
+  },
+  "master-49": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22146,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.639,
+   "abweichungP99": 4.0
+  },
+  "master-50": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22048,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.649,
+   "abweichungP99": 4.0
+  },
+  "master-51": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22163,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.653,
+   "abweichungP99": 4.0
+  },
+  "master-52": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22078,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.652,
+   "abweichungP99": 4.0
+  },
+  "master-53": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22131,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.651,
+   "abweichungP99": 4.0
+  },
+  "master-54": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    19,
+    0,
+    173,
+    127
+   ],
+   "bytes": 22220,
+   "px": [
+    195,
+    195
+   ],
+   "abweichungMittel": 0.648,
+   "abweichungP99": 4.0
+  },
+  "regler-1-00": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    15,
+    172,
+    176
+   ],
+   "bytes": 24878,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.662,
+   "abweichungP99": 4.0
+  },
+  "regler-1-01": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    172,
+    176
+   ],
+   "bytes": 25339,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.728,
+   "abweichungP99": 4.0
+  },
+  "regler-1-02": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    172,
+    176
+   ],
+   "bytes": 24989,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.829,
+   "abweichungP99": 4.0
+  },
+  "regler-1-03": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    15,
+    172,
+    176
+   ],
+   "bytes": 24695,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.791,
+   "abweichungP99": 4.0
+  },
+  "regler-1-04": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    172,
+    176
+   ],
+   "bytes": 25156,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.795,
+   "abweichungP99": 4.0
+  },
+  "regler-1-05": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    172,
+    176
+   ],
+   "bytes": 25116,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.684,
+   "abweichungP99": 4.0
+  },
+  "regler-1-06": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    15,
+    172,
+    176
+   ],
+   "bytes": 25029,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.664,
+   "abweichungP99": 4.0
+  },
+  "regler-1-07": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    15,
+    173,
+    176
+   ],
+   "bytes": 25180,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.66,
+   "abweichungP99": 4.0
+  },
+  "regler-1-08": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    170,
+    176
+   ],
+   "bytes": 25067,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.666,
+   "abweichungP99": 4.0
+  },
+  "regler-1-09": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    15,
+    172,
+    176
+   ],
+   "bytes": 24800,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.661,
+   "abweichungP99": 4.0
+  },
+  "regler-1-10": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    172,
+    176
+   ],
+   "bytes": 24971,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.661,
+   "abweichungP99": 4.0
+  },
+  "regler-1-11": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    170,
+    176
+   ],
+   "bytes": 25002,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.668,
+   "abweichungP99": 4.0
+  },
+  "regler-1-12": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    15,
+    172,
+    176
+   ],
+   "bytes": 25059,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.675,
+   "abweichungP99": 4.0
+  },
+  "regler-1-13": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    172,
+    176
+   ],
+   "bytes": 25403,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.738,
+   "abweichungP99": 4.0
+  },
+  "regler-1-14": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    172,
+    176
+   ],
+   "bytes": 25048,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.823,
+   "abweichungP99": 4.0
+  },
+  "regler-1-15": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    172,
+    176
+   ],
+   "bytes": 24901,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.783,
+   "abweichungP99": 4.0
+  },
+  "regler-1-16": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    15,
+    172,
+    176
+   ],
+   "bytes": 25083,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.801,
+   "abweichungP99": 4.0
+  },
+  "regler-1-17": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    172,
+    176
+   ],
+   "bytes": 25110,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.676,
+   "abweichungP99": 4.0
+  },
+  "regler-1-18": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    172,
+    176
+   ],
+   "bytes": 25035,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.66,
+   "abweichungP99": 4.0
+  },
+  "regler-1-19": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    172,
+    176
+   ],
+   "bytes": 25043,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.657,
+   "abweichungP99": 4.0
+  },
+  "regler-1-20": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    170,
+    176
+   ],
+   "bytes": 25011,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.661,
+   "abweichungP99": 4.0
+  },
+  "regler-1-21": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    172,
+    176
+   ],
+   "bytes": 24789,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.66,
+   "abweichungP99": 4.0
+  },
+  "regler-1-22": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    172,
+    176
+   ],
+   "bytes": 25055,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.659,
+   "abweichungP99": 4.0
+  },
+  "regler-1-23": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    15,
+    170,
+    176
+   ],
+   "bytes": 25006,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.663,
+   "abweichungP99": 4.0
+  },
+  "regler-2-00": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24403,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.685,
+   "abweichungP99": 4.0
+  },
+  "regler-2-01": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24805,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.69,
+   "abweichungP99": 4.0
+  },
+  "regler-2-02": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24736,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.705,
+   "abweichungP99": 4.0
+  },
+  "regler-2-03": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24532,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.754,
+   "abweichungP99": 4.0
+  },
+  "regler-2-04": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24745,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.685,
+   "abweichungP99": 4.0
+  },
+  "regler-2-05": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    173,
+    173
+   ],
+   "bytes": 24732,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.68,
+   "abweichungP99": 4.0
+  },
+  "regler-2-06": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    14,
+    173,
+    173
+   ],
+   "bytes": 24523,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.681,
+   "abweichungP99": 4.0
+  },
+  "regler-2-07": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24820,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.681,
+   "abweichungP99": 4.0
+  },
+  "regler-2-08": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    173,
+    173
+   ],
+   "bytes": 24872,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.686,
+   "abweichungP99": 4.0
+  },
+  "regler-2-09": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24688,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.801,
+   "abweichungP99": 4.0
+  },
+  "regler-2-10": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24859,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.738,
+   "abweichungP99": 4.0
+  },
+  "regler-2-11": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24759,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.684,
+   "abweichungP99": 4.0
+  },
+  "regler-2-12": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24523,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.685,
+   "abweichungP99": 4.0
+  },
+  "regler-2-13": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24688,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.683,
+   "abweichungP99": 4.0
+  },
+  "regler-2-14": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24929,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.7,
+   "abweichungP99": 4.0
+  },
+  "regler-2-15": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24722,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.737,
+   "abweichungP99": 4.0
+  },
+  "regler-2-16": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24655,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.679,
+   "abweichungP99": 4.0
+  },
+  "regler-2-17": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24917,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.675,
+   "abweichungP99": 4.0
+  },
+  "regler-2-18": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24639,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.679,
+   "abweichungP99": 4.0
+  },
+  "regler-2-19": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24648,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.676,
+   "abweichungP99": 4.0
+  },
+  "regler-2-20": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24757,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.701,
+   "abweichungP99": 4.0
+  },
+  "regler-2-21": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24633,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.776,
+   "abweichungP99": 4.0
+  },
+  "regler-2-22": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24886,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.734,
+   "abweichungP99": 4.0
+  },
+  "regler-2-23": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    3,
+    14,
+    172,
+    173
+   ],
+   "bytes": 24742,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.686,
+   "abweichungP99": 4.0
+  },
+  "regler-3-00": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23505,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.701,
+   "abweichungP99": 4.0
+  },
+  "regler-3-01": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23402,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.703,
+   "abweichungP99": 4.0
+  },
+  "regler-3-02": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23413,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.702,
+   "abweichungP99": 4.0
+  },
+  "regler-3-03": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23357,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.702,
+   "abweichungP99": 4.0
+  },
+  "regler-3-04": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23435,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.704,
+   "abweichungP99": 4.0
+  },
+  "regler-3-05": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23410,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.702,
+   "abweichungP99": 4.0
+  },
+  "regler-3-06": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    189,
+    170
+   ],
+   "bytes": 23516,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.702,
+   "abweichungP99": 4.0
+  },
+  "regler-3-07": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23478,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.704,
+   "abweichungP99": 4.0
+  },
+  "regler-3-08": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23705,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.706,
+   "abweichungP99": 4.0
+  },
+  "regler-3-09": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23495,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.708,
+   "abweichungP99": 4.0
+  },
+  "regler-3-10": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23410,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.708,
+   "abweichungP99": 4.0
+  },
+  "regler-3-11": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    171
+   ],
+   "bytes": 23587,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.706,
+   "abweichungP99": 4.0
+  },
+  "regler-3-12": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    171
+   ],
+   "bytes": 23415,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.705,
+   "abweichungP99": 4.0
+  },
+  "regler-3-13": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23394,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.704,
+   "abweichungP99": 4.0
+  },
+  "regler-3-14": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23658,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.703,
+   "abweichungP99": 4.0
+  },
+  "regler-3-15": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23405,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.7,
+   "abweichungP99": 4.0
+  },
+  "regler-3-16": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23490,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.702,
+   "abweichungP99": 4.0
+  },
+  "regler-3-17": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23534,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.701,
+   "abweichungP99": 4.0
+  },
+  "regler-3-18": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    22,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23487,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.701,
+   "abweichungP99": 4.0
+  },
+  "regler-3-19": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23479,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.704,
+   "abweichungP99": 4.0
+  },
+  "regler-3-20": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23637,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.707,
+   "abweichungP99": 4.0
+  },
+  "regler-3-21": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23490,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.707,
+   "abweichungP99": 4.0
+  },
+  "regler-3-22": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23406,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.709,
+   "abweichungP99": 4.0
+  },
+  "regler-3-23": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    23,
+    15,
+    188,
+    170
+   ],
+   "bytes": 23516,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.703,
+   "abweichungP99": 4.0
+  },
+  "regler-4-00": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    16,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22526,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.675,
+   "abweichungP99": 4.0
+  },
+  "regler-4-01": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    17,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22465,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.674,
+   "abweichungP99": 4.0
+  },
+  "regler-4-02": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    17,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22471,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.679,
+   "abweichungP99": 4.0
+  },
+  "regler-4-03": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    16,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22457,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.674,
+   "abweichungP99": 4.0
+  },
+  "regler-4-04": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    17,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22480,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.675,
+   "abweichungP99": 4.0
+  },
+  "regler-4-05": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    17,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22476,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.681,
+   "abweichungP99": 4.0
+  },
+  "regler-4-06": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    16,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22564,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.674,
+   "abweichungP99": 4.0
+  },
+  "regler-4-07": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    17,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22695,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.678,
+   "abweichungP99": 4.0
+  },
+  "regler-4-08": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    17,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22601,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.682,
+   "abweichungP99": 4.0
+  },
+  "regler-4-09": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    16,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22438,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.676,
+   "abweichungP99": 4.0
+  },
+  "regler-4-10": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    17,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22557,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.678,
+   "abweichungP99": 4.0
+  },
+  "regler-4-11": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    17,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22574,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.683,
+   "abweichungP99": 4.0
+  },
+  "regler-4-12": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    16,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22592,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.68,
+   "abweichungP99": 4.0
+  },
+  "regler-4-13": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    17,
+    15,
+    180,
+    168
+   ],
+   "bytes": 22571,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.678,
+   "abweichungP99": 4.0
+  },
+  "regler-4-14": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    17,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22534,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.681,
+   "abweichungP99": 4.0
+  },
+  "regler-4-15": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    16,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22410,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.673,
+   "abweichungP99": 4.0
+  },
+  "regler-4-16": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    16,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22572,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.673,
+   "abweichungP99": 4.0
+  },
+  "regler-4-17": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    16,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22556,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.678,
+   "abweichungP99": 4.0
+  },
+  "regler-4-18": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    16,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22537,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.673,
+   "abweichungP99": 4.0
+  },
+  "regler-4-19": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    16,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22570,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.677,
+   "abweichungP99": 4.0
+  },
+  "regler-4-20": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    17,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22476,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.682,
+   "abweichungP99": 4.0
+  },
+  "regler-4-21": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    16,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22502,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.676,
+   "abweichungP99": 4.0
+  },
+  "regler-4-22": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    17,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22536,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.677,
+   "abweichungP99": 4.0
+  },
+  "regler-4-23": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    17,
+    15,
+    180,
+    167
+   ],
+   "bytes": 22519,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.68,
+   "abweichungP99": 4.0
+  },
+  "auswahlrad-00": {
+   "randAlphaMax": 0.0745,
+   "inhaltPx": [
+    36,
+    0,
+    489,
+    210
+   ],
+   "bytes": 93787,
+   "px": [
+    525,
+    210
+   ],
+   "abweichungMittel": 0.26,
+   "abweichungP99": 3.0
+  },
+  "auswahlrad-01": {
+   "randAlphaMax": 0.0549,
+   "inhaltPx": [
+    38,
+    0,
+    489,
+    210
+   ],
+   "bytes": 94252,
+   "px": [
+    525,
+    210
+   ],
+   "abweichungMittel": 0.264,
+   "abweichungP99": 3.0
+  },
+  "auswahlrad-02": {
+   "randAlphaMax": 0.0706,
+   "inhaltPx": [
+    36,
+    0,
+    489,
+    210
+   ],
+   "bytes": 94122,
+   "px": [
+    525,
+    210
+   ],
+   "abweichungMittel": 0.264,
+   "abweichungP99": 3.0
+  },
+  "auswahlrad-03": {
+   "randAlphaMax": 0.0392,
+   "inhaltPx": [
+    37,
+    0,
+    489,
+    210
+   ],
+   "bytes": 94584,
+   "px": [
+    525,
+    210
+   ],
+   "abweichungMittel": 0.261,
+   "abweichungP99": 3.0
+  },
+  "auswahlrad-04": {
+   "randAlphaMax": 0.0745,
+   "inhaltPx": [
+    37,
+    0,
+    489,
+    210
+   ],
+   "bytes": 93866,
+   "px": [
+    525,
+    210
+   ],
+   "abweichungMittel": 0.257,
+   "abweichungP99": 3.0
+  },
+  "auswahlrad-05": {
+   "randAlphaMax": 0.0745,
+   "inhaltPx": [
+    37,
+    0,
+    489,
+    196
+   ],
+   "bytes": 94441,
+   "px": [
+    525,
+    210
+   ],
+   "abweichungMittel": 0.257,
+   "abweichungP99": 3.0
+  },
+  "auswahlrad-06": {
+   "randAlphaMax": 0.0745,
+   "inhaltPx": [
+    37,
+    0,
+    518,
+    210
+   ],
+   "bytes": 94194,
+   "px": [
+    525,
+    210
+   ],
+   "abweichungMittel": 0.26,
+   "abweichungP99": 3.0
+  },
+  "auswahlrad-07": {
+   "randAlphaMax": 0.0824,
+   "inhaltPx": [
+    37,
+    0,
+    489,
+    195
+   ],
+   "bytes": 93894,
+   "px": [
+    525,
+    210
+   ],
+   "abweichungMittel": 0.261,
+   "abweichungP99": 3.0
+  },
+  "fader-ansicht": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    8,
+    12,
+    166,
+    95
+   ],
+   "bytes": 13043,
+   "px": [
+    240,
+    120
+   ],
+   "abweichungMittel": 0.531,
+   "abweichungP99": 4.0
+  },
+  "fader-seite": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    13,
+    7,
+    113,
+    135
+   ],
+   "bytes": 15470,
+   "px": [
+    150,
+    210
+   ],
+   "abweichungMittel": 0.381,
+   "abweichungP99": 3.67
+  },
+  "shift-aus": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    13,
+    4,
+    165,
+    181
+   ],
+   "bytes": 18195,
+   "px": [
+    210,
+    435
+   ],
+   "abweichungMittel": 0.33,
+   "abweichungP99": 3.67
+  },
+  "shift-an": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    4,
+    161,
+    182,
+    362
+   ],
+   "bytes": 22058,
+   "px": [
+    210,
+    435
+   ],
+   "abweichungMittel": 0.36,
+   "abweichungP99": 3.67
+  },
+  "play-oben": {
+   "randAlphaMax": 0.0235,
+   "inhaltPx": [
+    28,
+    0,
+    185,
+    162
+   ],
+   "bytes": 35508,
+   "px": [
+    225,
+    210
+   ],
+   "abweichungMittel": 0.405,
+   "abweichungP99": 3.67
+  },
+  "play-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    39,
+    30,
+    177,
+    160
+   ],
+   "bytes": 29282,
+   "px": [
+    225,
+    210
+   ],
+   "abweichungMittel": 0.128,
+   "abweichungP99": 2.33
+  },
+  "rec-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    17,
+    4,
+    190,
+    162
+   ],
+   "bytes": 35144,
+   "px": [
+    225,
+    210
+   ],
+   "abweichungMittel": 0.396,
+   "abweichungP99": 3.67
+  },
+  "rec-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    42,
+    30,
+    180,
+    160
+   ],
+   "bytes": 28354,
+   "px": [
+    225,
+    210
+   ],
+   "abweichungMittel": 0.139,
+   "abweichungP99": 2.33
+  },
+  "zurueck-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    20,
+    28,
+    159,
+    176
+   ],
+   "bytes": 30412,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.324,
+   "abweichungP99": 3.67
+  },
+  "zurueck-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    33,
+    42,
+    153,
+    168
+   ],
+   "bytes": 24622,
+   "px": [
+    195,
+    210
+   ],
+   "abweichungMittel": 0.134,
+   "abweichungP99": 2.0
+  },
+  "vor-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    35,
+    28,
+    181,
+    205
+   ],
+   "bytes": 29850,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.282,
+   "abweichungP99": 3.67
+  },
+  "vor-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    42,
+    42,
+    162,
+    167
+   ],
+   "bytes": 24747,
+   "px": [
+    210,
+    210
+   ],
+   "abweichungMittel": 0.123,
+   "abweichungP99": 2.33
+  },
+  "set-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    9,
+    29,
+    197,
+    175
+   ],
+   "bytes": 37918,
+   "px": [
+    225,
+    210
+   ],
+   "abweichungMittel": 0.384,
+   "abweichungP99": 3.34
+  },
+  "set-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    43,
+    42,
+    186,
+    167
+   ],
+   "bytes": 32227,
+   "px": [
+    225,
+    210
+   ],
+   "abweichungMittel": 0.13,
+   "abweichungP99": 1.76
+  },
+  "spiel-oben": {
+   "randAlphaMax": 0.1176,
+   "inhaltPx": [
+    0,
+    24,
+    260,
+    168
+   ],
+   "bytes": 51324,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.297,
+   "abweichungP99": 3.67
+  },
+  "spiel-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    36,
+    36,
+    253,
+    157
+   ],
+   "bytes": 42560,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.137,
+   "abweichungP99": 2.67
+  },
+  "akkord-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    33,
+    24,
+    269,
+    173
+   ],
+   "bytes": 49689,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.298,
+   "abweichungP99": 3.67
+  },
+  "akkord-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    44,
+    36,
+    261,
+    157
+   ],
+   "bytes": 41850,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.13,
+   "abweichungP99": 2.67
+  },
+  "bearbeiten-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    28,
+    24,
+    263,
+    175
+   ],
+   "bytes": 49689,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.295,
+   "abweichungP99": 3.67
+  },
+  "bearbeiten-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    36,
+    36,
+    253,
+    175
+   ],
+   "bytes": 41553,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.163,
+   "abweichungP99": 3.0
+  },
+  "stumm-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    25,
+    24,
+    272,
+    181
+   ],
+   "bytes": 48354,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.317,
+   "abweichungP99": 3.67
+  },
+  "stumm-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    45,
+    36,
+    261,
+    157
+   ],
+   "bytes": 41267,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.128,
+   "abweichungP99": 2.33
+  },
+  "drums-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    25,
+    3,
+    258,
+    172
+   ],
+   "bytes": 50096,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.275,
+   "abweichungP99": 3.67
+  },
+  "drums-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    36,
+    38,
+    253,
+    159
+   ],
+   "bytes": 41319,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.131,
+   "abweichungP99": 2.33
+  },
+  "fx-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    25,
+    10,
+    269,
+    170
+   ],
+   "bytes": 48473,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.272,
+   "abweichungP99": 3.67
+  },
+  "fx-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    44,
+    38,
+    260,
+    159
+   ],
+   "bytes": 40468,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.121,
+   "abweichungP99": 2.33
+  },
+  "sound-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    6,
+    3,
+    262,
+    170
+   ],
+   "bytes": 49059,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.284,
+   "abweichungP99": 3.67
+  },
+  "sound-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    37,
+    38,
+    253,
+    159
+   ],
+   "bytes": 41454,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.137,
+   "abweichungP99": 2.67
+  },
+  "mix-oben": {
+   "randAlphaMax": 0.0353,
+   "inhaltPx": [
+    0,
+    10,
+    272,
+    170
+   ],
+   "bytes": 47136,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.286,
+   "abweichungP99": 3.33
+  },
+  "mix-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    45,
+    38,
+    261,
+    159
+   ],
+   "bytes": 40312,
+   "px": [
+    300,
+    195
+   ],
+   "abweichungMittel": 0.13,
+   "abweichungP99": 2.0
+  },
+  "pad-dunkel-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    11,
+    20,
+    284,
+    191
+   ],
+   "bytes": 61108,
+   "px": [
+    330,
+    210
+   ],
+   "abweichungMittel": 0.381,
+   "abweichungP99": 3.67
+  },
+  "pad-dunkel-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    40,
+    38,
+    270,
+    166
+   ],
+   "bytes": 46085,
+   "px": [
+    330,
+    210
+   ],
+   "abweichungMittel": 0.138,
+   "abweichungP99": 2.0
+  },
+  "pad-hell-oben": {
+   "randAlphaMax": 0.0235,
+   "inhaltPx": [
+    12,
+    15,
+    330,
+    191
+   ],
+   "bytes": 57703,
+   "px": [
+    330,
+    210
+   ],
+   "abweichungMittel": 0.405,
+   "abweichungP99": 4.0
+  },
+  "pad-hell-gedrueckt": {
+   "randAlphaMax": 0.0275,
+   "inhaltPx": [
+    40,
+    15,
+    330,
+    166
+   ],
+   "bytes": 43024,
+   "px": [
+    330,
+    210
+   ],
+   "abweichungMittel": 0.257,
+   "abweichungP99": 2.0
+  },
+  "pad-hellorange-oben": {
+   "randAlphaMax": 0.0235,
+   "inhaltPx": [
+    12,
+    15,
+    330,
+    191
+   ],
+   "bytes": 59630,
+   "px": [
+    330,
+    210
+   ],
+   "abweichungMittel": 0.423,
+   "abweichungP99": 3.67
+  },
+  "pad-hellorange-gedrueckt": {
+   "randAlphaMax": 0.0275,
+   "inhaltPx": [
+    40,
+    15,
+    330,
+    191
+   ],
+   "bytes": 45167,
+   "px": [
+    330,
+    210
+   ],
+   "abweichungMittel": 0.235,
+   "abweichungP99": 2.67
+  },
+  "pad-orange-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    12,
+    20,
+    284,
+    191
+   ],
+   "bytes": 68506,
+   "px": [
+    330,
+    210
+   ],
+   "abweichungMittel": 0.406,
+   "abweichungP99": 3.33
+  },
+  "pad-orange-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    40,
+    38,
+    271,
+    191
+   ],
+   "bytes": 53770,
+   "px": [
+    330,
+    210
+   ],
+   "abweichungMittel": 0.179,
+   "abweichungP99": 2.06
+  },
+  "pad-gruen-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    11,
+    20,
+    283,
+    191
+   ],
+   "bytes": 63742,
+   "px": [
+    330,
+    210
+   ],
+   "abweichungMittel": 0.369,
+   "abweichungP99": 3.33
+  },
+  "pad-gruen-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    40,
+    38,
+    271,
+    191
+   ],
+   "bytes": 49730,
+   "px": [
+    330,
+    210
+   ],
+   "abweichungMittel": 0.156,
+   "abweichungP99": 2.0
+  },
+  "pad-rot-oben": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    12,
+    20,
+    284,
+    191
+   ],
+   "bytes": 69954,
+   "px": [
+    330,
+    210
+   ],
+   "abweichungMittel": 0.405,
+   "abweichungP99": 3.33
+  },
+  "pad-rot-gedrueckt": {
+   "randAlphaMax": 0.0,
+   "inhaltPx": [
+    40,
+    38,
+    271,
+    191
+   ],
+   "bytes": 54862,
+   "px": [
+    330,
+    210
+   ],
+   "abweichungMittel": 0.175,
+   "abweichungP99": 2.33
+  },
+  "referenz": {
+   "randAlphaMax": 0.9059,
+   "inhaltPx": [
+    0,
+    0,
+    1170,
+    2532
+   ],
+   "bytes": 2817442,
+   "px": [
+    1170,
+    2532
+   ]
+  }
+ }
+}

@@ -1,0 +1,47 @@
+[
+ {
+  "datei": "kicks-meganitro/610729-1-f-g-146-one-shot.wav",
+  "id": 610729,
+  "name": "#1 F# - G 146 One-shot.wav",
+  "urheber": "meganitro24",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/meganitro24/sounds/610729/",
+  "erstellt": "2021-12-06T01:05:13Z",
+  "dauer": 1.34304,
+  "samplerate": 44100.0,
+  "bitdepth": 32,
+  "kanaele": 2,
+  "bytes": 474054,
+  "pack": "https://freesound.org/apiv2/packs/33656/"
+ },
+ {
+  "datei": "kicks-meganitro/610728-2-g-f-146-one-shot.wav",
+  "id": 610728,
+  "name": "#2 G - F# 146 One-shot.wav",
+  "urheber": "meganitro24",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/meganitro24/sounds/610728/",
+  "erstellt": "2021-12-06T01:05:12Z",
+  "dauer": 1.41107,
+  "samplerate": 44100.0,
+  "bitdepth": 32,
+  "kanaele": 2,
+  "bytes": 498054,
+  "pack": "https://freesound.org/apiv2/packs/33656/"
+ },
+ {
+  "datei": "kicks-meganitro/610727-3-g-f-146-one-shot.wav",
+  "id": 610727,
+  "name": "#3 G - F# 146 One-shot.wav",
+  "urheber": "meganitro24",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/meganitro24/sounds/610727/",
+  "erstellt": "2021-12-06T01:05:11Z",
+  "dauer": 1.23134,
+  "samplerate": 44100.0,
+  "bitdepth": 32,
+  "kanaele": 2,
+  "bytes": 434646,
+  "pack": "https://freesound.org/apiv2/packs/33656/"
+ }
+]

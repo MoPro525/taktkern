@@ -1,0 +1,33 @@
+# Build-Ausgaben (Rust, Node, Tauri, Xcode)
+target/
+node_modules/
+dist/
+**/gen/apple/build/
+**/gen/apple/Externals/
+xcuserdata/
+DerivedData/
+
+# Geheimnisse und Signatur — nie committen
+.env
+.env.*
+!.env.example
+*.p12
+*.mobileprovision
+*.p8
+
+# System
+.DS_Store
+
+# Verlustfreie Originale (~4 GB): Archiv, nicht in Git und nicht in der App
+assets/originale/
+
+# Python-Zwischenstände (Blender importiert werkstatt.py)
+__pycache__/
+# Blender-Dateien der breiten Layouts, aus build_layout.py in ca. 1 min neu gebaut
+docs/design/breite-layouts/blender/
+
+# Open Design: Prüfbilder der Checks (lokal, werden bei jedem Check neu erzeugt)
+Open Design/.checks/
+
+# Lighthouse-Berichte der Website (lokal, groß, bei Bedarf neu erzeugen)
+docs/design/website/pruefung/lighthouse/

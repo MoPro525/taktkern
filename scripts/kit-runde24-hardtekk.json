@@ -1,0 +1,155 @@
+{
+ "_lies_mich": "Rezept für scripts/kit-bauen.py, Runde 24 (Hardtekk-Kit, 25.10.2026). Willis Auswahl aus Hörrunde 2 (19 Klänge). Quellen: Freesound, je Datei CC0 geprüft, über Willis Konto geladen; Originale unter assets/originale/_Runde24-Quellen/hardtekk (nicht in Git).",
+ "quelle": "_Runde24-Quellen/hardtekk",
+ "kit": {
+  "id": "htk-hardtekk-kit",
+  "name": "Hardtekk",
+  "variant": "Freesound CC0",
+  "credit": "ka1"
+ },
+ "teile": [
+  {
+   "id": "htk-kick-acer",
+   "name": "Kick Acer",
+   "category": "Kick",
+   "credit": "ka1",
+   "datei": "417001__ka1__acer-kick.wav"
+  },
+  {
+   "id": "htk-kick-192",
+   "name": "Kick 192er",
+   "category": "Kick",
+   "credit": "ka1",
+   "datei": "433922__ka1__192er-kick.wav"
+  },
+  {
+   "id": "htk-kick-tekk",
+   "name": "Kick Tekk",
+   "category": "Kick",
+   "credit": "cat-fox-alex",
+   "datei": "875669__cat-fox_alex__hard-tekk-kick-1.wav",
+   "schnitt": [
+    0,
+    0.398
+   ],
+   "ausblenden_ms": 30
+  },
+  {
+   "id": "htk-kick-175",
+   "name": "Kick Tekno 175",
+   "category": "Kick",
+   "credit": "farcatid",
+   "datei": "629449__farcatid__tekno-kick-175-bpm.wav",
+   "schnitt": [
+    0,
+    0.345
+   ],
+   "ausblenden_ms": 15
+  },
+  {
+   "id": "htk-rumble",
+   "name": "Rumble",
+   "category": "Kick",
+   "credit": "cat-fox-alex",
+   "datei": "846246__cat-fox_alex__rumble4.flac"
+  },
+  {
+   "id": "htk-rumble-psy",
+   "name": "Rumble Psy",
+   "category": "Kick",
+   "credit": "cat-fox-alex",
+   "datei": "871686__cat-fox_alex__psy-rumble.wav"
+  },
+  {
+   "id": "htk-snare-dist",
+   "name": "Snare verzerrt",
+   "category": "Snare",
+   "credit": "asdftekno",
+   "datei": "20310__asdftekno__distsnare.aiff"
+  },
+  {
+   "id": "htk-snare-kriminal",
+   "name": "Snare Kriminal",
+   "category": "Snare",
+   "credit": "shpira",
+   "datei": "323622__shpira__kriminal-snare-a4.wav"
+  },
+  {
+   "id": "htk-snare-gabber",
+   "name": "Snare Gabber",
+   "category": "Snare",
+   "credit": "puke34",
+   "datei": "56390__puke34__dissnares2.wav"
+  },
+  {
+   "id": "htk-clap-techno",
+   "name": "Clap Techno",
+   "category": "Clap",
+   "credit": "waveplay",
+   "datei": "417401__waveplaysfx__drums-techno-clapsnare.wav"
+  },
+  {
+   "id": "htk-clap",
+   "name": "Clap kurz",
+   "category": "Clap",
+   "credit": "cat-fox-alex",
+   "datei": "861146__cat-fox_alex__clap-3.flac"
+  },
+  {
+   "id": "htk-hat-dist",
+   "name": "Hi-Hat verzerrt",
+   "category": "Hat",
+   "credit": "asdftekno",
+   "datei": "20314__asdftekno__hihat_3.aiff"
+  },
+  {
+   "id": "htk-hat-noise",
+   "name": "Hi-Hat Rausch",
+   "category": "Hat",
+   "credit": "waveplay",
+   "datei": "381826__waveplaysfx__drums-noisy-hat-percussion.wav"
+  },
+  {
+   "id": "htk-hat-synth",
+   "name": "Hi-Hat synthetisch",
+   "category": "Hat",
+   "credit": "cat-fox-alex",
+   "datei": "871687__cat-fox_alex__hat-1.wav"
+  },
+  {
+   "id": "htk-squeel",
+   "name": "Tekno-Screech",
+   "category": "Perc",
+   "credit": "notofficial",
+   "datei": "19392__notofficial__tekno-squeel.wav"
+  },
+  {
+   "id": "htk-screech",
+   "name": "Screech hart",
+   "category": "Perc",
+   "credit": "kurlyjoe",
+   "datei": "412090__kurlyjoe__hardstyle-screech-2.wav"
+  },
+  {
+   "id": "htk-screech-c",
+   "name": "Screech C#",
+   "category": "Perc",
+   "credit": "cat-fox-alex",
+   "datei": "871590__cat-fox_alex__screech-1-c.flac"
+  },
+  {
+   "id": "htk-hoover",
+   "name": "Hoover",
+   "category": "Perc",
+   "credit": "chameon",
+   "datei": "399542__chameon__hoover-synth.wav"
+  },
+  {
+   "id": "htk-siren",
+   "name": "Sirene",
+   "category": "Perc",
+   "credit": "robpnicholson",
+   "datei": "511597__robpnicholson__dirty-siren.wav"
+  }
+ ]
+}

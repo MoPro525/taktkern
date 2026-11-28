@@ -1,0 +1,47 @@
+[
+ {
+  "datei": "staticpony1-hoover/253597-hoover-3.wav",
+  "id": 253597,
+  "name": "Hoover 3.wav",
+  "urheber": "staticpony1",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/staticpony1/sounds/253597/",
+  "erstellt": "2014-11-01T20:26:13Z",
+  "dauer": 12.0961,
+  "samplerate": 44100.0,
+  "bitdepth": 16,
+  "kanaele": 2,
+  "bytes": 2133804,
+  "pack": "https://freesound.org/apiv2/packs/15339/"
+ },
+ {
+  "datei": "staticpony1-hoover/250961-hoover-riff-2.wav",
+  "id": 250961,
+  "name": "Hoover Riff 2.wav",
+  "urheber": "staticpony1",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/staticpony1/sounds/250961/",
+  "erstellt": "2014-10-07T18:59:13Z",
+  "dauer": 21.4286,
+  "samplerate": 48000.0,
+  "bitdepth": 32,
+  "kanaele": 2,
+  "bytes": 8228620,
+  "pack": "https://freesound.org/apiv2/packs/15339/"
+ },
+ {
+  "datei": "staticpony1-hoover/249984-hoover-riff.wav",
+  "id": 249984,
+  "name": "Hoover Riff.wav",
+  "urheber": "staticpony1",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/staticpony1/sounds/249984/",
+  "erstellt": "2014-09-27T23:19:39Z",
+  "dauer": 17.1015,
+  "samplerate": 44100.0,
+  "bitdepth": 24,
+  "kanaele": 2,
+  "bytes": 4525100,
+  "pack": "https://freesound.org/apiv2/packs/15339/"
+ }
+]

@@ -1,0 +1,57 @@
+{
+ "_lies_mich": "Rezepte für scripts/klaenge-bauen.py, Runde 25 (Hip-Hop, 27.10.2026). Willis Auswahl aus Hörrunde 3: drei E-Pianos; das mda ePiano (MIT, Nennungspflicht) ist seit Runde 26 (30.10.2026) wieder entfernt. CP-30 und Pianet T: Freesound (tarane468, CC0), über Willis Konto geladen; Titel liegen eine Oktave unter dem gemessenen Ton, Tasten unten schon korrigiert. Originale unter assets/originale/_Runde25-Quellen (nicht in Git).",
+ "instrumente": [
+  {
+   "id": "ta-cp30",
+   "name": "Stage Piano",
+   "variant": "analog, 70s",
+   "category": "E-Pianos",
+   "release": 0.35,
+   "quelle": "_Runde25-Quellen/freesound",
+   "tasten": {
+    "846721__tarane468__analog-piano-1-c1.wav": 36,
+    "846724__tarane468__analog-piano-2-g1.wav": 43,
+    "846725__tarane468__analog-piano-3-c2.wav": 48,
+    "846726__tarane468__analog-piano-4-g2.wav": 55,
+    "846727__tarane468__analog-piano-5-c3.wav": 60,
+    "846728__tarane468__analog-piano-6-g3.wav": 67,
+    "846729__tarane468__analog-piano-7-c4.wav": 72,
+    "846730__tarane468__analog-piano-8-g4.wav": 79,
+    "846722__tarane468__analog-piano-10-g5.wav": 91,
+    "846723__tarane468__analog-piano-11-c6.wav": 96
+   },
+   "versatz": 0,
+   "raster": [
+    36,
+    96,
+    1
+   ],
+   "schleife": false,
+   "max_s": 6,
+   "credit": "tarane468"
+  },
+  {
+   "id": "ta-pianet-t",
+   "name": "Reed Piano",
+   "variant": "70s electric",
+   "category": "E-Pianos",
+   "release": 0.3,
+   "quelle": "_Runde25-Quellen/freesound",
+   "tasten": {
+    "465915__tarane468__001-pianet-t-a1.wav": 45,
+    "465914__tarane468__002-pianet-t-a2.wav": 57,
+    "465913__tarane468__003-pianet-t-a3.wav": 69,
+    "465912__tarane468__004-pianet-t-a4.wav": 81
+   },
+   "versatz": 0,
+   "raster": [
+    45,
+    81,
+    1
+   ],
+   "schleife": false,
+   "max_s": 7,
+   "credit": "tarane468"
+  }
+ ]
+}

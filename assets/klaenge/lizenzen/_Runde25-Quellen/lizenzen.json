@@ -1,0 +1,317 @@
+{
+ "_lies_mich": "Runde 25 (Hip-Hop, 27.10.2026): Lizenz je Datei auf der Freesound-Seite geprüft (Link creativecommons.org/publicdomain/zero/1.0) am 25./26.10.2026 und am 27.10.2026 direkt vor dem Download über Willis Konto.",
+ "teile": {
+  "bb-kick-band": {
+   "freesound": "https://freesound.org/s/555858/",
+   "datei": "555858__xaq9000__kik.wav",
+   "urheber": "xaq9000",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-kick-kassette": {
+   "freesound": "https://freesound.org/s/634920/",
+   "datei": "634920__darcyadam__kick-1-dca-tape-design.aiff",
+   "urheber": "darcyadam",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-kick-sigil": {
+   "freesound": "https://freesound.org/s/529379/",
+   "datei": "529379__logicogonist__sigil-kick.wav",
+   "urheber": "Logicogonist",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-kick-vintage": {
+   "freesound": "https://freesound.org/s/465547/",
+   "datei": "465547__mccaslinmusic__big-vintage-kick-drum.m4a",
+   "urheber": "mccaslinmusic",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-snare-band": {
+   "freesound": "https://freesound.org/s/555862/",
+   "datei": "555862__xaq9000__snr.wav",
+   "urheber": "xaq9000",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-snare-tascam": {
+   "freesound": "https://freesound.org/s/634282/",
+   "datei": "634282__darcyadam__7-dirty-tascam-snare.aiff",
+   "urheber": "darcyadam",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-snare-sigil": {
+   "freesound": "https://freesound.org/s/529378/",
+   "datei": "529378__logicogonist__sigil-snare.wav",
+   "urheber": "Logicogonist",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-snare-ludwig": {
+   "freesound": "https://freesound.org/s/46566/",
+   "datei": "46566__pjcohen__ludwig-black-beauty-snare-drum-unprocessed.wav",
+   "urheber": "pjcohen",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-snare-vintage": {
+   "freesound": "https://freesound.org/s/465546/",
+   "datei": "465546__mccaslinmusic__fat-vintage-snare.m4a",
+   "urheber": "mccaslinmusic",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-snare-dreckig": {
+   "freesound": "https://freesound.org/s/626152/",
+   "datei": "626152__jeremy123__dirt_snare.wav",
+   "urheber": "jeremy123",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-rim-band": {
+   "freesound": "https://freesound.org/s/555852/",
+   "datei": "555852__xaq9000__xaq_rimshot.wav",
+   "urheber": "xaq9000",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-rim-ludwig": {
+   "freesound": "https://freesound.org/s/46564/",
+   "datei": "46564__pjcohen__ludwig-black-beauty-snare-drum-closed-rimshot-unprocessed.wav",
+   "urheber": "pjcohen",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-rim-sonor": {
+   "freesound": "https://freesound.org/s/19436/",
+   "datei": "19436__heigh-hoo__rim_shot_closed.aiff",
+   "urheber": "Heigh-hoo",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-rim-warm": {
+   "freesound": "https://freesound.org/s/132418/",
+   "datei": "132418__sajmund__rimshot-sweet.aiff",
+   "urheber": "Sajmund",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-rim-piccolo": {
+   "freesound": "https://freesound.org/s/434521/",
+   "datei": "434521__neverheardofme__rhoda-thwack.flac",
+   "urheber": "neverheardof.me",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-sidestick": {
+   "freesound": "https://freesound.org/s/209890/",
+   "datei": "209890__logicogonist__7-sidestick.wav",
+   "urheber": "Logicogonist",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-sidestick-besen": {
+   "freesound": "https://freesound.org/s/44864/",
+   "datei": "44864__stomachache__sidestick2.wav",
+   "urheber": "stomachache",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-hat-closed": {
+   "freesound": "https://freesound.org/s/555860/",
+   "datei": "555860__xaq9000__hattite.wav",
+   "urheber": "xaq9000",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-hat-closed-vintage": {
+   "freesound": "https://freesound.org/s/132415/",
+   "datei": "132415__sajmund__hi-hat-hit.aiff",
+   "urheber": "Sajmund",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-hat-closed-jazz": {
+   "freesound": "https://freesound.org/s/317093/",
+   "datei": "317093__shpira__hat-cl3.wav",
+   "urheber": "shpira",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-hat-open": {
+   "freesound": "https://freesound.org/s/555863/",
+   "datei": "555863__xaq9000__openhat.wav",
+   "urheber": "xaq9000",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-hat-open-jazz": {
+   "freesound": "https://freesound.org/s/317097/",
+   "datei": "317097__shpira__hat-open3.wav",
+   "urheber": "shpira",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-hat-pedal": {
+   "freesound": "https://freesound.org/s/614391/",
+   "datei": "614391__jannevse__hihat_acccent1jazzy1.wav",
+   "urheber": "jannevse",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-tamburin": {
+   "freesound": "https://freesound.org/s/171658/",
+   "datei": "171658__dfeltch__tambourine-one-shot.wav",
+   "urheber": "dfeltch",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-tamburin-heim": {
+   "freesound": "https://freesound.org/s/78988/",
+   "datei": "78988__snowdaymusic__hometambsample.wav",
+   "urheber": "snowdaymusic",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-tamburin-holz": {
+   "freesound": "https://freesound.org/s/692816/",
+   "datei": "692816__hollandm__tamb-hit.wav",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-tamburin-ohne-fell": {
+   "freesound": "https://freesound.org/s/352295/",
+   "datei": "352295__cabled_mess__headless-tambourine-05.wav",
+   "urheber": "cabled_mess",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-ride-glocke": {
+   "freesound": "https://freesound.org/s/132282/",
+   "datei": "132282__sajmund__ride-cymbal-2-bell.aiff",
+   "urheber": "Sajmund",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-ride-band": {
+   "freesound": "https://freesound.org/s/555850/",
+   "datei": "555850__xaq9000__xaq_ping.wav",
+   "urheber": "xaq9000",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-ride-trocken": {
+   "freesound": "https://freesound.org/s/696238/",
+   "datei": "696238__ankealtd__meinl_byzance_20__extra_dry_medium_ride_h_5.wav",
+   "urheber": "ankealtd",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-crash-dreckig": {
+   "freesound": "https://freesound.org/s/15574/",
+   "datei": "15574__lewis__crash-1.wav",
+   "urheber": "lewis",
+   "lizenz": "CC0 1.0"
+  },
+  "bb-crash-kurz": {
+   "freesound": "https://freesound.org/s/15590/",
+   "datei": "15590__lewis__sabmute.wav",
+   "urheber": "lewis",
+   "lizenz": "CC0 1.0"
+  },
+  "lf-kick-fett": {
+   "freesound": "https://freesound.org/s/503795/",
+   "datei": "503795__reathance__fat-lo-fi-kick.wav",
+   "urheber": "reathance",
+   "lizenz": "CC0 1.0"
+  },
+  "lf-kick-ko": {
+   "freesound": "https://freesound.org/s/563667/",
+   "datei": "563667__uberproduktion__lofi-ko-kick.wav",
+   "urheber": "Uberproduktion",
+   "lizenz": "CC0 1.0"
+  },
+  "lf-snare": {
+   "freesound": "https://freesound.org/s/503790/",
+   "datei": "503790__reathance__lo-fi-snare-1.wav",
+   "urheber": "reathance",
+   "lizenz": "CC0 1.0"
+  },
+  "lf-snare-verzerrt": {
+   "freesound": "https://freesound.org/s/51259/",
+   "datei": "51259__rutgermuller__snare-lo-fi-distorted.wav",
+   "urheber": "RutgerMuller",
+   "lizenz": "CC0 1.0"
+  },
+  "lf-snap": {
+   "freesound": "https://freesound.org/s/523178/",
+   "datei": "523178__sami_kullstrom__snap-lofi.wav",
+   "urheber": "Sami_Kullström",
+   "lizenz": "CC0 1.0"
+  },
+  "lf-snap-trocken": {
+   "freesound": "https://freesound.org/s/559973/",
+   "datei": "559973__sorinious_genious__snap-dry.wav",
+   "urheber": "Sorinious_Genious",
+   "lizenz": "CC0 1.0"
+  },
+  "lf-hat-closed": {
+   "freesound": "https://freesound.org/s/626906/",
+   "datei": "626906__crushedloops__dry-hat.wav",
+   "urheber": "CrushedLoops",
+   "lizenz": "CC0 1.0"
+  },
+  "lf-hat-closed-ko": {
+   "freesound": "https://freesound.org/s/563669/",
+   "datei": "563669__uberproduktion__lofi-ko-hihat-closed.wav",
+   "urheber": "Uberproduktion",
+   "lizenz": "CC0 1.0"
+  },
+  "lf-hat-closed-lofi": {
+   "freesound": "https://freesound.org/s/647623/",
+   "datei": "647623__johnnypanic__lo-fi-hat-02.wav",
+   "urheber": "johnnypanic",
+   "lizenz": "CC0 1.0"
+  },
+  "lf-hat-closed-oldschool": {
+   "freesound": "https://freesound.org/s/561244/",
+   "datei": "561244__sorinious_genious__hat-7.wav",
+   "urheber": "Sorinious_Genious",
+   "lizenz": "CC0 1.0"
+  },
+  "lf-hat-open": {
+   "freesound": "https://freesound.org/s/561258/",
+   "datei": "561258__sorinious_genious__oh-hat-1.wav",
+   "urheber": "Sorinious_Genious",
+   "lizenz": "CC0 1.0"
+  },
+  "lf-hat-open-psr": {
+   "freesound": "https://freesound.org/s/477903/",
+   "datei": "477903__joao_janz__yamaha-psr-36-open-hi-hat.wav",
+   "urheber": "Joao_Janz",
+   "lizenz": "CC0 1.0"
+  },
+  "lf-hat-open-lang": {
+   "freesound": "https://freesound.org/s/509985/",
+   "datei": "509985__blakengouda__hi-hat-open-2.mp3",
+   "urheber": "blakengouda",
+   "lizenz": "CC0 1.0"
+  },
+  "lf-perc": {
+   "freesound": "https://freesound.org/s/503780/",
+   "datei": "503780__reathance__lo-fi-perc-1.wav",
+   "urheber": "reathance",
+   "lizenz": "CC0 1.0"
+  },
+  "fx-scratch-nadel": {
+   "freesound": "https://freesound.org/s/431779/",
+   "datei": "431779__musicvision31__record-scratch-6.flac",
+   "urheber": "musicvision31",
+   "lizenz": "CC0 1.0"
+  },
+  "fx-scratch-cut": {
+   "freesound": "https://freesound.org/s/498179/",
+   "datei": "498179__g_m_d_three__sc_a_0037.aiff",
+   "urheber": "G_M_D_THREE",
+   "lizenz": "CC0 1.0"
+  },
+  "fx-scratch-synth": {
+   "freesound": "https://freesound.org/s/673673/",
+   "datei": "673673__laffik__scratch.wav",
+   "urheber": "laffik",
+   "lizenz": "CC0 1.0"
+  },
+  "fx-scratch-rewind": {
+   "freesound": "https://freesound.org/s/162493/",
+   "datei": "162493__tasmanianpower__vinyl-rewind.wav",
+   "urheber": "TasmanianPower",
+   "lizenz": "CC0 1.0"
+  },
+  "fx-scratch-rewind-lang": {
+   "freesound": "https://freesound.org/s/753665/",
+   "datei": "753665__hydroxian__turntable-rewind.wav",
+   "urheber": "hydroxian",
+   "lizenz": "CC0 1.0"
+  },
+  "fx-scratch-stopp": {
+   "freesound": "https://freesound.org/s/148448/",
+   "datei": "148448__atzikas__card-deck-stopped-record-sound.wav",
+   "urheber": "atzikas",
+   "lizenz": "CC0 1.0"
+  }
+ }
+}

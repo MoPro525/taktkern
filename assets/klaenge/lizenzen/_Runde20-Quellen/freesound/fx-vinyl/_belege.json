@@ -1,0 +1,62 @@
+[
+ {
+  "datei": "fx-vinyl/398816-vinyl-out-01.wav",
+  "id": 398816,
+  "name": "vinyl - out 01.wav",
+  "urheber": "Anthousai",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/Anthousai/sounds/398816/",
+  "erstellt": "2017-08-03T03:08:02Z",
+  "dauer": 8.00535,
+  "samplerate": 44100.0,
+  "bitdepth": 24,
+  "kanaele": 2,
+  "bytes": 2118260,
+  "pack": "https://freesound.org/apiv2/packs/22442/"
+ },
+ {
+  "datei": "fx-vinyl/398817-vinyl-out-05.wav",
+  "id": 398817,
+  "name": "vinyl - out 05.wav",
+  "urheber": "Anthousai",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/Anthousai/sounds/398817/",
+  "erstellt": "2017-08-03T03:08:03Z",
+  "dauer": 9.65025,
+  "samplerate": 44100.0,
+  "bitdepth": 24,
+  "kanaele": 2,
+  "bytes": 2553500,
+  "pack": "https://freesound.org/apiv2/packs/22442/"
+ },
+ {
+  "datei": "fx-vinyl/398811-vinyl-in-01.wav",
+  "id": 398811,
+  "name": "vinyl - in 01.wav",
+  "urheber": "Anthousai",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/Anthousai/sounds/398811/",
+  "erstellt": "2017-08-03T03:07:59Z",
+  "dauer": 2.27841,
+  "samplerate": 44100.0,
+  "bitdepth": 24,
+  "kanaele": 2,
+  "bytes": 602912,
+  "pack": "https://freesound.org/apiv2/packs/22442/"
+ },
+ {
+  "datei": "fx-vinyl/464396-fx-vinyl-crackle.wav",
+  "id": 464396,
+  "name": "FX_Vinyl_Crackle.wav",
+  "urheber": "michael_grinnell",
+  "lizenz": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "quelle": "https://freesound.org/people/michael_grinnell/sounds/464396/",
+  "erstellt": "2019-03-23T21:32:15Z",
+  "dauer": 85.3333,
+  "samplerate": 44100.0,
+  "bitdepth": 24,
+  "kanaele": 2,
+  "bytes": 22579244,
+  "pack": "https://freesound.org/apiv2/packs/26262/"
+ }
+]

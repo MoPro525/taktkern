@@ -1,0 +1,30 @@
+{
+ "_lies_mich": "Rezept für scripts/kit-bauen.py, Runde 26 (Klang-Lizenzen, 30.10.2026). Willi: alles mit Pflicht-Namensnennung raus, damit Nutzer ihre Musik ohne Kleingedrucktes veröffentlichen können. Ersetzt die zwei Riser von original_sound (CC BY 3.0) im FX-Kit durch CC0-Riser mit ähnlichem Verlauf (Anstieg aus der Stille, dunkle Klangfarbe; gemessen, nicht gehört). Quelle: Freesound-Hörfassung HQ (Ogg Vorbis ~170 kbit/s, ohne Konto ladbar), Lizenz auf der Sound-Seite geprüft am 30.10.2026; Originale unter assets/originale/_Runde26-Quellen/freesound (nicht in Git). Kennungen und Namen bleiben, damit Projekte und Demo denselben Platz behalten.",
+ "quelle": "_Runde26-Quellen/freesound",
+ "ersetzen": true,
+ "kit": {
+  "id": "fx-modern",
+  "name": "FX",
+  "variant": "Modern",
+  "credit": "waveplay",
+  "category": "FX"
+ },
+ "teile": [
+  {
+   "id": "fx-riser-ominous",
+   "name": "Riser Dark",
+   "category": "Riser",
+   "anfang_db": -70.0,
+   "credit": "sorinious-genious",
+   "datei": "561254__sorinious-genious__hardstyle-atmos09-e-150bpm-hq.ogg"
+  },
+  {
+   "id": "fx-riser-quick",
+   "name": "Riser Short",
+   "category": "Riser",
+   "anfang_db": -70.0,
+   "credit": "soundeffectsforall",
+   "datei": "840719__soundeffectsforall__simple-riser-hq.ogg"
+  }
+ ]
+}

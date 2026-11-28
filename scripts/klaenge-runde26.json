@@ -1,0 +1,62 @@
+{
+ "_lies_mich": "Rezepte für scripts/klaenge-bauen.py, Runde 26 (Klang-Lizenzen, 30.10.2026). Willi: Klänge mit Nennungspflicht ersetzen durch gleichwertige CC0-Klänge. Flügel als Ersatz für den Salamander (CC BY): VCSL Kawai-Flügel (CC0, github.com/sgossner/VCSL, Chordophones/Zithers/Grand Piano, Kawai), Mikrofon „Player“, Anschlagstufe v3 von 4 (G7 nur v2). VCSL zählt die Oktave eins tiefer als üblich (A#-1 = A#0, MIDI 22), die Tasten unten sind schon umgerechnet. Originale unter assets/originale/_Runde26-Quellen (nicht in Git).",
+ "instrumente": [
+  {
+   "id": "vcsl-piano-kawai",
+   "name": "Grand Piano",
+   "variant": "studio",
+   "category": "Keys",
+   "release": 1,
+   "quelle": "_Runde26-Quellen/vcsl-kawai",
+   "tasten": {
+    "GPiano_sus_A#-1_v3_rr1_Player.wav": 22,
+    "GPiano_sus_A#2_v3_rr1_Player.wav": 58,
+    "GPiano_sus_A#3_v3_rr1_Player.wav": 70,
+    "GPiano_sus_A#4_v3_rr1_Player.wav": 82,
+    "GPiano_sus_A0_v3_rr1_Player.wav": 33,
+    "GPiano_sus_A1_v3_rr1_Player.wav": 45,
+    "GPiano_sus_A5_v3_rr1_Player.wav": 93,
+    "GPiano_sus_A6_v3_rr1_Player.wav": 105,
+    "GPiano_sus_B4_v3_rr1_Player.wav": 83,
+    "GPiano_sus_C0_v3_rr1_Player.wav": 24,
+    "GPiano_sus_C1_v3_rr1_Player.wav": 36,
+    "GPiano_sus_C2_v3_rr1_Player.wav": 48,
+    "GPiano_sus_C3_v3_rr1_Player.wav": 60,
+    "GPiano_sus_C4_v3_rr1_Player.wav": 72,
+    "GPiano_sus_C5_v3_rr1_Player.wav": 84,
+    "GPiano_sus_C6_v3_rr1_Player.wav": 96,
+    "GPiano_sus_C7_v3_rr1_Player.wav": 108,
+    "GPiano_sus_D#0_v3_rr1_Player.wav": 27,
+    "GPiano_sus_D#1_v3_rr1_Player.wav": 39,
+    "GPiano_sus_D#5_v3_rr1_Player.wav": 87,
+    "GPiano_sus_D#6_v3_rr1_Player.wav": 99,
+    "GPiano_sus_D2_v3_rr1_Player.wav": 50,
+    "GPiano_sus_D3_v3_rr1_Player.wav": 62,
+    "GPiano_sus_D4_v3_rr1_Player.wav": 74,
+    "GPiano_sus_E2_v3_rr1_Player.wav": 52,
+    "GPiano_sus_E3_v3_rr1_Player.wav": 64,
+    "GPiano_sus_E4_v3_rr1_Player.wav": 76,
+    "GPiano_sus_F#0_v3_rr1_Player.wav": 30,
+    "GPiano_sus_F#1_v3_rr1_Player.wav": 42,
+    "GPiano_sus_F#2_v3_rr1_Player.wav": 54,
+    "GPiano_sus_F#3_v3_rr1_Player.wav": 66,
+    "GPiano_sus_F#4_v3_rr1_Player.wav": 78,
+    "GPiano_sus_F#5_v3_rr1_Player.wav": 90,
+    "GPiano_sus_F#6_v3_rr1_Player.wav": 102,
+    "GPiano_sus_G#2_v3_rr1_Player.wav": 56,
+    "GPiano_sus_G#3_v3_rr1_Player.wav": 68,
+    "GPiano_sus_G#4_v3_rr1_Player.wav": 80,
+    "GPiano_sus_G6_v2_rr1_Player.wav": 103
+   },
+   "versatz": 0,
+   "raster": [
+    21,
+    108,
+    1
+   ],
+   "schleife": false,
+   "max_s": 14,
+   "credit": "vcsl"
+  }
+ ]
+}

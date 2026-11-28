@@ -1,0 +1,67 @@
+[
+ {
+  "instrument": "ht-industrial-kit",
+  "name": "Hard Techno (Industrial)",
+  "gruppe": "Drums",
+  "ersetztPreset": null,
+  "quelle": "Vier Häuser: Kicks aus dem Bestand der Runde 20 (kein Neudownload), Snares von deadrobotmusic (freesound Pack 32405), Claps und Tops von pomeroyjoshua (freesound Packs 28851 und 28848), metallisches Schlagwerk aus VCSL (GitHub).",
+  "urheber": "deadrobotmusic (Snares) · pomeroyjoshua (Claps, Hi-Hats) · CAT-FOX_ALEX und Lima Thing (Kicks) · Versilian Studios / Sam Gossner (Metall)",
+  "pack": "https://freesound.org/people/deadrobotmusic/packs/32405/ · https://freesound.org/people/pomeroyjoshua/packs/28851/ · https://freesound.org/people/pomeroyjoshua/packs/28848/ · https://github.com/sgossner/VCSL",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "freesound je Datei DOPPELT: Lizenz aus der Pack-Abfrage beim Laden (je Ordner in freesound/*/_belege.json, 169 + 10 + 30 Dateien, ausnahmslos CC0) und ein zweiter Einzelabruf der Sound-Seite danach (_lizenzbelege/freesound-lizenzen-runde22.json, Feld lizenzBestaetigt). VCSL über _lizenzbelege/vcsl-LICENSE.txt (CC0-1.0-Volltext aus dem Repo-Root) und vcsl-README.md; VCSL steht seit Runde 12 als Quelle in der Bibliothek. Die Kicks brauchen keinen neuen Beleg — sie liegen seit Runde 20 doppelt geprüft im Archiv (../_Runde20-Quellen/_lizenzbelege/freesound-lizenzen-runde20.json) bzw. stammen aus dem MBase-Ordner der Runde 17.",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "freesound/snares-deadrobot",
+   "freesound/claps-anu",
+   "freesound/hats-anu",
+   "vcsl/vcsl-perc-anvil",
+   "vcsl/vcsl-perc-brakedrum",
+   "../_Runde20-Quellen/freesound/kicks-catfox",
+   "../_Runde17-Quellen/MBase 11 - 909 Grime Layer 1",
+   "../_Runde17-Quellen/MBase 11 - 909 Dist Reso Crushed"
+  ],
+  "dateien": 16,
+  "hinweis": "16 Klänge aus 235 geladenen bzw. vorhandenen Dateien. INHALTSPRÜFUNG: Von den 169 Snares tragen FÜNF mehr als einen Anschlag (577128, 577172, 577221, 651991, 652004) — Wirbel oder Flam, keine One-Shots; sie sind ausgeschlossen. Von den 26 VCSL-Metalldateien sind die vier „Bowed\"-Aufnahmen ausgeschlossen: 5,9 bzw. 6,7 s Länge bei 0,9 % Anschlagsenergie in den ersten 20 ms — ein gestrichener Dauerton, kein Schlag. PEGEL nach tools/instruments/kit-balance.mjs, größte Restabweichung 0,30 dB (ht-hat-open)."
+ },
+ {
+  "instrument": "ap-amapiano-kit",
+  "name": "Amapiano (Weich & organisch)",
+  "gruppe": "Drums",
+  "ersetztPreset": null,
+  "quelle": "Kuratiert aus geklärtem Bestand — VCSL (Shaker, Cabasa, Claves, Congas, Klatschen), VSCO 1 Percussion (Rimshots), waveplaySFX und deadrobotmusic (die zwei Kicks, beide seit Runde 15 im Archiv). EINZIGER Neudownload: die Udu-One-Shots von iyankc.",
+  "urheber": "Versilian Studios / Sam Gossner (VCSL, VSCO) · iyankc (Udu) · waveplaySFX und Chris/deadrobotmusic (Kicks)",
+  "pack": "https://github.com/sgossner/VCSL · https://github.com/sgossner/VSCO-2-CE · https://freesound.org/people/iyankc/sounds/479245/",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "Udu je Datei DOPPELT: Lizenz aus dem Einzelabruf beim Laden (freesound/udu-iyankc/_belege.json, 9 Dateien, alle CC0) und ein zweiter Abruf danach (_lizenzbelege/freesound-lizenzen-runde22.json). VCSL über _lizenzbelege/vcsl-LICENSE.txt, VSCO über _lizenzbelege/vsco-LICENSE.txt (beide CC0-1.0-Volltext aus dem jeweiligen Repo-Root) plus die zwei READMEs. Die zwei Kicks liegen seit Runde 15 doppelt geprüft im Archiv (../_Runde15-Quellen/freesound/lizenzen.json).",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "freesound/udu-iyankc",
+   "vcsl/vcsl-perc-shaker-small",
+   "vcsl/vcsl-perc-cabasa",
+   "vsco/vsco-perc-rims",
+   "../_Runde13-Quellen/vcsl/vcsl-perc-claves",
+   "../_Runde13-Quellen/vcsl/vcsl-perc-conga",
+   "../_Runde12-Quellen/vcsl-claps",
+   "../_Runde15-Quellen/freesound"
+  ],
+  "dateien": 14,
+  "hinweis": "14 Klänge. INHALTSPRÜFUNG mit zwei Befunden: (1) Sound 479246 liegt in derselben iyankc-Reihe wie die Udus, heißt aber „DHOLAK-085-01.wav\", läuft 5,6 s und trägt eine Tempoangabe im Namen — eine Schleife, kein One-Shot. Sie ist gar nicht erst geladen worden; die Lizenz war bei allen neun in Ordnung, der Inhalt bei acht. (2) Vom kleinen VCSL-Shaker sind die zwei „Roll\"-Aufnahmen (7 bzw. 33 gezählte Anschläge) und die zwei „Slap\"-Aufnahmen (2 bzw. 6) ausgeschlossen — ein Wirbel lässt sich nicht auf ein Sechzehntel setzen. VSCO-Rims: aus dem Repository geholt, nicht aus freesound-Pack 21073 desselben Urhebers — inhaltsgleich, aber im Repo liegt die LICENSE-Datei. PEGEL nach kit-balance.mjs, größte Restabweichung 0,20 dB (ap-clap). LÜCKE: Talking Drum und Calabash haben im ganzen CC0-Bestand keine Quelle und sind NICHT ersatzweise durch Ähnliches besetzt."
+ },
+ {
+  "instrument": null,
+  "name": "Geprüft, aber NICHT genommen",
+  "lizenz": null,
+  "lizenzUrl": null,
+  "quellordner": [
+   "Victek „Dark Techno Kicks\" (freesound-Pack 29874) — CC BY-NC 4.0, an der Sound-Seite 530492 in der Vorrunde verifiziert. Nicht-kommerziell ist für dieses Projekt ausgeschlossen. Nicht erneut geprüft, wie im Zuschnitt vorgegeben.",
+   "deadrobotmusic „Claps\" — GIBT ES NICHT. Die Pack-Abfrage des Kontos führt 27 Packs; das einzige mit Clap-Verdacht ist „Drum One Shots — Percussion\" (Pack 36319, 29 Sounds), und das ist Foley-Perkussion von 0,15 bis 0,26 s Länge, keine Claps. Die Textsuche „clap\" über das Konto liefert genau EINEN Treffer, und der ist eine 5,7-s-Schleife (612742). Die Claps kommen deshalb von pomeroyjoshua — dem Zweitkandidaten, den die Sichtung für genau diesen Fall benannt hat.",
+   "tec_studio (Industrial/Metal-Packs) — NICHT verwendet. Die Sichtung konnte die Lizenz nicht verifizieren, und die Vorgabe der Runde war: nur nehmen, wenn je Datei belegbar. Da VCSL mit Amboss und Bremstrommel dasselbe unter einer im Repo liegenden CC0-Lizenz liefert, gab es keinen Anlass, das Risiko zu prüfen.",
+   "signaturesounds.org „Industrial Percussions Kit/Foley\" — NICHT verwendet, gleiche Begründung. Die Seite rendert nicht, die CC0-Behauptung stand nur in der Sichtungsliste, und der Bezugsweg (Gratis-Kasse im Browser) hätte je Datei ohnehin keinen maschinenlesbaren Beleg ergeben.",
+   "freesound-Pack 21073 („VSCO 1 Percussion Library — Drums\", sgossner) — inhaltlich genommen, aber über das Repository sgossner/VSCO-2-CE (Commit 4403009, Ordner „VSCO 1 Percussion\") statt über freesound. Derselbe Urheber, dieselben Dateien, und im Repo liegt die LICENSE.",
+   "VCSL „Shaker, Large\", „Claves\" (Vollordner), „Snare Drum, Modern 2\" — geladen und gemessen, aber nicht eingebaut. Der große Shaker ist mit 1,3 s zu lang für die durchlaufende Ebene; bei den Claves und dem Kreuzstock (Snare3M_Xstick) reicht, was seit Runde 13 im Archiv liegt bzw. was VSCO an Rims liefert. Die Ordner bleiben im Archiv — wer die Auswahl nachprüfen will, braucht den Vorrat."
+  ],
+  "hinweis": "Lizenzprüfung ist nicht Inhaltsprüfung, und diese Runde hat beides getrennt geführt: Alle 218 neu geladenen freesound-Dateien sind CC0 (doppelt belegt), und trotzdem sind neun davon aus INHALTLICHEN Gründen ausgeschieden (fünf Snare-Wirbel, vier Shaker-Wirbel bzw. -Slaps) plus eine, die gar nicht erst geladen wurde (die Dholak-Schleife 479246)."
+ }
+]

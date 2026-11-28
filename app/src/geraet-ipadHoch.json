@@ -1,0 +1,1106 @@
+{
+  "quelle": "docs/design/app-bilder/zuordnung-ipadHoch.json (scripts/app-bilder-uebernehmen.mjs)",
+  "layout": "ipadHoch",
+  "flaeche": [
+    600,
+    858.99
+  ],
+  "massstab": 3,
+  "teile": {
+    "gehaeuse": {
+      "art": "hintergrund",
+      "rect": [
+        0,
+        0,
+        599.9999999999852,
+        858.9928057553744
+      ],
+      "datei": "geraet/ipadHoch/gehaeuse.png"
+    },
+    "master": {
+      "art": "anschlag",
+      "rect": [
+        445.5,
+        20.36,
+        65,
+        65
+      ],
+      "teil": [
+        458.9,
+        32.26,
+        36.2,
+        36.2
+      ],
+      "schattenrand": {
+        "links": 13.9,
+        "oben": 12.26,
+        "rechts": 14.9,
+        "unten": 16.54
+      },
+      "drehpunkt": {
+        "x": 476.9999999999926,
+        "y": 50.3633093525076
+      },
+      "winkel": [
+        -135,
+        135
+      ],
+      "gradJeBild": 5,
+      "bildZuWert": "Bild = round(Wert × 0,54) für Wert 0 … 100; Bild 27 = 0° (Index 12 Uhr)",
+      "bilder": [
+        "geraet/master-00.png",
+        "geraet/master-01.png",
+        "geraet/master-02.png",
+        "geraet/master-03.png",
+        "geraet/master-04.png",
+        "geraet/master-05.png",
+        "geraet/master-06.png",
+        "geraet/master-07.png",
+        "geraet/master-08.png",
+        "geraet/master-09.png",
+        "geraet/master-10.png",
+        "geraet/master-11.png",
+        "geraet/master-12.png",
+        "geraet/master-13.png",
+        "geraet/master-14.png",
+        "geraet/master-15.png",
+        "geraet/master-16.png",
+        "geraet/master-17.png",
+        "geraet/master-18.png",
+        "geraet/master-19.png",
+        "geraet/master-20.png",
+        "geraet/master-21.png",
+        "geraet/master-22.png",
+        "geraet/master-23.png",
+        "geraet/master-24.png",
+        "geraet/master-25.png",
+        "geraet/master-26.png",
+        "geraet/master-27.png",
+        "geraet/master-28.png",
+        "geraet/master-29.png",
+        "geraet/master-30.png",
+        "geraet/master-31.png",
+        "geraet/master-32.png",
+        "geraet/master-33.png",
+        "geraet/master-34.png",
+        "geraet/master-35.png",
+        "geraet/master-36.png",
+        "geraet/master-37.png",
+        "geraet/master-38.png",
+        "geraet/master-39.png",
+        "geraet/master-40.png",
+        "geraet/master-41.png",
+        "geraet/master-42.png",
+        "geraet/master-43.png",
+        "geraet/master-44.png",
+        "geraet/master-45.png",
+        "geraet/master-46.png",
+        "geraet/master-47.png",
+        "geraet/master-48.png",
+        "geraet/master-49.png",
+        "geraet/master-50.png",
+        "geraet/master-51.png",
+        "geraet/master-52.png",
+        "geraet/master-53.png",
+        "geraet/master-54.png"
+      ]
+    },
+    "regler-1": {
+      "art": "endlos",
+      "rect": [
+        185,
+        342.02,
+        70,
+        70
+      ],
+      "teil": [
+        196.27,
+        355.05,
+        41.45,
+        41.45
+      ],
+      "schattenrand": {
+        "links": 11.27,
+        "oben": 10.05,
+        "rechts": 17.28,
+        "unten": 13.5
+      },
+      "drehpunkt": {
+        "x": 216.99999999999258,
+        "y": 375.7733093525076
+      },
+      "gradJeBild": 15,
+      "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+      "bild0": "Index auf 12 Uhr",
+      "bilder": [
+        "geraet/regler-1-00.png",
+        "geraet/regler-1-01.png",
+        "geraet/regler-1-02.png",
+        "geraet/regler-1-03.png",
+        "geraet/regler-1-04.png",
+        "geraet/regler-1-05.png",
+        "geraet/regler-1-06.png",
+        "geraet/regler-1-07.png",
+        "geraet/regler-1-08.png",
+        "geraet/regler-1-09.png",
+        "geraet/regler-1-10.png",
+        "geraet/regler-1-11.png",
+        "geraet/regler-1-12.png",
+        "geraet/regler-1-13.png",
+        "geraet/regler-1-14.png",
+        "geraet/regler-1-15.png",
+        "geraet/regler-1-16.png",
+        "geraet/regler-1-17.png",
+        "geraet/regler-1-18.png",
+        "geraet/regler-1-19.png",
+        "geraet/regler-1-20.png",
+        "geraet/regler-1-21.png",
+        "geraet/regler-1-22.png",
+        "geraet/regler-1-23.png"
+      ]
+    },
+    "regler-2": {
+      "art": "endlos",
+      "rect": [
+        255,
+        342.02,
+        70,
+        70
+      ],
+      "teil": [
+        265.57,
+        355.05,
+        41.45,
+        41.45
+      ],
+      "schattenrand": {
+        "links": 10.57,
+        "oben": 10.05,
+        "rechts": 17.98,
+        "unten": 13.5
+      },
+      "drehpunkt": {
+        "x": 286.2999999999926,
+        "y": 375.7733093525076
+      },
+      "gradJeBild": 15,
+      "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+      "bild0": "Index auf 12 Uhr",
+      "bilder": [
+        "geraet/regler-2-00.png",
+        "geraet/regler-2-01.png",
+        "geraet/regler-2-02.png",
+        "geraet/regler-2-03.png",
+        "geraet/regler-2-04.png",
+        "geraet/regler-2-05.png",
+        "geraet/regler-2-06.png",
+        "geraet/regler-2-07.png",
+        "geraet/regler-2-08.png",
+        "geraet/regler-2-09.png",
+        "geraet/regler-2-10.png",
+        "geraet/regler-2-11.png",
+        "geraet/regler-2-12.png",
+        "geraet/regler-2-13.png",
+        "geraet/regler-2-14.png",
+        "geraet/regler-2-15.png",
+        "geraet/regler-2-16.png",
+        "geraet/regler-2-17.png",
+        "geraet/regler-2-18.png",
+        "geraet/regler-2-19.png",
+        "geraet/regler-2-20.png",
+        "geraet/regler-2-21.png",
+        "geraet/regler-2-22.png",
+        "geraet/regler-2-23.png"
+      ]
+    },
+    "regler-3": {
+      "art": "endlos",
+      "rect": [
+        320,
+        342.02,
+        70,
+        70
+      ],
+      "teil": [
+        334.67,
+        355.05,
+        41.45,
+        41.45
+      ],
+      "schattenrand": {
+        "links": 14.67,
+        "oben": 10.05,
+        "rechts": 13.88,
+        "unten": 13.5
+      },
+      "drehpunkt": {
+        "x": 355.3999999999926,
+        "y": 375.7733093525076
+      },
+      "gradJeBild": 15,
+      "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+      "bild0": "Index auf 12 Uhr",
+      "bilder": [
+        "geraet/regler-3-00.png",
+        "geraet/regler-3-01.png",
+        "geraet/regler-3-02.png",
+        "geraet/regler-3-03.png",
+        "geraet/regler-3-04.png",
+        "geraet/regler-3-05.png",
+        "geraet/regler-3-06.png",
+        "geraet/regler-3-07.png",
+        "geraet/regler-3-08.png",
+        "geraet/regler-3-09.png",
+        "geraet/regler-3-10.png",
+        "geraet/regler-3-11.png",
+        "geraet/regler-3-12.png",
+        "geraet/regler-3-13.png",
+        "geraet/regler-3-14.png",
+        "geraet/regler-3-15.png",
+        "geraet/regler-3-16.png",
+        "geraet/regler-3-17.png",
+        "geraet/regler-3-18.png",
+        "geraet/regler-3-19.png",
+        "geraet/regler-3-20.png",
+        "geraet/regler-3-21.png",
+        "geraet/regler-3-22.png",
+        "geraet/regler-3-23.png"
+      ]
+    },
+    "regler-4": {
+      "art": "endlos",
+      "rect": [
+        395,
+        342.02,
+        65,
+        70
+      ],
+      "teil": [
+        405.47,
+        355.05,
+        41.45,
+        41.45
+      ],
+      "schattenrand": {
+        "links": 10.47,
+        "oben": 10.05,
+        "rechts": 13.08,
+        "unten": 13.5
+      },
+      "drehpunkt": {
+        "x": 426.1999999999926,
+        "y": 375.7733093525076
+      },
+      "gradJeBild": 15,
+      "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+      "bild0": "Index auf 12 Uhr",
+      "bilder": [
+        "geraet/regler-4-00.png",
+        "geraet/regler-4-01.png",
+        "geraet/regler-4-02.png",
+        "geraet/regler-4-03.png",
+        "geraet/regler-4-04.png",
+        "geraet/regler-4-05.png",
+        "geraet/regler-4-06.png",
+        "geraet/regler-4-07.png",
+        "geraet/regler-4-08.png",
+        "geraet/regler-4-09.png",
+        "geraet/regler-4-10.png",
+        "geraet/regler-4-11.png",
+        "geraet/regler-4-12.png",
+        "geraet/regler-4-13.png",
+        "geraet/regler-4-14.png",
+        "geraet/regler-4-15.png",
+        "geraet/regler-4-16.png",
+        "geraet/regler-4-17.png",
+        "geraet/regler-4-18.png",
+        "geraet/regler-4-19.png",
+        "geraet/regler-4-20.png",
+        "geraet/regler-4-21.png",
+        "geraet/regler-4-22.png",
+        "geraet/regler-4-23.png"
+      ]
+    },
+    "auswahlrad": {
+      "art": "walze",
+      "rect": [
+        186,
+        398.86,
+        175,
+        70
+      ],
+      "teil": [
+        198,
+        411.86,
+        151,
+        46
+      ],
+      "rillen": 148,
+      "rillenabstandPx": 4.458,
+      "richtung": "Bild n+1 = Lauffläche wandert 1/8 Rille nach rechts; nach Bild 7 folgt wieder Bild 0",
+      "schattenrand": {
+        "links": 12,
+        "oben": 13,
+        "rechts": 12,
+        "unten": 11
+      },
+      "bilder": [
+        "geraet/auswahlrad-00.png",
+        "geraet/auswahlrad-01.png",
+        "geraet/auswahlrad-02.png",
+        "geraet/auswahlrad-03.png",
+        "geraet/auswahlrad-04.png",
+        "geraet/auswahlrad-05.png",
+        "geraet/auswahlrad-06.png",
+        "geraet/auswahlrad-07.png"
+      ]
+    },
+    "fader-seite": {
+      "art": "schieber",
+      "rect": [
+        30,
+        85,
+        55,
+        75
+      ],
+      "achse": "y",
+      "stopps": [
+        111.16330935250761,
+        152.2433093525076,
+        193.3233093525076,
+        234.40330935250762,
+        275.48330935250766,
+        316.56330935250764
+      ],
+      "quer": 58.49999999999258,
+      "richtung": 1,
+      "stellungen": [
+        "TONE",
+        "NOTE",
+        "TIMING",
+        "LOCK",
+        "TRACK",
+        "MODE"
+      ],
+      "teil": [
+        50.49999999999258,
+        99.66330935250761,
+        16,
+        23
+      ],
+      "bezug": "rect gilt für Stellung 0; Stellung i verschiebt entlang der Achse um stopps[i] − stopps[0]",
+      "schattenrand": {
+        "links": 20.5,
+        "oben": 14.66,
+        "rechts": 18.5,
+        "unten": 37.34
+      },
+      "datei": "geraet/ipadHoch/fader-seite.png"
+    },
+    "fader-ansicht": {
+      "art": "schieber",
+      "rect": [
+        515,
+        85,
+        55,
+        75
+      ],
+      "achse": "y",
+      "stopps": [
+        111.16330935250761,
+        162.5133093525076,
+        213.86330935250763,
+        265.2133093525076,
+        316.56330935250764
+      ],
+      "quer": 541.4999999999926,
+      "richtung": -1,
+      "stellungen": [
+        "TRACK",
+        "ALL",
+        "SONG",
+        "PROJECT",
+        "SETUP"
+      ],
+      "teil": [
+        533.4999999999926,
+        99.66330935250761,
+        16,
+        23
+      ],
+      "bezug": "rect gilt für Stellung 0; Stellung i verschiebt entlang der Achse um stopps[i] − stopps[0]",
+      "schattenrand": {
+        "links": 18.5,
+        "oben": 14.66,
+        "rechts": 20.5,
+        "unten": 37.34
+      },
+      "datei": "geraet/ipadHoch/fader-ansicht.png"
+    },
+    "shift": {
+      "art": "schalter",
+      "rect": [
+        40,
+        460,
+        70,
+        140
+      ],
+      "teil": [
+        52.99999999999258,
+        482.12949640286683,
+        52,
+        84
+      ],
+      "hinweis": "SHIFT rastet ein: SHIFT schaltet an (Hebel unten) und bleibt an, bis erneutes SHIFT es ausschaltet (Hebel oben). Grundstellung aus. Gravur SHIFT unter der Fassung, im Gehäusebild",
+      "zustaende": {
+        "aus": "geraet/ipadHoch/shift-aus.png",
+        "an": "geraet/ipadHoch/shift-an.png"
+      }
+    },
+    "play": {
+      "art": "taste",
+      "rect": [
+        35,
+        15,
+        75,
+        70
+      ],
+      "teil": [
+        48.99999999999258,
+        29.3633093525076,
+        44,
+        42
+      ],
+      "schattenrand": {
+        "links": 14,
+        "oben": 14.36,
+        "rechts": 17,
+        "unten": 13.64
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/ipadHoch/play-oben.png",
+        "gedrueckt": "geraet/ipadHoch/play-gedrueckt.png"
+      }
+    },
+    "rec": {
+      "art": "taste",
+      "rect": [
+        85,
+        15,
+        75,
+        70
+      ],
+      "teil": [
+        99.99999999999258,
+        29.3633093525076,
+        44,
+        42
+      ],
+      "schattenrand": {
+        "links": 15,
+        "oben": 14.36,
+        "rechts": 16,
+        "unten": 13.64
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/ipadHoch/rec-oben.png",
+        "gedrueckt": "geraet/ipadHoch/rec-gedrueckt.png"
+      }
+    },
+    "zurueck": {
+      "art": "taste",
+      "rect": [
+        140,
+        400,
+        65,
+        70
+      ],
+      "teil": [
+        152.99999999999258,
+        414.8633093525077,
+        38,
+        40
+      ],
+      "schattenrand": {
+        "links": 13,
+        "oben": 14.86,
+        "rechts": 14,
+        "unten": 15.14
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/ipadHoch/zurueck-oben.png",
+        "gedrueckt": "geraet/ipadHoch/zurueck-gedrueckt.png"
+      }
+    },
+    "vor": {
+      "art": "taste",
+      "rect": [
+        340,
+        400,
+        70,
+        70
+      ],
+      "teil": [
+        355.9999999999926,
+        414.8633093525077,
+        38,
+        40
+      ],
+      "schattenrand": {
+        "links": 16,
+        "oben": 14.86,
+        "rechts": 16,
+        "unten": 15.14
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/ipadHoch/vor-oben.png",
+        "gedrueckt": "geraet/ipadHoch/vor-gedrueckt.png"
+      }
+    },
+    "set": {
+      "art": "taste",
+      "rect": [
+        385,
+        400,
+        75,
+        70
+      ],
+      "teil": [
+        400.9999999999926,
+        414.8633093525077,
+        46,
+        40
+      ],
+      "schattenrand": {
+        "links": 16,
+        "oben": 14.86,
+        "rechts": 13,
+        "unten": 15.14
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/ipadHoch/set-oben.png",
+        "gedrueckt": "geraet/ipadHoch/set-gedrueckt.png"
+      }
+    },
+    "spiel": {
+      "art": "taste",
+      "rect": [
+        105,
+        465,
+        130,
+        70
+      ],
+      "teil": [
+        118.99999999999258,
+        479.12949640286683,
+        102,
+        42
+      ],
+      "schattenrand": {
+        "links": 14,
+        "oben": 14.13,
+        "rechts": 14,
+        "unten": 13.87
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/ipadHoch/spiel-oben.png",
+        "gedrueckt": "geraet/ipadHoch/spiel-gedrueckt.png"
+      }
+    },
+    "akkord": {
+      "art": "taste",
+      "rect": [
+        215,
+        465,
+        130,
+        70
+      ],
+      "teil": [
+        228.99999999999258,
+        479.12949640286683,
+        102,
+        42
+      ],
+      "schattenrand": {
+        "links": 14,
+        "oben": 14.13,
+        "rechts": 14,
+        "unten": 13.87
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/ipadHoch/akkord-oben.png",
+        "gedrueckt": "geraet/ipadHoch/akkord-gedrueckt.png"
+      }
+    },
+    "bearbeiten": {
+      "art": "taste",
+      "rect": [
+        325,
+        465,
+        130,
+        70
+      ],
+      "teil": [
+        338.9999999999926,
+        479.12949640286683,
+        102,
+        42
+      ],
+      "schattenrand": {
+        "links": 14,
+        "oben": 14.13,
+        "rechts": 14,
+        "unten": 13.87
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/ipadHoch/bearbeiten-oben.png",
+        "gedrueckt": "geraet/ipadHoch/bearbeiten-gedrueckt.png"
+      }
+    },
+    "stumm": {
+      "art": "taste",
+      "rect": [
+        435,
+        465,
+        130,
+        70
+      ],
+      "teil": [
+        448.9999999999926,
+        479.12949640286683,
+        102,
+        42
+      ],
+      "schattenrand": {
+        "links": 14,
+        "oben": 14.13,
+        "rechts": 14,
+        "unten": 13.87
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/ipadHoch/stumm-oben.png",
+        "gedrueckt": "geraet/ipadHoch/stumm-gedrueckt.png"
+      }
+    },
+    "drums": {
+      "art": "taste",
+      "rect": [
+        105,
+        515,
+        130,
+        70
+      ],
+      "teil": [
+        118.99999999999258,
+        529.1294964028668,
+        102,
+        42
+      ],
+      "schattenrand": {
+        "links": 14,
+        "oben": 14.13,
+        "rechts": 14,
+        "unten": 13.87
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/ipadHoch/drums-oben.png",
+        "gedrueckt": "geraet/ipadHoch/drums-gedrueckt.png"
+      }
+    },
+    "fx": {
+      "art": "taste",
+      "rect": [
+        215,
+        515,
+        130,
+        70
+      ],
+      "teil": [
+        228.99999999999258,
+        529.1294964028668,
+        102,
+        42
+      ],
+      "schattenrand": {
+        "links": 14,
+        "oben": 14.13,
+        "rechts": 14,
+        "unten": 13.87
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/ipadHoch/fx-oben.png",
+        "gedrueckt": "geraet/ipadHoch/fx-gedrueckt.png"
+      }
+    },
+    "sound": {
+      "art": "taste",
+      "rect": [
+        325,
+        515,
+        130,
+        70
+      ],
+      "teil": [
+        338.9999999999926,
+        529.1294964028668,
+        102,
+        42
+      ],
+      "schattenrand": {
+        "links": 14,
+        "oben": 14.13,
+        "rechts": 14,
+        "unten": 13.87
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/ipadHoch/sound-oben.png",
+        "gedrueckt": "geraet/ipadHoch/sound-gedrueckt.png"
+      }
+    },
+    "mix": {
+      "art": "taste",
+      "rect": [
+        435,
+        515,
+        130,
+        70
+      ],
+      "teil": [
+        448.9999999999926,
+        529.1294964028668,
+        102,
+        42
+      ],
+      "schattenrand": {
+        "links": 14,
+        "oben": 14.13,
+        "rechts": 14,
+        "unten": 13.87
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/ipadHoch/mix-oben.png",
+        "gedrueckt": "geraet/ipadHoch/mix-gedrueckt.png"
+      }
+    },
+    "pad": {
+      "art": "taste",
+      "rect": [
+        40,
+        575,
+        150,
+        85
+      ],
+      "teil": [
+        54.035971223014045,
+        588.1654676258884,
+        118.48201438848926,
+        55.732014388489276
+      ],
+      "schattenrand": {
+        "links": 14.04,
+        "oben": 13.17,
+        "rechts": 17.48,
+        "unten": 16.1
+      },
+      "positionen": [
+        [
+          54.035971223014045,
+          588.1654676258884,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          178.51798561150332,
+          588.1654676258884,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          302.99999999999255,
+          588.1654676258884,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          427.4820143884819,
+          588.1654676258884,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          54.035971223014045,
+          649.8974820143776,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          178.51798561150332,
+          649.8974820143776,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          302.99999999999255,
+          649.8974820143776,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          427.4820143884819,
+          649.8974820143776,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          54.035971223014045,
+          711.6294964028668,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          178.51798561150332,
+          711.6294964028668,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          302.99999999999255,
+          711.6294964028668,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          427.4820143884819,
+          711.6294964028668,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          54.035971223014045,
+          773.3615107913562,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          178.51798561150332,
+          773.3615107913562,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          302.99999999999255,
+          773.3615107913562,
+          118.48201438848926,
+          55.732014388489276
+        ],
+        [
+          427.4820143884819,
+          773.3615107913562,
+          118.48201438848926,
+          55.732014388489276
+        ]
+      ],
+      "bezug": "Bilder gelten für Pad 1; Pad i verschiebt um positionen[i] − positionen[0]",
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "live (HTML mit CSS-Gravur), schrumpft gedrückt mit; Auswahlrahmen live (HTML)",
+      "zustaende": {
+        "dunkel": {
+          "oben": "geraet/ipadHoch/pad-dunkel-oben.png",
+          "gedrueckt": "geraet/ipadHoch/pad-dunkel-gedrueckt.png"
+        },
+        "hell": {
+          "oben": "geraet/ipadHoch/pad-hell-oben.png",
+          "gedrueckt": "geraet/ipadHoch/pad-hell-gedrueckt.png"
+        },
+        "hellorange": {
+          "oben": "geraet/ipadHoch/pad-hellorange-oben.png",
+          "gedrueckt": "geraet/ipadHoch/pad-hellorange-gedrueckt.png"
+        },
+        "orange": {
+          "oben": "geraet/ipadHoch/pad-orange-oben.png",
+          "gedrueckt": "geraet/ipadHoch/pad-orange-gedrueckt.png"
+        },
+        "gruen": {
+          "oben": "geraet/ipadHoch/pad-gruen-oben.png",
+          "gedrueckt": "geraet/ipadHoch/pad-gruen-gedrueckt.png"
+        },
+        "rot": {
+          "oben": "geraet/ipadHoch/pad-rot-oben.png",
+          "gedrueckt": "geraet/ipadHoch/pad-rot-gedrueckt.png"
+        }
+      }
+    }
+  },
+  "live": {
+    "displays": {
+      "kopf": [
+        211.99999999999258,
+        28.8633093525076,
+        176,
+        46
+      ],
+      "haupt": [
+        118.9999999999926,
+        88.86330935250763,
+        362,
+        250
+      ],
+      "hinweis": "Inhalt HTML über der schwarzen Displayfläche des Gehäuses; Rahmen und Glas sind im Gehäuse"
+    },
+    "leds": {
+      "spiel": [
+        170,
+        514.13
+      ],
+      "akkord": [
+        280,
+        514.13
+      ],
+      "bearbeiten": [
+        390,
+        514.13
+      ],
+      "stumm": [
+        500,
+        514.13
+      ],
+      "drums": [
+        170,
+        564.13
+      ],
+      "fx": [
+        280,
+        564.13
+      ],
+      "sound": [
+        390,
+        564.13
+      ],
+      "mix": [
+        500,
+        564.13
+      ]
+    },
+    "lautsprecher": [
+      509.99999999999267,
+      30.3633093525076,
+      38,
+      43
+    ],
+    "rec_led": [
+      122,
+      50.36
+    ],
+    "pad_schrift": "je Pad im Umriss, padding 6/7 px wie design.ts (padTag 7 px oben, padHaupt unten)"
+  },
+  "flaechen": {
+    "kopf": [
+      211.99999999999258,
+      28.8633093525076,
+      176,
+      46
+    ],
+    "master": [
+      457,
+      29.36,
+      40,
+      46
+    ],
+    "gitter": [
+      515,
+      30.3633093525076,
+      30,
+      42
+    ],
+    "ansicht": [
+      489.5,
+      85.49,
+      62,
+      256.75
+    ],
+    "seite": [
+      48.5,
+      90.62,
+      62,
+      246.48
+    ],
+    "display": [
+      118.9999999999926,
+      88.86330935250763,
+      362,
+      250
+    ],
+    "rad": [
+      198,
+      411.86,
+      151,
+      46
+    ],
+    "regler": [
+      [
+        181.75,
+        351.86,
+        69.9,
+        50
+      ],
+      [
+        251.65,
+        351.86,
+        69.2,
+        50
+      ],
+      [
+        320.85,
+        351.86,
+        69.8,
+        50
+      ],
+      [
+        390.95,
+        351.86,
+        70.5,
+        50
+      ]
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+ "_lies_mich": "Rezept für scripts/kit-bauen.py, Runde 25 (Hip-Hop, 27.10.2026). Willis Auswahl aus Hörrunde 3 (docs/recherche/2026-10-26-hiphop-cc0.md). Quellen: Freesound, je Datei CC0 auf der Sound-Seite geprüft (25.10. und erneut 27.10.2026 vor dem Download), über Willis Konto geladen; Originale unter assets/originale/_Runde25-Quellen/freesound (nicht in Git). FX Scratch: Plattenspieler-Scratches und -Stopps, als FX-Kit.",
+ "quelle": "_Runde25-Quellen/freesound",
+ "kit": {
+  "id": "fx-scratch",
+  "name": "FX",
+  "variant": "Plattenspieler",
+  "credit": "musicvision31",
+  "category": "FX"
+ },
+ "teile": [
+  {
+   "id": "fx-scratch-nadel",
+   "name": "Scratch Nadel",
+   "category": "Scratch",
+   "credit": "musicvision31",
+   "datei": "431779__musicvision31__record-scratch-6.flac"
+  },
+  {
+   "id": "fx-scratch-cut",
+   "name": "Scratch Cut",
+   "category": "Scratch",
+   "credit": "g-m-d-three",
+   "datei": "498179__g_m_d_three__sc_a_0037.aiff"
+  },
+  {
+   "id": "fx-scratch-synth",
+   "name": "Scratch Synth",
+   "category": "Scratch",
+   "credit": "laffik",
+   "datei": "673673__laffik__scratch.wav"
+  },
+  {
+   "id": "fx-scratch-rewind",
+   "name": "Platte zurück",
+   "category": "Scratch",
+   "credit": "tasmanianpower",
+   "datei": "162493__tasmanianpower__vinyl-rewind.wav"
+  },
+  {
+   "id": "fx-scratch-rewind-lang",
+   "name": "Platte zurück lang",
+   "category": "Scratch",
+   "credit": "hydroxian",
+   "datei": "753665__hydroxian__turntable-rewind.wav"
+  },
+  {
+   "id": "fx-scratch-stopp",
+   "name": "Plattenstopp",
+   "category": "Scratch",
+   "credit": "atzikas",
+   "datei": "148448__atzikas__card-deck-stopped-record-sound.wav"
+  }
+ ]
+}

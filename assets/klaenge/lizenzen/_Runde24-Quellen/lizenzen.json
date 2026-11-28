@@ -1,0 +1,144 @@
+{
+ "_lies_mich": "Hardtekk-Kit (Runde 24, 25.10.2026): Lizenz je Datei auf der Freesound-Seite geprüft (Link creativecommons.org/publicdomain/zero/1.0), am 25.10.2026 vor dem Download und für die Hörrunde je Datei erneut. Geladen über Willis Freesound-Konto.",
+ "teile": {
+  "htk-kick-acer": {
+   "freesound": "https://freesound.org/s/417001/",
+   "datei": "417001__ka1__acer-kick.wav",
+   "urheber": "ka1",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-kick-192": {
+   "freesound": "https://freesound.org/s/433922/",
+   "datei": "433922__ka1__192er-kick.wav",
+   "urheber": "ka1",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-kick-tekk": {
+   "freesound": "https://freesound.org/s/875669/",
+   "datei": "875669__cat-fox_alex__hard-tekk-kick-1.wav",
+   "urheber": "cat-fox_alex",
+   "lizenz": "CC0 1.0",
+   "schnitt": [
+    0,
+    0.398
+   ]
+  },
+  "htk-kick-175": {
+   "freesound": "https://freesound.org/s/629449/",
+   "datei": "629449__farcatid__tekno-kick-175-bpm.wav",
+   "urheber": "farcatid",
+   "lizenz": "CC0 1.0",
+   "schnitt": [
+    0,
+    0.345
+   ]
+  },
+  "htk-rumble": {
+   "freesound": "https://freesound.org/s/846246/",
+   "datei": "846246__cat-fox_alex__rumble4.flac",
+   "urheber": "cat-fox_alex",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-rumble-psy": {
+   "freesound": "https://freesound.org/s/871686/",
+   "datei": "871686__cat-fox_alex__psy-rumble.wav",
+   "urheber": "cat-fox_alex",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-snare-dist": {
+   "freesound": "https://freesound.org/s/20310/",
+   "datei": "20310__asdftekno__distsnare.aiff",
+   "urheber": "asdftekno",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-snare-kriminal": {
+   "freesound": "https://freesound.org/s/323622/",
+   "datei": "323622__shpira__kriminal-snare-a4.wav",
+   "urheber": "shpira",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-snare-gabber": {
+   "freesound": "https://freesound.org/s/56390/",
+   "datei": "56390__puke34__dissnares2.wav",
+   "urheber": "puke34",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-clap-techno": {
+   "freesound": "https://freesound.org/s/417401/",
+   "datei": "417401__waveplaysfx__drums-techno-clapsnare.wav",
+   "urheber": "waveplaysfx",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-clap": {
+   "freesound": "https://freesound.org/s/861146/",
+   "datei": "861146__cat-fox_alex__clap-3.flac",
+   "urheber": "cat-fox_alex",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-hat-dist": {
+   "freesound": "https://freesound.org/s/20314/",
+   "datei": "20314__asdftekno__hihat_3.aiff",
+   "urheber": "asdftekno",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-hat-noise": {
+   "freesound": "https://freesound.org/s/381826/",
+   "datei": "381826__waveplaysfx__drums-noisy-hat-percussion.wav",
+   "urheber": "waveplaysfx",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-hat-synth": {
+   "freesound": "https://freesound.org/s/871687/",
+   "datei": "871687__cat-fox_alex__hat-1.wav",
+   "urheber": "cat-fox_alex",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-squeel": {
+   "freesound": "https://freesound.org/s/19392/",
+   "datei": "19392__notofficial__tekno-squeel.wav",
+   "urheber": "notofficial",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-screech": {
+   "freesound": "https://freesound.org/s/412090/",
+   "datei": "412090__kurlyjoe__hardstyle-screech-2.wav",
+   "urheber": "kurlyjoe",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-screech-c": {
+   "freesound": "https://freesound.org/s/871590/",
+   "datei": "871590__cat-fox_alex__screech-1-c.flac",
+   "urheber": "cat-fox_alex",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-hoover": {
+   "freesound": "https://freesound.org/s/399542/",
+   "datei": "399542__chameon__hoover-synth.wav",
+   "urheber": "chameon",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  },
+  "htk-siren": {
+   "freesound": "https://freesound.org/s/511597/",
+   "datei": "511597__robpnicholson__dirty-siren.wav",
+   "urheber": "robpnicholson",
+   "lizenz": "CC0 1.0",
+   "schnitt": null
+  }
+ }
+}

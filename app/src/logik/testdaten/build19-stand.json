@@ -1,0 +1,4270 @@
+{
+ "befehle": [
+  {
+   "art": "leeren"
+  },
+  {
+   "art": "seed",
+   "seed": 2987789114
+  },
+  {
+   "art": "tempo",
+   "bpm": 90
+  },
+  {
+   "art": "master",
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "taktart",
+   "wert": 0
+  },
+  {
+   "art": "teilAnzahl",
+   "anzahl": 2
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 0,
+   "index": 0,
+   "toene": [
+    69
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 0,
+   "index": 4,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 0,
+   "index": 8,
+   "toene": [
+    69
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 0,
+   "index": 12,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 0,
+   "laenge": 16
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 1,
+   "index": 4,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 1,
+   "index": 12,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 1,
+   "laenge": 16
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 2,
+   "index": 12,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 2,
+   "index": 28,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 2,
+   "index": 30,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 2,
+   "laenge": 32
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 3,
+   "index": 0,
+   "toene": [
+    76
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 3,
+   "index": 2,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 3,
+   "index": 4,
+   "toene": [
+    76
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 3,
+   "index": 6,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 3,
+   "index": 8,
+   "toene": [
+    76
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 3,
+   "index": 10,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 3,
+   "index": 12,
+   "toene": [
+    76
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 3,
+   "index": 14,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 3,
+   "laenge": 16
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 4,
+   "index": 2,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 4,
+   "index": 8,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 4,
+   "laenge": 12
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 5,
+   "index": 27,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 5,
+   "index": 29,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 5,
+   "index": 30,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 5,
+   "laenge": 32
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 6,
+   "index": 3,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 6,
+   "index": 11,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 6,
+   "laenge": 16
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 7,
+   "index": 5,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 7,
+   "index": 13,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 7,
+   "index": 21,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 7,
+   "laenge": 24
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 0,
+   "toene": [
+    33
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 3,
+   "toene": [
+    33
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 6,
+   "toene": [
+    52
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 8,
+   "toene": [
+    33
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 11,
+   "toene": [
+    48
+   ],
+   "laenge": 3,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 14,
+   "toene": [
+    57
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 16,
+   "toene": [
+    33
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 19,
+   "toene": [
+    33
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 22,
+   "toene": [
+    52
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 26,
+   "toene": [
+    52
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 28,
+   "toene": [
+    48
+   ],
+   "laenge": 4,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 32,
+   "toene": [
+    57
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 35,
+   "toene": [
+    45
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 38,
+   "toene": [
+    52
+   ],
+   "laenge": 4,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 42,
+   "toene": [
+    69
+   ],
+   "laenge": 4,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 6,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 46,
+   "toene": [
+    52
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 48,
+   "toene": [
+    48
+   ],
+   "laenge": 3,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 51,
+   "toene": [
+    60
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 54,
+   "toene": [
+    40
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 56,
+   "toene": [
+    33
+   ],
+   "laenge": 8,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 4,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 64,
+   "toene": [
+    45
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 67,
+   "toene": [
+    33
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 70,
+   "toene": [
+    40
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 72,
+   "toene": [
+    45
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 75,
+   "toene": [
+    48
+   ],
+   "laenge": 3,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 78,
+   "toene": [
+    45
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 80,
+   "toene": [
+    57
+   ],
+   "laenge": 4,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 84,
+   "toene": [
+    45
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 88,
+   "toene": [
+    52
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 8,
+   "index": 90,
+   "toene": [
+    69
+   ],
+   "laenge": 4,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 5,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 8,
+   "laenge": 96
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 9,
+   "index": 0,
+   "toene": [
+    59
+   ],
+   "laenge": 8,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 9,
+   "index": 16,
+   "toene": [
+    53
+   ],
+   "laenge": 8,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 9,
+   "index": 32,
+   "toene": [
+    62
+   ],
+   "laenge": 8,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 9,
+   "index": 48,
+   "toene": [
+    57
+   ],
+   "laenge": 8,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 9,
+   "laenge": 64
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 10,
+   "index": 2,
+   "toene": [
+    64
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 10,
+   "index": 6,
+   "toene": [
+    48
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 10,
+   "index": 8,
+   "toene": [
+    69
+   ],
+   "laenge": 4,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 10,
+   "index": 18,
+   "toene": [
+    47
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 10,
+   "index": 22,
+   "toene": [
+    60
+   ],
+   "laenge": 6,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 10,
+   "laenge": 32
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 11,
+   "index": 0,
+   "toene": [
+    57
+   ],
+   "laenge": 32,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 11,
+   "index": 32,
+   "toene": [
+    53
+   ],
+   "laenge": 32,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 11,
+   "index": 64,
+   "toene": [
+    60
+   ],
+   "laenge": 32,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 11,
+   "index": 96,
+   "toene": [
+    57
+   ],
+   "laenge": 32,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 11,
+   "laenge": 128
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 12,
+   "index": 0,
+   "toene": [
+    63,
+    67,
+    70
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0,
+   "lockFilter": 40
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 12,
+   "index": 2,
+   "toene": [
+    60
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 12,
+   "index": 4,
+   "toene": [
+    64
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 12,
+   "index": 6,
+   "toene": [
+    69
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 12,
+   "index": 8,
+   "toene": [
+    64
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 12,
+   "index": 10,
+   "toene": [
+    60
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 12,
+   "index": 12,
+   "toene": [
+    57
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 0,
+   "spur": 12,
+   "index": 14,
+   "toene": [
+    52
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 12,
+   "laenge": 16
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 13,
+   "laenge": 16
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 14,
+   "laenge": 16
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 0,
+   "spur": 15,
+   "laenge": 16
+  },
+  {
+   "art": "teilLaenge",
+   "teil": 0,
+   "sechzehntel": 128
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 0,
+   "index": 0,
+   "toene": [
+    69
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 0,
+   "index": 4,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 0,
+   "index": 8,
+   "toene": [
+    69
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 0,
+   "index": 12,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 0,
+   "laenge": 16
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 1,
+   "index": 4,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 1,
+   "index": 12,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 1,
+   "laenge": 16
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 2,
+   "index": 12,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 2,
+   "index": 28,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 2,
+   "index": 30,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 2,
+   "laenge": 32
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 3,
+   "index": 0,
+   "toene": [
+    76
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 3,
+   "index": 2,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 3,
+   "index": 4,
+   "toene": [
+    76
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 3,
+   "index": 6,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 3,
+   "index": 8,
+   "toene": [
+    76
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 3,
+   "index": 10,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 3,
+   "index": 12,
+   "toene": [
+    76
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 3,
+   "index": 14,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 3,
+   "laenge": 16
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 4,
+   "index": 2,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 4,
+   "index": 8,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 4,
+   "laenge": 12
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 5,
+   "index": 27,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 5,
+   "index": 29,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 5,
+   "index": 30,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 5,
+   "laenge": 32
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 6,
+   "index": 3,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 6,
+   "index": 11,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 6,
+   "laenge": 16
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 7,
+   "index": 5,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 7,
+   "index": 13,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 7,
+   "index": 21,
+   "toene": [
+    60
+   ],
+   "laenge": 0,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 7,
+   "laenge": 24
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 0,
+   "toene": [
+    33
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 3,
+   "toene": [
+    33
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 6,
+   "toene": [
+    28
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 8,
+   "toene": [
+    33
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 11,
+   "toene": [
+    48
+   ],
+   "laenge": 3,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 14,
+   "toene": [
+    33
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 16,
+   "toene": [
+    33
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 19,
+   "toene": [
+    33
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 22,
+   "toene": [
+    28
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 26,
+   "toene": [
+    52
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 28,
+   "toene": [
+    48
+   ],
+   "laenge": 4,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 32,
+   "toene": [
+    33
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 35,
+   "toene": [
+    45
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 38,
+   "toene": [
+    52
+   ],
+   "laenge": 4,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 42,
+   "toene": [
+    45
+   ],
+   "laenge": 4,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 6,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 46,
+   "toene": [
+    52
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 48,
+   "toene": [
+    48
+   ],
+   "laenge": 3,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 51,
+   "toene": [
+    36
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 54,
+   "toene": [
+    40
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 56,
+   "toene": [
+    33
+   ],
+   "laenge": 8,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 4,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 64,
+   "toene": [
+    33
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 67,
+   "toene": [
+    33
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 70,
+   "toene": [
+    40
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 72,
+   "toene": [
+    33
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 75,
+   "toene": [
+    48
+   ],
+   "laenge": 3,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 78,
+   "toene": [
+    45
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 80,
+   "toene": [
+    33
+   ],
+   "laenge": 4,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 84,
+   "toene": [
+    45
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 88,
+   "toene": [
+    52
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 8,
+   "index": 90,
+   "toene": [
+    45
+   ],
+   "laenge": 4,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 5,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 8,
+   "laenge": 96
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 9,
+   "index": 0,
+   "toene": [
+    60
+   ],
+   "laenge": 8,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 9,
+   "index": 16,
+   "toene": [
+    53
+   ],
+   "laenge": 8,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 9,
+   "index": 32,
+   "toene": [
+    63
+   ],
+   "laenge": 8,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 9,
+   "index": 48,
+   "toene": [
+    57
+   ],
+   "laenge": 8,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 9,
+   "laenge": 64
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 10,
+   "index": 2,
+   "toene": [
+    64
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 10,
+   "index": 6,
+   "toene": [
+    48
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 10,
+   "index": 8,
+   "toene": [
+    69
+   ],
+   "laenge": 4,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 10,
+   "index": 18,
+   "toene": [
+    47
+   ],
+   "laenge": 2,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 10,
+   "index": 22,
+   "toene": [
+    60
+   ],
+   "laenge": 6,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 10,
+   "laenge": 32
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 11,
+   "index": 0,
+   "toene": [
+    57
+   ],
+   "laenge": 32,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 11,
+   "index": 32,
+   "toene": [
+    53
+   ],
+   "laenge": 32,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 11,
+   "index": 64,
+   "toene": [
+    60
+   ],
+   "laenge": 32,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 11,
+   "index": 96,
+   "toene": [
+    57
+   ],
+   "laenge": 32,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 11,
+   "laenge": 128
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 12,
+   "index": 0,
+   "toene": [
+    63,
+    67,
+    70
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0,
+   "lockFilter": 40
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 12,
+   "index": 2,
+   "toene": [
+    60
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 12,
+   "index": 4,
+   "toene": [
+    64
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 12,
+   "index": 6,
+   "toene": [
+    69
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 12,
+   "index": 8,
+   "toene": [
+    64
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 12,
+   "index": 10,
+   "toene": [
+    60
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 12,
+   "index": 12,
+   "toene": [
+    57
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "step",
+   "teil": 1,
+   "spur": 12,
+   "index": 14,
+   "toene": [
+    52
+   ],
+   "laenge": 1,
+   "velo": 100,
+   "chance": 100,
+   "gleiten": 0,
+   "ratchet": 1,
+   "mikro": 0,
+   "bedingung": 0
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 12,
+   "laenge": 16
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 13,
+   "laenge": 16
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 14,
+   "laenge": 16
+  },
+  {
+   "art": "spurLaenge",
+   "teil": 1,
+   "spur": 15,
+   "laenge": 16
+  },
+  {
+   "art": "teilLaenge",
+   "teil": 1,
+   "sechzehntel": 128
+  },
+  {
+   "art": "teilKette",
+   "an": false
+  },
+  {
+   "art": "swing",
+   "spur": 0,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 0,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 0,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 1,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 1,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 1,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 2,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 2,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 2,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 3,
+   "anteil": 0.18
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 3,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 3,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 4,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 4,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 4,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 5,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 5,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 5,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 6,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 6,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 6,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 7,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 7,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 7,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 8,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 8,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 8,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 9,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 9,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 9,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 10,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 10,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 10,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 11,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 11,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 11,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 12,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 12,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 12,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 13,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 13,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 13,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 14,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 14,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 14,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "swing",
+   "spur": 15,
+   "anteil": 0
+  },
+  {
+   "art": "lautstaerke",
+   "spur": 15,
+   "wert": 0.6400000000000001
+  },
+  {
+   "art": "klangformung",
+   "spur": 15,
+   "filter": 50,
+   "decay": 100,
+   "hall": 0
+  },
+  {
+   "art": "spurTempo",
+   "spur": 0,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 0,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 0,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 0,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 1,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 1,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 1,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 1,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 2,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 2,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 2,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 2,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 3,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 3,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 3,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 3,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 4,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 4,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 4,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 4,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 5,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 5,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 5,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 5,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 6,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 6,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 6,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 6,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 7,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 7,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 7,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 7,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 8,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 8,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 8,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 8,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 9,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 9,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 9,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 9,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 10,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 10,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 10,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 10,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 11,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 11,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 11,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 11,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 12,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 12,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 12,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 12,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 13,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 13,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 13,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 13,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 14,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 14,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 14,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 14,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "spurTempo",
+   "spur": 15,
+   "stufe": 1
+  },
+  {
+   "art": "pan",
+   "spur": 15,
+   "wert": 0
+  },
+  {
+   "art": "form",
+   "spur": 15,
+   "start": 0,
+   "laenge": 1,
+   "attack": 0,
+   "sustain": 0,
+   "filter": 0,
+   "frequenz": 1,
+   "resonanz": 0,
+   "filterHuelle": 0,
+   "lfoZiel": 0,
+   "lfoTempo": 2,
+   "lfoTiefe": 0,
+   "lfoForm": 0,
+   "drive": 0,
+   "bitcrush": 0,
+   "stimmen": 0,
+   "glide": 0,
+   "unison": 1,
+   "choke": 0,
+   "kornPos": 0,
+   "kornGroesse": 0.03623898318388478,
+   "kornDichte": 0,
+   "kornStreuung": 0,
+   "tonStart": 0,
+   "tonZeit": 0.030170881682725813,
+   "tonKurve": 0.5,
+   "schleife": 0,
+   "schleifeStart": 0,
+   "schleifeLaenge": 1,
+   "schleifeBlende": 0,
+   "zufallTon": 0,
+   "zufallLautst": 0,
+   "zufallStart": 0,
+   "zufallFilter": 0
+  },
+  {
+   "art": "kette",
+   "spur": 15,
+   "plaetze": [
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "punchIn",
+   "maske": 0
+  },
+  {
+   "art": "summe",
+   "plaetze": [
+    [
+     5,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ]
+  },
+  {
+   "art": "raum",
+   "groesse": 50,
+   "daempfung": 30,
+   "vor": 0,
+   "pegel": 50
+  },
+  {
+   "art": "echoWerte",
+   "zeit": 1,
+   "rueck": 30,
+   "filter": 30,
+   "pingPong": false
+  },
+  {
+   "art": "echo",
+   "spur": 0,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 1,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 2,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 3,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 4,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 5,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 6,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 7,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 8,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 9,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 10,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 11,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 12,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 13,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 14,
+   "anteil": 0
+  },
+  {
+   "art": "echo",
+   "spur": 15,
+   "anteil": 0
+  },
+  {
+   "art": "drumKleber",
+   "menge": 0
+  },
+  {
+   "art": "kickSpuren",
+   "teil": 0,
+   "maske": 1
+  },
+  {
+   "art": "kickSpuren",
+   "teil": 1,
+   "maske": 1
+  },
+  {
+   "art": "hoerbar",
+   "teil": 0,
+   "maske": 2379
+  },
+  {
+   "art": "hoerbar",
+   "teil": 1,
+   "maske": 5087
+  },
+  {
+   "art": "teilWahl",
+   "teil": 0
+  },
+  {
+   "art": "metronom",
+   "an": false,
+   "pegel": 0.36,
+   "klang": 0
+  },
+  {
+   "art": "geraeuschPegel",
+   "pegel": 0.3
+  }
+ ],
+ "klaenge": [
+  {
+   "spur": 0,
+   "kennung": "fischer-tr808-kit/r808-kick"
+  },
+  {
+   "spur": 1,
+   "kennung": "fischer-tr808-kit/r808-snare"
+  },
+  {
+   "spur": 2,
+   "kennung": "fischer-tr808-kit/r808-clap"
+  },
+  {
+   "spur": 3,
+   "kennung": "fischer-tr808-kit/r808-hat-closed"
+  },
+  {
+   "spur": 4,
+   "kennung": "fischer-tr808-kit/r808-hat-open"
+  },
+  {
+   "spur": 5,
+   "kennung": "fischer-tr808-kit/r808-tom-hi"
+  },
+  {
+   "spur": 6,
+   "kennung": "fischer-tr808-kit/r808-rim"
+  },
+  {
+   "spur": 7,
+   "kennung": "fischer-tr808-kit/r808-cowbell"
+  },
+  {
+   "spur": 8,
+   "kennung": "ms-sh2-acid-bass"
+  },
+  {
+   "spur": 9,
+   "kennung": "tk-reed-epiano"
+  },
+  {
+   "spur": 10,
+   "kennung": "ms-z1-bell"
+  },
+  {
+   "spur": 11,
+   "kennung": "ms-jx8p-dark-pad"
+  },
+  {
+   "spur": 12,
+   "kennung": "ms-juno6-pluck"
+  },
+  {
+   "spur": 13,
+   "kennung": null
+  },
+  {
+   "spur": 14,
+   "kennung": null
+  },
+  {
+   "spur": 15,
+   "kennung": null
+  }
+ ]
+}

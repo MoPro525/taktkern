@@ -1,0 +1,626 @@
+{
+  "revision": "PLAY layout 2026-11-27: knobs under the display values, wheel row below, larger engravings, KEY under CHORD.",
+  "canvas": [
+    390,
+    844
+  ],
+  "rad": [
+    202.5,
+    470
+  ],
+  "keys": [
+    {
+      "name": "PLAY",
+      "x": 14,
+      "y": 56,
+      "w": 44,
+      "h": 42,
+      "material": "dark"
+    },
+    {
+      "name": "REC",
+      "x": 65,
+      "y": 56,
+      "w": 44,
+      "h": 42,
+      "material": "dark"
+    },
+    {
+      "name": "BACK",
+      "x": 82,
+      "y": 450,
+      "w": 38,
+      "h": 40,
+      "material": "dark"
+    },
+    {
+      "name": "NEXT",
+      "x": 285,
+      "y": 450,
+      "w": 38,
+      "h": 40,
+      "material": "dark"
+    },
+    {
+      "name": "SET",
+      "x": 330,
+      "y": 450,
+      "w": 46,
+      "h": 40,
+      "material": "orange"
+    },
+    {
+      "name": "SPIEL",
+      "x": 73.0,
+      "y": 503.0,
+      "w": 70.5,
+      "h": 38.5,
+      "material": "dark"
+    },
+    {
+      "name": "AKKORD",
+      "x": 150.5,
+      "y": 503.0,
+      "w": 70.5,
+      "h": 38.5,
+      "material": "dark"
+    },
+    {
+      "name": "BEARBEITEN",
+      "x": 228.0,
+      "y": 503.0,
+      "w": 70.5,
+      "h": 38.5,
+      "material": "dark"
+    },
+    {
+      "name": "STUMM",
+      "x": 305.5,
+      "y": 503.0,
+      "w": 70.5,
+      "h": 38.5,
+      "material": "dark"
+    },
+    {
+      "name": "DRUMS",
+      "x": 73.0,
+      "y": 548.5,
+      "w": 70.5,
+      "h": 38.5,
+      "material": "dark"
+    },
+    {
+      "name": "FX",
+      "x": 150.5,
+      "y": 548.5,
+      "w": 70.5,
+      "h": 38.5,
+      "material": "dark"
+    },
+    {
+      "name": "SOUND",
+      "x": 228.0,
+      "y": 548.5,
+      "w": 70.5,
+      "h": 38.5,
+      "material": "dark"
+    },
+    {
+      "name": "MIX",
+      "x": 305.5,
+      "y": 548.5,
+      "w": 70.5,
+      "h": 38.5,
+      "material": "dark"
+    },
+    {
+      "name": "PAD 01",
+      "x": 21,
+      "y": 601,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "pale"
+    },
+    {
+      "name": "PAD 02",
+      "x": 109.75,
+      "y": 601,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "light"
+    },
+    {
+      "name": "PAD 03",
+      "x": 198.5,
+      "y": 601,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "light"
+    },
+    {
+      "name": "PAD 04",
+      "x": 287.25,
+      "y": 601,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "light"
+    },
+    {
+      "name": "PAD 05",
+      "x": 21,
+      "y": 653.75,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "light"
+    },
+    {
+      "name": "PAD 06",
+      "x": 109.75,
+      "y": 653.75,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "light"
+    },
+    {
+      "name": "PAD 07",
+      "x": 198.5,
+      "y": 653.75,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "light"
+    },
+    {
+      "name": "PAD 08",
+      "x": 287.25,
+      "y": 653.75,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "light"
+    },
+    {
+      "name": "PAD 09",
+      "x": 21,
+      "y": 706.5,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "light"
+    },
+    {
+      "name": "PAD 10",
+      "x": 109.75,
+      "y": 706.5,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "pale"
+    },
+    {
+      "name": "PAD 11",
+      "x": 198.5,
+      "y": 706.5,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "light"
+    },
+    {
+      "name": "PAD 12",
+      "x": 287.25,
+      "y": 706.5,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "orange"
+    },
+    {
+      "name": "PAD 13",
+      "x": 21,
+      "y": 759.25,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "orange"
+    },
+    {
+      "name": "PAD 14",
+      "x": 109.75,
+      "y": 759.25,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "light"
+    },
+    {
+      "name": "PAD 15",
+      "x": 198.5,
+      "y": 759.25,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "light"
+    },
+    {
+      "name": "PAD 16",
+      "x": 287.25,
+      "y": 759.25,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "light"
+    }
+  ],
+  "dials": [
+    {
+      "name": "MASTER",
+      "x": 316.5,
+      "y": 75,
+      "diameter": 36.2,
+      "grip_height": 0.31
+    },
+    {
+      "name": "ENCODER 1",
+      "x": 112,
+      "y": 413.75,
+      "diameter": 41.45,
+      "grip_height": 0.31
+    },
+    {
+      "name": "ENCODER 2",
+      "x": 181.3,
+      "y": 413.75,
+      "diameter": 41.45,
+      "grip_height": 0.31
+    },
+    {
+      "name": "ENCODER 3",
+      "x": 250.4,
+      "y": 413.75,
+      "diameter": 41.45,
+      "grip_height": 0.31
+    },
+    {
+      "name": "ENCODER 4",
+      "x": 321.2,
+      "y": 413.75,
+      "diameter": 41.45,
+      "grip_height": 0.31
+    }
+  ],
+  "switches": [
+    {
+      "name": "SHIFT",
+      "zone": [
+        14,
+        503,
+        52,
+        84
+      ],
+      "centre": [
+        40,
+        537
+      ],
+      "type": "metal lever / latching SHIFT (up = off, down = on)",
+      "legend_centre": [
+        40,
+        568
+      ],
+      "legend_clearance_both_stops_px": 5.351042747497559
+    }
+  ],
+  "sliders": [
+    {
+      "name": "ANSICHT",
+      "centre": [
+        193.31,
+        123
+      ],
+      "base": [
+        260,
+        14
+      ],
+      "cap": [
+        28,
+        12
+      ],
+      "slot": [
+        250,
+        3.4
+      ],
+      "stops": [
+        [
+          89.31,
+          123
+        ],
+        [
+          141.31,
+          123
+        ],
+        [
+          193.31,
+          123
+        ],
+        [
+          245.31,
+          123
+        ],
+        [
+          297.31,
+          123
+        ]
+      ]
+    },
+    {
+      "name": "SEITE",
+      "centre": [
+        24,
+        444.5
+      ],
+      "base": [
+        18,
+        100
+      ],
+      "cap": [
+        16,
+        23
+      ],
+      "slot": [
+        3.4,
+        90
+      ],
+      "stops": [
+        [
+          24,
+          404.5
+        ],
+        [
+          24,
+          420.5
+        ],
+        [
+          24,
+          436.5
+        ],
+        [
+          24,
+          452.5
+        ],
+        [
+          24,
+          468.5
+        ],
+        [
+          24,
+          484.5
+        ]
+      ]
+    }
+  ],
+  "pads": [
+    {
+      "index": 1,
+      "text": "PLAYING\nF4",
+      "state": "pale",
+      "rect": [
+        21,
+        601,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 2,
+      "text": "G4",
+      "state": "light",
+      "rect": [
+        109.75,
+        601,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 3,
+      "text": "OCTAVE 0\nOCT \u2193",
+      "state": "light",
+      "rect": [
+        198.5,
+        601,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 4,
+      "text": "OCTAVE 0\nOCT \u2191",
+      "state": "light",
+      "rect": [
+        287.25,
+        601,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 5,
+      "text": "B3",
+      "state": "light",
+      "rect": [
+        21,
+        653.75,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 6,
+      "text": "C4",
+      "state": "light",
+      "rect": [
+        109.75,
+        653.75,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 7,
+      "text": "D4",
+      "state": "light",
+      "rect": [
+        198.5,
+        653.75,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 8,
+      "text": "E4",
+      "state": "light",
+      "rect": [
+        287.25,
+        653.75,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 9,
+      "text": "E3",
+      "state": "light",
+      "rect": [
+        21,
+        706.5,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 10,
+      "text": "PLAYING\nF3",
+      "state": "pale",
+      "rect": [
+        109.75,
+        706.5,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 11,
+      "text": "G3",
+      "state": "light",
+      "rect": [
+        198.5,
+        706.5,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 12,
+      "text": "ROOT\nA3",
+      "state": "orange",
+      "rect": [
+        287.25,
+        706.5,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 13,
+      "text": "ROOT\nA2",
+      "state": "orange",
+      "rect": [
+        21,
+        759.25,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 14,
+      "text": "B2",
+      "state": "light",
+      "rect": [
+        109.75,
+        759.25,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 15,
+      "text": "C3",
+      "state": "light",
+      "rect": [
+        198.5,
+        759.25,
+        81.75,
+        45.75
+      ]
+    },
+    {
+      "index": 16,
+      "text": "D3",
+      "state": "light",
+      "rect": [
+        287.25,
+        759.25,
+        81.75,
+        45.75
+      ]
+    }
+  ],
+  "objects": 409,
+  "state_examples": [
+    {
+      "name": "STATE DARK",
+      "x": 500,
+      "y": 420,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "dark"
+    },
+    {
+      "name": "STATE LIGHT",
+      "x": 592,
+      "y": 420,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "light"
+    },
+    {
+      "name": "STATE PALE ORANGE",
+      "x": 684,
+      "y": 420,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "pale"
+    },
+    {
+      "name": "STATE ORANGE",
+      "x": 776,
+      "y": 420,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "orange"
+    },
+    {
+      "name": "STATE MARKED",
+      "x": 868,
+      "y": 420,
+      "w": 81.75,
+      "h": 45.75,
+      "material": "dark"
+    }
+  ],
+  "selection_wheel": {
+    "visible_size_px": [
+      142,
+      40
+    ],
+    "pocket_px": [
+      151,
+      46
+    ],
+    "crown_z": 0.2
+  },
+  "views": 7,
+  "render": "Cycles Metal 96 samples",
+  "app_modified": false
+}

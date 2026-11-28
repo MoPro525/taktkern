@@ -1,0 +1,110 @@
+{
+ "_lies_mich": "Rezept für scripts/kit-bauen.py, Runde 25 (Hip-Hop, 27.10.2026). Willis Auswahl aus Hörrunde 3 (docs/recherche/2026-10-26-hiphop-cc0.md). Quellen: Freesound, je Datei CC0 auf der Sound-Seite geprüft (25.10. und erneut 27.10.2026 vor dem Download), über Willis Konto geladen; Originale unter assets/originale/_Runde25-Quellen/freesound (nicht in Git). Kit Lo-Fi Staub: am Rechner gebaute Lo-Fi-Klänge.",
+ "quelle": "_Runde25-Quellen/freesound",
+ "kit": {
+  "id": "lf-lofi-staub-kit",
+  "name": "Lo-Fi Staub",
+  "variant": "Freesound CC0",
+  "credit": "reathance"
+ },
+ "teile": [
+  {
+   "id": "lf-kick-fett",
+   "name": "Kick fett",
+   "category": "Kick",
+   "credit": "reathance",
+   "datei": "503795__reathance__fat-lo-fi-kick.wav"
+  },
+  {
+   "id": "lf-kick-ko",
+   "name": "Kick KO",
+   "category": "Kick",
+   "credit": "uberproduktion",
+   "datei": "563667__uberproduktion__lofi-ko-kick.wav"
+  },
+  {
+   "id": "lf-snare",
+   "name": "Snare",
+   "category": "Snare",
+   "credit": "reathance",
+   "datei": "503790__reathance__lo-fi-snare-1.wav"
+  },
+  {
+   "id": "lf-snare-verzerrt",
+   "name": "Snare verzerrt",
+   "category": "Snare",
+   "credit": "rutgermuller",
+   "datei": "51259__rutgermuller__snare-lo-fi-distorted.wav"
+  },
+  {
+   "id": "lf-snap",
+   "name": "Snap",
+   "category": "Clap",
+   "credit": "sami-kullstrom",
+   "datei": "523178__sami_kullstrom__snap-lofi.wav"
+  },
+  {
+   "id": "lf-snap-trocken",
+   "name": "Snap trocken",
+   "category": "Clap",
+   "credit": "sorinious-genious",
+   "datei": "559973__sorinious_genious__snap-dry.wav"
+  },
+  {
+   "id": "lf-hat-closed",
+   "name": "Hi-Hat trocken",
+   "category": "Hat",
+   "credit": "crushedloops",
+   "datei": "626906__crushedloops__dry-hat.wav"
+  },
+  {
+   "id": "lf-hat-closed-ko",
+   "name": "Hi-Hat KO",
+   "category": "Hat",
+   "credit": "uberproduktion",
+   "datei": "563669__uberproduktion__lofi-ko-hihat-closed.wav"
+  },
+  {
+   "id": "lf-hat-closed-lofi",
+   "name": "Hi-Hat geschlossen",
+   "category": "Hat",
+   "credit": "johnnypanic",
+   "datei": "647623__johnnypanic__lo-fi-hat-02.wav"
+  },
+  {
+   "id": "lf-hat-closed-oldschool",
+   "name": "Hi-Hat Oldschool",
+   "category": "Hat",
+   "credit": "sorinious-genious",
+   "datei": "561244__sorinious_genious__hat-7.wav"
+  },
+  {
+   "id": "lf-hat-open",
+   "name": "Hi-Hat offen",
+   "category": "Hat",
+   "credit": "sorinious-genious",
+   "datei": "561258__sorinious_genious__oh-hat-1.wav"
+  },
+  {
+   "id": "lf-hat-open-psr",
+   "name": "Hi-Hat offen PSR",
+   "category": "Hat",
+   "credit": "joao-janz",
+   "datei": "477903__joao_janz__yamaha-psr-36-open-hi-hat.wav"
+  },
+  {
+   "id": "lf-hat-open-lang",
+   "name": "Hi-Hat offen lang",
+   "category": "Hat",
+   "credit": "blakengouda",
+   "datei": "509985__blakengouda__hi-hat-open-2.mp3"
+  },
+  {
+   "id": "lf-perc",
+   "name": "Perc",
+   "category": "Perc",
+   "credit": "reathance",
+   "datei": "503780__reathance__lo-fi-perc-1.wav"
+  }
+ ]
+}

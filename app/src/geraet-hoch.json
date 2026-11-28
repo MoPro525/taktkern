@@ -1,0 +1,1106 @@
+{
+  "quelle": "docs/design/app-bilder/zuordnung.json (scripts/app-bilder-uebernehmen.mjs)",
+  "layout": "hoch",
+  "flaeche": [
+    390,
+    844
+  ],
+  "massstab": 3,
+  "teile": {
+    "gehaeuse": {
+      "art": "hintergrund",
+      "rect": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "datei": "geraet/gehaeuse.png"
+    },
+    "master": {
+      "art": "anschlag",
+      "rect": [
+        285,
+        45,
+        65,
+        65
+      ],
+      "teil": [
+        298.4,
+        56.9,
+        36.2,
+        36.2
+      ],
+      "schattenrand": {
+        "links": 13.4,
+        "oben": 11.9,
+        "rechts": 15.4,
+        "unten": 16.9
+      },
+      "drehpunkt": {
+        "x": 316.5,
+        "y": 75
+      },
+      "winkel": [
+        -135,
+        135
+      ],
+      "gradJeBild": 5,
+      "bildZuWert": "Bild = round(Wert × 0,54) für Wert 0 … 100; Bild 27 = 0° (Index 12 Uhr)",
+      "bilder": [
+        "geraet/master-00.png",
+        "geraet/master-01.png",
+        "geraet/master-02.png",
+        "geraet/master-03.png",
+        "geraet/master-04.png",
+        "geraet/master-05.png",
+        "geraet/master-06.png",
+        "geraet/master-07.png",
+        "geraet/master-08.png",
+        "geraet/master-09.png",
+        "geraet/master-10.png",
+        "geraet/master-11.png",
+        "geraet/master-12.png",
+        "geraet/master-13.png",
+        "geraet/master-14.png",
+        "geraet/master-15.png",
+        "geraet/master-16.png",
+        "geraet/master-17.png",
+        "geraet/master-18.png",
+        "geraet/master-19.png",
+        "geraet/master-20.png",
+        "geraet/master-21.png",
+        "geraet/master-22.png",
+        "geraet/master-23.png",
+        "geraet/master-24.png",
+        "geraet/master-25.png",
+        "geraet/master-26.png",
+        "geraet/master-27.png",
+        "geraet/master-28.png",
+        "geraet/master-29.png",
+        "geraet/master-30.png",
+        "geraet/master-31.png",
+        "geraet/master-32.png",
+        "geraet/master-33.png",
+        "geraet/master-34.png",
+        "geraet/master-35.png",
+        "geraet/master-36.png",
+        "geraet/master-37.png",
+        "geraet/master-38.png",
+        "geraet/master-39.png",
+        "geraet/master-40.png",
+        "geraet/master-41.png",
+        "geraet/master-42.png",
+        "geraet/master-43.png",
+        "geraet/master-44.png",
+        "geraet/master-45.png",
+        "geraet/master-46.png",
+        "geraet/master-47.png",
+        "geraet/master-48.png",
+        "geraet/master-49.png",
+        "geraet/master-50.png",
+        "geraet/master-51.png",
+        "geraet/master-52.png",
+        "geraet/master-53.png",
+        "geraet/master-54.png"
+      ]
+    },
+    "regler-1": {
+      "art": "endlos",
+      "rect": [
+        80,
+        380,
+        70,
+        70
+      ],
+      "teil": [
+        91.275,
+        393.025,
+        41.45,
+        41.45
+      ],
+      "schattenrand": {
+        "links": 11.28,
+        "oben": 13.02,
+        "rechts": 17.27,
+        "unten": 15.53
+      },
+      "drehpunkt": {
+        "x": 112,
+        "y": 413.75
+      },
+      "gradJeBild": 15,
+      "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+      "bild0": "Index auf 12 Uhr",
+      "bilder": [
+        "geraet/regler-1-00.png",
+        "geraet/regler-1-01.png",
+        "geraet/regler-1-02.png",
+        "geraet/regler-1-03.png",
+        "geraet/regler-1-04.png",
+        "geraet/regler-1-05.png",
+        "geraet/regler-1-06.png",
+        "geraet/regler-1-07.png",
+        "geraet/regler-1-08.png",
+        "geraet/regler-1-09.png",
+        "geraet/regler-1-10.png",
+        "geraet/regler-1-11.png",
+        "geraet/regler-1-12.png",
+        "geraet/regler-1-13.png",
+        "geraet/regler-1-14.png",
+        "geraet/regler-1-15.png",
+        "geraet/regler-1-16.png",
+        "geraet/regler-1-17.png",
+        "geraet/regler-1-18.png",
+        "geraet/regler-1-19.png",
+        "geraet/regler-1-20.png",
+        "geraet/regler-1-21.png",
+        "geraet/regler-1-22.png",
+        "geraet/regler-1-23.png"
+      ]
+    },
+    "regler-2": {
+      "art": "endlos",
+      "rect": [
+        150,
+        380,
+        70,
+        70
+      ],
+      "teil": [
+        160.57500000000002,
+        393.025,
+        41.45,
+        41.45
+      ],
+      "schattenrand": {
+        "links": 10.58,
+        "oben": 13.02,
+        "rechts": 17.97,
+        "unten": 15.53
+      },
+      "drehpunkt": {
+        "x": 181.3,
+        "y": 413.75
+      },
+      "gradJeBild": 15,
+      "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+      "bild0": "Index auf 12 Uhr",
+      "bilder": [
+        "geraet/regler-2-00.png",
+        "geraet/regler-2-01.png",
+        "geraet/regler-2-02.png",
+        "geraet/regler-2-03.png",
+        "geraet/regler-2-04.png",
+        "geraet/regler-2-05.png",
+        "geraet/regler-2-06.png",
+        "geraet/regler-2-07.png",
+        "geraet/regler-2-08.png",
+        "geraet/regler-2-09.png",
+        "geraet/regler-2-10.png",
+        "geraet/regler-2-11.png",
+        "geraet/regler-2-12.png",
+        "geraet/regler-2-13.png",
+        "geraet/regler-2-14.png",
+        "geraet/regler-2-15.png",
+        "geraet/regler-2-16.png",
+        "geraet/regler-2-17.png",
+        "geraet/regler-2-18.png",
+        "geraet/regler-2-19.png",
+        "geraet/regler-2-20.png",
+        "geraet/regler-2-21.png",
+        "geraet/regler-2-22.png",
+        "geraet/regler-2-23.png"
+      ]
+    },
+    "regler-3": {
+      "art": "endlos",
+      "rect": [
+        215,
+        380,
+        70,
+        70
+      ],
+      "teil": [
+        229.675,
+        393.025,
+        41.45,
+        41.45
+      ],
+      "schattenrand": {
+        "links": 14.68,
+        "oben": 13.02,
+        "rechts": 13.87,
+        "unten": 15.53
+      },
+      "drehpunkt": {
+        "x": 250.4,
+        "y": 413.75
+      },
+      "gradJeBild": 15,
+      "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+      "bild0": "Index auf 12 Uhr",
+      "bilder": [
+        "geraet/regler-3-00.png",
+        "geraet/regler-3-01.png",
+        "geraet/regler-3-02.png",
+        "geraet/regler-3-03.png",
+        "geraet/regler-3-04.png",
+        "geraet/regler-3-05.png",
+        "geraet/regler-3-06.png",
+        "geraet/regler-3-07.png",
+        "geraet/regler-3-08.png",
+        "geraet/regler-3-09.png",
+        "geraet/regler-3-10.png",
+        "geraet/regler-3-11.png",
+        "geraet/regler-3-12.png",
+        "geraet/regler-3-13.png",
+        "geraet/regler-3-14.png",
+        "geraet/regler-3-15.png",
+        "geraet/regler-3-16.png",
+        "geraet/regler-3-17.png",
+        "geraet/regler-3-18.png",
+        "geraet/regler-3-19.png",
+        "geraet/regler-3-20.png",
+        "geraet/regler-3-21.png",
+        "geraet/regler-3-22.png",
+        "geraet/regler-3-23.png"
+      ]
+    },
+    "regler-4": {
+      "art": "endlos",
+      "rect": [
+        290,
+        380,
+        65,
+        70
+      ],
+      "teil": [
+        300.47499999999997,
+        393.025,
+        41.45,
+        41.45
+      ],
+      "schattenrand": {
+        "links": 10.47,
+        "oben": 13.02,
+        "rechts": 13.08,
+        "unten": 15.53
+      },
+      "drehpunkt": {
+        "x": 321.2,
+        "y": 413.75
+      },
+      "gradJeBild": 15,
+      "richtung": "Bild n+1 = eine Raste im Uhrzeigersinn",
+      "bild0": "Index auf 12 Uhr",
+      "bilder": [
+        "geraet/regler-4-00.png",
+        "geraet/regler-4-01.png",
+        "geraet/regler-4-02.png",
+        "geraet/regler-4-03.png",
+        "geraet/regler-4-04.png",
+        "geraet/regler-4-05.png",
+        "geraet/regler-4-06.png",
+        "geraet/regler-4-07.png",
+        "geraet/regler-4-08.png",
+        "geraet/regler-4-09.png",
+        "geraet/regler-4-10.png",
+        "geraet/regler-4-11.png",
+        "geraet/regler-4-12.png",
+        "geraet/regler-4-13.png",
+        "geraet/regler-4-14.png",
+        "geraet/regler-4-15.png",
+        "geraet/regler-4-16.png",
+        "geraet/regler-4-17.png",
+        "geraet/regler-4-18.png",
+        "geraet/regler-4-19.png",
+        "geraet/regler-4-20.png",
+        "geraet/regler-4-21.png",
+        "geraet/regler-4-22.png",
+        "geraet/regler-4-23.png"
+      ]
+    },
+    "auswahlrad": {
+      "art": "walze",
+      "rect": [
+        115,
+        434,
+        175,
+        70
+      ],
+      "teil": [
+        127,
+        447,
+        151,
+        46
+      ],
+      "rillen": 148,
+      "rillenabstandPx": 4.458,
+      "richtung": "Bild n+1 = Lauffläche wandert 1/8 Rille nach rechts; nach Bild 7 folgt wieder Bild 0",
+      "schattenrand": {
+        "links": 12,
+        "oben": 13,
+        "rechts": 12,
+        "unten": 11
+      },
+      "bilder": [
+        "geraet/auswahlrad-00.png",
+        "geraet/auswahlrad-01.png",
+        "geraet/auswahlrad-02.png",
+        "geraet/auswahlrad-03.png",
+        "geraet/auswahlrad-04.png",
+        "geraet/auswahlrad-05.png",
+        "geraet/auswahlrad-06.png",
+        "geraet/auswahlrad-07.png"
+      ]
+    },
+    "fader-ansicht": {
+      "art": "schieber",
+      "rect": [
+        60,
+        100,
+        80,
+        40
+      ],
+      "achse": "x",
+      "stopps": [
+        89.31,
+        141.31,
+        193.31,
+        245.31,
+        297.31
+      ],
+      "quer": 123,
+      "richtung": 1,
+      "stellungen": [
+        "TRACK",
+        "ALL",
+        "SONG",
+        "PROJECT",
+        "SETUP"
+      ],
+      "teil": [
+        75.31,
+        117,
+        28,
+        12
+      ],
+      "bezug": "rect gilt für Stellung 0; Stellung i verschiebt entlang der Achse um stopps[i] − stopps[0]",
+      "schattenrand": {
+        "links": 15.31,
+        "oben": 17,
+        "rechts": 36.69,
+        "unten": 11
+      },
+      "datei": "geraet/fader-ansicht.png"
+    },
+    "fader-seite": {
+      "art": "schieber",
+      "rect": [
+        0,
+        380,
+        50,
+        70
+      ],
+      "achse": "y",
+      "stopps": [
+        404.5,
+        420.5,
+        436.5,
+        452.5,
+        468.5,
+        484.5
+      ],
+      "quer": 24,
+      "richtung": 1,
+      "stellungen": [
+        "TONE",
+        "NOTE",
+        "TIMING",
+        "LOCK",
+        "TRACK",
+        "MODE"
+      ],
+      "teil": [
+        16,
+        393,
+        16,
+        23
+      ],
+      "bezug": "rect gilt für Stellung 0; Stellung i verschiebt entlang der Achse um stopps[i] − stopps[0]",
+      "schattenrand": {
+        "links": 16,
+        "oben": 13,
+        "rechts": 18,
+        "unten": 34
+      },
+      "datei": "geraet/fader-seite.png"
+    },
+    "shift": {
+      "art": "schalter",
+      "rect": [
+        0,
+        480,
+        70,
+        145
+      ],
+      "teil": [
+        14,
+        503,
+        52,
+        84
+      ],
+      "hinweis": "SHIFT rastet ein: SHIFT schaltet an (Hebel unten) und bleibt an, bis erneutes SHIFT es ausschaltet (Hebel oben). Grundstellung aus. Gravur SHIFT unter der Fassung, im Gehäusebild",
+      "zustaende": {
+        "aus": "geraet/shift-aus.png",
+        "an": "geraet/shift-an.png"
+      }
+    },
+    "play": {
+      "art": "taste",
+      "rect": [
+        0,
+        45,
+        75,
+        70
+      ],
+      "teil": [
+        14,
+        56,
+        44,
+        42
+      ],
+      "schattenrand": {
+        "links": 14,
+        "oben": 11,
+        "rechts": 17,
+        "unten": 17
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/play-oben.png",
+        "gedrueckt": "geraet/play-gedrueckt.png"
+      }
+    },
+    "rec": {
+      "art": "taste",
+      "rect": [
+        50,
+        45,
+        75,
+        70
+      ],
+      "teil": [
+        65,
+        56,
+        44,
+        42
+      ],
+      "schattenrand": {
+        "links": 15,
+        "oben": 11,
+        "rechts": 16,
+        "unten": 17
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/rec-oben.png",
+        "gedrueckt": "geraet/rec-gedrueckt.png"
+      }
+    },
+    "zurueck": {
+      "art": "taste",
+      "rect": [
+        70,
+        435,
+        65,
+        70
+      ],
+      "teil": [
+        82,
+        450,
+        38,
+        40
+      ],
+      "schattenrand": {
+        "links": 12,
+        "oben": 15,
+        "rechts": 15,
+        "unten": 15
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/zurueck-oben.png",
+        "gedrueckt": "geraet/zurueck-gedrueckt.png"
+      }
+    },
+    "vor": {
+      "art": "taste",
+      "rect": [
+        270,
+        435,
+        70,
+        70
+      ],
+      "teil": [
+        285,
+        450,
+        38,
+        40
+      ],
+      "schattenrand": {
+        "links": 15,
+        "oben": 15,
+        "rechts": 17,
+        "unten": 15
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/vor-oben.png",
+        "gedrueckt": "geraet/vor-gedrueckt.png"
+      }
+    },
+    "set": {
+      "art": "taste",
+      "rect": [
+        315,
+        435,
+        75,
+        70
+      ],
+      "teil": [
+        330,
+        450,
+        46,
+        40
+      ],
+      "schattenrand": {
+        "links": 15,
+        "oben": 15,
+        "rechts": 14,
+        "unten": 15
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/set-oben.png",
+        "gedrueckt": "geraet/set-gedrueckt.png"
+      }
+    },
+    "spiel": {
+      "art": "taste",
+      "rect": [
+        60,
+        490,
+        100,
+        65
+      ],
+      "teil": [
+        73,
+        503,
+        70.5,
+        38.5
+      ],
+      "schattenrand": {
+        "links": 13,
+        "oben": 13,
+        "rechts": 16.5,
+        "unten": 13.5
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/spiel-oben.png",
+        "gedrueckt": "geraet/spiel-gedrueckt.png"
+      }
+    },
+    "akkord": {
+      "art": "taste",
+      "rect": [
+        135,
+        490,
+        100,
+        65
+      ],
+      "teil": [
+        150.5,
+        503,
+        70.5,
+        38.5
+      ],
+      "schattenrand": {
+        "links": 15.5,
+        "oben": 13,
+        "rechts": 14,
+        "unten": 13.5
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/akkord-oben.png",
+        "gedrueckt": "geraet/akkord-gedrueckt.png"
+      }
+    },
+    "bearbeiten": {
+      "art": "taste",
+      "rect": [
+        215,
+        490,
+        100,
+        65
+      ],
+      "teil": [
+        228,
+        503,
+        70.5,
+        38.5
+      ],
+      "schattenrand": {
+        "links": 13,
+        "oben": 13,
+        "rechts": 16.5,
+        "unten": 13.5
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/bearbeiten-oben.png",
+        "gedrueckt": "geraet/bearbeiten-gedrueckt.png"
+      }
+    },
+    "stumm": {
+      "art": "taste",
+      "rect": [
+        290,
+        490,
+        100,
+        65
+      ],
+      "teil": [
+        305.5,
+        503,
+        70.5,
+        38.5
+      ],
+      "schattenrand": {
+        "links": 15.5,
+        "oben": 13,
+        "rechts": 14,
+        "unten": 13.5
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/stumm-oben.png",
+        "gedrueckt": "geraet/stumm-gedrueckt.png"
+      }
+    },
+    "drums": {
+      "art": "taste",
+      "rect": [
+        60,
+        535,
+        100,
+        65
+      ],
+      "teil": [
+        73,
+        548.5,
+        70.5,
+        38.5
+      ],
+      "schattenrand": {
+        "links": 13,
+        "oben": 13.5,
+        "rechts": 16.5,
+        "unten": 13
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/drums-oben.png",
+        "gedrueckt": "geraet/drums-gedrueckt.png"
+      }
+    },
+    "fx": {
+      "art": "taste",
+      "rect": [
+        135,
+        535,
+        100,
+        65
+      ],
+      "teil": [
+        150.5,
+        548.5,
+        70.5,
+        38.5
+      ],
+      "schattenrand": {
+        "links": 15.5,
+        "oben": 13.5,
+        "rechts": 14,
+        "unten": 13
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/fx-oben.png",
+        "gedrueckt": "geraet/fx-gedrueckt.png"
+      }
+    },
+    "sound": {
+      "art": "taste",
+      "rect": [
+        215,
+        535,
+        100,
+        65
+      ],
+      "teil": [
+        228,
+        548.5,
+        70.5,
+        38.5
+      ],
+      "schattenrand": {
+        "links": 13,
+        "oben": 13.5,
+        "rechts": 16.5,
+        "unten": 13
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/sound-oben.png",
+        "gedrueckt": "geraet/sound-gedrueckt.png"
+      }
+    },
+    "mix": {
+      "art": "taste",
+      "rect": [
+        290,
+        535,
+        100,
+        65
+      ],
+      "teil": [
+        305.5,
+        548.5,
+        70.5,
+        38.5
+      ],
+      "schattenrand": {
+        "links": 15.5,
+        "oben": 13.5,
+        "rechts": 14,
+        "unten": 13
+      },
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "fest im Bild",
+      "zustaende": {
+        "oben": "geraet/mix-oben.png",
+        "gedrueckt": "geraet/mix-gedrueckt.png"
+      }
+    },
+    "pad": {
+      "art": "taste",
+      "rect": [
+        10,
+        590,
+        110,
+        70
+      ],
+      "teil": [
+        21,
+        601,
+        81.75,
+        45.75
+      ],
+      "schattenrand": {
+        "links": 11,
+        "oben": 11,
+        "rechts": 17.25,
+        "unten": 13.25
+      },
+      "positionen": [
+        [
+          21,
+          601,
+          81.75,
+          45.75
+        ],
+        [
+          109.75,
+          601,
+          81.75,
+          45.75
+        ],
+        [
+          198.5,
+          601,
+          81.75,
+          45.75
+        ],
+        [
+          287.25,
+          601,
+          81.75,
+          45.75
+        ],
+        [
+          21,
+          653.75,
+          81.75,
+          45.75
+        ],
+        [
+          109.75,
+          653.75,
+          81.75,
+          45.75
+        ],
+        [
+          198.5,
+          653.75,
+          81.75,
+          45.75
+        ],
+        [
+          287.25,
+          653.75,
+          81.75,
+          45.75
+        ],
+        [
+          21,
+          706.5,
+          81.75,
+          45.75
+        ],
+        [
+          109.75,
+          706.5,
+          81.75,
+          45.75
+        ],
+        [
+          198.5,
+          706.5,
+          81.75,
+          45.75
+        ],
+        [
+          287.25,
+          706.5,
+          81.75,
+          45.75
+        ],
+        [
+          21,
+          759.25,
+          81.75,
+          45.75
+        ],
+        [
+          109.75,
+          759.25,
+          81.75,
+          45.75
+        ],
+        [
+          198.5,
+          759.25,
+          81.75,
+          45.75
+        ],
+        [
+          287.25,
+          759.25,
+          81.75,
+          45.75
+        ]
+      ],
+      "bezug": "Bilder gelten für Pad 1; Pad i verschiebt um positionen[i] − positionen[0]",
+      "hub": 6,
+      "gedruecktSkalierung": 0.95,
+      "beschriftung": "live (HTML mit CSS-Gravur), schrumpft gedrückt mit; Auswahlrahmen live (HTML)",
+      "zustaende": {
+        "dunkel": {
+          "oben": "geraet/pad-dunkel-oben.png",
+          "gedrueckt": "geraet/pad-dunkel-gedrueckt.png"
+        },
+        "hell": {
+          "oben": "geraet/pad-hell-oben.png",
+          "gedrueckt": "geraet/pad-hell-gedrueckt.png"
+        },
+        "hellorange": {
+          "oben": "geraet/pad-hellorange-oben.png",
+          "gedrueckt": "geraet/pad-hellorange-gedrueckt.png"
+        },
+        "orange": {
+          "oben": "geraet/pad-orange-oben.png",
+          "gedrueckt": "geraet/pad-orange-gedrueckt.png"
+        },
+        "gruen": {
+          "oben": "geraet/pad-gruen-oben.png",
+          "gedrueckt": "geraet/pad-gruen-gedrueckt.png"
+        },
+        "rot": {
+          "oben": "geraet/pad-rot-oben.png",
+          "gedrueckt": "geraet/pad-rot-gedrueckt.png"
+        }
+      }
+    }
+  },
+  "live": {
+    "displays": {
+      "kopf": [
+        116,
+        54,
+        176,
+        46
+      ],
+      "haupt": [
+        14,
+        136,
+        362,
+        250
+      ],
+      "hinweis": "Inhalt HTML über der schwarzen Displayfläche des Gehäuses; Rahmen und Glas sind im Gehäuse"
+    },
+    "leds": {
+      "spiel": [
+        108.25,
+        534.5
+      ],
+      "akkord": [
+        185.75,
+        534.5
+      ],
+      "bearbeiten": [
+        263.25,
+        534.5
+      ],
+      "stumm": [
+        340.75,
+        534.5
+      ],
+      "drums": [
+        108.25,
+        580
+      ],
+      "fx": [
+        185.75,
+        580
+      ],
+      "sound": [
+        263.25,
+        580
+      ],
+      "mix": [
+        340.75,
+        580
+      ]
+    },
+    "lautsprecher": [
+      341,
+      56,
+      38,
+      43
+    ],
+    "rec_led": [
+      87,
+      77
+    ],
+    "pad_schrift": "je Pad im Umriss, padding 6/7 px wie design.ts (padTag 7 px oben, padHaupt unten)"
+  },
+  "flaechen": {
+    "kopf": [
+      116,
+      54,
+      176,
+      46
+    ],
+    "master": [
+      296.5,
+      54,
+      40,
+      46
+    ],
+    "gitter": [
+      346,
+      56,
+      30,
+      42
+    ],
+    "ansicht": [
+      63.31,
+      108,
+      260,
+      20
+    ],
+    "seite": [
+      14,
+      394.5,
+      62,
+      100
+    ],
+    "display": [
+      14,
+      136,
+      362,
+      250
+    ],
+    "rad": [
+      127,
+      447,
+      151,
+      46
+    ],
+    "regler": [
+      [
+        76.75,
+        389.84,
+        69.9,
+        50
+      ],
+      [
+        146.65,
+        389.84,
+        69.2,
+        50
+      ],
+      [
+        215.85,
+        389.84,
+        69.8,
+        50
+      ],
+      [
+        285.95,
+        389.84,
+        70.5,
+        50
+      ]
+    ]
+  }
+}

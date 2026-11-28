@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Lauf 14 (D14, Willi 2026-10-18): unter dem Icon steht TAKTKERN; die App heißt TAKTKERN virtual groovebox
+	     (productName in tauri.conf.json). Die Bundle-ID bleibt, damit TestFlight dieselbe App kennt. -->
+	<key>CFBundleDisplayName</key>
+	<string>TAKTKERN</string>
+	<!-- Keine eigene Verschlüsselung: erspart die Exportfrage bei jedem TestFlight-Upload. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<!-- Lauf 7, G6: Exporte (WAV, Stems) liegen im Dokumente-Ordner und erscheinen in der Dateien-App unter
+	     „Auf meinem iPhone › TAKTKERN“. -->
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<!-- B75 (Willi 2026-11-17, BACKGROUND PLAY): Beat und Aufnahme laufen weiter, wenn das iPhone gesperrt oder die App
+	     gewechselt wird. Im Stand ohne Aufnahme ruht der Ausgang, dann hält iOS die App an wie zuvor. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
+	<!-- Analyse 2026-11-17, Abschnitt 5 (Willi 2026-11-19): Uhrzeit und Akku von iOS stehen nicht mehr über dem Gehäuse. -->
+	<key>UIStatusBarHidden</key>
+	<true/>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
+	<!-- Lauf 15 (B33, Regel 8): Frage beim ersten AUFNEHMEN. -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>TAKTKERN uses the microphone to record sounds and your voice, to play them on the pads or sing over your beat.</string>
+</dict>
+</plist>

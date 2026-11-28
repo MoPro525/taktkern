@@ -1,0 +1,49 @@
+[
+  {
+    "instrument": "fischer-tr808-kit",
+    "name": "TR-808 (Michael Fischer)",
+    "gruppe": "Drums",
+    "stuetzstellen": 16,
+    "umfang": "2 Kick, 2 Snare, 1 Clap, 2 Hat, 9 Perc (2 Tom, 2 Conga, Cowbell, Rim, Claves, Maracas, Cymbal)",
+    "quelle": "Michael Fischer — Roland TR-808 Sound Sample Set 1.0.0 (09/08/94), Weitergabe über tidalcycles/sounds-tr808-fischer",
+    "urheber": "Michael Fischer (Technopolis)",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "_lizenzbelege/tr808-fischer-LICENSE.txt (CC0-1.0-Volltext), _lizenzbelege/tr808-fischer-README.md (Originaltext des Urhebers)",
+    "namensnennungPflicht": false,
+    "quellordner": ["tr808-fischer"],
+    "hinweis": "Das Archiv enthält das VOLLSTÄNDIGE Set (116 Dateien, 44,1 kHz/16 Bit, mono), nicht nur die 16 ausgelieferten — wer die Auswahl nachprüfen oder eine andere Reglerstellung nehmen will, braucht den ganzen Vorrat. Die Auswahl ist eine von REGLERSTELLUNGEN: durchgehend Mittelstellung (50), außer wo ein Regler gemessen etwas bewirkt. Befund zum TONE-Regler der Bassdrum: Über alle fünf Stellungen liegt die Anschlagsenergie zwischen 150 Hz und 2 kHz in den ersten 20 ms bei 0,99 bis 1,22 % — Messrauschen. Der DECAY-Regler spannt 0,07 s bis 2,35 s (bis −40 dB) auf, deshalb steht die Kick zweimal im Kit (BD5050 und BD5010). Snare zweimal über den SNAPPY-Regler (SD5050: Zentroid 2.581 Hz, 18,3 % Energie über 5 kHz; SD5075: 4.084 Hz, 30,5 %). Offene Hi-Hat: alle fünf Stellungen haben denselben Zentroid (8,0 kHz) und unterscheiden sich nur in der Länge (0,25 bis 0,75 s) — genommen ist die Mitte, OH50. Mitteltom und mittlere Conga sind weggelassen: LT/MT/HT messen 89,8 / 137,0 / 190,1 Hz, die zwei Ränder spannen den Bereich schon auf. Becken CY5050 (2,50 s) statt volles DECAY (4,00 s).",
+    "balance": "EINGEMESSEN, entgegen der Regel in build.mjs. Grund steht in der Readme des Urhebers: jede Rolle wurde EINZELN mit vollem Pegel aufgenommen („LEVEL always at the maximum setting to maintain the highest signal to noise ratio\"). Ungewichtet liegen alle 16 Klänge innerhalb von 2,7 dB Spitzenpegel; die offene Hi-Hat stünde 4,2 dB ÜBER der Kick statt 9 dB darunter, die Snare 4,4 dB darunter statt 1,5. Gewichte gemessen mit tools/instruments/kit-balance.mjs, Restabweichung nach dem Eintragen 0,00 dB."
+  },
+  {
+    "instrument": "r909-kit",
+    "name": "909 (MBase 11, JD-Xi & RD-9)",
+    "gruppe": "Drums",
+    "stuetzstellen": 12,
+    "umfang": "2 Kick, 2 Snare, 1 Clap, 2 Hat, 5 Perc (Rim, Ride, Crash, 2 Tom)",
+    "quelle": "Look I Made A Thing (Jomox MBase 11, Ordner 909 und 909 Dist Reso aus _Runde17-Quellen), GRD-music- (freesound Pack 23395, Roland JD-Xi), laffik (freesound 706803, Behringer RD-9)",
+    "urheber": "drei — je Kit-Teil im Manifest als credit hinterlegt",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "_lizenzbelege/freesound-lizenzen-909.json (alle 31 freesound-Sounds mit ID, URL, Datum und Lizenz-URL, per API abgerufen — alle CC0), _Runde17-Quellen/_lizenzbelege/mbase11-youtube-beschreibung.txt",
+    "namensnennungPflicht": false,
+    "quellordner": ["grd-909-jdxi", "rd9-laffik", "../_Runde17-Quellen/MBase 11 - 909", "../_Runde17-Quellen/MBase 11 - 909 Dist Reso"],
+    "hinweis": "KEIN Gerät dieses Kits ist eine TR-909 — es gibt im CC0-Ökosystem keine saubere Aufnahme einer echten. Deshalb heißt das Kit „909\" und nicht „TR-909\", und die Variante nennt alle drei Geräte. Zwei Messbefunde am JD-Xi-Paket haben die Auswahl bestimmt: (1) Von den drei „HatClosed\"-Dateien ist eine keine Hi-Hat (71 % Energie unter 200 Hz, Zentroid 964 Hz) und eine stark gefiltert (2.445 Hz) — nur die dritte (6.180 Hz, 62,8 % über 5 kHz) steht im Kit. (2) Das Paket nennt Ride und Crash beide nur „Cym\"; die Zuordnung ist gemessen (Ride 3.899 Hz / 19,8 % über 5 kHz, Crash 7.407 Hz / 79,1 %). Beide Kicks auf C1, damit der Unterschied die Sättigung ist und nicht die Tonhöhe (Anschlagsenergie 21,6 % gegen 25,8 %). Von den zwei offenen Hi-Hats des Pakets ist nur eine genommen: Sie unterscheiden sich um 13 Hz im Zentroid.",
+    "balance": "EINGEMESSEN, weil ein Kit aus drei Geräten keine gemeinsame Balance mitbringen kann. Gewichte gemessen mit tools/instruments/kit-balance.mjs, dieselben Rollen-Abstände wie beim ersetzten syn-kit-909, Restabweichung nach dem Eintragen 0,00 dB."
+  },
+  {
+    "instrument": null,
+    "name": "TEILWEISE AUSGELASSEN — laffik RD-9 (freesound 706803)",
+    "quelle": "https://freesound.org/people/laffik/sounds/706803/",
+    "lizenz": "CC0 1.0 — die Lizenz ist nicht der Grund",
+    "beleg": "_lizenzbelege/freesound-lizenzen-909.json",
+    "grund": "Vorgesehen war die Datei als Quelle für Ride und Crash. Sie ist keine One-Shot-Sammlung, sondern eine durchgehende Aufnahme: gemessen mit silencedetect=noise=-55dB:d=0.25 enthält sie 75 Klangfenster, und in den Becken-Fenstern liegen 2 bis 3 Anschläge ÜBEREINANDER, während die Becken nach 4 bis 7 s noch über −40 dB stehen. Jeder Schnitt würde entweder den Ausklang abschneiden oder einen fremden Anschlag mitnehmen. Ride und Crash kommen deshalb aus dem JD-Xi-Paket. Entnommen sind nur zwei Toms — eine Rolle, die weder MBase (Kick-Modul) noch JD-Xi-Paket hat. Schnittzeiten, ffmpeg-Aufrufe und Begründung: rd9-laffik/schnitte/schnitte.txt."
+  },
+  {
+    "instrument": null,
+    "name": "NICHT GENOMMEN — Karman_Lyne (Roland TR-08), Beckstrom „Weird TR-808\"",
+    "quelle": "freesound Pack 29226 bzw. archive.org/details/808_variations",
+    "lizenz": "CC0 1.0 bzw. CC BY 4.0 — die Lizenz ist nicht der Grund",
+    "grund": "Das Michael-Fischer-Set deckt jede Rolle der TR-808 ab. Eine zweite 808 daneben wäre eine Dublette, keine Ergänzung — und der TR-08 ist die digitale Reissue, also der schwächere Beleg für „echtes Gerät\"."
+  }
+]

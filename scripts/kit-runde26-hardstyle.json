@@ -1,0 +1,23 @@
+{
+ "_lies_mich": "Rezept für scripts/kit-bauen.py, Runde 26 (Klang-Lizenzen, 30.10.2026). Ersatz für das Hardstyle-Kit von Harha (CC BY 4.0), Willi: neues Kit aus CC0-Einzelaufnahmen. Kicks aus Sorinious_Genious „HQ Hardstyle Kicks 1“ (Freesound-Pack 31497, Tonart im Namen, gemessen: E1, F1, G1) und ArcTis; Screeches von Kurlyjoe (Harmor) und Hard3eat (Sylenth1); Snare, Hats aus dem Runde-15-Archiv (waveplaySFX, gis_sweden, CC0, verlustfrei). Lizenz je Datei auf der Freesound-Seite geprüft am 30.10.2026. Freesound-Dateien mit „-hq.ogg“ sind die Hörfassung HQ (Ogg Vorbis ~170 kbit/s, ohne Konto). Originale unter assets/originale/_Runde26-Quellen/hardstyle (nicht in Git).",
+ "quelle": "_Runde26-Quellen/hardstyle",
+ "kit": {
+  "id": "hsk-hardstyle-kit",
+  "name": "Hardstyle",
+  "variant": "Freesound CC0",
+  "credit": "sorinious-genious"
+ },
+ "teile": [
+  {"id": "hsk-kick-e", "name": "Kick E", "category": "Kick", "credit": "sorinious-genious", "datei": "561151__sorinious_genious__kick28_e_150bpm-hq.ogg"},
+  {"id": "hsk-kick-g", "name": "Kick G", "category": "Kick", "credit": "sorinious-genious", "datei": "561146__sorinious_genious__kick24_g_150bpm-hq.ogg"},
+  {"id": "hsk-kick-f-long", "name": "Kick F Long", "category": "Kick", "credit": "sorinious-genious", "datei": "561139__sorinious_genious__kick16_f_150bpm_basic-hq.ogg"},
+  {"id": "hsk-kick-layered", "name": "Kick Layered", "category": "Kick", "credit": "arctis", "datei": "347543__arctis__hardstyle-kick-6-hq.ogg"},
+  {"id": "hsk-snare", "name": "Snare", "category": "Snare", "credit": "waveplay", "datei": "222061-wp-electronic-snare.wav"},
+  {"id": "hsk-clap", "name": "Clap", "category": "Clap", "credit": "sorinious-genious", "datei": "561114__sorinious_genious__clap-4-hq.ogg"},
+  {"id": "hsk-clap-reverse", "name": "Clap Reverse", "category": "Clap", "credit": "sorinious-genious", "datei": "561086__sorinious_genious__clap-4-hq.ogg"},
+  {"id": "hsk-hat-closed", "name": "Hi-Hat Closed", "category": "Hat", "credit": "waveplay", "datei": "250530-wp-hihat.wav"},
+  {"id": "hsk-hat-open", "name": "Hi-Hat Open", "category": "Hat", "credit": "gis-sweden", "datei": "395550-gis-open-hihat.wav"},
+  {"id": "hsk-screech", "name": "Screech", "category": "Perc", "credit": "kurlyjoe", "datei": "412089__kurlyjoe__hardstyle-screech-hq.ogg"},
+  {"id": "hsk-screech-long", "name": "Screech Long", "category": "Perc", "credit": "hard3eat", "datei": "187137__hard3eat__screech-s1-hq.ogg"}
+ ]
+}

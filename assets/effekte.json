@@ -1,0 +1,132 @@
+{
+  "_quelle": "Spur-Presets nach Ergebnis aus der Übernahme-Liste 029 (Teil 2, „Effekt-Presets nach Ergebnis“, Werte aus 019). Die Summe-Presets stehen unter „master“ (Lauf 9, T12, MASTER: Pads nach Ergebnis, höchstens 4 zugleich; WÄRMER, OFFENER, PLATTE mit den Werten aus 019; KLEBEN mit doppelter Stärke, weil die Summe des Geräts leiser ist — gemessen; BREITER und LAUTER neu). Lauf 12, T8: sieben neue Spur-Presets (Schweben … Tape) hinten angehängt, damit die Nummern der alten bleiben. Lauf 12, T7: BREITER als Mitte/Seite mit Bass mono statt Chorus, neu BASS MONO, TAPE, LUFT. Hall und Echo sind Anteile am gemeinsamen Raum bzw. Echo (Sends wie bei Elektron). Rollen: kick, snare, clap, hat, perc, fx, bass, flaeche (Pads, Streicher, Leads), instrument (übrige Melodie-Klänge), vocals (Lauf 16, B34: VORNE, ENTZISCHEN, TELEFON — derselbe wie für Instrumente —, RADIO, DOPPLER, ECHO-WURF, HALL; hinten angehängt).",
+  "presets": [
+    { "name": "Fatter Kick", "ziel": ["kick"], "kette": [
+      { "art": "eq", "bass": 6, "mitte": -3, "hoehe": -1.5 },
+      { "art": "kompressor", "staerke": 0.5, "zupacken_ms": 20, "loslassen_ms": 120 } ] },
+    { "name": "Punchier Kick", "ziel": ["kick"], "kette": [
+      { "art": "eq", "bass": 2, "mitte": -1, "hoehe": 5 },
+      { "art": "kompressor", "staerke": 0.45, "zupacken_ms": 2, "loslassen_ms": 80 } ] },
+    { "name": "Roomy Snare", "ziel": ["snare", "clap"], "kette": [
+      { "art": "hall", "anteil": 0.3 } ] },
+    { "name": "Snappier Snare", "ziel": ["snare", "clap"], "kette": [
+      { "art": "eq", "bass": -3, "mitte": 3.5, "hoehe": 4 },
+      { "art": "kompressor", "staerke": 0.55, "zupacken_ms": 4, "loslassen_ms": 100 } ] },
+    { "name": "Airy Hats", "ziel": ["hat"], "kette": [
+      { "art": "eq", "bass": -9, "mitte": -1, "hoehe": 4 } ] },
+    { "name": "Dusty Hats", "ziel": ["hat", "perc"], "kette": [
+      { "art": "crush", "anteil": 0.4, "bits": 6 },
+      { "art": "eq", "bass": -5, "mitte": 0, "hoehe": -2.5 } ] },
+    { "name": "Perc Echo", "ziel": ["perc", "clap"], "kette": [
+      { "art": "echo", "anteil": 0.28 } ] },
+    { "name": "Bigger Transition", "ziel": ["fx"], "kette": [
+      { "art": "chorus", "anteil": 0.6, "hz": 0.6, "tiefe": 0.8 },
+      { "art": "hall", "anteil": 0.45 } ] },
+    { "name": "Tighter Bass", "ziel": ["bass"], "kette": [
+      { "art": "kompressor", "staerke": 0.6, "zupacken_ms": 8, "loslassen_ms": 100 },
+      { "art": "eq", "bass": 3, "mitte": -1.5, "hoehe": -6 } ] },
+    { "name": "Wider", "ziel": ["flaeche"], "kette": [
+      { "art": "chorus", "anteil": 0.55, "hz": 0.8, "tiefe": 0.75 },
+      { "art": "hall", "anteil": 0.3 } ] },
+    { "name": "Softer", "ziel": ["instrument", "bass", "flaeche"], "kette": [
+      { "art": "eq", "bass": 1, "mitte": -1.5, "hoehe": -4 },
+      { "art": "hall", "anteil": 0.22 } ] },
+    { "name": "More Space", "ziel": ["instrument", "bass", "flaeche"], "kette": [
+      { "art": "hall", "anteil": 0.45 } ] },
+    { "name": "Upfront", "ziel": ["instrument", "bass", "flaeche"], "kette": [
+      { "art": "kompressor", "staerke": 0.45, "zupacken_ms": 6, "loslassen_ms": 130 },
+      { "art": "eq", "bass": -1, "mitte": 3, "hoehe": 2 } ] },
+    { "name": "Pump", "ziel": ["instrument", "bass", "flaeche"], "kette": [
+      { "art": "pumpen", "tiefe": 0.6, "erholung": 0.8 } ] },
+    { "name": "Tighter & Drier", "ziel": ["kick", "snare", "clap", "hat", "perc"], "kette": [
+      { "art": "eq", "bass": -4, "mitte": 1, "hoehe": -4 } ] },
+    { "name": "Glue Drums", "ziel": ["kick", "snare", "clap", "hat", "perc"], "kette": [
+      { "art": "kompressor", "staerke": 0.4, "zupacken_ms": 20, "loslassen_ms": 250 } ] },
+    { "name": "Vinyl Feel", "ziel": ["instrument", "bass", "flaeche", "kick", "snare", "clap", "hat", "perc"], "kette": [
+      { "art": "crush", "anteil": 0.38, "bits": 6 },
+      { "art": "zerren", "staerke": 0.2, "mischung": 0.3, "tiefpass_hz": 5000 },
+      { "art": "eq", "bass": 2.5, "mitte": 0, "hoehe": -6 } ] },
+    { "name": "Dirtier", "ziel": ["instrument", "bass", "flaeche", "kick", "snare", "clap", "hat", "perc", "fx"], "kette": [
+      { "art": "zerren", "staerke": 0.4, "mischung": 0.55, "tiefpass_hz": 6000 } ] },
+    { "name": "Off the Record", "ziel": ["instrument", "bass", "flaeche", "kick", "snare", "clap", "hat", "perc", "fx"], "kette": [
+      { "art": "vinyl", "anteil": 0.55, "knistern": 0.45, "tiefpass_hz": 4200, "leiern": 0.3 },
+      { "art": "eq", "bass": 1.5, "mitte": 0.5, "hoehe": -3 } ] },
+    { "name": "Float", "ziel": ["flaeche", "instrument"], "kette": [
+      { "art": "phaser", "hz": 0.25, "tiefe": 0.8, "rueck": 0.5 } ] },
+    { "name": "Jet", "ziel": ["hat", "perc", "flaeche"], "kette": [
+      { "art": "flanger", "hz": 0.2, "tiefe_ms": 3, "rueck": 0.6 } ] },
+    { "name": "Chopped", "ziel": ["flaeche", "instrument"], "kette": [
+      { "art": "gate", "tiefe": 1 } ] },
+    { "name": "Wander", "ziel": ["perc", "hat", "instrument", "flaeche"], "kette": [
+      { "art": "wandern", "takte": 1 } ] },
+    { "name": "Phone", "ziel": ["instrument", "flaeche", "snare", "clap", "vocals"], "kette": [
+      { "art": "bandpass", "hz": 1100, "guete": 1.4, "zerren": 0.3 } ] },
+    { "name": "Reverse Reverb", "ziel": ["snare", "clap", "perc"], "kette": [
+      { "art": "rueckhall", "anteil": 0.8 } ] },
+    { "name": "Tape", "ziel": ["bass", "kick", "instrument", "flaeche"], "kette": [
+      { "art": "band", "antrieb": 0.6, "tiefpass_hz": 11000 } ] },
+    { "name": "Presence", "ziel": ["vocals"], "kette": [
+      { "art": "kompressor", "staerke": 0.5, "zupacken_ms": 5, "loslassen_ms": 120 },
+      { "art": "eq", "bass": -2, "mitte": 1.5, "hoehe": 3 } ] },
+    { "name": "De-Ess", "ziel": ["vocals"], "kette": [
+      { "art": "entzischen", "anteil_db": -20, "hz": 5000, "tiefe_db": 10 } ] },
+    { "name": "Radio", "ziel": ["vocals"], "kette": [
+      { "art": "bandpass", "hz": 1700, "guete": 0.6, "zerren": 0.35 },
+      { "art": "kompressor", "staerke": 0.35, "zupacken_ms": 3, "loslassen_ms": 80 } ] },
+    { "name": "Double", "ziel": ["vocals"], "kette": [
+      { "art": "chorus", "anteil": 0.5, "hz": 0.35, "tiefe": 0.5 } ] },
+    { "name": "Echo Throw", "ziel": ["vocals"], "kette": [
+      { "art": "echo", "anteil": 0.5 } ] },
+    { "name": "Reverb", "ziel": ["vocals"], "kette": [
+      { "art": "hall", "anteil": 0.4 } ] },
+    { "name": "Tune", "ziel": ["vocals"], "kette": [
+      { "art": "korrigieren" } ] },
+    { "name": "Harmony", "ziel": ["vocals"], "kette": [
+      { "art": "harmonie" } ] },
+    { "name": "Vocoder", "ziel": ["vocals"], "kette": [
+      { "art": "vocoder" } ] },
+    { "name": "Octave Fuzz", "ziel": [], "kette": [
+      { "art": "fuzz" } ] },
+    { "name": "Ring Mod", "ziel": [], "kette": [
+      { "art": "ring" } ] },
+    { "name": "Env Filter", "ziel": [], "kette": [
+      { "art": "huellfilter" } ] },
+    { "name": "Hard Drive", "ziel": [], "kette": [
+      { "art": "hart" } ] },
+    { "name": "Swell", "ziel": [], "kette": [
+      { "art": "schwell" } ] }
+  ],
+  "master": [
+    { "name": "GLUE", "ziel": ["summe"], "kette": [
+      { "art": "kompressor", "staerke": 0.5, "zupacken_ms": 20, "loslassen_ms": 250 } ] },
+    { "name": "WARMER", "ziel": ["summe"], "kette": [
+      { "art": "eq", "bass": 2, "mitte": -1, "hoehe": -2 } ] },
+    { "name": "BRIGHTER", "ziel": ["summe"], "kette": [
+      { "art": "eq", "bass": -1.5, "mitte": -1, "hoehe": 2.5 } ] },
+    { "name": "VINYL", "ziel": ["summe"], "kette": [
+      { "art": "vinyl", "anteil": 0.4, "knistern": 0.35, "tiefpass_hz": 6000, "leiern": 0.2 } ] },
+    { "name": "WIDER", "ziel": ["summe"], "kette": [
+      { "art": "stereo", "breite": 0.8, "bass_hz": 120 } ] },
+    { "name": "LOUDER", "ziel": ["summe"], "kette": [
+      { "art": "kompressor", "staerke": 0.3, "zupacken_ms": 6, "loslassen_ms": 120 },
+      { "art": "lauter", "gewinn_db": 6 } ] },
+    { "name": "BASS MONO", "ziel": ["summe"], "kette": [
+      { "art": "stereo", "breite": 0, "bass_hz": 120 } ] },
+    { "name": "TAPE", "ziel": ["summe"], "kette": [
+      { "art": "band", "antrieb": 0.6, "tiefpass_hz": 12000 } ] },
+    { "name": "AIR", "ziel": ["summe"], "kette": [
+      { "art": "luft", "db": 4, "hz": 10000 } ] },
+    { "name": "MAXIMIZER", "ziel": ["summe"], "kette": [
+      { "art": "maximizer", "gewinn_db": 8, "decke_db": -1, "loslassen_ms": 80 } ] },
+    { "name": "OCTAVE FUZZ", "ziel": ["summe"], "kette": [
+      { "art": "fuzz" } ] },
+    { "name": "RING MOD", "ziel": ["summe"], "kette": [
+      { "art": "ring" } ] },
+    { "name": "ENV FILTER", "ziel": ["summe"], "kette": [
+      { "art": "huellfilter" } ] },
+    { "name": "HARD DRIVE", "ziel": ["summe"], "kette": [
+      { "art": "hart" } ] },
+    { "name": "SWELL", "ziel": ["summe"], "kette": [
+      { "art": "schwell" } ] }
+  ]
+}

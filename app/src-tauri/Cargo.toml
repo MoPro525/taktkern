@@ -1,0 +1,49 @@
+[package]
+name = "groovebox"
+description = "Groovebox-App: Tauri-Oberfläche vor dem Klangmotor"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[lib]
+# Der Zusatz `_lib` hält den Bibliotheksnamen eindeutig neben dem Programmnamen (Tauri-Vorlage).
+name = "groovebox_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+groovebox-engine = { path = "../../engine" }
+cpal = "0.18"
+# Lauf 15 (B33): Mikro-Strom lock-frei vom Eingangs-Callback zum Arbeitsfaden (wie Befehle zum Motor).
+rtrb = "0.4"
+# Wacht im Debug-Build über den Audio-Callback (keine Speicheranforderung).
+assert_no_alloc = "1.1"
+
+# Audio-Kategorie „Wiedergabe“ (spielt trotz Stummschalter) und kleiner Puffer; cpal setzt die Kategorie nicht.
+# Lauf 15 (B33): für AUFNEHMEN „Wiedergabe und Aufnahme“, Route (welches Mikro) und Mikro-Erlaubnis.
+# (Übernommen aus dem Latenz-Spike.)
+[target.'cfg(target_os = "ios")'.dependencies]
+objc2-avf-audio = { version = "0.3", features = ["std", "AVAudioSession", "AVAudioSessionTypes", "AVAudioSessionRoute", "block2"] }
+# Meldungen über Unterbrechungen und Routenwechsel (L13).
+objc2-foundation = { version = "0.3", features = ["NSNotification", "NSString", "NSOperation", "block2", "NSURL", "NSArray", "NSDictionary", "NSValue"] }
+block2 = "0.6"
+# Haptik über die Taptic Engine (Lauf 2, F3).
+# `UIApplication`: Bildschirmsperre aussetzen, solange gespielt oder aufgenommen wird (`sitzung::wach_bleiben`).
+objc2 = "0.6"
+objc2-ui-kit = { version = "0.3", default-features = false, features = ["std", "UIFeedbackGenerator", "UIImpactFeedbackGenerator", "UISelectionFeedbackGenerator", "objc2-core-foundation", "UIActivityViewController", "UIActivity", "UIDocumentInteractionController", "UIDocumentPickerViewController", "UIDevice", "UIApplication", "UIImage", "UIViewController", "UIResponder", "UIView", "UIPopoverPresentationController", "UIPresentationController", "block2", "objc2-uniform-type-identifiers"] }
+# IMPORTIEREN (Lauf 15, B33): Dateiarten für die Dateien-App (`UTType`); `initForOpeningContentTypes:asCopy:` ist der
+# nicht veraltete Weg und braucht sie. Aus derselben objc2-Familie wie die übrigen Bindungen.
+objc2-uniform-type-identifiers = { version = "0.3", default-features = false, features = ["std", "UTType"] }
+# B75 (Regel 5): Feld auf dem Sperrbildschirm und in der Dynamic Island („Now Playing“) mit Play/Stop. Aus derselben
+# objc2-Familie wie die übrigen Bindungen.
+objc2-media-player = { version = "0.3", default-features = false, features = ["std", "MPNowPlayingInfoCenter", "MPRemoteCommandCenter", "MPRemoteCommand", "MPRemoteCommandEvent", "MPMediaItem", "block2"] }
+# Anker des Teilen-Menüs auf dem iPad (Lauf 12, B41): CGRect kommt aus derselben Bibliothek, die objc2-ui-kit
+# ohnehin mitbringt — keine neue Abhängigkeit im Lockfile.
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFCGTypes"] }
+# Teilen-Menü nach dem Export (Lauf 7, G6): dieselbe Bibliothek, nur weitere Teile (UIActivityViewController …) —
+# keine neue Abhängigkeit.

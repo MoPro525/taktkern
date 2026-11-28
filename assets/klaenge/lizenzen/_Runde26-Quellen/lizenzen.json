@@ -1,0 +1,102 @@
+{
+ "_lies_mich": "Runde 26 (Klang-Lizenzen, 30.10.2026): CC0-Ersatz für Klänge mit Nennungspflicht. Freesound: Lizenz je Datei auf der Sound-Seite geprüft (Link creativecommons.org/publicdomain/zero/1.0) am 30.10.2026 direkt vor dem Laden; geladen wurde die Hörfassung HQ (Ogg Vorbis, ohne Konto). Riser: Rezept scripts/kit-runde26-riser-cc0.json. Hardstyle-Kit (statt Harha, CC BY 4.0): scripts/kit-runde26-hardstyle.json; Snare und Hats aus dem Runde-15-Archiv (CC0, Beleg in _Runde15-Quellen). Flügel (statt Salamander, CC BY 3.0): VCSL Kawai-Flügel, CC0 für das ganze Repository (LICENSE-VCSL.txt daneben), Rezept scripts/klaenge-runde26.json.",
+ "teile": {
+  "fx-riser-ominous": {
+   "freesound": "https://freesound.org/s/561254/",
+   "datei": "561254__sorinious-genious__hardstyle-atmos09-e-150bpm-hq.ogg",
+   "titel": "Hardstyle Atmos09_E_150BPM.wav",
+   "urheber": "Sorinious_Genious",
+   "lizenz": "CC0 1.0"
+  },
+  "fx-riser-quick": {
+   "freesound": "https://freesound.org/s/840719/",
+   "datei": "840719__soundeffectsforall__simple-riser-hq.ogg",
+   "titel": "Simple Riser",
+   "urheber": "SoundEffectsForAll",
+   "lizenz": "CC0 1.0"
+  },
+  "hsk-kick-e": {
+   "freesound": "https://freesound.org/s/561151/",
+   "datei": "561151__sorinious_genious__kick28_e_150bpm-hq.ogg",
+   "titel": "Kick28_E_150Bpm.wav",
+   "urheber": "Sorinious_Genious",
+   "lizenz": "CC0 1.0"
+  },
+  "hsk-kick-g": {
+   "freesound": "https://freesound.org/s/561146/",
+   "datei": "561146__sorinious_genious__kick24_g_150bpm-hq.ogg",
+   "titel": "Kick24_G_150Bpm.wav",
+   "urheber": "Sorinious_Genious",
+   "lizenz": "CC0 1.0"
+  },
+  "hsk-kick-f-long": {
+   "freesound": "https://freesound.org/s/561139/",
+   "datei": "561139__sorinious_genious__kick16_f_150bpm_basic-hq.ogg",
+   "titel": "Kick16_F_150Bpm_Basic.wav",
+   "urheber": "Sorinious_Genious",
+   "lizenz": "CC0 1.0"
+  },
+  "hsk-kick-layered": {
+   "freesound": "https://freesound.org/s/347543/",
+   "datei": "347543__arctis__hardstyle-kick-6-hq.ogg",
+   "titel": "Hardstyle Kick 6",
+   "urheber": "ArcTis",
+   "lizenz": "CC0 1.0"
+  },
+  "hsk-clap": {
+   "freesound": "https://freesound.org/s/561114/",
+   "datei": "561114__sorinious_genious__clap-4-hq.ogg",
+   "titel": "Clap-4.wav",
+   "urheber": "Sorinious_Genious",
+   "lizenz": "CC0 1.0"
+  },
+  "hsk-clap-reverse": {
+   "freesound": "https://freesound.org/s/561086/",
+   "datei": "561086__sorinious_genious__clap-4-hq.ogg",
+   "titel": "Clap 4.wav",
+   "urheber": "Sorinious_Genious",
+   "lizenz": "CC0 1.0"
+  },
+  "hsk-screech": {
+   "freesound": "https://freesound.org/s/412089/",
+   "datei": "412089__kurlyjoe__hardstyle-screech-hq.ogg",
+   "titel": "Hardstyle Screech",
+   "urheber": "Kurlyjoe",
+   "lizenz": "CC0 1.0"
+  },
+  "hsk-screech-long": {
+   "freesound": "https://freesound.org/s/187137/",
+   "datei": "187137__hard3eat__screech-s1-hq.ogg",
+   "titel": "Screech S1",
+   "urheber": "Hard3eat",
+   "lizenz": "CC0 1.0"
+  },
+  "hsk-snare": {
+   "freesound": "https://freesound.org/s/222061/",
+   "datei": "222061-wp-electronic-snare.wav",
+   "urheber": "waveplaySFX",
+   "lizenz": "CC0 1.0",
+   "hinweis": "Original aus _Runde15-Quellen (verlustfrei)"
+  },
+  "hsk-hat-closed": {
+   "freesound": "https://freesound.org/s/250530/",
+   "datei": "250530-wp-hihat.wav",
+   "urheber": "waveplaySFX",
+   "lizenz": "CC0 1.0",
+   "hinweis": "Original aus _Runde15-Quellen (verlustfrei)"
+  },
+  "hsk-hat-open": {
+   "freesound": "https://freesound.org/s/395550/",
+   "datei": "395550-gis-open-hihat.wav",
+   "urheber": "gis_sweden",
+   "lizenz": "CC0 1.0",
+   "hinweis": "Original aus _Runde15-Quellen (verlustfrei)"
+  },
+  "vcsl-piano-kawai": {
+   "quelle": "https://github.com/sgossner/VCSL/tree/master/Chordophones/Zithers/Grand%20Piano,%20Kawai",
+   "dateien": "Sustains/GPiano_sus_<Ton>_v3_rr1_Player.wav (38 Töne, G7 nur v2)",
+   "urheber": "Versilian Studios / Sam Gossner",
+   "lizenz": "CC0 1.0"
+  }
+ }
+}

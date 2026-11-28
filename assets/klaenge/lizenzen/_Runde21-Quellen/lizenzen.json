@@ -1,0 +1,48 @@
+[
+ {
+  "instrument": "vcsl-kalimba",
+  "name": "Kalimba (VCSL, Tansania)",
+  "gruppe": "Mallets",
+  "ersetztPreset": null,
+  "quelle": "github.com/sgossner/VCSL, Ordner „Idiophones/Plucked Idiophones/Kalimba, Tanzania\" (Zweig master, Stand 2026-08-09)",
+  "urheber": "Versilian Studios / Sam Gossner",
+  "pack": "https://github.com/sgossner/VCSL",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "_lizenzbelege/vcsl-LICENSE.txt (CC0-1.0-Volltext aus dem Repo-Root) und _lizenzbelege/vcsl-README.md („This collection is under a Creative Commons 0 license\", keine Ausnahme für einzelne Ordner). VCSL steht seit Runde 12 als Quelle in der Bibliothek.",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "vcsl/vcsl-kalimba"
+  ],
+  "dateien": 25,
+  "hinweis": "27 Dateien im Quellordner, davon 25 in der Rezeptur: Zwei Zungen tragen denselben Namen wie eine andere (D#4 und F4 jeweils doppelt) und liegen unter doppelte-zungen/. Versatz +12 GEMESSEN (VCSL-Konvention: die Datei klingt eine Oktave über ihrem wissenschaftlichen Namen), 25 von 25 Tönen kartiert, Umfang G2–C#7. ZWEI Besonderheiten: (1) Das Instrument ist nach Gehör gestimmt, nicht temperiert — Median 40 Cent neben dem benannten Ton, Extremwert 62,5 Cent (G1_k12). Die Kartierung schreibt deshalb je Ton eine Feinstimmung mit, 24 der 25 Töne tragen eine. (2) Der freie Grundton-Schätzer taugt hier nicht: Eine Zunge ist ein Stab, ihre Teiltöne liegen nicht auf ganzzahligen Vielfachen (G1_k12 misst an den ersten vier Teiltönen +63, +37, −44, +20 Cent). Über measure()/plausible() wären acht der 25 Dateien verworfen worden, darunter die zwei tiefsten und die höchste. Kartiert ist deshalb über measureAt() — Opt-in-Liste FEINSTIMMUNG in kartieren.mjs."
+ },
+ {
+  "instrument": "ms-hs80-choir-pad",
+  "name": "Chor-Fläche (Hardware) (Roland HS-80 „Vs Pad\")",
+  "gruppe": "Synth-Pads",
+  "ersetztPreset": null,
+  "quelle": "modularsamples (freesound), Pack 17472 — Hardware-Synthesizer, Note für Note",
+  "urheber": "modularsamples",
+  "pack": "https://freesound.org/people/modularsamples/packs/17472/",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "beleg": "Kein neuer Abruf — die Dateien liegen seit der Runde „Synth-Ersatz\" im Archiv. Lizenz je Datei in ../_Runde19-Quellen/_lizenzbelege/freesound-lizenzen-synths.json und zusätzlich in modularsamples/hs80-vs-pad/_belege.json (63 Rohdateien, alle CC0 1.0).",
+  "namensnennungPflicht": false,
+  "quellordner": [
+   "../_Runde19-Quellen/modularsamples/hs80-vs-pad"
+  ],
+  "dateien": 21,
+  "hinweis": "KEIN neuer Download: Der Ordner wurde in der Runde 19 geladen, geprüft und als „Hardware-Alternative zur Chor-Fläche, für den Hörvergleich\" zurückgelegt (siehe lizenzen.json der Runde 19, Eintrag „Geladen, aber NICHT verwendet\"). Er tritt jetzt NEBEN fp-choir-pad, nicht an dessen Stelle. Das Pack hat drei Velocity-Schichten je Ton; der Ordner ist seit Runde 19 kuratiert (je Ton die hellste Schicht, Belege in _belege.json und _schichtwahl.json, die übrigen unter andere-schichten/). Kartierung in DIESER Runde neu: Versatz −12 wie bisher, aber 21 statt 17 Töne. Die vier fehlenden (D#4, F#4, A4, D#6) waren zu Unrecht verworfen — das „Vs Pad\" trägt seine Suboktave fast so laut wie den Grundton (D#4.aiff: 0,0 gegen −0,0 dB; F#4.aiff steht die Suboktave 9 dB darüber), und der freie Schätzer griff dort die falsche Lage. Belegt über die gezielte Nachmessung: alle 21 Töne liegen bei +8 bis +12 Cent gegenüber Versatz −12, Median +8,5. Ohne die vier lag zwischen C4 und C5 eine ganze Oktave ohne Stützstelle. ZWEITER BEFUND: Das Gerät steht durchgehend rund neun Cent zu hoch — auf 442 Hz statt 440. 19 der 21 Töne tragen deshalb eine Feinstimmung von −9 bis −11 Cent; die obersten zwei (A6.aiff, C7.aiff) messen ±0 und bekommen keine."
+ },
+ {
+  "instrument": null,
+  "name": "Geprüft, aber NICHT genommen",
+  "hinweis": "VCSL führt fünf Zungeninstrumente unter „Idiophones/Plucked Idiophones\". Zwei heißen Kalimba, drei sind Mbiras (Mbira Mavembe, Mbira dzaVadzimu, Nyunga Nyunga) und damit ein anderes Instrument — sie standen nie zur Wahl. Von den zwei Kalimbas ist die kenianische geladen und gemessen, aber nicht genommen worden.",
+  "lizenz": "CC0 1.0",
+  "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "quellordner": [
+   "Kalimba, Kenya (Mbira6) — 15 Dateien, aber nur elf verschiedene Töne über knapp zwei Oktaven (B3–B5, davon vier Zungen doppelt). Ihre Stimmung ist die sauberere (Median 20 Cent gegen 40), ihr Umfang aber weniger als die Hälfte; eine Datei (B4_k15) misst eine volle Oktave neben ihrem Namen und wäre ohnehin gefallen. Nicht ins Archiv übernommen — der Befund ist hier belegt, das Pack liegt in jedem Moment wieder unter derselben Adresse."
+  ]
+ }
+]

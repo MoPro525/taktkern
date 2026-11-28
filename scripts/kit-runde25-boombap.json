@@ -1,0 +1,236 @@
+{
+ "_lies_mich": "Rezept für scripts/kit-bauen.py, Runde 25 (Hip-Hop, 27.10.2026). Willis Auswahl aus Hörrunde 3 (docs/recherche/2026-10-26-hiphop-cc0.md). Quellen: Freesound, je Datei CC0 auf der Sound-Seite geprüft (25.10. und erneut 27.10.2026 vor dem Download), über Willis Konto geladen; Originale unter assets/originale/_Runde25-Quellen/freesound (nicht in Git). Kit Boom-Bap: Akustik-Kits auf Band und Kassette, Studio-Snares, Jazz-Hats und -Rides.",
+ "quelle": "_Runde25-Quellen/freesound",
+ "kit": {
+  "id": "bb-boombap-kit",
+  "name": "Boom-Bap",
+  "variant": "Band & Kassette",
+  "credit": "xaq9000"
+ },
+ "teile": [
+  {
+   "id": "bb-kick-band",
+   "name": "Kick Band",
+   "category": "Kick",
+   "credit": "xaq9000",
+   "datei": "555858__xaq9000__kik.wav"
+  },
+  {
+   "id": "bb-kick-kassette",
+   "name": "Kick Kassette",
+   "category": "Kick",
+   "credit": "darcyadam",
+   "datei": "634920__darcyadam__kick-1-dca-tape-design.aiff"
+  },
+  {
+   "id": "bb-kick-sigil",
+   "name": "Kick Sigil",
+   "category": "Kick",
+   "credit": "logicogonist",
+   "datei": "529379__logicogonist__sigil-kick.wav"
+  },
+  {
+   "id": "bb-kick-vintage",
+   "name": "Kick Vintage",
+   "category": "Kick",
+   "credit": "mccaslinmusic",
+   "datei": "465547__mccaslinmusic__big-vintage-kick-drum.m4a"
+  },
+  {
+   "id": "bb-snare-band",
+   "name": "Snare Band",
+   "category": "Snare",
+   "credit": "xaq9000",
+   "datei": "555862__xaq9000__snr.wav"
+  },
+  {
+   "id": "bb-snare-tascam",
+   "name": "Snare Tascam",
+   "category": "Snare",
+   "credit": "darcyadam",
+   "datei": "634282__darcyadam__7-dirty-tascam-snare.aiff"
+  },
+  {
+   "id": "bb-snare-sigil",
+   "name": "Snare Sigil",
+   "category": "Snare",
+   "credit": "logicogonist",
+   "datei": "529378__logicogonist__sigil-snare.wav"
+  },
+  {
+   "id": "bb-snare-ludwig",
+   "name": "Snare Ludwig",
+   "category": "Snare",
+   "credit": "pjcohen",
+   "datei": "46566__pjcohen__ludwig-black-beauty-snare-drum-unprocessed.wav"
+  },
+  {
+   "id": "bb-snare-vintage",
+   "name": "Snare Vintage",
+   "category": "Snare",
+   "credit": "mccaslinmusic",
+   "datei": "465546__mccaslinmusic__fat-vintage-snare.m4a"
+  },
+  {
+   "id": "bb-snare-dreckig",
+   "name": "Snare dreckig",
+   "category": "Snare",
+   "credit": "jeremy123",
+   "datei": "626152__jeremy123__dirt_snare.wav"
+  },
+  {
+   "id": "bb-rim-band",
+   "name": "Rimshot Band",
+   "category": "Snare",
+   "credit": "xaq9000",
+   "datei": "555852__xaq9000__xaq_rimshot.wav"
+  },
+  {
+   "id": "bb-rim-ludwig",
+   "name": "Rimshot Ludwig",
+   "category": "Snare",
+   "credit": "pjcohen",
+   "datei": "46564__pjcohen__ludwig-black-beauty-snare-drum-closed-rimshot-unprocessed.wav"
+  },
+  {
+   "id": "bb-rim-sonor",
+   "name": "Rimshot Sonor",
+   "category": "Snare",
+   "credit": "heigh-hoo",
+   "datei": "19436__heigh-hoo__rim_shot_closed.aiff"
+  },
+  {
+   "id": "bb-rim-warm",
+   "name": "Rimshot warm",
+   "category": "Snare",
+   "credit": "sajmund",
+   "datei": "132418__sajmund__rimshot-sweet.aiff"
+  },
+  {
+   "id": "bb-rim-piccolo",
+   "name": "Rimshot Piccolo",
+   "category": "Snare",
+   "credit": "neverheardofme",
+   "datei": "434521__neverheardofme__rhoda-thwack.flac"
+  },
+  {
+   "id": "bb-sidestick",
+   "name": "Sidestick",
+   "category": "Perc",
+   "credit": "logicogonist",
+   "datei": "209890__logicogonist__7-sidestick.wav"
+  },
+  {
+   "id": "bb-sidestick-besen",
+   "name": "Sidestick Besen",
+   "category": "Perc",
+   "credit": "stomachache",
+   "datei": "44864__stomachache__sidestick2.wav"
+  },
+  {
+   "id": "bb-hat-closed",
+   "name": "Hi-Hat geschlossen",
+   "category": "Hat",
+   "credit": "xaq9000",
+   "datei": "555860__xaq9000__hattite.wav"
+  },
+  {
+   "id": "bb-hat-closed-vintage",
+   "name": "Hi-Hat Vintage",
+   "category": "Hat",
+   "credit": "sajmund",
+   "datei": "132415__sajmund__hi-hat-hit.aiff"
+  },
+  {
+   "id": "bb-hat-closed-jazz",
+   "name": "Hi-Hat Jazz",
+   "category": "Hat",
+   "credit": "shpira",
+   "datei": "317093__shpira__hat-cl3.wav"
+  },
+  {
+   "id": "bb-hat-open",
+   "name": "Hi-Hat offen",
+   "category": "Hat",
+   "credit": "xaq9000",
+   "datei": "555863__xaq9000__openhat.wav"
+  },
+  {
+   "id": "bb-hat-open-jazz",
+   "name": "Hi-Hat offen Jazz",
+   "category": "Hat",
+   "credit": "shpira",
+   "datei": "317097__shpira__hat-open3.wav"
+  },
+  {
+   "id": "bb-hat-pedal",
+   "name": "Hi-Hat Pedal-Akzent",
+   "category": "Hat",
+   "credit": "jannevse",
+   "datei": "614391__jannevse__hihat_acccent1jazzy1.wav"
+  },
+  {
+   "id": "bb-tamburin",
+   "name": "Tamburin",
+   "category": "Perc",
+   "credit": "dfeltch",
+   "datei": "171658__dfeltch__tambourine-one-shot.wav"
+  },
+  {
+   "id": "bb-tamburin-heim",
+   "name": "Tamburin Heim",
+   "category": "Perc",
+   "credit": "snowdaymusic",
+   "datei": "78988__snowdaymusic__hometambsample.wav"
+  },
+  {
+   "id": "bb-tamburin-holz",
+   "name": "Tamburin Holz",
+   "category": "Perc",
+   "credit": "hollandm",
+   "datei": "692816__hollandm__tamb-hit.wav"
+  },
+  {
+   "id": "bb-tamburin-ohne-fell",
+   "name": "Tamburin ohne Fell",
+   "category": "Perc",
+   "credit": "cabled-mess",
+   "datei": "352295__cabled_mess__headless-tambourine-05.wav"
+  },
+  {
+   "id": "bb-ride-glocke",
+   "name": "Ride Glocke",
+   "category": "Perc",
+   "credit": "sajmund",
+   "datei": "132282__sajmund__ride-cymbal-2-bell.aiff"
+  },
+  {
+   "id": "bb-ride-band",
+   "name": "Ride Band",
+   "category": "Perc",
+   "credit": "xaq9000",
+   "datei": "555850__xaq9000__xaq_ping.wav"
+  },
+  {
+   "id": "bb-ride-trocken",
+   "name": "Ride trocken",
+   "category": "Perc",
+   "credit": "ankealtd",
+   "datei": "696238__ankealtd__meinl_byzance_20__extra_dry_medium_ride_h_5.wav"
+  },
+  {
+   "id": "bb-crash-dreckig",
+   "name": "Crash dreckig",
+   "category": "Perc",
+   "credit": "lewis",
+   "datei": "15574__lewis__crash-1.wav"
+  },
+  {
+   "id": "bb-crash-kurz",
+   "name": "Crash kurz",
+   "category": "Perc",
+   "credit": "lewis",
+   "datei": "15590__lewis__sabmute.wav"
+  }
+ ]
+}

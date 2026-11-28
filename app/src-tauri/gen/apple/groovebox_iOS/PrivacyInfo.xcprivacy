@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  TAKTKERN privacy manifest. The app collects no data and does no tracking.
+  Required-reason APIs found in the release binary (nm -u, Build 37): stat, fstat, lstat (file timestamps) for the
+  app's own projects and samples (C617.1) and for files the user imports through the Files picker (3B52.1).
+  Re-check after adding dependencies: nm -u "<app>/TAKTKERN virtual groovebox" | grep -E 'stat|getattrlist|mach_absolute_time|statfs'
+-->
+<plist version="1.0">
+<dict>
+  <key>NSPrivacyTracking</key>
+  <false/>
+  <key>NSPrivacyTrackingDomains</key>
+  <array/>
+  <key>NSPrivacyCollectedDataTypes</key>
+  <array/>
+  <key>NSPrivacyAccessedAPITypes</key>
+  <array>
+    <dict>
+      <key>NSPrivacyAccessedAPIType</key>
+      <string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+      <key>NSPrivacyAccessedAPITypeReasons</key>
+      <array>
+        <string>C617.1</string>
+        <string>3B52.1</string>
+      </array>
+    </dict>
+  </array>
+</dict>
+</plist>

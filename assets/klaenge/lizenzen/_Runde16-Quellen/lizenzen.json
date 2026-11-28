@@ -1,0 +1,178 @@
+[
+  {
+    "instrument": "fp-lately-bass",
+    "name": "FM-Bass (Lately Bass)",
+    "gruppe": "Synth-Bässe",
+    "stuetzstellen": 11,
+    "umfang": "MIDI 24–84",
+    "quelle": "FreePats — Synthesizer-Kollektionen",
+    "urheber": "FreePats (Roberto Zenvoid u. a.); aufgenommen aus ZynAddSubFX, Hexter und Dexed",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "https://freepats.zenvoid.org/",
+    "namensnennungPflicht": false,
+    "quellordner": [
+      "freepats-lately-bass"
+    ]
+  },
+  {
+    "instrument": "fp-dx7-bass",
+    "name": "FM-Bass (DX7-Nachbau)",
+    "gruppe": "Synth-Bässe",
+    "stuetzstellen": 9,
+    "umfang": "MIDI 24–72",
+    "quelle": "FreePats — Synthesizer-Kollektionen",
+    "urheber": "FreePats (Roberto Zenvoid u. a.); aufgenommen aus ZynAddSubFX, Hexter und Dexed",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "https://freepats.zenvoid.org/",
+    "namensnennungPflicht": false,
+    "quellordner": [
+      "freepats-synth-bass-2"
+    ]
+  },
+  {
+    "instrument": "ms-minitaur-bass",
+    "name": "Analog-Bass (Moog Minitaur)",
+    "gruppe": "Synth-Bässe",
+    "stuetzstellen": 13,
+    "umfang": "MIDI 36–72",
+    "quelle": "modularsamples (freesound) — Hardware-Synthesizer, Note für Note",
+    "urheber": "modularsamples",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "https://freesound.org/people/modularsamples/packs/",
+    "namensnennungPflicht": false,
+    "quellordner": [
+      "modularsamples"
+    ]
+  },
+  {
+    "instrument": "ms-cs30l-lead",
+    "name": "Analog-Lead (Yamaha CS-30L)",
+    "gruppe": "Synth-Leads",
+    "stuetzstellen": 17,
+    "umfang": "MIDI 36–84",
+    "quelle": "modularsamples (freesound) — Hardware-Synthesizer, Note für Note",
+    "urheber": "modularsamples",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "https://freesound.org/people/modularsamples/packs/",
+    "namensnennungPflicht": false,
+    "quellordner": [
+      "modularsamples"
+    ]
+  },
+  {
+    "instrument": "fp-square-lead",
+    "name": "Rechteck-Lead (ZynAddSubFX)",
+    "gruppe": "Synth-Leads",
+    "stuetzstellen": 19,
+    "umfang": "MIDI 28–100",
+    "quelle": "FreePats — Synthesizer-Kollektionen",
+    "urheber": "FreePats (Roberto Zenvoid u. a.); aufgenommen aus ZynAddSubFX, Hexter und Dexed",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "https://freepats.zenvoid.org/",
+    "namensnennungPflicht": false,
+    "quellordner": [
+      "freepats-synth-square"
+    ]
+  },
+  {
+    "instrument": "ms-juno6-pad",
+    "name": "Offenes Pad (Roland Juno-6)",
+    "gruppe": "Synth-Pads",
+    "stuetzstellen": 21,
+    "umfang": "MIDI 24–84",
+    "quelle": "modularsamples (freesound) — Hardware-Synthesizer, Note für Note",
+    "urheber": "modularsamples",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "https://freesound.org/people/modularsamples/packs/",
+    "namensnennungPflicht": false,
+    "quellordner": [
+      "modularsamples"
+    ]
+  },
+  {
+    "instrument": "fp-sweep-pad",
+    "name": "Sweep-Pad (ZynAddSubFX)",
+    "gruppe": "Synth-Pads",
+    "stuetzstellen": 13,
+    "umfang": "MIDI 36–84",
+    "quelle": "FreePats — Synthesizer-Kollektionen",
+    "urheber": "FreePats (Roberto Zenvoid u. a.); aufgenommen aus ZynAddSubFX, Hexter und Dexed",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "https://freepats.zenvoid.org/",
+    "namensnennungPflicht": false,
+    "quellordner": [
+      "freepats-sweep-pad"
+    ]
+  },
+  {
+    "instrument": "fp-newage-pad",
+    "name": "New-Age-Pad (ZynAddSubFX)",
+    "gruppe": "Synth-Pads",
+    "stuetzstellen": 16,
+    "umfang": "MIDI 36–96",
+    "quelle": "FreePats — Synthesizer-Kollektionen",
+    "urheber": "FreePats (Roberto Zenvoid u. a.); aufgenommen aus ZynAddSubFX, Hexter und Dexed",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "https://freepats.zenvoid.org/",
+    "namensnennungPflicht": false,
+    "quellordner": [
+      "freepats-new-age"
+    ]
+  },
+  {
+    "instrument": "vcsl-tx81z-clavi",
+    "name": "FM-Clavi (Yamaha TX81Z)",
+    "gruppe": "Synth-Plucks",
+    "stuetzstellen": 18,
+    "umfang": "MIDI 36–104",
+    "quelle": "Versilian Community Sample Library (VCSL)",
+    "urheber": "Versilian Studios / Sam Gossner",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "https://github.com/sgossner/VCSL",
+    "namensnennungPflicht": false,
+    "quellordner": [
+      "vcsl-tx81z"
+    ]
+  },
+  {
+    "instrument": "vcsl-tx81z-epiano",
+    "name": "FM-E-Piano (Yamaha TX81Z)",
+    "gruppe": "E-Pianos",
+    "stuetzstellen": 22,
+    "umfang": "MIDI 12–96",
+    "quelle": "Versilian Community Sample Library (VCSL)",
+    "urheber": "Versilian Studios / Sam Gossner",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "https://github.com/sgossner/VCSL",
+    "namensnennungPflicht": false,
+    "quellordner": [
+      "vcsl-tx81z"
+    ]
+  },
+  {
+    "instrument": "karo-caveman-organ",
+    "name": "Transistor-Orgel (Unitra B-11, Streicher)",
+    "gruppe": "Orgel & Cembalo",
+    "stuetzstellen": 21,
+    "umfang": "MIDI 55–95",
+    "quelle": "Karoryfer Samples (freie Bibliotheken)",
+    "urheber": "Karoryfer Samples",
+    "lizenz": "CC0 1.0",
+    "lizenzUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "beleg": "https://shop.karoryfer.com/",
+    "namensnennungPflicht": false,
+    "quellordner": [
+      "caveman-cosmonaut"
+    ]
+  }
+]

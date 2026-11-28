@@ -1,0 +1,81 @@
+{
+  "_lies_mich": "Klang-Ordner der SOUND-Pads und von KIT → SAMPLE WÄHLEN (Lauf 8, B13, Willi 2026-10-12). Eine Stelle für Unterordner und Genres; jede Kennung aus assets/klaenge/instrumente/instruments.json steht genau einmal hier. Unterordner ZULETZT kommt aus der App dazu. Reihenfolge hier = Reihenfolge auf den Pads und in der Liste.",
+  "drums": {
+    "_lies_mich": "Kit-Teile nach Unterordner (Muster auf die Teil-Kennung, sonst Teil-Kategorie), in der Liste nach dem Genre ihres Kits gruppiert. Genre je Kit von Hand.",
+    "ordner": [
+      { "name": "KICK", "kategorie": "Kick" },
+      { "name": "SNARE", "kategorie": "Snare" },
+      { "name": "CLAP", "kategorie": "Clap", "muster": "snap" },
+      { "name": "HI-HAT", "muster": "hat" },
+      { "name": "CYMBAL", "muster": "crash|ride|cymbal" },
+      { "name": "TOM", "muster": "tom" },
+      { "name": "PERC", "rest": true }
+    ],
+    "genres": ["ANALOG 808/909", "HIP-HOP/TRAP", "LO-FI", "HOUSE/TECHNO", "ELECTRO", "HARD", "ACOUSTIC"],
+    "kits": {
+      "fischer-tr808-kit": "ANALOG 808/909",
+      "r909-kit": "ANALOG 808/909",
+      "jh-808-trap-kit": "HIP-HOP/TRAP",
+      "mb-trap-drill-kit": "HIP-HOP/TRAP",
+      "dr-lofi-kit": "LO-FI",
+      "bb-boombap-kit": "LO-FI",
+      "lf-lofi-staub-kit": "LO-FI",
+      "wp-house-kit": "HOUSE/TECHNO",
+      "ap-amapiano-kit": "HOUSE/TECHNO",
+      "sp-electro-kit": "ELECTRO",
+      "menegass-nord-kit": "ELECTRO",
+      "menegass-mopho-kit": "ELECTRO",
+      "ht-industrial-kit": "HARD",
+      "ck-rumble-hard": "HARD",
+      "htk-hardtekk-kit": "HARD",
+      "hsk-hardstyle-kit": "HARD",
+      "big-rusty-kit": "ACOUSTIC",
+      "karo-unruly-kit": "ACOUSTIC",
+      "karo-swirly-kit": "ACOUSTIC",
+      "karo-virtuosity-kit": "ACOUSTIC",
+      "karo-frankensnare": "ACOUSTIC",
+      "vcsl-hand-percussion": "ACOUSTIC"
+    }
+  },
+  "fx": [
+    { "name": "RISER", "kategorien": ["Riser", "Reverse"] },
+    { "name": "IMPACT", "kategorien": ["Impact", "Drop"] },
+    { "name": "SWEEP", "kategorien": ["Sweep", "Downlifter"] },
+    { "name": "SIREN · LASER", "kategorien": ["Siren", "Laser"] },
+    { "name": "GLITCH", "kategorien": ["Glitch"] },
+    { "name": "VINYL", "kategorien": ["Vinyl"] },
+    { "name": "SCRATCH", "kategorien": ["Scratch"] }
+  ],
+  "melodisch": {
+    "BASS": [
+      { "name": "SYNTH BASS", "ids": ["ms-sh2-acid-bass", "ms-minitaur-bass", "ms-monopoly-bass", "ms-reese-bass", "ms-ax80-garage-bass", "fp-dx7-bass", "fp-lately-bass", "ms-sh2-wow-bass", "ms-k3-wobble-bass", "ms-z1-fm-noise-bass"] },
+      { "name": "808", "ids": ["ss-808-bass-punch", "808-jh-1s", "808-jh-3s", "808-jh-drill", "808-td-kick-c1", "808-td-kick-f1", "808-td-stab", "808-td-stab-sat", "808-td-dist", "808-td-kick-dist-c1", "808-td-kick-dist-f1", "808-fischer-lang"] },
+      { "name": "ELECTRIC BASS", "ids": ["karo-bass-babyblue", "karo-bass-biglittle", "karo-bass-darkblack", "karo-bass-fashion", "karo-bass-growly", "karo-bass-pasta", "karo-bass-swag"] },
+      { "name": "UPRIGHT BASS", "ids": ["karo-bass-meat", "karo-bass-ergo", "vsco-contrabass-arco"] }
+    ],
+    "KEYS": [
+      { "name": "GRAND PIANO", "ids": ["vcsl-piano-kawai", "vcsl-piano-steinway", "karo-piano-osiris", "vcsl-piano-upright"] },
+      { "name": "E-PIANO", "ids": ["tk-reed-epiano", "vcsl-tx81z-epiano", "tk-tine-epiano", "ta-cp30", "ta-pianet-t"] },
+      { "name": "ORGAN", "ids": ["karo-caveman-organ", "vcsl-pipe-organ", "vcsl-renaissance-organ", "vcsl-harpsichord"] },
+      { "name": "MALLETS", "ids": ["vcsl-vibraphone", "vcsl-marimba", "vcsl-xylophone", "vcsl-glockenspiel", "ss-bells", "vcsl-kalimba", "vs-logdrum", "cf-phonk-cowbell"] },
+      { "name": "PLUCKED", "ids": ["karo-guitar-emily", "karo-guitar-shiny-ac", "karo-guitar-black", "karo-guitar-green", "karo-guitar-shiny-el", "vcsl-concert-harp"] }
+    ],
+    "SYNTH": [
+      { "name": "PLUCK", "ids": ["ms-juno6-pluck", "ms-z1-bell", "ms-z1-trance-pluck", "ms-z1-plinky", "ms-k3-tinkleworld", "ms-tetra-plink-plonk"] },
+      { "name": "STAB · CLAVI", "ids": ["ms-jupiter4-organ", "vcsl-tx81z-clavi"] }
+    ],
+    "PADS": [
+      { "name": "SYNTH PAD", "ids": ["ms-jx8p-dark-pad", "ms-juno6-pad", "ms-z1-bell-pad", "fp-newage-pad", "fp-sweep-pad", "ms-microwave-pad", "ms-chroma-moonbeamz", "ms-metasynth-moonpad"] },
+      { "name": "CHOIR", "ids": ["fp-choir-pad", "ms-hs80-choir-pad"] },
+      { "name": "STRINGS", "ids": ["vsco-violin-section", "vsco-viola-section", "vsco-cello-section", "karo-string-cyborgs"] },
+      { "name": "SOLO STRINGS", "ids": ["vsco-violin-solo", "vsco-violin-solo-pizz", "karo-cello", "karo-cello-pizz"] }
+    ],
+    "LEADS": [
+      { "name": "SYNTH LEAD", "ids": ["ms-cs30l-lead", "ms-monopoly-lead", "ms-hs80-rave-lead", "ms-jupiter4-square", "ms-jupiter4-unison", "ms-supersaw", "fp-square-lead", "ms-chroma-wow-lead", "ms-jd800-techno"] },
+      { "name": "SAX", "ids": ["karo-sax-alto", "vcsl-tenor-sax", "karo-sax-baritone"] },
+      { "name": "FLUTE", "ids": ["vsco-flute", "vcsl-recorder-soprano", "vcsl-recorder-alto", "vcsl-recorder-tenor"] },
+      { "name": "WOODWIND", "ids": ["vsco-oboe", "vsco-clarinet", "vsco-bassoon"] },
+      { "name": "BRASS", "ids": ["vsco-trumpet", "vsco-horn", "vsco-trombone", "vsco-tuba", "karo-tuba"] }
+    ]
+  }
+}
