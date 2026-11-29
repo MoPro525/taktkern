@@ -115,7 +115,7 @@ test('das offene Feld verdeckt in keinem Layout, was gewählt ist oder blinkt (L
       const g = (globalThis as any).__groovebox, aus: string[] = []; let geprueft = 0;
       // Je Layout ein frisches FIRST BEAT: Im schon gebauten Beat wären die meisten Schritte erfüllt und übersprungen.
       g.tourProjekt();
-      g.tourStarten(0, true);
+      g.tourStarten(true);
       for (let n = 0; n < 200 && g.state.tour; n++) {
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         const feld = document.querySelector('[data-zone="tour"]')!, f = feld.getBoundingClientRect();
@@ -130,6 +130,72 @@ test('das offene Feld verdeckt in keinem Layout, was gewählt ist oder blinkt (L
     });
     expect(fehler.aus, layout).toEqual([]);
     expect(fehler.geprueft, layout + ': geprüfte Zeilen und Steps').toBeGreaterThan(20);
+  }
+});
+
+test('eingerastet: Gesperrtes ändert nichts und bringt den Schatten; hell bleiben nur Ziel, gewählte Zeile und Feld — in jedem Layout', async ({ page }) => {
+  await knopf(page, 'START').tap();
+  const schatten = page.locator('[data-zone="tour-schatten"]');
+  await expect(schatten).toHaveCount(0);
+  // Tipp 1 verlangt den VIEW-Schieber. Eine Funktionstaste ändert nichts, der Schatten kommt sofort.
+  await page.getByRole('button', { name: /^SOUND / }).tap();
+  expect((await zustand(page)).padMode).toBe('spiel');
+  await expect(schatten).toHaveCount(1);
+  // Der Schieber wirkt und nimmt den Schatten weg; auf PROJECT rastet er ein: weiter auf SETUP geht nicht.
+  await stellung(page, 'VIEW', 3, 5);
+  await expect.poll(() => kopf(page)).toBe('PROJECT 2/3');
+  await expect(schatten).toHaveCount(0);
+  await stellung(page, 'VIEW', 4, 5);
+  expect((await zustand(page)).view).toBe('projekt');
+  await expect(schatten).toHaveCount(1);
+  // Was das Gerät von selbst tut, zählt nicht als falsche Bedienung: Nach der Funktionstaste FX fährt der
+  // PAGE-Schieber (Motorfader) auf MODE, ohne dass ein Schatten kommt.
+  await page.evaluate(() => { const g = (globalThis as any).__groovebox; for (let n = 0; n < 80 && g.renderVals().tour.zeilen[0] !== 'PRESS FUNCTION BUTTON FX'; n++) g.tourWeiter(); });
+  await page.getByRole('button', { name: /^FX / }).tap();
+  await expect(page.locator('[data-zone="tour"]')).toContainText('TAP THE PAD PUMP');
+  await page.waitForTimeout(1500);
+  expect((await zustand(page)).page).toBe('modus');
+  await expect(schatten).toHaveCount(0);
+  await page.getByRole('button', { name: /^SOUND / }).tap();
+  await expect(schatten).toHaveCount(1);
+  // Der Schatten liegt über dem ganzen Gerät und fängt keine Berührung ab: END im Feld lässt sich tippen.
+  expect(await schatten.evaluate((e) => getComputedStyle(e).pointerEvents)).toBe('none');
+  for (const [layout, [w, h]] of Object.entries(LAYOUTS)) {
+    await page.setViewportSize({ width: w, height: h });
+    await expect(page.locator('[data-layout]').first()).toHaveAttribute('data-layout', layout);
+    const fehler = await page.evaluate(async () => {
+      const g = (globalThis as any).__groovebox, aus: string[] = []; let geprueft = 0;
+      g.tourProjekt();
+      g.tourStarten(true);
+      for (let n = 0; n < 200 && g.state.tour; n++) {
+        // Fährt der PAGE-Schieber noch (Motorfader), erfüllt sich ein Tipp von selbst und der nächste beginnt ohne
+        // Schatten: dann noch einmal setzen.
+        for (let versuch = 0; versuch < 3 && !(g.state.tourDunkel && document.querySelector('[data-zone="tour-schatten"]')); versuch++) {
+          g.setState({ tourDunkel: true, tourReif: true });
+          for (let k = 0; k < 3; k++) await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }
+        const svg = document.querySelector('[data-zone="tour-schatten"]');
+        const wo = `${g.state.tour.i} ${g.renderVals().tour.zeilen[0]}`;
+        if (!svg) { aus.push(`${wo}: kein Schatten`); g.tourWeiter(); continue; }
+        const s = svg.getBoundingClientRect(), geraet = document.querySelector('[data-zone="gehaeuse"]')!.getBoundingClientRect();
+        if (Math.abs(s.left - geraet.left) > 1 || Math.abs(s.top - geraet.top) > 1 || Math.abs(s.width - geraet.width) > 1 || Math.abs(s.height - geraet.height) > 1) aus.push(`${wo}: Schatten deckt das Gerät nicht`);
+        const loecher = [...svg.querySelectorAll('mask rect')].slice(1).map((r) => { const q = r as SVGRectElement; return { l: s.left + q.x.baseVal.value / 100 * s.width, t: s.top + q.y.baseVal.value / 100 * s.height, b: q.width.baseVal.value / 100 * s.width, h: q.height.baseVal.value / 100 * s.height }; });
+        const hell = [...document.querySelectorAll('[data-zone="tour-ziele"] > div, .tour-ziel, .tour-hell, [data-zone="tour"]')];
+        // Freies Einspielen: alle 16 Pads wirken und bleiben hell. Regler-Tipp: alle vier Regler.
+        const zeile = g.renderVals().tour.zeilen[0];
+        if (zeile === 'NOW PLAY A MELODY LIVE ON THE PADS' && document.querySelectorAll('[data-zone="pad"].tour-hell').length !== 16) aus.push(`${wo}: beim Einspielen sind nicht alle Pads hell`);
+        if (zeile === 'TURN KNOB 1 · DRIVE' && document.querySelectorAll('[data-hell^="regler"], [data-ziel^="regler"]').length !== 4) aus.push(`${wo}: nicht alle vier Regler hell`);
+        if (hell.length < 2) aus.push(`${wo}: nur ${hell.length} helle Stelle(n) — Ziel oder Feld fehlt`);
+        for (const e of hell) {
+          const r = e.getBoundingClientRect(); geprueft++;
+          if (!loecher.some((o) => r.left >= o.l - 1 && r.top >= o.t - 1 && r.right <= o.l + o.b + 1 && r.bottom <= o.t + o.h + 1)) aus.push(`${wo}: liegt im Schatten: ${(e as HTMLElement).dataset.ziel || e.textContent?.slice(0, 20) || e.className}`);
+        }
+        g.tourWeiter();
+      }
+      return { aus, geprueft };
+    });
+    expect(fehler.aus, layout).toEqual([]);
+    expect(fehler.geprueft, layout).toBeGreaterThan(150);
   }
 });
 

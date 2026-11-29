@@ -5,7 +5,7 @@
 // Breite Layouts (2026-10-28): Jede Bedienfläche steht absolut an ihrem Rechteck aus dem Manifest des Layouts
 // (`useGeraet`); die Zonen sind Ebenen über die ganze Front, ihre Zwischenebenen `display: contents`. So bleibt die
 // Struktur des Mockups erhalten, und hochkant liegen alle Flächen genau wie bisher.
-import { Fragment, useEffect, useReducer, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { haptik } from './haptik';
 import type { Maschine as Logik } from './logik/maschine';
 import { GRAVUR, STIL, SVG, css } from './design';
@@ -54,6 +54,46 @@ function tourRechtecke(G: Geraet, z: { teil?: string; stopp?: number; taste?: st
   }
 }
 const DURCH: React.CSSProperties = { display: 'contents' };
+
+/** F12 · Schatten des Rundgangs (Willi 2026-11-28): Wer etwas Gesperrtes drückt oder 15 Sekunden nichts Richtiges tut,
+ * sieht alles abgedunkelt bis auf das, was dran ist: die umrandeten Ziele (Bedienteil, Pad, Step, NEXT), alles, was
+ * in diesem Schritt sonst noch wirkt (`tour-hell`: Regler, REC, beim freien Einspielen die Pads), das Feld des
+ * Rundgangs mit dem Text und, solange das Rad dran ist (`zeile`), die Liste, in der man sucht. Die hellen Stellen werden am Bild gemessen, damit Pads,
+ * Steps und Tippflächen in jedem Layout stimmen; der Schatten fängt keine Berührung ab. */
+function TourSchatten({ zeile }: { zeile: boolean }) {
+  const bild = useRef<SVGSVGElement>(null);
+  const [hell, setHell] = useState<number[][]>([]);
+  useLayoutEffect(() => {
+    const messen = () => {
+      const svg = bild.current, geraet = svg?.parentElement;
+      if (!svg || !geraet) return;
+      const g = svg.getBoundingClientRect();
+      if (!g.width || !g.height) return;
+      // Ist das Rad dran, bleibt die ganze Liste hell (nicht nur die gewählte Zeile): Man sucht darin den Eintrag.
+      const stellen = [...geraet.querySelectorAll('[data-zone="tour-ziele"] > div, .tour-ziel, .tour-hell, [data-zone="tour"]')];
+      if (zeile) for (const e of geraet.querySelectorAll('[data-zone="inhalt"] [data-wahl]')) if (e.parentElement) stellen.push(e.parentElement);
+      const neu = stellen.map((e) => {
+        const r = e.getBoundingClientRect();
+        return [(r.left - g.left) / g.width, (r.top - g.top) / g.height, r.width / g.width, r.height / g.height].map((x) => Math.round(x * 10000) / 100);
+      });
+      setHell((alt) => (JSON.stringify(alt) === JSON.stringify(neu) ? alt : neu));
+    };
+    messen();
+    window.addEventListener('resize', messen);
+    return () => window.removeEventListener('resize', messen);
+  }); // nach jedem Zeichnen: Ziele wechseln mit jeder Bedienung
+  return (
+    <svg ref={bild} data-zone="tour-schatten" className="tour-schatten" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style={css(STIL.tourSchatten)}>
+      <defs>
+        <mask id="tour-schatten-maske">
+          <rect x="0" y="0" width="100" height="100" fill="white"></rect>
+          {hell.map((r, i) => <rect key={i} x={r[0]} y={r[1]} width={r[2]} height={r[3]} fill="black"></rect>)}
+        </mask>
+      </defs>
+      <rect x="0" y="0" width="100" height="100" fill={SVG.tourSchatten} mask="url(#tour-schatten-maske)"></rect>
+    </svg>
+  );
+}
 
 type Ereignis = (e: React.PointerEvent) => void;
 interface Druckgriffe {
@@ -485,6 +525,10 @@ export function Maschine({ v }: { v: V }) {
         {v.tourZiele.flatMap((z, i) => tourRechtecke(G, z).map((r, k) => (
           <div key={i + '-' + k} data-ziel={z.taste ?? z.teil} className="tour-ziel" style={{ ...css(STIL.tourRahmen), ...lage(r), pointerEvents: 'none' /* der Rahmen fängt keine Berührung ab */ }}></div>
         )))}
+        {/* Ohne Rahmen, aber im Schatten hell: was in diesem Schritt noch wirkt (z. B. der Regler, wenn schon NEXT umrandet ist). */}
+        {v.tourHell.flatMap((z, i) => tourRechtecke(G, z).slice(0, 1).map((r) => (
+          <div key={'hell-' + i} data-hell={z.taste ?? z.teil} className="tour-hell" style={{ ...css(STIL.tourRahmen), ...lage(r), pointerEvents: 'none' }}></div>
+        )))}
       </div>
       <div data-zone="pads" style={EBENE}>
         {v.pads.map((pad, i) => {
@@ -505,7 +549,7 @@ export function Maschine({ v }: { v: V }) {
                   onPointerCancel: (e) => padLos(e, i),
                 })}
                 // F12: Das Pad, das der Rundgang verlangt, blinkt mit seinem Rahmen.
-                className={pad.tour ? 'tour-ziel' : undefined}
+                className={pad.tour ? 'tour-ziel' : pad.hell ? 'tour-hell' : undefined}
                 // Lauf 14 (A2, C11): Schrift eingraviert je Pad-Farbe, Rahmen (Auswahl 3 px) live; gedrückt sinkt beides mit.
                 style={{
                   ...css(STIL.padFest, { pad }),
@@ -525,6 +569,7 @@ export function Maschine({ v }: { v: V }) {
           );
         })}
       </div>
+      {v.tour?.dunkel && <TourSchatten zeile={v.tourZiele.some((z) => z.teil === 'rad' || z.teil === 'set')} />}
     </div>
   );
 }

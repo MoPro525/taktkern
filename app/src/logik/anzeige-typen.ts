@@ -8,7 +8,7 @@ export interface Zeilenzusatz { mark?: string; name?: string; tag?: string; kopf
  * Zwischenzeilen, die das Rad überspringt; mit `setVal` stellt das Rad einen Wert statt der Markierung (NEU · TEMPO). */
 export interface Liste {
   items: string[]; sel: number; left: string | undefined; set: () => void;
-  key: 'sel2' | 'smpSel' | 'setupSel' | 'helpIdx' | 'infoSel' | 'ossSel' | 'ossZeile' | 'kitSel' | 'exportSel' | 'plSel' | 'projSel' | 'tourSel' | null;
+  key: 'sel2' | 'smpSel' | 'setupSel' | 'helpIdx' | 'infoSel' | 'ossSel' | 'ossZeile' | 'kitSel' | 'exportSel' | 'plSel' | 'projSel' | null;
   eintraege?: Eintrag[]; mk?: (n: string, i: number) => Zeilenzusatz;
   val?: number; max?: number; setVal?: (v: number) => void;
 }
@@ -19,8 +19,9 @@ export interface Pad {
   bg: string; rahmen: number; leer: boolean; led: number; gedrueckt: boolean; ton: boolean;
   tag: string; main: string; sub: string; size: number;
   down: () => void; up: () => void;
-  /** F12: das Pad, das der Rundgang gerade verlangt (blinkt). */
-  tour?: boolean;
+  /** F12: das Pad, das der Rundgang gerade verlangt (blinkt); `hell` = es wirkt in diesem Schritt und bleibt im
+   * Schatten hell (freies Einspielen). */
+  tour?: boolean; hell?: boolean;
 }
 /** Was ein Schieber oder Regler der Oberfläche meldet (wie das `change` eines Eingabefelds). */
 export interface Wertereignis { target: { value: string | number } }

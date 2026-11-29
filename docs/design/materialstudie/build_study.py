@@ -16,6 +16,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 REGLER_Y, REGLER_X, RAD_Y = 413.75, [112, 181.3, 250.4, 321.2], 450
 RAD_MITTE = (202.5, RAD_Y + 20)
 
+GH = W.GRAVUR_HANDY  # Gravur-Größen der Handy-Layouts (werkstatt.py)
+
 # Full app layout: the face is 390 x 844 (Materialien und Bauteile in werkstatt.py).
 layout=json.loads((OUT/'app-layout.json').read_text())
 housing=W.gehaeuse(390,844,[(1,50,4,744),(385,50,4,744)])
@@ -38,23 +40,23 @@ picture('DISPLAY / real PLAY content',OUT/'app-display-reference.jpg',18,140,354
 
 print('STAGE sliders',flush=True)
 slider('ANSICHT',193.31,123,260,14,28,12,[(89.31+52*i,123) for i in range(5)])
-engrave(housing,'VIEW',34,121,8,.004)
-for i,txt in enumerate(['TRACK','ALL','SONG','PROJECT','SETUP']):engrave(housing,txt,89.31+52*i,108.5,8.5,.004)  # 2,5 px näher am Schieber (Willi 2026-11-27)
+engrave(housing,'VIEW',34,121,GH['titel'],.004)
+for i,txt in enumerate(['TRACK','ALL','SONG','PROJECT','SETUP']):engrave(housing,txt,89.31+52*i,108.5,GH['stellung'],.004)  # 2,5 px näher am Schieber (Willi 2026-11-27)
 slider('SEITE',24,444.5,18,100,16,23,[(24,404.5+16*i) for i in range(6)])
-for i,txt in enumerate(['TONE','NOTE','TIMING','LOCK','TRACK','MODE']):engrave(housing,txt,41,404.5+16*i,8.5,.004,align='LEFT')
+for i,txt in enumerate(['TONE','NOTE','TIMING','LOCK','TRACK','MODE']):engrave(housing,txt,41,404.5+16*i,GH['stellung'],.004,align='LEFT')
 
 print('STAGE selection wheel',flush=True)
 rad(*RAD_MITTE)
 for x,direction,name in [(82,-1,'BACK'),(285,1,'NEXT')]:
     o=keycap(name,x,RAD_Y,38,40);triangle(o,name+' symbol',x+19,RAD_Y+20,9,direction)
-keycap('SET',330,RAD_Y,46,40,'orange',[('SET',23,14,9.5),('UNDO',23,28,7)])
+keycap('SET',330,RAD_Y,46,40,'orange',[('SET',23,14,GH['set']),('UNDO',23,28.5,GH['undo'])])
 for i,cx in enumerate(REGLER_X):dial('ENCODER '+str(i+1),cx,REGLER_Y,41.45,[-.2,1,-1,-1][i])
 
 print('STAGE keys',flush=True)
 # Fixed function keys; every key has an inset LED lens, only SPIEL lit.
 # SHIFT retains the selected metal toggle; the app footprint is not a keycap.
 # Tight circular bore hugs the retaining ring; the lever projects over the face.
-shift_clearance,legend_app=shift(40,537)
+shift_clearance,legend_app=shift(40,537,GH['shift'])
 # Stays inside the 14/503/52/84 zone: above the zone floor (587) and the pad bank (594), left of the function keys (73).
 assert legend_app[0]<=587 and legend_app[1]>=14 and legend_app[2]<=66, f'SHIFT legend leaves its zone: {legend_app}'
 print(f'SHIFT_LEGEND_APP bottom {legend_app[0]:.2f} x {legend_app[1]:.2f}-{legend_app[2]:.2f}',flush=True)
@@ -65,7 +67,7 @@ switch_records=[{'name':'SHIFT','zone':[14,503,52,84],'centre':[40,537],'type':'
 # SHIFT + CHORD = KEY; die Taste DRUMS/KIT heißt KIT/SAMPLE (F15, Willi 2026-11-27; das Bauteil heißt weiter DRUMS).
 for row,items in enumerate([[('SPIEL','PLAY','TRACK'),('AKKORD','CHORD','KEY'),('BEARBEITEN','EDIT','PART'),('STUMM','MUTE','SOLO')],[('DRUMS','KIT','SAMPLE'),('FX','FX','PUNCH-IN'),('SOUND','SOUND','SHAPE'),('MIX','MIX','MASTER')]]):
  for col,(name,a,b) in enumerate(items):
-    keycap(name,73+77.5*col,503+45.5*row,70.5,38.5,'dark',[(a,35.25,11,9.5)]+([(b,35.25,22,7)] if b else []),a=='PLAY')
+    keycap(name,73+77.5*col,503+45.5*row,70.5,38.5,'dark',[(a,35.25,11,GH['taste'])]+([(b,35.25,22.5,GH['zweit'])] if b else []),a=='PLAY')
 
 print('STAGE pads',flush=True)
 # Live PLAY pad labels and states from the captured DOM (English app 0.1.33, 2026-10-29), with identical PBT surfaces.

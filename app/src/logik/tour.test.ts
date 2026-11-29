@@ -6,7 +6,7 @@ import { Maschine } from './maschine';
 import { einstimmig, spurFxListe } from './musik';
 import { werkseinstellung } from './projekt';
 import { SETUP_ITEMS, TOUR } from './setup';
-import { KAPITEL, KAPITEL_START, SCHRITTE, ZEILE_MAX, imKapitel, istZeigen, tourStandEinsetzen } from './tour';
+import { KAPITEL, SCHRITTE, ZEILE_MAX, imKapitel, istZeigen, tourStandEinsetzen } from './tour';
 import { tasten, v } from './bedien-hilfe';
 
 type Z = Record<string, unknown>;
@@ -38,7 +38,7 @@ function geraet() {
   m.tourAnbieten();
   return m;
 }
-const anz = (m: Maschine) => v(m) as unknown as { tour: Tour; tourZiele: Ziel[]; rows: { groups: { cells: { tour?: boolean; soll?: boolean }[] }[] }[] };
+const anz = (m: Maschine) => v(m) as unknown as { tour: Tour; tourZiele: Ziel[]; tourHell: Ziel[]; rows: { groups: { cells: { tour?: boolean; soll?: boolean }[] }[] }[] };
 const tour = (m: Maschine) => anz(m).tour;
 const knopf = (m: Maschine, label: string) => { m.geste(); tour(m)!.knoepfe.find((k) => k.label === label)!.tun(); fahren(); };
 const ziele = (m: Maschine) => anz(m).tourZiele.map((z) => z.taste ?? z.teil + (z.stopp === undefined ? '' : ':' + z.stopp));
@@ -72,20 +72,20 @@ const AKKORD_PADS = [0, 5, 2, 6];
 describe('F12 · die Schritte', () => {
   it('jede Zeile passt ins Display; jedes Kapitel hat Schritte; MACHEN-Schritte nennen ein Ziel und können sich selbst erledigen', () => {
     for (const s of SCHRITTE) for (const z of s.zeilen) expect(z.length, z).toBeLessThanOrEqual(ZEILE_MAX);
-    expect(KAPITEL_START.every((i) => i >= 0)).toBe(true);
+    expect(KAPITEL.every((_k, kap) => SCHRITTE.some((x) => x.kap === kap))).toBe(true);
     expect(KAPITEL).toHaveLength(10);
     expect(imKapitel(0)).toEqual([1, 3]);
     // Wer etwas tun soll, sieht, wo (Ziel) — außer beim freien Einspielen; SKIP kann jeden Schritt erledigen, der einen
-    // Stand hinterlässt (▶ zum Anhören und REC scharf schalten hinterlassen keinen).
+    // Stand hinterlässt (▶ zum Anhören hinterlässt keinen).
     const ohneZiel = SCHRITTE.filter((s) => !istZeigen(s) && !s.ziele).map((s) => s.zeilen[0]);
     expect(ohneZiel).toEqual([]);
     const ohneTun = SCHRITTE.filter((s) => !istZeigen(s) && !s.tun).map((s) => s.zeilen[0]);
     expect(ohneTun).toEqual(['TURN THE BIG WHEEL TO THE END OF THE LIST', 'PRESS ▶ (TOP LEFT) TO LISTEN', 'PRESS ▶ (TOP LEFT) TO LISTEN', 'PRESS ▶ (TOP LEFT) TO LISTEN', 'PRESS ▶ (TOP LEFT) TO LISTEN',
-      'PRESS REC (NEXT TO ▶)', 'PRESS REC', 'PRESS ▶ (TOP LEFT)', 'PRESS ▶ (TOP LEFT) TO LISTEN']);
+      'PRESS ▶ (TOP LEFT)', 'PRESS ▶ (TOP LEFT) TO LISTEN']);
     // Funktionstasten heißen im Text „FUNCTION BUTTON“ (PLAY ist sonst mit ▶ zu verwechseln).
     expect(SCHRITTE.filter((s) => /^PRESS (PLAY|KIT|SOUND|CHORD|EDIT|MUTE|MIX|FX)\b/.test(s.zeilen[0]))).toEqual([]);
-    expect(tourStandEinsetzen({ gefragt: true, merk: 99999 })).toEqual({ gefragt: true, merk: SCHRITTE.length - 1 });
-    expect(tourStandEinsetzen('x')).toEqual({ gefragt: false, merk: 0 });
+    expect(tourStandEinsetzen({ gefragt: true, merk: 99999 }) /* ältere Gerätedatei */).toEqual({ gefragt: true });
+    expect(tourStandEinsetzen('x')).toEqual({ gefragt: false });
   });
 });
 
@@ -172,19 +172,26 @@ describe('F12 · der ganze Rundgang von Hand über die echte Bedienung', () => {
     // Kicks, geführt: Die Ziel-Steps leuchten, der nächste blinkt; steht der Cursor dort, blinkt SET.
     expect([zeile(m), zellen(m, 'soll'), zellen(m, 'tour')]).toEqual(['KICK ON STEPS 1, 5, 9 AND 13', [4, 8, 12], [0]]);
     gefuehrt(m, [0, 4, 8]);
-    // Ein Schlag daneben: Der Schritt wartet; nach dem letzten richtigen ist der falsche dran (SET nimmt ihn weg).
+    // Ein Schlag daneben geht nicht: SET wirkt nur auf dem blinkenden Step. Der Schatten zeigt, was dran ist, und geht
+    // mit der nächsten richtigen Bedienung wieder weg.
     rad(m, 13); set(m);
+    expect([stepsVon(m, 0), m.state.tourDunkel]).toEqual([[0, 4, 8], true]);
     const vor = schritt(m);
-    gefuehrt(m, [12]);
-    expect([schritt(m), zellen(m, 'tour')]).toEqual([vor, [13]]);
-    rad(m, 13); set(m);
+    rad(m, 12);
+    expect([m.state.tourDunkel, ziele(m)]).toEqual([false, ['set']]);
+    set(m);
     expect([stepsVon(m, 0), schritt(m)]).toEqual([[0, 4, 8, 12], vor + 1]);
     anhoeren(m);
     // PAGE-Schieber; LENGTH wird nur gezeigt — verstellt, stellt NEXT sie still auf 16 zurück.
     expect(ziele(m)).toEqual(['seite:4']);
     seite(m, 4);
+    // LENGTH wird nur gezeigt: Der Regler ist gesperrt (Schatten sofort); NEXT ist erst nach 5 Sekunden umrandet.
     regler(m, 0, 104);
-    expect([m.state.tracks[0].len, tour(m)!.knoepfe[1]]).toMatchObject([104, { label: 'NEXT', ziel: true }]);
+    expect([m.state.tracks[0].len, m.state.tourDunkel, tour(m)!.knoepfe[1]]).toMatchObject([16, true, { label: 'NEXT', ziel: false }]);
+    vi.advanceTimersByTime(4999);
+    expect(tour(m)!.knoepfe[1].ziel).toBe(false);
+    vi.advanceTimersByTime(1);
+    expect([tour(m)!.knoepfe[1].ziel, ziele(m)]).toEqual([true, []]); // NEXT ist jetzt das einzige Ziel
     knopf(m, 'NEXT');
     expect(m.state.tracks[0].len).toBe(16);
     expect(ziele(m)).toEqual(['seite:0']);
@@ -256,42 +263,53 @@ describe('F12 · der ganze Rundgang von Hand über die echte Bedienung', () => {
     expect(zielPads(m)).toEqual(['DIRT']);
     pad(m, 'DIRT');
     expect(ziele(m)).toEqual(['regler0']);
+    // Regler-Tipp: Der erste Dreh sperrt nichts. NEXT ist umrandet, der Regler wirkt weiter, ebenso die anderen drei;
+    // weiter geht es erst mit NEXT.
     regler(m, 0, 40);
+    expect([zeile(m), ziele(m), tour(m)!.knoepfe[1]]).toMatchObject(['TURN KNOB 1 · DRIVE', [], { label: 'NEXT', ziel: true }]);
+    expect(anz(m).tourHell.map((z) => z.teil)).toEqual(['regler0', 'regler1', 'regler2', 'regler3']);
+    regler(m, 0, 55); regler(m, 2, 30);
+    expect([m.state.tracks[10].form!.drive, zeile(m), m.state.tourDunkel]).toEqual([55, 'TURN KNOB 1 · DRIVE', false]);
+    knopf(m, 'NEXT');
     expect([zeile(m), ziele(m)]).toEqual(['TURN KNOB 2 · BITCRUSH', ['regler1']]);
-    regler(m, 1, 20);
+    regler(m, 1, 20); knopf(m, 'NEXT');
     expect(zielPads(m)).toEqual(['FILTER']);
     pad(m, 'FILTER');
     expect(v(m).encs[1].label).toBe('CUTOFF');
-    regler(m, 1, 60);
+    regler(m, 1, 60); knopf(m, 'NEXT');
     taste(m, 'SHIFT'); taste(m, 'PLAY');
     // Vor der Aufnahme ist die Spur vier Takte lang (die Melodie soll über die Akkorde gehen).
     expect([zeile(m), ziele(m), m.state.tracks[10].len]).toEqual(['PRESS REC (NEXT TO ▶)', ['rec'], 64]);
     rec(m);
-    expect(ziele(m)).toEqual(['play']);
+    expect([zeile(m), ziele(m)]).toEqual(['PRESS ▶ · ONE BAR COUNT-IN', ['play']]);
     m.setState({ playing: true, recStart: 0, g: 0, tStart: 0, recSeite: false });
+    // Der Beat läuft: Der Tipp sagt jetzt klar, was dran ist, und alle Pads wirken (und bleiben im Schatten hell).
+    expect([zeile(m), tour(m)!.zeilen[1], ziele(m)]).toEqual(['NOW PLAY A MELODY LIVE ON THE PADS', 'IT IS RECORDED · EVERY PAD FITS THE KEY', []]);
+    expect(pads(m).every((p) => (p as unknown as { hell?: boolean }).hell)).toBe(true);
     for (let g = 0; g < 16; g++) {
       lage.wert = g; m.tick(g, m.state.tracks.map((t) => g % t.len));
       if (g % 2 === 0) { pad(m, [0, 4, 5, 4, 0, 4, 5, 6][g / 2]); await fluss(); }
     }
     expect(m.state.tracks[10].notes.filter(Boolean).length).toBeGreaterThanOrEqual(4);
+    expect(zeile(m)).toBe('PRESS ▶ TO STOP');
     start(m);
     expect(m.state.playing).toBe(false);
     knopf(m, 'NEXT');
     // 6 · EFFECTS: erst ein gewöhnlicher Effekt, dann ein Pedal.
     kap(5);
-    if (m.state.rec) rec(m);
+    expect(m.state.rec).toBe(false); // REC ging mit dem Stopp still aus
     taste(m, 'FX');
     expect(zielPads(m)).toEqual(['MORE SPACE']);
     pad(m, 'MORE SPACE');
     // Der PAGE-Schieber steht schon auf MODE (FX merkt sich die Seite vom Bass her): Der Schritt dazu entfällt.
     expect([m.state.page, ziele(m)]).toEqual(['modus', ['regler0']]);
-    regler(m, 0, 60);
+    regler(m, 0, 60); knopf(m, 'NEXT');
     expect(zielPads(m)).toEqual(['PEDALS ▸']);
     pad(m, 15);
     expect(zielPads(m)).toEqual(['OCTAVE FUZZ']);
     pad(m, 0);
     expect(m.state.tracks[10].chain).toHaveLength(2);
-    regler(m, 3, 60);
+    regler(m, 3, 60); knopf(m, 'NEXT');
     // 7 · AUTOMATION
     kap(6);
     expect(zeile(m)).toBe('PRESS FUNCTION BUTTON PLAY');
@@ -311,7 +329,7 @@ describe('F12 · der ganze Rundgang von Hand über die echte Bedienung', () => {
     start(m);
     expect(zielPads(m)).toEqual(['SYNTH BASS']);
     pad(m, 8);
-    regler(m, 0, 70);
+    regler(m, 0, 70); knopf(m, 'NEXT');
     taste(m, 'SHIFT');
     expect(zielPads(m)).toEqual(['GLUE']);
     pad(m, 'GLUE');
@@ -335,8 +353,149 @@ describe('F12 · der ganze Rundgang von Hand über die echte Bedienung', () => {
     ansicht(m, 3); knopf(m, 'NEXT');
     expect(schritt(m)).toBe(SCHRITTE.length - 1);
     knopf(m, 'NEXT');
-    expect([m.state.tour, m.state.tourStand, m.state.toast]).toEqual([null, { gefragt: true, merk: 0 }, { l: 'TOUR FINISHED', v: 'WELL DONE' }]);
+    expect([m.state.tour, m.state.tourStand, m.state.toast]).toEqual([null, { gefragt: true }, { l: 'TOUR FINISHED', v: 'WELL DONE' }]);
     expect([m.state.bpm, stepsVon(m, 2), stepsVon(m, 3)]).toEqual([120, [4, 12], [2, 6, 10, 14]]);
+  });
+});
+
+describe('F12 · eingerastet: es wirkt nur, was der Tipp verlangt', () => {
+  /** Was sich für den Nutzer geändert hätte: Ort und Inhalt. */
+  const bild = (m: Maschine) => { const z = m.state; return JSON.stringify([z.view, z.page, z.padMode, z.shift, z.sel, z.cursor, z.overlay, z.playing, z.rec, z.bpm, z.tracks.map((t) => [t.sound, t.len, t.notes.filter(Boolean).length])]); };
+
+  it('der VIEW-Schieber rastet ein, sobald PROJECT erreicht ist; Tasten, SHIFT, PAGE, SET, REC, Rad und Regler ohne Auftrag ändern nichts; ▶ wirkt immer', () => {
+    const m = geraet();
+    knopf(m, 'START');
+    // Tipp 1 verlangt nur den VIEW-Schieber: Alles andere ändert nichts und bringt sofort den Schatten.
+    const vorher = bild(m);
+    for (const falsch of [() => taste(m, 'SOUND'), () => taste(m, 'SHIFT'), () => seite(m, 3), () => set(m), () => rec(m), () => rad(m, 9), () => regler(m, 0, 70), () => v(m).allRows[2].pick()]) {
+      m.setState({ tourDunkel: false });
+      falsch();
+      expect([bild(m), m.state.tourDunkel, schritt(m)]).toEqual([vorher, true, 0]);
+    }
+    // ▶ wirkt immer (spontan reinhören), auch wenn der Tipp etwas anderes verlangt; der Tipp bleibt stehen.
+    m.setState({ tourDunkel: false });
+    start(m);
+    expect([m.state.playing, m.state.tourDunkel, schritt(m)]).toEqual([true, false, 0]);
+    start(m);
+    expect(m.state.playing).toBe(false);
+    m.setState({ tourDunkel: true });
+    // Der Schieber selbst wirkt (auch über Zwischenstellungen) und nimmt den Schatten weg.
+    ansicht(m, 2);
+    expect([m.state.view, m.state.tourDunkel, schritt(m)]).toEqual(['song', false, 0]);
+    ansicht(m, 3);
+    expect([m.state.view, zeile(m)]).toEqual(['projekt', 'TURN THE BIG WHEEL TO THE END OF THE LIST']);
+    // Eingerastet: Weiterschieben auf SETUP oder zurück auf TRACK geht nicht mehr; der Tipp bleibt lesbar am Ort.
+    ansicht(m, 4); ansicht(m, 0);
+    expect([m.state.view, m.state.tourDunkel]).toEqual(['projekt', true]);
+    // Das Rad ist dran, SET nicht: Kein Eintrag der Projektliste läuft los (NEW PROJECT, LOAD …).
+    rad(m, 4); set(m);
+    expect([m.state.projSel, m.state.view, m.state.overlay, m.state.projName]).toEqual([4, 'projekt', null, 'FIRST BEAT']);
+  });
+
+  it('Pads klingen in PLAY und CHORD, ändern aber weder Spur noch Noten; in anderen Funktionen sind fremde Pads gesperrt', () => {
+    const m = geraet(), toene: number[] = [];
+    m.props.spielen = (spur: number) => { toene.push(spur); };
+    knopf(m, 'START');
+    while (zeile(m) !== 'KICK ON STEPS 1, 5, 9 AND 13') knopf(m, tour(m)!.knoepfe[1].label);
+    // PLAY auf der Kick-Spur: Das Pad CLAP würde zur Spur 3 wechseln. Es klingt, die Spur bleibt.
+    let vorher = bild(m);
+    pad(m, 2);
+    expect([bild(m), m.state.tourDunkel]).toEqual([vorher, false]);
+    expect(toene.length).toBeGreaterThan(0);
+    // Später in CHORD: Ein falsches Akkord-Pad klingt, schreibt aber nichts und lässt den Cursor stehen.
+    while (zeile(m) !== 'TAP THE PAD F') knopf(m, tour(m)!.knoepfe[1].label);
+    vorher = bild(m);
+    const zuvor = toene.length;
+    pad(m, 6);
+    expect([bild(m), m.state.tracks[9].notes[16], toene.length > zuvor]).toEqual([vorher, null, true]);
+    pad(m, 5);
+    expect([m.state.tracks[9].notes[16]?.akk?.c, zeile(m)]).toEqual([5, 'TAP THE PAD C']);
+    // In FX (kein Spielen): Ein anderes Effekt-Pad als das verlangte tut nichts, der Schatten kommt.
+    while (zeile(m) !== 'TAP THE PAD PUMP') knopf(m, tour(m)!.knoepfe[1].label);
+    vorher = JSON.stringify(m.state.tracks[8].chain);
+    pad(m, 'MORE SPACE');
+    expect([JSON.stringify(m.state.tracks[8].chain), m.state.tourDunkel, zeile(m)]).toEqual([vorher, true, 'TAP THE PAD PUMP']);
+    pad(m, 'PUMP');
+    expect([m.state.tracks[8].chain.length, m.state.tourDunkel]).toEqual([1, false]);
+  });
+
+  it('in SHAPE klingen die Pads weiter, während ich am Klang drehe; ein Akkord-Pad hält den laufenden Beat an und schreibt', () => {
+    const m = geraet(), toene: number[] = [];
+    m.props.spielen = (spur: number) => { toene.push(spur); };
+    knopf(m, 'START');
+    // CHORD bei laufendem Beat (▶ ist immer frei): Das Ziel-Pad hält an und schreibt den Akkord wie im Stand.
+    while (zeile(m) !== 'TAP THE PAD F') knopf(m, tour(m)!.knoepfe[1].label);
+    start(m);
+    expect([m.state.playing, zeile(m)]).toEqual([true, 'TAP THE PAD F']);
+    pad(m, 5);
+    expect([m.state.playing, m.state.tracks[9].notes[16]?.akk?.c, zeile(m)]).toEqual([false, 5, 'TAP THE PAD C']);
+    // SHAPE › DIRT › DRIVE: Die Pads der vierten Reihe spielen den Klang; ein Abschnitts-Pad wechselt nichts.
+    while (zeile(m) !== 'TURN KNOB 1 · DRIVE') knopf(m, tour(m)!.knoepfe[1].label);
+    const zuvor = toene.length, abschnitt = m.state.formAb;
+    pad(m, 12); pad(m, 0);
+    expect([toene.length > zuvor, m.state.formAb, m.state.padMode, zeile(m)]).toEqual([true, abschnitt, 'formen', 'TURN KNOB 1 · DRIVE']);
+  });
+
+  it('beim freien Einspielen wirken alle Pads; steht der Beat oder ist REC aus, zeigt der Tipp, womit es weitergeht', () => {
+    const m = geraet();
+    knopf(m, 'START');
+    // SKIP auf „PRESS REC“ und „PRESS ▶“ schaltet REC ein und startet den Beat.
+    while (zeile(m) !== 'NOW PLAY A MELODY LIVE ON THE PADS') knopf(m, tour(m)!.knoepfe[1].label);
+    expect([m.state.rec, m.state.playing, m.state.cursor, ziele(m)]).toEqual([true, true, 0, []]);
+    // Angehalten: ▶ ist das Ziel. Im Stand schreibt ein Pad auf den Cursor-Step.
+    start(m);
+    expect([m.state.playing, ziele(m)]).toEqual([false, ['play']]);
+    const davor = m.state.tracks[10].notes.filter(Boolean).length;
+    pad(m, 0);
+    expect(m.state.tracks[10].notes.filter(Boolean).length).toBe(davor + 1);
+    // REC aus (z. B. am Ende des Teils): REC ist das Ziel und lässt sich wieder einschalten.
+    rec(m);
+    expect([m.state.rec, ziele(m)]).toEqual([false, ['rec']]);
+    rec(m); start(m);
+    expect([m.state.rec, m.state.playing, ziele(m)]).toEqual([true, true, []]);
+  });
+
+  it('nach 15 Sekunden ohne richtige Bedienung kommt der Schatten; die richtige Bedienung nimmt ihn weg und zählt neu', () => {
+    const m = geraet();
+    knopf(m, 'START'); // (die Test-Hilfen lassen nach jeder Bedienung 900 ms vergehen)
+    vi.advanceTimersByTime(14099);
+    expect(tour(m)).toMatchObject({ dunkel: false });
+    vi.advanceTimersByTime(1);
+    expect(tour(m)).toMatchObject({ dunkel: true });
+    ansicht(m, 2); // der verlangte Schieber, noch nicht am Ziel
+    expect(m.state.tourDunkel).toBe(false);
+    vi.advanceTimersByTime(14000);
+    expect(m.state.tourDunkel).toBe(false);
+    vi.advanceTimersByTime(1000);
+    expect(m.state.tourDunkel).toBe(true);
+    // Ein neuer Tipp beginnt ohne Schatten; END räumt Schatten und Zeitgeber ab.
+    ansicht(m, 3);
+    expect([schritt(m), m.state.tourDunkel]).toEqual([1, false]);
+    knopf(m, 'END');
+    vi.advanceTimersByTime(60000);
+    expect([m.state.tour, m.state.tourDunkel, m.state.tourReif]).toEqual([null, false, false]);
+    // Ohne Rundgang ist nichts gesperrt.
+    taste(m, 'SOUND');
+    expect(m.state.padMode).toBe('sound');
+  });
+
+  it('NEXT ist beim Umschauen umrandet, sobald die Liste zu Ende gedreht ist, spätestens nach 10 Sekunden', () => {
+    const m = geraet();
+    knopf(m, 'START');
+    ansicht(m, 3);
+    expect(tour(m)!.knoepfe[1]).toMatchObject({ label: 'NEXT', ziel: false });
+    vi.advanceTimersByTime(9099);
+    expect(tour(m)!.knoepfe[1].ziel).toBe(false);
+    vi.advanceTimersByTime(1);
+    expect(tour(m)!.knoepfe[1].ziel).toBe(true);
+    // Das Rad wirkt weiter, auch wenn NEXT schon umrandet ist.
+    rad(m, 9);
+    expect(m.state.projSel).toBe(9);
+    // Zurück und gleich zu Ende gedreht: NEXT ist sofort umrandet, ohne die 10 Sekunden.
+    knopf(m, 'NEXT'); knopf(m, 'BACK');
+    expect([zeile(m), tour(m)!.knoepfe[1].ziel]).toEqual(['TURN THE BIG WHEEL TO THE END OF THE LIST', false]);
+    rad(m, 9);
+    expect(tour(m)!.knoepfe[1].ziel).toBe(true);
   });
 });
 
@@ -362,28 +521,37 @@ describe('F12 · SKIP erledigt den Schritt, BACK geht zurück, das Feld lässt s
     expect([m.state.teile.length, m.state.teile[1].mute[0], m.state.kette, m.state.playing, m.state.rec]).toEqual([2, true, true, false, false]);
   });
 
-  it('SKIP auf „KICK ON STEPS …“ legt die vier Kicks für mich; BACK zeigt den vorigen Tipp und springt dorthin, wo ich war', () => {
+  it('SKIP auf „KICK ON STEPS …“ legt die vier Kicks für mich; BACK spult alles zurück: Tipp, Ort, Inhalt und Transport', () => {
     const m = geraet();
     knopf(m, 'START');
     while (zeile(m) !== 'KICK ON STEPS 1, 5, 9 AND 13') knopf(m, tour(m)!.knoepfe[1].label);
     expect(stepsVon(m, 0)).toEqual([]);
     knopf(m, 'SKIP');
     expect([stepsVon(m, 0), zeile(m)]).toEqual([[0, 4, 8, 12], 'PRESS ▶ (TOP LEFT) TO LISTEN']);
+    // ▶ von Hand: Der Beat läuft, der nächste Tipp will ihn anhalten. BACK: Der Beat steht wieder wie beim Tipp davor.
+    start(m);
+    expect([zeile(m), m.state.playing]).toEqual(['PRESS ▶ AGAIN TO STOP', true]);
+    knopf(m, 'BACK');
+    expect([zeile(m), m.state.playing, tour(m)!.knoepfe[1].label]).toEqual(['PRESS ▶ (TOP LEFT) TO LISTEN', false, 'SKIP']);
     knopf(m, 'SKIP'); // ▶ anhören: nichts zu erledigen; „stoppen“ ist schon erfüllt und kommt gar nicht
     expect([zeile(m), m.state.page]).toEqual(['MOVE THE PAGE SLIDER (LEFT) TO TRACK', 'klang']);
     seite(m, 4);
     expect(zeile(m)).toBe('KNOB 1 = LENGTH OF THE TRACK');
-    // BACK: der vorige Tipp; die SEITE steht wieder auf TONE wie damals; nichts geht von selbst weiter, NEXT führt vor.
+    // BACK: der vorige Tipp, die SEITE steht wieder auf TONE; der Tipp verhält sich wie beim ersten Mal.
     knopf(m, 'BACK');
-    expect([zeile(m), m.state.page, tour(m)!.knoepfe[1]]).toMatchObject(['MOVE THE PAGE SLIDER (LEFT) TO TRACK', 'klang', { label: 'NEXT', ziel: false }]);
+    expect([zeile(m), m.state.page, tour(m)!.knoepfe[1]]).toMatchObject(['MOVE THE PAGE SLIDER (LEFT) TO TRACK', 'klang', { label: 'SKIP', ziel: false }]);
     expect(ziele(m)).toEqual(['seite:4']);
     seite(m, 4);
-    expect([zeile(m), tour(m)!.knoepfe[1].ziel, ziele(m)]).toEqual(['MOVE THE PAGE SLIDER (LEFT) TO TRACK', true, []]);
+    expect(zeile(m)).toBe('KNOB 1 = LENGTH OF THE TRACK');
+    // Drei Tipps zurück: Die Kicks, die in der Zwischenzeit entstanden sind, sind wieder weg.
+    knopf(m, 'BACK'); knopf(m, 'BACK'); knopf(m, 'BACK');
+    expect([zeile(m), m.state.view, m.state.padMode, stepsVon(m, 0)]).toEqual(['KICK ON STEPS 1, 5, 9 AND 13', 'spur', 'spiel', []]);
+    expect(ziele(m)).toEqual(['set']);
+    // Noch weiter zurück: auch der geladene Klang und die Funktion stehen wie damals.
     knopf(m, 'BACK'); knopf(m, 'BACK');
-    expect([zeile(m), m.state.view, m.state.padMode]).toEqual(['KICK ON STEPS 1, 5, 9 AND 13', 'spur', 'spiel']);
-    expect(stepsVon(m, 0)).toEqual([0, 4, 8, 12]); // der Inhalt bleibt
-    knopf(m, 'NEXT');
-    expect(zeile(m)).toBe('PRESS ▶ (TOP LEFT) TO LISTEN');
+    expect([zeile(m), m.state.tracks[0].sound === 'Kick · Analog 909', m.state.overlay]).toEqual(['TURN THE WHEEL TO KICK · ANALOG 909', false, 'samples']);
+    knopf(m, 'SKIP'); knopf(m, 'SKIP'); knopf(m, 'SKIP');
+    expect([stepsVon(m, 0), m.state.tracks[0].sound, zeile(m)]).toEqual([[0, 4, 8, 12], 'Kick · Analog 909', 'PRESS ▶ (TOP LEFT) TO LISTEN']);
   });
 
   it('„–“ verkleinert das Feld auf seine Kopfzeile, „+“ öffnet es; der nächste Schritt öffnet es von selbst', () => {
@@ -399,32 +567,24 @@ describe('F12 · SKIP erledigt den Schritt, BACK geht zurück, das Feld lässt s
     expect([schritt(m), tour(m)!.klein]).toEqual([1, false]);
   });
 
-  it('END hält an; SETUP › TOUR zeigt die Kapitel und macht dort weiter, wo ich war; Kapitel 1 fragt vor dem neuen Projekt', () => {
+  it('END beendet; SETUP › TOUR startet die ganze Tour von vorn, nach einer Nachfrage (keine Kapitel zur Auswahl)', () => {
     const m = geraet();
     knopf(m, 'START');
     knopf(m, 'SKIP'); knopf(m, 'NEXT'); knopf(m, 'SKIP'); // bis DRUMS
-    expect(tour(m)!.kopf).toBe('DRUMS 1/' + imKapitel(KAPITEL_START[1])[1]);
-    ansicht(m, 1);
-    const stand = schritt(m);
+    expect(tour(m)!.kopf).toBe('DRUMS 1/' + SCHRITTE.filter((x) => x.kap === 1).length);
     knopf(m, 'END');
-    expect([m.state.tour, m.state.tourStand.merk, m.state.toast]).toEqual([null, stand, { l: 'TOUR PAUSED', v: 'SETUP › TOUR' }]);
-    expect(SETUP_ITEMS[TOUR]).toEqual({ n: 'TOUR', v: ['CHAPTERS'], d: 0 });
+    expect([m.state.tour, m.state.tourStand, m.state.toast]).toEqual([null, { gefragt: true }, { l: 'TOUR ENDED', v: 'SETUP › TOUR' }]);
+    expect(SETUP_ITEMS[TOUR]).toEqual({ n: 'TOUR', v: ['START'], d: 0 });
+    // SET auf TOUR: keine Liste, erst die Nachfrage (der Rundgang legt ein neues Projekt an), dann beginnt er vorn.
+    const id = m.state.projId;
     ansicht(m, 4);
     rad(m, TOUR); set(m);
-    expect([m.state.overlay, m.state.tourSel]).toEqual(['tour', 1]);
-    expect(v(m).listRows.map((r: { name: string }) => r.name).slice(0, 3)).toEqual(['1 · PROJECT', '2 · DRUMS', '3 · KEY AND CHORDS']);
-    set(m);
-    expect([m.state.overlay, schritt(m)]).toEqual([null, stand]);
-    knopf(m, 'END');
-    const id = m.state.projId;
-    ansicht(m, 4); rad(m, TOUR); set(m); rad(m, 0); set(m);
-    expect([m.state.tourNeu, m.state.projId, m.state.tour]).toEqual([true, id, null]);
-    set(m);
-    expect([m.state.projId === id, m.state.projName, schritt(m), m.state.view]).toEqual([false, 'FIRST BEAT', 0, 'alle']);
-    knopf(m, 'END');
-    const offen = m.state.projId;
-    ansicht(m, 4); rad(m, TOUR); set(m); rad(m, 7); set(m);
-    expect([m.state.projId, SCHRITTE[schritt(m)].kap]).toEqual([offen, 7]);
+    expect([m.state.overlay, m.state.tourNeu, m.state.projId, m.state.tour, m.state.toast]).toEqual([null, true, id, null, { l: 'TOUR STARTS A NEW PROJECT', v: 'PRESS SET AGAIN' }]);
+    // Eine andere Zeile wählen nimmt die Nachfrage zurück.
+    rad(m, TOUR - 1);
+    expect(m.state.tourNeu).toBe(false);
+    rad(m, TOUR); set(m); set(m);
+    expect([m.state.projId === id, m.state.projName, schritt(m), m.state.view, tour(m)!.kopf]).toEqual([false, 'FIRST BEAT', 0, 'alle', 'PROJECT 1/3']);
   });
 
   it('im Rundgang und bei der Frage erscheint kein Bewertungsdialog (W2)', () => {

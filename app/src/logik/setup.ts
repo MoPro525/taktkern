@@ -47,7 +47,7 @@ export const SETUP_ITEMS: SetupEintrag[] = [
   // hinten angehängt (ältere Geräte-Datei → Werkswert).
   { n: 'RATE TAKTKERN', v: ['STORE'], d: 0 }, // kurz: der Wert steht in der Reglerzeile neben drei Strichen
   // F12 (Willi 2026-11-28): der Rundgang — SET öffnet die Kapitelliste. Ohne Wert; hinten angehängt wie die Einträge davor.
-  { n: 'TOUR', v: ['CHAPTERS'], d: 0 },
+  { n: 'TOUR', v: ['START'], d: 0 },
   // F13 (Willi 2026-11-28): die Anleitung als PDF — SET zeigt sie in Apples PDF-Ansicht mit Teilen-Knopf. Ohne Wert;
   // hinten angehängt wie die Einträge davor.
   { n: 'MANUAL', v: ['PDF'], d: 0 },

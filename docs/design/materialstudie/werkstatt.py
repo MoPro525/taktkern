@@ -322,12 +322,18 @@ def tapered_letter_cutter(obj,depth,mouth=.0045):
 # Schrift auf Kappen unter dieser Größe bekommt den feinen Stil mit heller Füllung (Funktionstasten), darüber den tiefen
 # Pad-Stil. Breite Layouts mit k < 1 heben die Grenze mit ihren Gravuren an (build_layout.py, iPhone quer).
 FEIN_BIS=10
-def engrave(target,body,x,y,size,z=.09,light=False,name=None,align='CENTER'):
+# Gravur-Größen in App-Pixeln des Hochformats. HANDY gilt für iPhone hoch und quer (Willi 2026-11-29: „die Schriften
+# müssen noch größer werden“, besonders SHIFT, VIEW und SET); IPAD ist der Stand vom 2026-11-23 und bleibt.
+GRAVUR_HANDY={'taste':12.5,'zweit':9,'set':13.5,'undo':9.5,'shift':13,'titel':13,'stellung':10.5}
+GRAVUR_IPAD={'taste':9.5,'zweit':7,'set':9.5,'undo':7,'shift':7.5,'titel':8,'stellung':8.5}
+def engrave(target,body,x,y,size,z=.09,light=False,name=None,align='CENTER',fein=None):
     """Actual negative glyph geometry; inset infill stays below the surrounding surface.
-    align='LEFT': x is the left edge of the text (pad legends sit left-aligned like the app)."""
+    align='LEFT': x is the left edge of the text (pad legends sit left-aligned like the app).
+    fein: feine, hell gefüllte Gravur wie auf den Funktionstasten, unabhängig von der Größe (None = bis FEIN_BIS)."""
+    fein=size<FEIN_BIS if fein is None else fein
     name=name or target.name+' / '+body
     surface=0 if target==housing else .12
-    recess=min(.024,size*.0045) if target==housing else min(.020,size*.0018) if size>=FEIN_BIS else min(.010,size*.0011)
+    recess=min(.024,size*.0045) if target==housing else min(.020,size*.0018) if not fein else min(.010,size*.0011)
     cut=label('SM_Cutter_'+name,body,x,y,surface-recess+.035,size,bold=True,align=align)
     cut.data.extrude=0 if target==housing else .035
     bpy.ops.object.select_all(action='DESELECT');cut.select_set(True);bpy.context.view_layer.objects.active=cut
@@ -337,7 +343,7 @@ def engrave(target,body,x,y,size,z=.09,light=False,name=None,align='CENTER'):
     # Housing letters are unfilled cuts: their own floor and side walls receive the light.
     if target==housing:return None
     # Font extrusion extends either side of z: floor = z-.035. Infill is recessed.
-    return label(name+' / inset fill',body,x,y,surface-recess+.001,size,housing_inset_fill if target==housing else (function_inset_fill if size<FEIN_BIS else engrave_fill) if light else (ink if size<FEIN_BIS else engraving_floors.get(target.data.materials[0].name,ink)),bold=True,align=align)
+    return label(name+' / inset fill',body,x,y,surface-recess+.001,size,housing_inset_fill if target==housing else (function_inset_fill if fein else engrave_fill) if light else (ink if fein else engraving_floors.get(target.data.materials[0].name,ink)),bold=True,align=align)
 
 def led(name,x,y,on=False):
     X,Y=xy(x,y)
@@ -362,13 +368,15 @@ def keycap(name,x,y,w,h,kind='dark',texts=None,led_on=None):
     keys.append({'name':name,'x':x,'y':y,'w':w,'h':h,'material':kind})
     if texts:
         # Optional fifth value: alignment of the legend ('LEFT' = dx is the left edge).
-        for text,dx,dy,size,*ausrichtung in texts:engrave(o,text,x+dx,y+dy,size,.105,kind=='dark',align=(ausrichtung or ['CENTER'])[0])
+        # Tasten (nicht Pads) tragen die feine, gefüllte Gravur auch über Größe 10 (größere Schrift seit 2026-11-29).
+        taste=not name.startswith(('PAD ','STATE '))
+        for text,dx,dy,size,*ausrichtung in texts:engrave(o,text,x+dx,y+dy,size,.105,kind=='dark',align=(ausrichtung or ['CENTER'])[0],fein=True if taste else None)
     # Preserve planar pad faces. Beveling their large letter-cut n-gons creates sliver seams.
     # Large pad legends use their actual deeper cut; micro legends retain a small edge chamfer.
     if texts:
         for face in o.data.polygons:
             if abs(face.normal.z)>.999:face.use_smooth=False
-        if all(text[3]<10 for text in texts):
+        if taste or all(text[3]<10 for text in texts):
             m=o.modifiers.new('Micro engraving edge bevel','BEVEL');m.width=.0025;m.segments=3;m.limit_method='ANGLE';m.angle_limit=.70
     if led_on is not None:led(name+' LED',x+w/2,y+h-7,led_on)
     return o

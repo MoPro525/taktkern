@@ -24,13 +24,22 @@ in A minor: drums, chords, bass, a melody played live, effects, an automation, M
 **DISMISS** closes the question; it stays until you tap one of the two. Each step shows two short lines in the display,
 and everything you are meant to touch has a blinking orange frame: sliders with their target position, the wheel, knobs,
 SET, ▶, REC, the SHIFT lever, function buttons, pads and steps. A step moves on as soon as you have done exactly what
-it says. The tap targets in the tour field: **BACK** shows the previous tip again and takes the device back to where
-you were then · **SKIP** does the step for you (it places the four kicks, loads the sound …) · **NEXT** appears on
-steps that only explain or let you look around · **END** pauses the tour · **–** shrinks the field to its header line,
-**+** opens it again. While the field is open, lists, ALL and SONG show fewer rows around the selected one, so the
-field never covers your selection. Nothing is locked while the tour runs. You can stop at any time and continue later:
-VIEW › SETUP › **TOUR** lists the ten chapters and remembers where you were. A finished demo beat, BEAT 01, is in
-PROJECT › LOAD.
+it says.
+
+While the tour runs the device is **locked to the step**: only the framed controls work, so you cannot wander off or
+change something by accident. Everything else stays where it is until a later step needs it. Three things always
+work: **▶** (listen whenever you like), the pads in PLAY, CHORD and SHAPE (they sound, but change nothing), and on a
+step that asks you to turn a knob all four knobs, for as long as you like; such a step moves on with **NEXT**. If you
+press something that is locked, or do nothing right for 15 seconds, a shadow falls over the device; everything you
+can use in this step stays bright. **END** leaves the tour at any time and unlocks everything.
+
+The tap targets in the tour field: **BACK** rewinds one tip: view, function, SHIFT and everything made since then are
+as they were at that tip · **SKIP** does the step for you (it places the four kicks, loads the sound …) · **NEXT**
+appears on steps that only explain or let you look around; it gets its frame after a few seconds · **END** pauses the
+tour · **–** shrinks the field to its header line, **+** opens it again. While the field is open, lists, ALL and SONG
+show fewer rows around the selected one, so the field never covers your selection. To take the tour again: VIEW ›
+SETUP › **TOUR**, SET, SET (it starts from the beginning in a new empty project; your open project is saved before).
+A finished demo beat, BEAT 01, is in PROJECT › LOAD.
 
 For a loop of your own without the tour:
 
@@ -573,8 +582,8 @@ libraries inside the app with their license, SET shows the full license text, th
 with it. It belongs to the device, not to the project, and stays after a restart; FACTORY RESET sets SILVER. Sound and
 exports stay the same). · BACKGROUND PLAY (OFF, ON — the beat keeps playing when the iPhone is
 locked or you switch apps; a running recording always continues) · **RATE TAKTKERN** (SET opens the rating page in the
-App Store) · **TOUR** (the guided tour: SET opens the list of chapters, the wheel selects, SET starts; chapter 1 asks
-first and then starts a new empty project, your open project is saved before; the other chapters run in the open project) ·
+App Store) · **TOUR** (the guided tour: SET asks once, SET again starts it from the beginning in a new empty project; your open
+project is saved before) ·
 **MANUAL** (SET opens this manual as a PDF, also without internet: scroll, zoom and search in it, **Done** goes back to
 the device. The share button keeps a copy in the Files app or sends it by AirDrop, mail or to an AI app such as ChatGPT
 or Claude, which can then answer questions about the app).
@@ -642,7 +651,8 @@ two seconds cancels it.
 Common tasks with the way there. Each answer names the chapter with the details.
 
 ### Getting started
-- **… learn the device step by step?** VIEW › SETUP › TOUR, SET, choose a chapter with the wheel, SET (chapter 0).
+- **… learn the device step by step?** VIEW › SETUP › TOUR, SET, SET: the guided tour starts from the beginning in a
+  new empty project (chapter 0).
 - **… start a new song?** VIEW › PROJECT › NEW PROJECT, SET, enter a name and a tempo (chapter 16).
 - **… hear the demo beat?** VIEW › PROJECT › LOAD, choose BEAT 01, SET, then START/STOP (chapter 16).
 - **… start and stop playback?** START/STOP (▶, top left). SHIFT + START/STOP while stopped plays from the top of the

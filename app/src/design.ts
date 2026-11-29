@@ -142,6 +142,7 @@ export const STIL = {
   // Verkleinert (Willi 2026-11-28): nur die Kopfzeile, damit das Feld nichts verdeckt; „+“ öffnet es wieder.
   tourFeldKlein: `position:absolute; left:0; right:0; bottom:0; padding:2px 6px; background:${F.displayHell}; color:${F.displayGrund}; box-shadow:0 0 0 2px ${F.displayGrund}`,
   // Rahmen um das Bedienteil, das der Rundgang verlangt (Schieber, Rad, Regler, SET, ▶, REC, SHIFT, Funktionstasten).
+  tourSchatten: 'position:absolute; inset:0; width:100%; height:100%; pointer-events:none',
   tourRahmen: 'position:absolute; box-sizing:border-box; border-radius:7px; pointer-events:none',
   tourKnopf: `height:28px; min-width:30px; padding:0 7px; border:none; border-radius:0; background:${F.displayGrund}; color:${F.displayHell}; font-size:9px; font-weight:600; letter-spacing:1px; touch-action:manipulation`,
   tourZeile: 'font-size:10px; font-weight:600; line-height:1.3; white-space:nowrap; overflow:hidden',
@@ -246,6 +247,8 @@ export const SKIN_FARBEN: Record<Skin, Record<string, string>> = {
 export const SVG = {
   // Lauf 8 (B12), seit Lauf 9 FORMEN: Bild im Display — gespielter Ausschnitt hell, Rest gedämpft, Marken und Hüllkurve
   // in der Akzentfarbe. SVG-Attribute lesen keine CSS-Variablen, darum `currentColor` und STIL.svgAkzent am <svg>.
+  // F12: Schatten des Rundgangs über allem außer dem Ziel (Schwarz, gut halb deckend: das Gerät bleibt erkennbar).
+  tourSchatten: 'rgba(0,0,0,0.58)',
   welleAn: F.displayHell,
   welleAus: F.zelle,
   welleMarke: 'currentColor',
@@ -270,9 +273,11 @@ body{-webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
 /* F12: Was der Rundgang verlangt, blinkt mit einem Rahmen in der Signalfarbe (Pads, Bedienteile, Steps, NEXT); Steps,
    auf die noch ein Schlag soll, tragen einen ruhigen Rahmen. */
 .tour-soll{box-shadow:inset 0 0 0 1px var(--akzent) !important}
+@keyframes tour-schatten{from{opacity:0}to{opacity:1}}
+.tour-schatten{animation:tour-schatten .25s ease-out}
 @keyframes tour-blinken{0%,55%{box-shadow:inset 0 0 0 3px var(--akzent)}56%,100%{box-shadow:inset 0 0 0 3px transparent}}
 .tour-ziel{animation:tour-blinken 1s steps(1) infinite}
-@media (prefers-reduced-motion: reduce){.tour-ziel{animation:none;box-shadow:inset 0 0 0 3px var(--akzent) !important}}
+@media (prefers-reduced-motion: reduce){.tour-schatten{animation:none}.tour-ziel{animation:none;box-shadow:inset 0 0 0 3px var(--akzent) !important}}
 `;
 
 // Außerhalb der Front (Ränder, wenn das Fenster ein anderes Seitenverhältnis hat als das Layout) dunkles Graphit wie hinter der Studie (Lauf 14,

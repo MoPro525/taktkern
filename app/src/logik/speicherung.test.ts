@@ -36,7 +36,7 @@ class Speicher implements Ablage {
 const BENUTZT = new Speicher();
 await projektSchreiben(BENUTZT, demoDatei(0), [], false);
 await BENUTZT.schreiben('geraet', 'zuletzt', JSON.stringify({ id: DEMO_ID }));
-await BENUTZT.schreiben('geraet', 'einstellungen', JSON.stringify({ tourStand: { gefragt: true, merk: 0 } }));
+await BENUTZT.schreiben('geraet', 'einstellungen', JSON.stringify({ tourStand: { gefragt: true } }));
 
 let zaehler = 0;
 /** B59: Takes kopieren (am Gerät der Motor); `null` = ohne Motor. */

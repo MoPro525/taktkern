@@ -11,7 +11,7 @@ import type { AkkordWahl, Eintrag, Lk, Note, Spur, StimmFx, TeilSpur } from './m
 import { AKKORD_GRUND, BRUECHE, CREDITS, ECHO_GRUND, ECHO_ZEITEN, FORM_GRUND, PEDALE, mitDrumPedalen, mitPedalen, pedalDrums, pedalPreset, pedalSumme, pedalVon, pedalWerte, pedalLock, drumMixLock, summeMenge, INTERVALLE, INTERVALLE_KURZ, LOCK_SCHLUESSEL, MASTER_FX, MASTER_PLAETZE, OPEN_SOURCE, RAUM_GRUND, SCHLEIFE_ARTEN, SLOT_ORDNER, STIMMEN_NAMEN, STIMMUNG_MAX, VERSATZ_MS, VORSCHUB_NAMEN, akkordGrundton, akkordName, akkordToene, dreiklangToene, fehlendeSamples, formEinsetzen, frequenzHz, glideSek, harmonieQuelle, istStimmFx, istVocals, kategorieVon, kornJeSek, kornSek, lizenzZeilen, miniBruch, nachhallSek, padTon, releaseSek, slotName, stimmFxAnzeige, stimmWerte, takeVersatz, takesVon, taktSteps, teilName, toeneRuecken, tonBereich, tonName, tonZeitSek, vocoderKandidaten, vocoderQuelle, vorSek, weiterAkkorde, zeitQuadrat, zuschlaegeEinrechnen } from './musik';
 import { OKT_MAX, akkordWerte, kitSlot, lockSicht, locksAn, mitTon, oktaveVon, owners, sichtbareNoten, slotSetzen, stepGrenze, teilNameVon } from './noten';
 import { APP_NAME, AUDIO_PUFFER, BEWERTEN, HANDBUCH, HELL, HELLIGKEIT, HILFE, INFO, SETUP_ITEMS, SKIN, TASTEN_LICHT, TOUR, VERSION, WERKSEINSTELLUNG } from './setup';
-import { KAPITEL, KAPITEL_START, SCHRITTE, imKapitel, istZeigen, zieleVon } from './tour';
+import { KAPITEL, SCHRITTE, imKapitel, istZeigen, zieleVon } from './tour';
 import type { Aenderung, Klangzeile, NameEingabe } from './typen';
 
 export function anzeige(self: Maschine) {
@@ -541,22 +541,37 @@ export function anzeige(self: Maschine) {
   }
   // ---- F12 · Rundgang ----
   const tourSchritt = st.tour ? SCHRITTE[st.tour.i] : null;
-  // NEXT statt SKIP: Tipps, die nur erklären, Tipps zum Umschauen und der Blick zurück (BACK). Leuchtet NEXT (nichts mehr
-  // zu tun), ist es das einzige Ziel; sonst sind es die Bedienteile, die der Schritt verlangt.
-  const tourNext = !!tourSchritt && !!st.tour && (istZeigen(tourSchritt) || !!tourSchritt.vonHand || !!st.tour.halt);
-  const tourFertig = !!tourSchritt && !!st.tour && (istZeigen(tourSchritt) || !!st.tour.ok);
-  const tourZiele = !tourSchritt || overlay === 'name' ? [] : tourNext && tourFertig ? [{ teil: 'next' as const }] : zieleVon(tourSchritt, st);
+  // NEXT statt SKIP: Tipps, die nur erklären, und Tipps zum Umschauen. Umrandet ist NEXT bei einem Erklär-Tipp nach
+  // 5 Sekunden, beim Umschauen, sobald das Ziel erreicht ist, spätestens nach 10 (`tourReif`; Willi 2026-11-28). Ist
+  // NEXT umrandet, ist es das einzige gezeigte Ziel; sonst sind es die Bedienteile, die der Schritt verlangt.
+  const tourNext = !!tourSchritt && !!st.tour && (istZeigen(tourSchritt) || !!tourSchritt.vonHand);
+  const tourFertig = tourNext && !!st.tour && (!!st.tourReif || (!!tourSchritt && !!tourSchritt.vonHand && !!st.tour.ok));
+  const tourVerlangt = tourSchritt ? zieleVon(tourSchritt, st) : [];
+  const tourZiele = !tourSchritt || overlay === 'name' ? [] : tourFertig ? [{ teil: 'next' as const }] : tourVerlangt;
+  // Einrasten (Willi 2026-11-28): Läuft der Rundgang, wirkt nur, was der Tipp verlangt (`tourVerlangt`, dazu `darf`).
+  // Die Bedienwege, die SKIP und BACK selbst gehen (`_tourIn`), bleiben frei.
+  const tourAn = !!tourSchritt && !self._tourIn;
+  const tourDarf = tourSchritt && tourSchritt.darf ? tourSchritt.darf : [];
+  const tourTeil = function (t: string) { return tourVerlangt.some(function (z) { return z.teil === t; }) || tourDarf.some(function (d) { return d === t || (d === 'regler' && t.indexOf('regler') === 0); }); };
+  // Das Rad gehört auch dann dazu, wenn gerade SET dran ist (wer zu weit gedreht hat, dreht zurück).
+  const tourRad = tourTeil('rad') || tourTeil('set');
+  const tourPad = function (i: number, name: string) { return tourVerlangt.some(function (z) { return z.pad === i || (typeof z.pad === 'string' && z.pad === name); }); };
+  /** Im Rundgang: `fn` wirkt nur, wenn der Tipp dieses Bedienteil verlangt; sonst kommt der Schatten. */
+  function nur<A extends unknown[]>(frei: boolean, fn: (...a: A) => void): (...a: A) => void {
+    if (!tourAn) return fn;
+    return frei ? function (...a: A) { fn(...a); self.tourRege(); } : function () { self.tourFalsch(); };
+  }
   const tourSteps = tourZiele.filter(function (z) { return z.step !== undefined; }).map(function (z) { return z.step as number; });
   // Die Zeilen des Rundgangs im Display: Kapitel und Schritt, zwei Zeilen Anweisung, Tippflächen (Ausnahme von „alles
   // ohne Display“). `ziel` = diese Tippfläche blinkt.
   const tourAnzeige = st.tourFrage
-    ? { kopf: 'TOUR', klein: false, zeilen: ['GUIDED TOUR: BUILD YOUR FIRST OWN BEAT', 'NEW TO DEVICES LIKE THIS? START HERE'],
+    ? { kopf: 'TOUR', klein: false, dunkel: false, zeilen: ['GUIDED TOUR: BUILD YOUR FIRST OWN BEAT', 'NEW TO DEVICES LIKE THIS? START HERE'],
       knoepfe: [{ label: 'START', ziel: false, tun: function () { self.tourAnnehmen(); } }, { label: 'DISMISS', ziel: false, tun: function () { self.tourAblehnen(); } }] }
     : tourSchritt && st.tour
-      ? { kopf: KAPITEL[tourSchritt.kap] + ' ' + imKapitel(st.tour.i).join('/'), klein: !!st.tourKlein, zeilen: tourSchritt.zeilen,
+      ? { kopf: KAPITEL[tourSchritt.kap] + ' ' + imKapitel(st.tour.i).join('/'), klein: !!st.tourKlein, dunkel: !!st.tourDunkel, zeilen: tourSchritt.zeilen,
         knoepfe: [
           { label: 'BACK', ziel: false, tun: function () { self.tourZurueck(); } },
-          { label: tourNext ? 'NEXT' : 'SKIP', ziel: tourNext && tourFertig, tun: function () { self.tourWeiter(); } },
+          { label: tourNext ? 'NEXT' : 'SKIP', ziel: tourFertig, tun: function () { self.tourWeiter(); } },
           { label: 'END', ziel: false, tun: function () { self.tourEnde(); } },
           { label: st.tourKlein ? '+' : '–', ziel: false, tun: function () { self.setState({ tourKlein: !st.tourKlein }); } }] }
       : null;
@@ -588,7 +603,12 @@ export function anzeige(self: Maschine) {
       leave: function () { if (st.pressed === k) self.setState({ pressed: null }); }
     };
   }
-  const fkTop = KEYS_TOP.map(mkKey), fkBottom = KEYS_BOTTOM.map(mkKey), fkShift = mkKey(['SHIFT', '']); // Lauf 9: SHIFT eigene Taste
+  // F12: Im Rundgang wirkt eine Funktionstaste nur, wenn der Tipp sie nennt (ihr Name ohne SHIFT); SHIFT ebenso.
+  const tourTaste = function (def: string[]) {
+    const k = mkKey(def), frei = k.label === 'SHIFT' ? tourTeil('shift') : tourVerlangt.some(function (z) { return z.taste === k.label; });
+    return tourAn ? Object.assign(k, { down: nur(frei, k.down), up: frei ? k.up : function () { /* gesperrt */ } }) : k;
+  };
+  const fkTop = KEYS_TOP.map(tourTaste), fkBottom = KEYS_BOTTOM.map(tourTaste), fkShift = tourTaste(['SHIFT', '']); // Lauf 9: SHIFT eigene Taste
   // ---------- Pads ----------
   let drumSpur = false, akVor = null as number | null; // nur in AKKORD gesetzt (Pads und Kontextzeile)
   const pads: Pad[] = []; // Lauf 13 (D15): immer 16 Pads in vier Reihen, eine Pad-Geometrie
@@ -1161,8 +1181,9 @@ export function anzeige(self: Maschine) {
       mk: function (_n, i) { return { tag: i === AUDIO_PUFFER && st.pufferIst && String(st.pufferIst) !== SETUP_ITEMS[i].v[st.setup[i]] ? SETUP_ITEMS[i].v[st.setup[i]] + ' · ACTUAL ' + st.pufferIst : i === INFO || i === BEWERTEN || i === TOUR || i === HANDBUCH ? '▸' : SETUP_ITEMS[i].v[st.setup[i]] }; },
       set: function () {
         if (st.setupSel === INFO) { self.setState({ overlay: 'info', infoSel: 0 }); return; }
-        // F12: die Kapitel des Rundgangs; die Liste beginnt bei dem Kapitel, bis zu dem ich kam.
-        if (st.setupSel === TOUR) { self.setState({ overlay: 'tour', tourSel: SCHRITTE[st.tourStand.merk].kap }); return; }
+        // F12: SET startet den ganzen Rundgang von vorn, nach einer Nachfrage, weil er ein neues Projekt anlegt (Willi
+        // 2026-11-29: keine Kapitel zur Auswahl, nur die ganze Tour).
+        if (st.setupSel === TOUR) { self.tourStarten(); return; }
         // F5 (W6): Bewertungsseite im App Store; außerhalb der App (Browser) gibt es sie nicht.
         if (st.setupSel === BEWERTEN) { if (self.props.bewertungOeffnen) { self.props.bewertungOeffnen(); self.say('APP STORE', 'RATE TAKTKERN'); } else self.say('ONLY ON IPHONE', 'RATE TAKTKERN'); return; }
         // F13: die Anleitung als PDF (Apples PDF-Ansicht, Teilen-Knopf); außerhalb der App (Browser) gibt es sie nicht.
@@ -1184,14 +1205,6 @@ export function anzeige(self: Maschine) {
     // Lauf 9: HILFE — Rad wählt das Thema, das Display zeigt seinen Text, SET führt zurück zur Liste.
     hilfe: { items: HELP_TOPICS.map(function (t) { return PAD_NAMES[t]; }), sel: st.helpIdx || 0, key: 'helpIdx', left: 'HELP · ' + PAD_NAMES[HELP_TOPICS[st.helpIdx || 0]],
       set: function () { self.setState({ overlay: null }); } },
-    tour: { items: KAPITEL.map(function (k, i) { return (i + 1) + ' · ' + k; }), sel: st.tourSel || 0, key: 'tourSel', left: 'TOUR · CHAPTERS',
-      mk: function (_n, i) { return { tag: i === 0 ? 'NEW PROJECT' : i === SCHRITTE[st.tourStand.merk].kap && st.tourStand.merk > 0 ? 'CONTINUE' : '▸' }; },
-      set: function () {
-        const kap = st.tourSel || 0, merk = st.tourStand.merk;
-        // Im Kapitel, in dem ich aufgehört habe, geht es an dieser Stelle weiter.
-        if (kap > 0 && SCHRITTE[merk].kap === kap && merk > KAPITEL_START[kap]) { self.setState({ overlay: null }); self._tourWeg = []; self.tourSchritt(merk); return; }
-        self.tourStarten(kap);
-      } },
     // Willi 2026-10-30: als letzte Zeile SOFTWARE LICENSES (erst OPEN SOURCE, Willi: „klingt komisch“) — SET öffnet die Bibliotheken der App, SET auf einer den vollen
     // Lizenztext (Rad blättert), SET dort führt zurück zur Liste.
     info: { items: CREDITS.map(function (c) { return c.name; }).concat('SOFTWARE LICENSES'), sel: st.infoSel || 0, key: 'infoSel', left: APP_NAME + ' ' + VERSION /* Lauf 14 (D14): Name und Version der App; die Liste sind die Credits */, mk: function (_n, i) { return { tag: i < CREDITS.length ? CREDITS[i].lizenz : '▸' }; },
@@ -1371,10 +1384,11 @@ export function anzeige(self: Maschine) {
     else if (wheelCtx === 'track') self.setState({ sel: Math.max(0, Math.min(15, st.sel + d)), kitWahl: null });
     else self.setCursor(cur + d);
   }
-  return {
+  const ergebnis = {
     // T1–T3 (Willi 2026-11-27): PLAY im Stand spielt am Cursor los, mit SHIFT am Anfang des Teils; läuft der Beat, hält
     // PLAY an (auch mit SHIFT).
-    togglePlay: function () { self.play(!st.playing && !!st.shift); },
+    // ▶ wirkt im Rundgang immer: Wer spontan reinhören will, kann das (Willi 2026-11-29).
+    togglePlay: nur(true, function () { self.play(!st.playing && !!st.shift); }),
     spielt: !!st.playing /* Lauf 14: PLAY leuchtet */, bpm: st.bpm,
     keyLabel: keyRoot + ' ' + SCALES[st.scale],
     masterV: st.master,
@@ -1387,15 +1401,15 @@ export function anzeige(self: Maschine) {
     // ein gehaltener Griff, kein Zustand der Seite.
     // SHIFT + REC = CAPTURE. Ausnahme, wo SHIFT zwangsläufig leuchtet und REC gebraucht wird, um Reglerbewegungen
     // aufzunehmen: SHAPE (SHIFT + SOUND) und, seit B4, MASTER (SHIFT + MIX; dort spielt man keine Noten, die CAPTURE holen könnte).
-    recTaste: function () { if (st.shift && st.padMode !== 'formen' && st.padMode !== 'master') { self.capture(); return; } self.recSchalten(); },
+    recTaste: nur(tourTeil('rec'), function () { if (st.shift && st.padMode !== 'formen' && st.padMode !== 'master') { self.capture(); return; } self.recSchalten(); }),
     teilKopf: st.teile[st.teil] && st.teile[st.teil].name ? st.teile[st.teil].name : 'PART' /* T4: Name des laufenden Teils über der Nummer */,
     teilLabel: st.queued !== null ? (st.teil + 1) + ' → ' + (st.queued + 1) : (st.teil + 1) + '/' + st.teile.length /* Lauf 9: Kopfzeile TEIL n/N; vorgemerkt „n → m“ (Vorbild Elektron „A01 > A05“) */,
     pageName: st.recSeite ? 'REC' : fxSeite ? (lockStep !== null && !pedalDrums(fxSeite.name) ? 'LOCK ' + (lockStep + 1) + ' · ' : '') + stimmFxAnzeige(fxSeite.name) /* Lauf 17 (Regel 16); B3 (Rest): Ziel-Step */
       : lockStep !== null ? 'LOCK ' + (lockStep + 1) + ' · ' + PAGE_NAMES[page] /* Automation L3/L4: Ziel-Step */
       : (slotPage === 'modus' ? 'MODE · ' + PAGE_NAMES[page] : PAGE_NAMES[page]),
     viewThumb: VIEWS.indexOf(st.view), pageThumb: PAGES_FIXED.indexOf(slotPage),
-    onViewSlide: function (e: Wertereignis) { setView(VIEWS[Number(e.target.value)]); },
-    onPageSlide: function (e: Wertereignis) { self.seiteVonHand(PAGES_FIXED[Number(e.target.value)]); },
+    onViewSlide: nur(tourTeil('ansicht'), function (e: Wertereignis) { setView(VIEWS[Number(e.target.value)]); }),
+    onPageSlide: nur(tourTeil('seite'), function (e: Wertereignis) { self.seiteVonHand(PAGES_FIXED[Number(e.target.value)]); }),
     // Lauf 10 (B25): Finger auf dem SEITE-Schieber hält den Motorfader fest.
     onSeiteHalten: function (an: boolean) { if (!!st.seiteGehalten !== !!an) self.setState({ seiteGehalten: !!an }); },
     // App (Lauf 8, B12): KIT-Modus, Ansicht SPUR = Wellenform des Slots statt der Steps.
@@ -1404,23 +1418,47 @@ export function anzeige(self: Maschine) {
     viewName: VIEW_NAMES[st.view],
     // Lauf 10 (B23, Willi): rechts in der Titelzeile der Klang der gewählten Spur (statt „PADS …“).
     trackLabel: String(st.sel + 1).padStart(2, '0') + ' ' + trName, klangLabel: vocals ? 'MICRO' /* Lauf 16 */ : ART[st.sel] === 'leer' ? '—' : teilName(tr.sound, st.sel) /* Befund 12: ein Klang, den es nicht gibt, ist leer */, ctxLeft: ctxLeft, ctxRight: ctxRight,
-    rows: !tourSchritt || (!tourSteps.length && !tourSchritt.soll) ? rows : rows.map(function (row, r) {
+    // F12: Der Ziel-Step blinkt, die übrigen Soll-Steps leuchten; antippen lässt sich im Rundgang nur der Ziel-Step.
+    rows: !tourSchritt ? rows : rows.map(function (row, r) {
       let n = 0;
-      return Object.assign({}, row, { groups: row.groups.map(function (grp) { return { cells: grp.cells.map(function (cell) { const k = r * B + n++; return tourSteps.indexOf(k) >= 0 ? Object.assign({}, cell, { tour: true }) : tourSchritt.soll && tourSchritt.soll.indexOf(k) >= 0 ? Object.assign({}, cell, { soll: true }) : cell; }) }; }) });
+      return Object.assign({}, row, { groups: row.groups.map(function (grp) { return { cells: grp.cells.map(function (cell) {
+        const k = r * B + n++;
+        const c = tourSteps.indexOf(k) >= 0 ? Object.assign({}, cell, { tour: true }) : tourSchritt.soll && tourSchritt.soll.indexOf(k) >= 0 ? Object.assign({}, cell, { soll: true }) : cell;
+        return tourAn ? Object.assign({}, c, { pick: nur(tourVerlangt.some(function (z) { return z.step === k; }), c.pick) }) : c;
+      }) }; }) });
     }),
-    allRows: allRows, blocks: blocks, encs: encs, fkShift: fkShift, fkTop: fkTop, fkBottom: fkBottom,
+    // F12: Zeilen in ALL und SONG antippen ist im Rundgang gesperrt (der Weg dort ist Rad und SET); ein Regler wirkt nur,
+    // wenn der Tipp ihn verlangt, und dreht sonst auch sein Bild nicht.
+    allRows: !tourAn ? allRows : allRows.map(function (ar) { return Object.assign({}, ar, { pick: nur(false, ar.pick) }); }),
+    blocks: !tourAn ? blocks : blocks.map(function (bl) { return Object.assign({}, bl, { pick: nur(false, bl.pick) }); }),
+    encs: !tourAn ? encs : encs.map(function (e, ki) { const frei = tourTeil('regler' + ki); return Object.assign({}, e, { change: nur(frei, e.change), raste: frei ? e.raste : function () { /* gesperrt */ } }); }),
+    fkShift: fkShift, fkTop: fkTop, fkBottom: fkBottom,
     // App (Lauf 7, T16): Pad-LEDs folgen TASTEN-LICHT; HELLIGKEIT dimmt bzw. hellt beide Displays (Stufe 4 = unverändert).
     // F12: Das Pad, das der Rundgang verlangt, trägt den Rahmen; sein Druck zählt für Schritte ohne eigene Bedingung.
+    // Einrasten: Das Ziel-Pad wirkt (im freien Einspielen alle Pads). Jedes andere klingt in PLAY und CHORD nur
+    // (`tourProbe` stellt Inhalt und Ort sofort zurück) und ist sonst gesperrt.
     pads: pads.map(function (p, i) {
-      const q = p.led ? Object.assign({}, p, { led: st.setup[TASTEN_LICHT] }) : p;
-      if (!tourZiele.some(function (z) { return z.pad === i || (typeof z.pad === 'string' && z.pad === q.main); })) return q;
-      const down = q.down;
-      return Object.assign({}, q, { tour: true, down: function () { down(); self.tourTipp(); } });
+      const q = p.led ? Object.assign({}, p, { led: st.setup[TASTEN_LICHT] }) : p, down = q.down, up = q.up;
+      const marke = tourZiele.some(function (z) { return z.pad === i || (typeof z.pad === 'string' && z.pad === q.main); });
+      if (!tourAn) return marke ? Object.assign({}, q, { tour: true, down: function () { down(); self.tourTipp(); } }) : q;
+      // `steht`: Das Ziel-Pad schreibt nur im Stand (Akkorde, Teile). Läuft der Beat gerade (▶ ist immer frei), hält der
+      // Druck ihn an und gilt dann wie im Stand.
+      if (tourPad(i, q.main) && tourSchritt && tourSchritt.steht && st.playing) return Object.assign({}, q, { tour: marke, down: function () { self.play(); (self.renderVals().pads as Pad[])[i].down(); } });
+      if (tourPad(i, q.main) || tourDarf.indexOf('pads') >= 0) return Object.assign({}, q, { tour: marke, hell: tourDarf.indexOf('pads') >= 0, down: function () { down(); self.tourRege(); self.tourTipp(); } });
+      // Pads, die nur klingen: in PLAY und CHORD, und in SHAPE (dort spielen sie den Klang, an dem man gerade dreht).
+      if (((st.padMode === 'spiel' || st.padMode === 'akkord') && !st.shift) || st.padMode === 'formen') return Object.assign({}, q, { down: function () { self.tourProbe(down); }, up: function () { self.tourProbe(up); } });
+      return Object.assign({}, q, { down: function () { self.tourFalsch(); }, up: function () { /* gesperrt */ } });
     }),
     tour: tourAnzeige,
     // Umrandete Bedienteile (Schieber mit Zielstellung, Rad, Regler, SET, ▶, REC, SHIFT, Funktionstasten); Pads, Steps
     // und NEXT tragen ihre Marke selbst.
     tourZiele: tourZiele.filter(function (z) { return (z.teil && z.teil !== 'next') || z.taste; }),
+    // Im Schatten bleibt hell, was in diesem Schritt noch wirkt, auch ohne Rahmen (Willi 2026-11-29): die Bedienteile
+    // des Tipps, wenn schon NEXT umrandet ist, dazu REC und die Regler, die er zusätzlich freigibt.
+    tourHell: !tourSchritt ? [] : tourVerlangt.filter(function (z) { return tourFertig && ((z.teil && z.teil !== 'next') || z.taste); })
+      .concat(tourDarf.indexOf('rec') >= 0 ? [{ teil: 'rec' as const }] : [])
+      .concat(tourDarf.indexOf('regler') >= 0 ? [{ teil: 'regler0' as const }, { teil: 'regler1' as const }, { teil: 'regler2' as const }, { teil: 'regler3' as const }] : [])
+      .filter(function (z, i, alle) { return !tourZiele.some(function (y) { return y.teil === z.teil && y.taste === z.taste; }) && alle.findIndex(function (y) { return y.teil === z.teil && y.taste === z.taste; }) === i; }),
     // Skins (S3, S4): Gehäusefarbe; Rahmen.tsx tauscht Bilder und Live-Farben.
     skin: SKINS[st.setup[SKIN]] || SKINS[0],
     dispFilter: HELL[st.setup[HELLIGKEIT]] === 1 ? 'none' : 'brightness(' + HELL[st.setup[HELLIGKEIT]] + ')',
@@ -1428,7 +1466,7 @@ export function anzeige(self: Maschine) {
     trackName: trName,
     wheelMax: wheelCtx === 'name' ? ALPH.length - 1 : LC ? (LC.setVal ? LC.max : Math.max(0, LC.items.length - 1) + (rueck ? 1 : 0)) : (wheelCtx === 'song' ? Math.max(0, st.teile.length - 1) : (wheelCtx === 'track' ? 15 : stepGrenze(st.meter) - 1)), wheelVal: rueck ? (aufRueck ? 0 : (radWert as number) + 1) : radWert,
     onWheel: function (e: Wertereignis) { const v = Number(e.target.value); if (st.aufnahme) return; if (wheelCtx === 'name') { if (!nameEd) return; const ch = nameEd.chars.slice(); ch[nameEd.pos] = ALPH.charAt(v); self.setState({ nameEd: Object.assign({}, nameEd, { chars: ch }) }); return; } if (LC) { if (LC.setVal) { LC.setVal(v); return; } if (LC.key) { const o: Aenderung = {}, w = rueck ? v - 1 : v; if (rueck && w < 0) { nachRueck(); return; } o[LC.key] = LC.eintraege ? waehlbar(LC.eintraege, w, w < LC.sel ? -1 : 1) : w; if (rueck) { if (!aufRueck && w < LC.sel && o[LC.key] === LC.sel) { nachRueck(); return; } o.zurueckZeile = false; } o.newConfirm = false; o.resetConfirm = false; o.projFrage = null; o.kitLoesch = null; o.sampleLoesch = null; self.setState(o); if (overlay === 'sound' || overlay === 'samples') self.vorhoerenPlanen(); } return; } if (wheelCtx === 'song') self.setState({ tSel: v }); else if (wheelCtx === 'track') self.setState({ sel: v, kitWahl: null }); else self.setCursor(v); },
-    prev: function () { mv(-1); }, next: function () { mv(1); },
+    prev: nur(tourRad, function () { mv(-1); }), next: nur(tourRad, function () { mv(1); }),
     toggle: function () {
       // Lauf 15 (Regel 4): SET beendet die Aufnahme (auch mit SHIFT — sie ist dann das Einzige, was SET meint).
       if (st.aufnahme) { if (st.aufnahme.phase === 'bereit' || st.aufnahme.phase === 'laeuft') self.aufnahmeEnde(true); return; }
@@ -1458,4 +1496,7 @@ export function anzeige(self: Maschine) {
       }
     }
   };
+  // F12 · Einrasten: Rad und SET wirken im Rundgang nur, wenn der Tipp sie verlangt.
+  if (tourAn) { ergebnis.onWheel = nur(tourRad, ergebnis.onWheel); ergebnis.toggle = nur(tourTeil('set'), ergebnis.toggle); }
+  return ergebnis;
 }

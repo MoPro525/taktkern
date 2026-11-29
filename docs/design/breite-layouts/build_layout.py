@@ -27,6 +27,10 @@ K = PLAN['k']
 # um 1/k größer und damit auf dem Bildschirm so groß wie im Hochformat. Bei k > 1 wachsen sie wie bisher mit.
 G = 1 / K if K < 1 else 1
 W.FEIN_BIS = 10 * G
+# Gravur-Größen: das iPhone quer trägt die größeren Handy-Größen wie das Hochformat (Willi 2026-11-29), die iPads die
+# bisherigen. Auf dem Handy sitzt die Zweitfunktion einer Taste einen halben Pixel tiefer, die Hauptfunktion höher.
+GR = W.GRAVUR_HANDY if NAME == 'quer' else W.GRAVUR_IPAD
+HAUPT_Y, ZWEIT_Y = (10.5, 22.5) if NAME == 'quer' else (11, 22)
 W_PX, H_PX = PLAN['flaeche']['w'] / K, PLAN['flaeche']['h'] / K
 
 # Ausschnitte der Aufnahme (App-Pixel): Ausschnitt im Plan → Lage des Bauteils darin.
@@ -78,13 +82,13 @@ for t in PLAN['teile']:
             triangle(o, name + ' symbol', x + w / 2, y + h / 2, (12 if name == 'PLAY' else 9) * h / 41, richtung)
         elif t['farbe'] == 'orange':
             f = h / 40
-            keycap('SET', x, y, w, h, 'orange', [('SET', w / 2, 14 * f, min(9.9, 9.5 * f) * G), ('UNDO', w / 2, 28 * f, 7 * f * G)])
+            keycap('SET', x, y, w, h, 'orange', [('SET', w / 2, 14 * f, min(GR['set'] * f * G, (w * .8) / (3 * MONO))), ('UNDO', w / 2, (28.5 if NAME == 'quer' else 28) * f, GR['undo'] * f * G)])
         elif t.get('haupt'):
             f = h / 38.5
-            gross = min(9.9 * G, 9.5 * f * G, (w * .8) / (len(t['haupt']) * MONO))
-            texte = [(t['haupt'], w / 2, 11 * f, gross)]
+            gross = min(GR['taste'] * f * G, (w * .8) / (len(t['haupt']) * MONO))
+            texte = [(t['haupt'], w / 2, HAUPT_Y * f, gross)]
             if t.get('zweit'):
-                texte.append((t['zweit'], w / 2, 22 * f, min(7 * f * G, (w * .8) / (len(t['zweit']) * MONO))))
+                texte.append((t['zweit'], w / 2, ZWEIT_Y * f, min(GR['zweit'] * f * G, (w * .8) / (len(t['zweit']) * MONO))))
             keycap(FUNKTION[t['haupt']], x, y, w, h, 'dark', texte, bool(t.get('ledAn')))
         else:
             keycap('REC', x, y, w, h)
@@ -112,7 +116,7 @@ for t in PLAN['teile']:
         elif n.startswith('regler'):
             i = int(n[-1]); dial('ENCODER ' + str(i + 1), cx, cy, 41.45, [-.2, 1, -1, -1][i])
         elif n == 'shift':
-            shift(cx, cy, 7.5 * G)
+            shift(cx, cy, GR['shift'] * G)
             BERICHT['shift'] = [cx, cy]
     elif t['art'] == 'schieber':
         cx = (t['x'] + t['b'] / 2) / K; y0 = t['y'] / K; l = t['l'] / K
@@ -123,10 +127,10 @@ for t in PLAN['teile']:
         BERICHT['schieber'].append({'name': name, 'quer': cx, 'stopps': [s for _, s in stopps], 'richtung': richtung,
                                     'stellungen': t['stellungen']})
         if not t.get('ohneTitel'):  # iPad quer: PAGE steht wie im Hochformat ohne Titel neben Reglern und Rad
-            engrave(housing, t['titel'], cx, y0 - 9 * G, 8 * G, .004)
+            engrave(housing, t['titel'], cx, y0 - (9 + (GR['titel'] - 8) * .4) * G, GR['titel'] * G, .004)
         for (sx, sy), text in zip(stopps, t['stellungen']):
             x = cx + richtung * 17
-            engrave(housing, text, links(text, x, 8.5 * G) if richtung == 1 else x - len(text) * MONO * 8.5 * G / 2, sy, 8.5 * G, .004)
+            engrave(housing, text, links(text, x, GR['stellung'] * G) if richtung == 1 else x - len(text) * MONO * GR['stellung'] * G / 2, sy, GR['stellung'] * G, .004)
 
     elif t['art'] == 'schieberQuer':
         # iPad quer seit 27.11.2026: VIEW waagerecht über dem Display, Maße wie im Hochformat (260 × 14, Griff 28 × 12).

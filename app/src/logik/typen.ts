@@ -47,11 +47,12 @@ export type Stand = Zustand & {
   drumPedal: Partial<Record<PedalName, number>>; drumPedalMerk: Partial<Record<PedalName, number>>; pedaleDrums: PedalSatz; pedaleMaster: PedalSatz;
   /** F11: Die Pads zeigen in FX bzw. MASTER die Pedale statt der Effekte („PEDALS ▸“). */
   pedalPads: boolean;
-  /** F12 · Rundgang: läuft er, steht hier der Schritt (`SCHRITTE` in tour.ts); `halt` = der Tipp wird nur gezeigt (nach
-   * BACK), `ok` = sein Ziel ist erreicht und NEXT leuchtet. `tourFrage` = die Frage „TOUR“ steht im Display; `tourNeu` =
-   * Nachfrage vor dem neuen Projekt (Kapitel 1 aus SETUP); `tourSel` = Zeile der Kapitelliste; `tourKlein` = das Feld ist
+  /** F12 · Rundgang: läuft er, steht hier der Schritt (`SCHRITTE` in tour.ts); `ok` = das Ziel eines Tipps zum
+   * Umschauen ist erreicht und NEXT leuchtet. `tourDunkel` = der Schatten liegt über allem außer dem Ziel (etwas
+   * Gesperrtes gedrückt oder 15 Sekunden nichts Richtiges getan); `tourReif` = NEXT darf umrandet sein. `tourFrage` = die Frage „TOUR“ steht im Display; `tourNeu` =
+   * Nachfrage vor dem neuen Projekt (SETUP › TOUR); `tourKlein` = das Feld ist
    * auf seine Kopfzeile verkleinert; `tourStand` bleibt im Gerät (einmal gefragt, bis wohin gekommen). */
-  tour: { i: number; halt?: boolean; ok?: boolean } | null; tourFrage: boolean; tourNeu: boolean; tourSel: number; tourKlein: boolean; tourStand: import('./tour').TourStand;
+  tour: { i: number; ok?: boolean } | null; tourFrage: boolean; tourNeu: boolean; tourKlein: boolean; tourDunkel: boolean; tourReif: boolean; tourStand: import('./tour').TourStand;
   projName: string; projId: string; seedVon: string; interpret: string;
   akk: AkkordWahl; kitName: string; drumGenre: string; recMode: number; recLen: number;
   // ---- Gerät (bleibt über Projekte hinweg) ----

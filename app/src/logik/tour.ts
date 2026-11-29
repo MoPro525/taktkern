@@ -4,8 +4,15 @@
 //   MACHEN  geht weiter, sobald genau das Verlangte steht (`fertig`) bzw. das genannte Pad gedrückt wurde (`tipp`).
 //   ZEIGEN  erklärt nur und geht mit NEXT weiter (kein `fertig`, kein `tipp`).
 //   SKIP    erledigt den Schritt für den Nutzer (`tun`) und geht weiter.
-//   BACK    zeigt den vorigen Tipp wieder; die Ansicht springt dorthin, wo sie bei diesem Tipp stand.
-// Alles, was der Nutzer anfassen soll, ist umrandet und blinkt (`ziele`). Nichts ist gesperrt.
+//   BACK    spult zum vorigen Tipp zurück: Ansicht, Funktion, SHIFT und Inhalt stehen wieder wie bei diesem Tipp.
+// Alles, was der Nutzer anfassen soll, ist umrandet und blinkt (`ziele`). Eingerastet (Willi 2026-11-28, nach dem Test
+// mit einer Erstnutzerin, die sich verlief): Es wirkt nur, was der Tipp gerade verlangt (`ziele`, dazu `darf`); alles
+// andere ist gesperrt, bis ein späterer Tipp es braucht. Pads klingen in PLAY, CHORD und SHAPE weiter, ändern aber
+// nichts. ▶ wirkt immer (Willi 2026-11-29: spontan reinhören). Regler-Tipps gehen erst mit NEXT weiter, bis dahin
+// wirken alle vier Regler (sonst war der Regler nach dem ersten Klick gesperrt).
+// So steht bei jedem Tipp genau das, was der Rundgang vorsieht. Wer etwas Gesperrtes drückt oder 15 Sekunden nichts
+// Richtiges tut, bekommt einen Schatten über alles außer dem Ziel; NEXT ist bei Erklär-Tipps nach 5 Sekunden umrandet,
+// bei Tipps zum Umschauen spätestens nach 10.
 // Vorbild: Einführungen zum Mitmachen in Musik-Apps (ein Schritt, eine Handlung); am Gerät selbst hat das keine
 // Hardware-Groovebox.
 import type { Maschine } from './maschine';
@@ -36,7 +43,14 @@ export interface Schritt {
   /** Vor dem Schritt (nur vorwärts) und beim Verlassen nach vorn: Voraussetzungen herstellen, still aufräumen. */
   beginn?: (m: Maschine) => void;
   verlassen?: (m: Maschine) => void;
+  /** Was über die Ziele hinaus wirkt: alle Pads (frei einspielen), REC (eine Aufnahme neu ansetzen), alle vier Regler
+   * (Klang formen, solange der Tipp steht). ▶ wirkt ohnehin immer. */
+  darf?: ('pads' | 'rec' | 'regler')[];
+  /** Das Ziel-Pad schreibt nur im Stand (Akkorde, Teile): Läuft der Beat, hält der Druck ihn erst an. */
+  steht?: boolean;
 }
+/** Schatten nach so langer Zeit ohne eine richtige Bedienung; NEXT umrandet bei Erklär-Tipps bzw. beim Umschauen. */
+export const TOUR_DUNKEL_MS = 15000, TOUR_NEXT_ZEIGEN_MS = 5000, TOUR_NEXT_SCHAUEN_MS = 10000;
 
 export const ZEILE_MAX = 44;
 export const KAPITEL = ['PROJECT', 'DRUMS', 'KEY AND CHORDS', 'BASS', 'MELODY', 'EFFECTS', 'AUTOMATION', 'MIX AND MASTER', 'PARTS AND SONG', 'DONE'];
@@ -154,13 +168,15 @@ const klang = (kap: number, i: number, kat: [string, number], ordner: [string, n
     fertig: (st) => spur(st, i).sound === k.name, tun: klangLaden(i, k.name) },
 ];
 const akkorde = (kap: number, i: number, erste: string): Schritt[] => AKKORDE.map(([name, stufe], takt): Schritt => ({
-  kap, zeilen: ['TAP THE PAD ' + name, takt === 0 ? erste : 'WRONG ONE? SHIFT + SET TAKES IT BACK'], ziele: [{ pad: stufe }],
+  kap, zeilen: ['TAP THE PAD ' + name, takt === 0 ? erste : 'IT LANDS ON BAR ' + (takt + 1)], ziele: [{ pad: stufe }], steht: true,
   beginn: takt === 0 ? (m) => { if (!m.state.playing) m.setState({ cursor: 0 }); } : undefined,
   fertig: (st) => akkordAuf(st, i, takt, stufe), tun: akkordSetzen(i, takt, stufe),
 }));
-/** Regler drehen, bis sich der Wert geändert hat; SKIP setzt einen Wert. */
+/** Regler drehen, so lange man mag: Hat sich der Wert geändert, ist NEXT umrandet, weiter geht es erst mit NEXT
+ * (Willi 2026-11-29: Nach dem ersten Klick kam sonst schon der nächste Tipp und der Regler war gesperrt). Solange der
+ * Tipp steht, wirken alle vier Regler der Seite. NEXT ohne Dreh setzt einen Wert. */
 const drehen = (kap: number, r: 0 | 1 | 2 | 3, zeilen: [string, string], lesen: (st: Stand) => unknown, setzen: (m: Maschine) => void): Schritt =>
-  ({ kap, zeilen, ziele: [{ teil: ('regler' + r) as Ziel['teil'] }], fertig: (st, a) => JSON.stringify(lesen(st)) !== JSON.stringify(lesen(a)), tun: setzen });
+  ({ kap, zeilen, ziele: [{ teil: ('regler' + r) as Ziel['teil'] }], vonHand: true, darf: ['regler'], fertig: (st, a) => JSON.stringify(lesen(st)) !== JSON.stringify(lesen(a)), tun: setzen });
 const formWert = (i: number, k: string, w: number) => (m: Maschine) => m.updTrack(i, (t) => { t.form = Object.assign({}, t.form, { [k]: w }); });
 
 export const SCHRITTE: Schritt[] = [
@@ -222,12 +238,23 @@ export const SCHRITTE: Schritt[] = [
   drehen(4, 1, ['TURN KNOB 2 · CUTOFF', 'DARKER OR BRIGHTER'], (st) => form(st, MELODIE, 'freq'), formWert(MELODIE, 'freq', 60)),
   shift(4, 'SHAPE', 'SOUND', 'sound', true),
   funktion(4, 'PLAY', 'spiel', 'EVERY PAD FITS THE KEY · ROOT IS A'),
-  { kap: 4, zeilen: ['PRESS REC (NEXT TO ▶)', 'THE TRACK IS 4 BARS LONG NOW'], ziele: [{ teil: 'rec' }], fertig: (st) => !!st.rec,
-    // Die Melodie soll über die vier Takte der Akkorde gehen: Auf einer Spur von einem Takt ersetzte jede Runde die vorige.
-    beginn: (m) => { if (spur(m.state, MELODIE).len < 64) m.updTrack(MELODIE, (t) => { t.len = 64; }); } },
-  { kap: 4, zeilen: ['PRESS ▶ · ONE BAR COUNT-IN', 'THEN PLAY THE PADS FOR FOUR BARS'], ziele: (st) => (st.playing ? [] : [{ teil: 'play' }]), fertig: (st, a) => noten(st, MELODIE) >= noten(a, MELODIE) + 4,
+  // Live einspielen in eigenen Tipps (Willi 2026-11-29: Dem Nutzer muss klar sein, dass er jetzt die Melodie an den Pads
+  // spielt): REC, ▶ mit Vorzähler, dann spielen. Die Melodie geht über die vier Takte der Akkorde; auf einer Spur von
+  // einem Takt ersetzte jede Runde die vorige. Der Cursor steht nach den Bass-Akkorden hinter Takt 4; die Aufnahme
+  // beginnt am Cursor, also zurück an den Anfang.
+  { kap: 4, zeilen: ['PRESS REC (NEXT TO ▶)', 'YOU WILL PLAY THE MELODY LIVE · 4 BARS'], ziele: [{ teil: 'rec' }], fertig: (st) => !!st.rec, tun: (m) => { if (!m.state.rec) V(m).recTaste(); },
+    beginn: (m) => { if (spur(m.state, MELODIE).len < 64) m.updTrack(MELODIE, (t) => { t.len = 64; }); if (!m.state.playing) m.setState({ cursor: 0 }); } },
+  { kap: 4, zeilen: ['PRESS ▶ · ONE BAR COUNT-IN', 'THE RECORDING STARTS AFTER THE COUNT-IN'], ziele: [{ teil: 'play' }], fertig: laeuft,
+    tun: (m) => { if (!m.state.rec) V(m).recTaste(); if (!m.state.playing) V(m).togglePlay(); } },
+  // Frei einspielen: alle Pads wirken. Steht der Beat oder ist REC schon aus (Ende des Teils), zeigt der Tipp, womit
+  // es weitergeht.
+  { kap: 4, zeilen: ['NOW PLAY A MELODY LIVE ON THE PADS', 'IT IS RECORDED · EVERY PAD FITS THE KEY'], ziele: (st) => (!st.rec ? [{ teil: 'rec' }] : !st.playing ? [{ teil: 'play' }] : []), darf: ['pads', 'rec'],
+    fertig: (st, a) => noten(st, MELODIE) >= noten(a, MELODIE) + 4,
     tun: (m) => { stoppen(m); if (m.state.rec) V(m).recTaste(); MELODIE_PADS.forEach((p, k) => m.putNote(MELODIE, k * 4, { toene: [padTon(p, m.state.root, m.state.scale)], len: 2, v: 100 })); } },
-  { kap: 4, zeilen: ['PRESS ▶ TO STOP', 'YOUR MELODY IS RECORDED'], ziele: [{ teil: 'play' }], fertig: steht, tun: stoppen },
+  { kap: 4, zeilen: ['PRESS ▶ TO STOP', 'YOUR MELODY IS RECORDED'], ziele: [{ teil: 'play' }], fertig: steht, tun: stoppen,
+    // Wer vor dem Ende des Teils anhält, hat REC noch an: Es geht hier still aus, sonst schrieben die Regler der
+    // nächsten Kapitel Werte auf einzelne Steps statt die Effekte zu stellen (REC ist dort gesperrt).
+    verlassen: (m) => { if (m.state.rec) V(m).recTaste(); } },
   { kap: 4, zeilen: ['NOT HAPPY WITH IT?', 'SHIFT + SET TAKES THE LAST STEP BACK'] },
   // 6 · EFFECTS
   { kap: 5, zeilen: ['PRESS FUNCTION BUTTON FX', 'EFFECTS FOR THE SELECTED TRACK'], ziele: [{ taste: 'FX' }], fertig: modus('spurfx'), tun: (m) => { if (m.state.rec) V(m).recTaste(); inModus('spurfx', 'FX')(m); } },
@@ -240,11 +267,11 @@ export const SCHRITTE: Schritt[] = [
   // 7 · AUTOMATION
   funktion(6, 'PLAY', 'spiel', 'NOW RECORD A KNOB MOVE (AUTOMATION)'),
   { kap: 6, zeilen: ['MOVE THE PAGE SLIDER TO TONE', 'KNOB 1 IS THE DJ FILTER'], ziele: [{ teil: 'seite', stopp: 0 }], fertig: (st) => st.page === 'klang', tun: seite(0) },
-  { kap: 6, zeilen: ['PRESS REC', 'RECORDING IS ARMED'], ziele: [{ teil: 'rec' }], fertig: (st) => !!st.rec },
-  { kap: 6, zeilen: ['PRESS ▶ · THEN TURN KNOB 1 SLOWLY', 'THE MOVE IS RECORDED STEP BY STEP'], ziele: (st) => (st.playing ? [{ teil: 'regler0' }] : [{ teil: 'play' }]),
+  { kap: 6, zeilen: ['PRESS REC', 'RECORDING IS ARMED'], ziele: [{ teil: 'rec' }], fertig: (st) => !!st.rec, tun: (m) => { if (!m.state.rec) V(m).recTaste(); } },
+  { kap: 6, zeilen: ['PRESS ▶ · THEN TURN KNOB 1 SLOWLY', 'THE MOVE IS RECORDED STEP BY STEP'], ziele: (st) => (st.playing ? [{ teil: 'regler0' }] : [{ teil: 'play' }]), darf: ['rec'],
     fertig: (st, a) => bewegung(st, st.sel, 'f') >= bewegung(a, a.sel, 'f') + 4,
     tun: (m) => { stoppen(m); if (m.state.rec) V(m).recTaste(); for (let k = 0; k < 16; k++) m.lockSetzen(m.state.sel, k, { f: 50 - 2 * k }); } },
-  { kap: 6, zeilen: ['PRESS REC TO END THE RECORDING', 'THE BEAT KEEPS PLAYING · HEAR YOUR MOVE'], ziele: [{ teil: 'rec' }], fertig: (st) => !st.rec, tun: (m) => { if (m.state.rec) V(m).recTaste(); } },
+  { kap: 6, zeilen: ['PRESS REC TO END THE RECORDING', 'THE BEAT KEEPS PLAYING · HEAR YOUR MOVE'], ziele: [{ teil: 'rec' }], darf: ['regler'] /* weiterdrehen, bis REC aus ist */, fertig: (st) => !st.rec, tun: (m) => { if (m.state.rec) V(m).recTaste(); } },
   { kap: 6, zeilen: ['PRESS ▶ TO STOP', 'EVERY KNOB WITH A NUMBER RECORDS LIKE THIS'], ziele: [{ teil: 'play' }], fertig: steht, tun: stoppen },
   // 8 · MIX AND MASTER
   funktion(7, 'MIX', 'mix', 'THE PADS ARE THE 16 TRACKS'),
@@ -257,9 +284,9 @@ export const SCHRITTE: Schritt[] = [
   // 9 · PARTS AND SONG
   shift(8, 'MASTER', 'MIX', 'mix', true),
   funktion(8, 'EDIT', 'bearbeiten', 'COPY, PASTE AND CLEAR'),
-  { kap: 8, zeilen: ['TAP THE PAD COPY PART', 'THE WHOLE PART IS COPIED'], ziele: [{ pad: 0 }], tipp: true, tun: (m) => { inModus('bearbeiten', 'EDIT')(m); pad(0)(m); } },
-  { kap: 8, zeilen: ['TAP THE PAD NEW PART', 'AN EMPTY PART 2'], ziele: [{ pad: 14 }], fertig: (st) => st.teile.length >= 2 && st.teil === 1, tun: (m) => { inModus('bearbeiten', 'EDIT')(m); pad(14)(m); } },
-  { kap: 8, zeilen: ['TAP THE PAD PASTE PART', 'PART 2 IS NOW A COPY OF PART 1'], ziele: [{ pad: 1 }], fertig: (st) => st.teil === 1 && genau(st, KICK, KICKS), tun: (m) => { inModus('bearbeiten', 'EDIT')(m); pad(1)(m); } },
+  { kap: 8, zeilen: ['TAP THE PAD COPY PART', 'THE WHOLE PART IS COPIED'], ziele: [{ pad: 0 }], steht: true, tipp: true, tun: (m) => { inModus('bearbeiten', 'EDIT')(m); pad(0)(m); } },
+  { kap: 8, zeilen: ['TAP THE PAD NEW PART', 'AN EMPTY PART 2'], ziele: [{ pad: 14 }], steht: true, fertig: (st) => st.teile.length >= 2 && st.teil === 1, tun: (m) => { inModus('bearbeiten', 'EDIT')(m); pad(14)(m); } },
+  { kap: 8, zeilen: ['TAP THE PAD PASTE PART', 'PART 2 IS NOW A COPY OF PART 1'], ziele: [{ pad: 1 }], steht: true, fertig: (st) => st.teil === 1 && genau(st, KICK, KICKS), tun: (m) => { inModus('bearbeiten', 'EDIT')(m); pad(1)(m); } },
   funktion(8, 'MUTE', 'stumm', 'THE PADS ARE THE 16 TRACKS'),
   { kap: 8, zeilen: ['TAP PAD 01 · KICK', 'IT MUTES THE KICK IN THIS PART ONLY'], ziele: [{ pad: KICK }], fertig: (st) => st.teil === 1 && !!(st.teile[1] && st.teile[1].mute[KICK]),
     tun: (m) => { inModus('stumm', 'MUTE')(m); if (!(m.state.teile[m.state.teil] && m.state.teile[m.state.teil].mute[KICK])) pad(KICK)(m); } },
@@ -275,8 +302,8 @@ export const SCHRITTE: Schritt[] = [
   { kap: 9, zeilen: ['THIS IS YOUR FIRST BEAT', 'HELP AND TOUR: VIEW SLIDER › SETUP'] },
 ];
 
-/** Erster Schritt jedes Kapitels (Index in `SCHRITTE`). */
-export const KAPITEL_START = KAPITEL.map((_, k) => SCHRITTE.findIndex((s) => s.kap === k));
+/** Erster Schritt jedes Kapitels (Index in `SCHRITTE`); das Feld zeigt „DRUMS 7/18“. */
+const KAPITEL_START = KAPITEL.map((_, k) => SCHRITTE.findIndex((s) => s.kap === k));
 
 /** Schritt `i` in seinem Kapitel: [Nummer ab 1, Anzahl]. */
 export function imKapitel(i: number): [number, number] {
@@ -287,13 +314,14 @@ export function imKapitel(i: number): [number, number] {
 export const istZeigen = (s: Schritt) => !s.fertig && !s.tipp;
 export const zieleVon = (s: Schritt, st: Stand): Ziel[] => (typeof s.ziele === 'function' ? s.ziele(st) : s.ziele || []);
 
-/** Was BACK wiederherstellt: wo das Gerät bei einem Tipp stand (Ansicht, Seite, Funktion, Auswahl), nicht der Inhalt. */
+/** Wo das Gerät steht (Ansicht, Seite, Funktion, Auswahl). BACK stellt das und den Inhalt wieder her; ein Pad, das
+ * nur klingen darf, bekommt beides sofort zurückgesetzt. */
 export const TOUR_ORT = ['view', 'page', 'padMode', 'shift', 'sel', 'cursor', 'overlay', 'cat', 'ordner', 'sel2', 'smpSel', 'pedalPads', 'fxSeite', 'masterSeite', 'formAb', 'projSel'] as const;
 
-/** Stand des Rundgangs im Gerät: `gefragt` = die Frage „TOUR“ kam schon einmal; `merk` = bis zu welchem Schritt ich kam. */
-export interface TourStand { gefragt: boolean; merk: number }
+/** Stand des Rundgangs im Gerät: `gefragt` = die Frage „TOUR“ kam schon einmal. (Ältere Gerätedateien tragen noch
+ * `merk`, die Stelle zum Weitermachen; seit es keine Kapitelwahl mehr gibt, beginnt der Rundgang immer vorn.) */
+export interface TourStand { gefragt: boolean }
 export function tourStandEinsetzen(x: unknown): TourStand {
   const d = (typeof x === 'object' && x !== null ? x : {}) as Record<string, unknown>;
-  const merk = typeof d.merk === 'number' && Number.isInteger(d.merk) ? Math.max(0, Math.min(SCHRITTE.length - 1, d.merk)) : 0;
-  return { gefragt: d.gefragt === true, merk };
+  return { gefragt: d.gefragt === true };
 }
