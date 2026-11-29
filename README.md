@@ -6,6 +6,11 @@ parts. No account, no ads, nothing to buy, and no AI that writes music for you.
 
 **Get it on the App Store:** https://apps.apple.com/app/id6821443872
 
+<p>
+  <img src="docs/bilder/taktkern-iphone.jpg" width="230" alt="TAKTKERN on an iPhone: display, knobs, function keys and sixteen pads">
+  <img src="docs/bilder/taktkern-ipad.jpg" width="560" alt="TAKTKERN on an iPad in landscape: display and knobs on the left, function keys and pads on the right">
+</p>
+
 This repository holds the source code of the app, its sound library, the Blender files the device is rendered from,
 and the manual. It is a snapshot of the released version, published with each release.
 
