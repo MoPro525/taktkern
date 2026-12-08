@@ -10,7 +10,7 @@ Entscheidungen aus der Einbauprobe (Willi, 18.10.2026): 3×, Look „AgX – Hig
 Die .blend wird nur gelesen, nie gespeichert. Aufruf aus dem Repo (außerhalb der Sandbox, FEHLER G9; bricht Metal
 beim Shadercache ab, einmal neu starten):
   Blender --background --python docs/design/app-bilder/export_app_bilder.py -- [--nur gehaeuse,regler,...]
-       [--samples 96] [--cpu] [--roh-behalten] [--layout quer|ipadQuer|ipadHoch] [--skin 02-pastellgelb-blau|03-grau-gruen]
+       [--samples 96] [--cpu] [--roh-behalten] [--layout quer|ipadQuer|ipadHoch] [--skin 02-pastellgelb-blau|03-grau-gruen|04-xmas]
 Teile für --nur: gehaeuse, regler, master, rad, fader, shift, tasten, pad, referenz.
 
 --layout (breite Layouts, docs/design/breite-layouts): liest die .blend und den Bericht von build_layout.py statt der
@@ -20,8 +20,13 @@ wie im Hochformat; ihre Bilder übernimmt die App aus dem Hochformat (Standard o
 --skin (Skins S1–S6, Willi 2026-10-30): färbt die Szene mit den Werten aus docs/design/produktbibel/farbvarianten.py um
 und schreibt nach bilder/<skin>/3x bzw. bilder/<skin>/<layout>/3x. Die Zuordnung bleibt unverändert, weil die Geometrie
 aller Skins gleich ist; ohne --skin entsteht die Hauptvariante.
+
+--skin 04-xmas (XMAS-Update 1.2.0, Entwurf „Tannenbaum“): statt umzufärben lädt der Export docs/design/xmas-skin/
+xmas_tanne.py in die offene Szene. Das Skript färbt um und legt die Deko als festen Teil des Gehäuses an. Das Rad
+trägt dort Zuckerstangen-Streifen, die sich alle 4 Rillen wiederholen; darum hat dieser Skin 32 Rad-Bilder statt 8
+(gleicher Schritt von 1/8 Rille je Bild).
 """
-import bpy, json, math, sys, time, shutil
+import bpy, json, math, runpy, sys, time, shutil
 from pathlib import Path
 from mathutils import Vector
 import numpy as np
@@ -46,14 +51,17 @@ WEITER = '--weiter' in ARGS  # fertige Bilder eines abgebrochenen Laufs behalten
 sys.path.insert(0, str(HIER.parent / 'produktbibel'))
 from farbvarianten import HAUPTVARIANTE, VARIANTEN, faerben  # eine Quelle mit Produktbibel und Release-Film
 SKIN = opt('--skin')
-assert SKIN in (None, *VARIANTEN), f'unbekannter Skin: {SKIN}'
+XMAS = '04-xmas'
+assert SKIN in (None, XMAS, *VARIANTEN), f'unbekannter Skin: {SKIN}'
 FARBVARIANTE = SKIN or HAUPTVARIANTE
 WURZEL = HIER / 'bilder' / (SKIN or '')
 BILDER = WURZEL / (f'{LAYOUT}/3x' if LAYOUT else '3x')
 ROH = WURZEL / (f'{LAYOUT}/_roh' if LAYOUT else '_roh')
 
 bpy.ops.wm.open_mainfile(filepath=str(BLEND))
-if SKIN:
+if SKIN == XMAS:
+    runpy.run_path(str(HIER.parent / 'xmas-skin' / 'xmas_tanne.py'), run_name='xmas_tanne')  # färbt um, legt die Deko an, prüft sie
+elif SKIN:
     faerben(SKIN, [])  # Display bleibt HTML und wird hier nicht gerendert
 scene = bpy.context.scene
 scene.render.engine = 'CYCLES'
@@ -145,7 +153,8 @@ MASTER_WINKEL = [-135 + 5 * i for i in range(55)]
 # ---------- Auswahlrad: vollständige Walze statt des sichtbaren Bogens ----------
 # Gleicher Radius, gleiche Breite, gleiche Rillenform wie build_study.py; die Rillenzahl ist auf eine ganze Zahl
 # je Umfang gerundet (Bogen der Studie: 35 Rillen auf 1,486 rad → 148 je Umdrehung), damit die Walze nahtlos dreht.
-RAD_RADIUS, RAD_RILLEN, RAD_BILDER = 2.1, 148, 8
+RAD_RADIUS, RAD_RILLEN, RAD_SCHRITTE = 2.1, 148, 8   # RAD_SCHRITTE = Bilder je Rille
+RAD_BILDER = 4 * RAD_SCHRITTE if SKIN == XMAS else RAD_SCHRITTE  # XMAS: Streifenmuster wiederholt sich erst nach 4 Rillen
 RAD_MITTE = tuple(report['rad'])  # auch im Hochformat aus dem Bericht der Studie (Layout seit 27.11.2026)
 alt_rad = OB['AUSWAHL / upright wheel exposed rim']
 def walze():
@@ -419,11 +428,11 @@ RAD_TEIL = (RAD_MITTE[0] - 75.5, RAD_MITTE[1] - 23, 151, 46)
 teile.append({'id': 'auswahlrad', 'art': 'walze', 'ebene': 2, 'rect': RAD_RECT, 'teil': RAD_TEIL,
               'datei': 'bilder/3x/auswahlrad-{nn}.png', 'bilder': RAD_BILDER, 'rillen': RAD_RILLEN,
               'rillenabstandPx': round(2 * math.pi * RAD_RADIUS / RAD_RILLEN / U, 3),
-              'richtung': 'Bild n+1 = Lauffläche wandert 1/8 Rille nach rechts; nach Bild 7 folgt wieder Bild 0',
+              'richtung': f'Bild n+1 = Lauffläche wandert 1/8 Rille nach rechts; nach Bild {RAD_BILDER - 1} folgt wieder Bild 0',
               'schattenrand': schattenrand(RAD_RECT, RAD_TEIL)})
 if gewollt('rad'):
     for n in range(RAD_BILDER):
-        RAD.rotation_euler = (0, 2 * math.pi / RAD_RILLEN * n / RAD_BILDER, 0)
+        RAD.rotation_euler = (0, 2 * math.pi / RAD_RILLEN * n / RAD_SCHRITTE, 0)
         ebene(RAD_RECT, [RAD], f'auswahlrad-{n:02}')
     RAD.rotation_euler = (0, 0, 0)
 

@@ -554,9 +554,11 @@ fn formen_filter_pegel_dauer_stille() {
             db(effektiv(&d), effektiv(&trocken)),
             db(spitze(&d), spitze(&trocken)),
         );
-        // Untergrenze (Zwischenhalt 2, Befund 11): auch mit voller Resonanz nicht fast stumm.
+        // Untergrenze (Zwischenhalt 2, Befund 11): auch mit voller Resonanz nicht fast stumm. Obergrenze seit B4
+        // (Effekt-Prüfung, Willi 2026-11-30): der Ausgleich halbiert sich, die Betonung an der Eckfrequenz darf einen
+        // Klang mit viel Energie dort um ein paar dB anheben (gemessen +2,7 dB beim Pad mit Tiefpass 0,5, Resonanz voll).
         assert!(
-            de < 0.5 && de > -24.0 && ds < 12.0,
+            de < 4.0 && de > -24.0 && ds < 12.0,
             "{typ:?} f{f} r{reso}: {de:.1} dB eff., {ds:.1} dB Spitze"
         );
     }
@@ -692,7 +694,12 @@ fn formen_lfo_lautstaerke_tonhoehe_pegel_und_stille() {
 fn formen_unison_stimmen_pegel_stopp() {
     let k = melodie();
     let pad = &k["ms-jx8p-dark-pad"];
-    let eine = melodie_hoeren(pad, None, RATE as usize);
+    // F27: Mit UNISON ±8 Cent schweben die Stimmen langsamer; gemessen über 4 s, damit eine Schwebung ganz drin ist.
+    let eine = {
+        let (mut st, mut m) = motor_mit(pad, 11, None);
+        ton(&mut st, 11, 57, None);
+        laufen(&mut m, 4 * RATE as usize)
+    };
     for n in 2..=4u8 {
         let form = Form {
             unison: n,
@@ -700,7 +707,7 @@ fn formen_unison_stimmen_pegel_stopp() {
         };
         let (mut st, mut m) = motor_mit(pad, 11, Some(form));
         ton(&mut st, 11, 57, None);
-        let d = laufen(&mut m, RATE as usize);
+        let d = laufen(&mut m, 4 * RATE as usize);
         assert_eq!(m.klingend(), n as usize, "UNISON {n}: {n} Stimmen je Ton");
         let pegel = db(effektiv(&d), effektiv(&eine));
         assert!(pegel.abs() < 3.0, "UNISON {n}: {pegel:.1} dB");

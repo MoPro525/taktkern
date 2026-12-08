@@ -83,11 +83,12 @@ pub fn anschlag(v: u8) -> f32 {
 enum Phase {
     Aus,
     Spielt,
-    /// Lineare Ausblende von `start` auf 0 über `gesamt` Frames.
+    /// Ausblende von `start` auf 0 über `gesamt` Frames: linear, oder mit `kurve` exponentiell bis −60 dB (RELEASE).
     Blende {
         rest: u32,
         gesamt: u32,
         start: f32,
+        kurve: bool,
     },
 }
 
@@ -131,11 +132,20 @@ pub struct Stimme {
     ein_rest: u32,
     ein_gesamt: u32,
     pub drive: f32,
+    /// C1: DRIVE vierfach überabgetastet; einmal in dieser Note an, bleibt der Weg (sonst spränge der Ton um 10,5 Frames).
+    pub drive_vierfach: [crate::fuzz::Vierfach; 2],
+    pub drive_an: bool,
+    /// N2 (Effekt-Prüfung, 2026-12-01): schaltet ein Lock DRIVE mitten im Ton ein, blendet der überabgetastete Weg vom
+    /// unverzögerten Ton über, sobald die Kaskade gefüllt ist (wie A1); beim Anschlag gilt er sofort.
+    pub(crate) drive_einlauf: Option<crate::effekte::Einlauf>,
     pub bitcrush: f32,
     pub crush: Crush,
     /// FORMEN (Lauf 9, T10): Ausklang nach dem Notenende (RELEASE, sonst der des Klangs), Frames seit dem Anschlag,
     /// Verstimmung (UNISON, Cent) und Platz im Panorama (−1…+1, zur Spur dazu), FORMEN-Filter samt Zustand, LFO.
     ausklang: f32,
+    /// B7 (Effekt-Prüfung, Willi 2026-11-30): RELEASE aus FORMEN klingt exponentiell aus (−60 dB nach der Zeit) wie
+    /// DECAY; der natürliche Ausklang des Klangs und die kurzen Blenden (Stopp, Abschneiden, Ende) bleiben gerade.
+    release_kurve: bool,
     pub frames: u64,
     cent: f32,
     gain_faktor: f32,
@@ -181,6 +191,8 @@ pub struct Lfo {
     pub tiefe: f32,
     pub form: LfoForm,
     pub ton: bool,
+    /// F27: Frames, über die die Tonhöhen-Bewegung nach dem Anschlag einblendet (0 = sofort).
+    pub einblende: u64,
 }
 
 impl Lfo {
@@ -230,9 +242,13 @@ impl Default for Stimme {
             ein_rest: 0,
             ein_gesamt: 0,
             drive: 0.0,
+            drive_vierfach: [crate::fuzz::Vierfach::default(); 2],
+            drive_an: false,
+            drive_einlauf: None,
             bitcrush: 0.0,
             crush: Crush::default(),
             ausklang: 0.0,
+            release_kurve: false,
             frames: 0,
             cent: 0.0,
             gain_faktor: 1.0,
@@ -337,9 +353,13 @@ impl Stimme {
         self.ein_rest = 0;
         self.ein_gesamt = 0;
         self.drive = 0.0;
+        self.drive_vierfach = [crate::fuzz::Vierfach::default(); 2];
+        self.drive_an = false;
+        self.drive_einlauf = None;
         self.bitcrush = 0.0;
         self.crush.leeren();
         self.ausklang = self.klang.as_ref().map_or(0.0, |k| k.ausklang);
+        self.release_kurve = false;
         self.frames = 0;
         self.cent = 0.0;
         self.gain_faktor = 1.0;
@@ -439,6 +459,7 @@ impl Stimme {
         }
         if let Some(r) = k.release_s {
             self.ausklang = r;
+            self.release_kurve = true;
         }
         self.drive = k.drive;
         self.bitcrush = k.bitcrush;
@@ -527,6 +548,7 @@ impl Stimme {
                 rest: gesamt,
                 gesamt,
                 start: self.huelle,
+                kurve: self.release_kurve,
             };
         }
     }
@@ -563,6 +585,7 @@ impl Stimme {
                 rest: gesamt,
                 gesamt,
                 start: self.huelle,
+                kurve: false,
             };
         }
     }
@@ -625,6 +648,7 @@ impl Stimme {
                         rest: gesamt,
                         gesamt,
                         start: self.huelle,
+                        kurve: self.release_kurve,
                     };
                 }
             } else if self.rest != u64::MAX {
@@ -635,14 +659,25 @@ impl Stimme {
                 rest,
                 gesamt,
                 start,
+                kurve,
             } = self.phase
             {
-                self.huelle = start * rest as f32 / gesamt as f32;
+                self.huelle = if kurve {
+                    // B7: −60 dB nach `gesamt` Frames, der letzte Frame endet bei 0.
+                    if rest <= 1 {
+                        0.0
+                    } else {
+                        start * (-6.907_755 * (gesamt - rest) as f32 / gesamt as f32).exp()
+                    }
+                } else {
+                    start * rest as f32 / gesamt as f32
+                };
                 letzter = rest <= 1;
                 self.phase = Phase::Blende {
                     rest: rest.saturating_sub(1),
                     gesamt,
                     start,
+                    kurve,
                 };
             }
             // FORMEN · LÄNGE: gekürztes Ende — rechtzeitig ausblenden, damit der Schnitt nicht knackt.
@@ -656,6 +691,7 @@ impl Stimme {
                     rest: gesamt,
                     gesamt,
                     start: self.huelle,
+                    kurve: false,
                 };
             }
             // Tonhöhe: Grundrate, dazu der abklingende Versatz (Gleiten, 808-Anschlag).
@@ -670,7 +706,12 @@ impl Stimme {
             };
             // FORMEN · BEWEGUNG auf die Tonhöhe: bis zu ±1 Oktave (ohne LFO unberührt — bitgleich).
             if self.lfo.ton {
-                rate *= 2f64.powf(self.lfo.wert(self.frames) as f64);
+                let mut w = self.lfo.wert(self.frames) as f64;
+                // F27: Vibrato blendet nach dem Anschlag ein (ohne Einblende unberührt — bitgleich).
+                if self.frames < self.lfo.einblende {
+                    w *= self.frames as f64 / self.lfo.einblende as f64;
+                }
+                rate *= 2f64.powf(w);
             }
             // FORMEN · TONHÖHE: Versatz am Frame seit dem Anschlag (ohne START unberührt — bitgleich).
             if self.ton_start != 0.0 && self.frames < self.ton_frames {
@@ -741,7 +782,13 @@ impl Stimme {
                     for (kanal, ziel) in frame.iter_mut().enumerate() {
                         let alt = hermite(z, self.pos, kanal, schleife);
                         let neu = hermite(z, frueher, kanal, schleife);
-                        *ziel += (neu - alt) * w * g;
+                        // C2 (Effekt-Prüfung, Willi 2026-11-30): leistungsgleich statt gerade überblenden — vorher
+                        // sackte der Pegel an der Naht um 3 bis 5 dB ab.
+                        let (aus, ein) = (
+                            (w * std::f32::consts::FRAC_PI_2).cos(),
+                            (w * std::f32::consts::FRAC_PI_2).sin(),
+                        );
+                        *ziel += (neu * ein + alt * aus - alt) * g;
                     }
                 }
             }

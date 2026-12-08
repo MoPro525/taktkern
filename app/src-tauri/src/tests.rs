@@ -85,7 +85,9 @@ fn bestand_build19_export_bitgleich() {
     });
     eprintln!("bestand build19: {} Byte, fnv {fnv:#018x}", d.len());
     // Runde 27: Prüfsumme neu, die Wurlitzer-Spur spielt das selbst synthetisierte Reed E-Piano; der Motor blieb unverändert.
-    assert_eq!((d.len(), fnv), (12_773_318, 0x7fec_89d1_cd5c_578f));
+    // D1 (Effekt-Prüfung, Willi 2026-11-30): SWING verschiebt jedes zweite Sechzehntel statt den Achtel-Offbeat, auch in
+    // alten Projekten — Prüfsumme mit Absicht neu.
+    assert_eq!((d.len(), fnv), (12_773_318, 0x86bb_178b_d695_0b31));
 }
 
 /// Lauf 17 (Risiko-Gate): ein Projekt aus Build 20 mit Vocals-Spur (Takes in zwei Teilen, VORNE + HALL, KETTE) — Befehle
@@ -172,7 +174,10 @@ fn bestand_build20_vocals_export_bitgleich() {
     });
     eprintln!("bestand build20: {} Byte, fnv {fnv:#018x}", d.len());
     // Runde 27: Prüfsumme neu, die Wurlitzer-Spur spielt das selbst synthetisierte Reed E-Piano; der Motor blieb unverändert.
-    assert_eq!((d.len(), fnv), (12_011_288, 0xa558_4104_79d2_1154));
+    // B6 (Effekt-Prüfung, Willi 2026-11-30): Raum 6 dB lauter, auch in alten Projekten — Prüfsumme mit Absicht neu.
+    // D1 (Effekt-Prüfung, Willi 2026-11-30): SWING verschiebt jedes zweite Sechzehntel statt den Achtel-Offbeat, auch in
+    // alten Projekten — Prüfsumme mit Absicht neu.
+    assert_eq!((d.len(), fnv), (12_011_288, 0x133f_1936_760e_f607));
 }
 
 /// Fixes nach Build 21 (Risiko-Gate): ein Projekt aus Build 21 mit Vocals-Spur und Stimm-Effekten (HALL 60 %,
@@ -260,7 +265,10 @@ fn bestand_build21_stimm_fx_export_bitgleich() {
     });
     eprintln!("bestand build21: {} Byte, fnv {fnv:#018x}", d.len());
     // Runde 27: Prüfsumme neu, die Wurlitzer-Spur spielt das selbst synthetisierte Reed E-Piano; der Motor blieb unverändert.
-    assert_eq!((d.len(), fnv), (12_011_288, 0x24ff_243d_aa68_55e4));
+    // B6 (Effekt-Prüfung, Willi 2026-11-30): Raum 6 dB lauter, auch in alten Projekten — Prüfsumme mit Absicht neu.
+    // D1 (Effekt-Prüfung, Willi 2026-11-30): SWING verschiebt jedes zweite Sechzehntel statt den Achtel-Offbeat, auch in
+    // alten Projekten — Prüfsumme mit Absicht neu.
+    assert_eq!((d.len(), fnv), (12_011_288, 0xbff0_5175_59a9_b1a3));
 }
 
 #[test]
@@ -897,4 +905,71 @@ fn regler_locks_aus_json() {
     };
     assert_eq!(locks(0), vec![(43, 0.5), (45, 0.25), (46, 0.9), (60, 0.1)]);
     assert_eq!(locks(1), vec![(61, 0.3), (76, 0.4), (95, 0.2)]);
+}
+
+/// Werkzeug, kein Prüf-Test (XMAS-Songs, 2026-12-01): rechnet einen ganzen Stand über den Export-Weg der App, mit den
+/// Klängen je Teil. `SONG_STAND` = JSON `{befehle, klaenge}` (schreibt `app/src/logik/xmas-songs.test.ts` mit
+/// `SONG_STAND_ZIEL`), `SONG_ZIEL` = Ordner für die WAV, `SONG_NAME` = Dateiname, `SONG_STEMS=1` = dazu je Spur eine
+/// Datei. Aufruf: `cargo test -p groovebox song_rendern -- --ignored --nocapture`.
+#[test]
+#[ignore = "Werkzeug: SONG_STAND=<json> SONG_ZIEL=<ordner> [SONG_NAME=<name>] [SONG_STEMS=1]"]
+fn song_rendern() {
+    #[derive(Deserialize)]
+    struct Stand {
+        befehle: Vec<JsBefehl>,
+        klaenge: Vec<KlangWahl>,
+    }
+    let stand_pfad = std::env::var("SONG_STAND").expect("SONG_STAND fehlt");
+    let ziel = std::path::PathBuf::from(std::env::var("SONG_ZIEL").expect("SONG_ZIEL fehlt"));
+    let name = std::env::var("SONG_NAME").unwrap_or_else(|_| "song".into());
+    let wurzel = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let text = std::fs::read_to_string(&stand_pfad).expect("lesbar");
+    let stand: Stand = serde_json::from_str(&text).expect("Stand");
+    let bib =
+        motor::bibliothek::Bibliothek::oeffnen(&wurzel.join("../../assets/klaenge/instrumente"))
+            .expect("Bibliothek");
+    let ids: Vec<String> = stand
+        .klaenge
+        .iter()
+        .filter_map(|k| k.kennung.clone())
+        .collect();
+    let k = motor::bibliothek::alle_laden(&bib, &ids).expect("ladbar");
+    let mut klaenge: export::TeilKlaenge = std::array::from_fn(|_| std::array::from_fn(|_| None));
+    for w in &stand.klaenge {
+        let (Some(id), Some(teil)) = (&w.kennung, w.teil) else {
+            continue;
+        };
+        klaenge[teil as usize][w.spur] = Some(k[id].clone());
+    }
+    let befehle: Vec<Befehl> = stand.befehle.into_iter().map(Into::into).collect();
+    let keine_takes = std::array::from_fn(|_| std::array::from_fn(|_| None));
+    let angaben = export::Angaben {
+        name: &name,
+        interpret: "",
+    };
+    let namen: Vec<String> = (0..16).map(|_| String::new()).collect();
+    let pfade = export::exportieren(
+        befehle.clone(),
+        klaenge.clone(),
+        &keine_takes,
+        export::Art::Wav,
+        &angaben,
+        &namen,
+        &ziel,
+    )
+    .expect("Export");
+    eprintln!("WAV: {}", pfade[0].display());
+    if std::env::var("SONG_STEMS").is_ok() {
+        let pfade = export::exportieren(
+            befehle,
+            klaenge,
+            &keine_takes,
+            export::Art::Stems,
+            &angaben,
+            &namen,
+            &ziel,
+        )
+        .expect("Stems");
+        eprintln!("Stems: {}", pfade.len());
+    }
 }

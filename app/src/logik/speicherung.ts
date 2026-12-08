@@ -2,7 +2,9 @@
 // Alle Schreibvorgänge laufen nacheinander über eine Kette, damit sich Speichern, Löschen und „zuletzt“ nie
 // überholen.
 import { demoDatei } from './demo';
-import { tourStandEinsetzen } from './tour';
+import { SEASON_LEER, seasonEinsetzen, seasonJetzt, seasonStart, verfuegbar } from './season';
+import { xmasSong90er } from './xmas-song-90er';
+import { tourStandEinsetzen } from './touren';
 import {
   AUTO_SPEICHERN, auszug, BEDIEN_FELDER, geraetAuszug, eigeneEinsetzen, einsetzen, GERAET_FELDER, geaendert, kitsEinsetzen, masterEinsetzen, neueId, projekteLesen, projektSchreiben,
   samplesLesen, type Ablage, type Kopf,
@@ -12,19 +14,22 @@ import { SETUP_FORMAT, SETUP_ITEMS, setupEinsetzen, SKIN } from './setup';
 
 type Z = Record<string, unknown>;
 
-/** Skins (S3): Index des gespeicherten Skins, schon vor dem ersten Bild (main.tsx), damit nicht erst SILVER aufblitzt.
+/** Skins (S3): Index des Skins, mit dem das Gerät startet, schon vor dem ersten Bild (main.tsx), damit nicht erst SILVER
+ * aufblitzt — der gespeicherte, oder XMAS beim ersten Start in der Season (dieselbe Entscheidung wie `startAnbieten`).
  * Fehlt oder bricht die Geräte-Datei, gilt der Werkswert. */
 export async function skinLesen(ablage: Ablage | null): Promise<number> {
+  let skin = SETUP_ITEMS[SKIN].d, season = SEASON_LEER;
   try {
     const g = await ablage?.lesen('geraet', 'einstellungen');
     if (g) {
       const d = JSON.parse(g) as Z;
-      return setupEinsetzen(d.setup, d.setupFormat)[SKIN];
+      skin = setupEinsetzen(d.setup, d.setupFormat)[SKIN];
+      season = seasonEinsetzen(d.season);
     }
   } catch {
     // Werkswert
   }
-  return SETUP_ITEMS[SKIN].d;
+  return seasonStart(season, skin, seasonJetzt()).skin;
 }
 
 export interface Maschine {
@@ -39,9 +44,10 @@ export interface Maschine {
   /** F5 (W3): ein Projekt wurde von Hand gespeichert — Anlass für den Bewertungsdialog. */
   bewertungAnlass?: (anlass: 'speichern') => void;
   ohneVerlauf?: (fn: () => void) => void;
-  /** F12: leeres Projekt FIRST BEAT einsetzen (erster Start) und die Frage „TOUR“ stellen (einmal je Gerät). */
+  /** F12: leeres Projekt FIRST BEAT einsetzen (erster Start); nach dem Start Season, Weihnachts-Fenster oder die Frage
+   * „TOUR“ (season.ts). */
   tourProjekt?: () => void;
-  tourAnbieten?: () => void;
+  startAnbieten?: () => void;
   /** Lauf 10 (B18): gespeicherten Bedienzustand einsetzen (begrenzt; Unlesbares → Grundstellung). */
   bedienungSetzen?: (roh: unknown) => void;
 }
@@ -64,7 +70,7 @@ function assistent(st: Z): boolean {
 
 export class Speicherung {
   private bereit = false;
-  private gestartet = false;
+  private startLauf: Promise<void> | null = null;
   private basis: Z | null = null; // Zustand der zuletzt angestoßenen Projekt-Speicherung
   private geraetBasis: Z | null = null;
   private geraetUhr: ReturnType<typeof setTimeout> | null = null;
@@ -105,11 +111,14 @@ export class Speicherung {
     return (setup?.[AUTO_SPEICHERN] ?? 1) === 1;
   }
 
-  /** App-Start: Geräte-Einstellungen, Projektliste, zuletzt benutztes Projekt (Regel 2). */
-  async starten() {
-    // Reacts StrictMode ruft Effekte im Entwicklungsmodus doppelt auf; gestartet wird einmal.
-    if (this.gestartet) return;
-    this.gestartet = true;
+  /** App-Start: Geräte-Einstellungen, Projektliste, zuletzt benutztes Projekt (Regel 2). Reacts StrictMode ruft Effekte
+   * im Entwicklungsmodus doppelt auf; gestartet wird einmal, ein zweiter Aufruf endet mit demselben Start (wer danach
+   * etwas anstößt, etwa die Season am Apple-Konto, wartet so auf den fertigen Start). */
+  starten() {
+    return (this.startLauf ??= this.startenEinmal());
+  }
+
+  private async startenEinmal() {
     let bedienung: unknown = null;
     try {
       const b = await this.ablage.lesen('geraet', 'bedienung');
@@ -130,6 +139,7 @@ export class Speicherung {
         // MASTER 0–100; ein unlesbarer Wert käme als Nicht-Zahl beim Motor an.
         if (teil.master !== undefined) teil.master = masterEinsetzen(teil.master, this.vorlage.master);
         if (teil.tourStand !== undefined) teil.tourStand = tourStandEinsetzen(teil.tourStand);
+        if (teil.season !== undefined) teil.season = seasonEinsetzen(teil.season);
         this.m.setState(teil);
       }
     } catch (e) {
@@ -213,8 +223,35 @@ export class Speicherung {
       this.basis = this.m.state;
       await this.projektSpeichern(this.m.state);
     } else this.basis = this.m.state;
-    // F12: die Frage „TOUR“ — beim ersten Start und einmal nach dem Update (die Maschine weiß, ob sie schon kam).
-    this.m.tourAnbieten?.();
+    // Season, Weihnachts-Fenster oder die Frage „TOUR“ (die Maschine weiß, was schon kam).
+    this.m.startAnbieten?.();
+    await this.weihnachtssong();
+  }
+
+  /** Season, Regel 8: Hat der Merker aus dem iCloud-Konto das Gerät nach dem Start freigeschaltet, kommt der
+   * Weihnachtssong wie beim Start unter LOAD (in der Schreib-Kette, damit er kein Speichern überholt). */
+  weihnachtssongNachreichen() {
+    return this.schreiben(() => this.weihnachtssong());
+  }
+
+  /** Season, Regel 5: Ein freigeschaltetes Gerät bekommt den vollen Weihnachtssong TINSEL SWING einmal als Projekt
+   * unter LOAD (hinter den eigenen Projekten; das offene Projekt bleibt offen). Der Merker steht in der Geräte-Datei:
+   * Wer den Song löscht, bekommt ihn nicht wieder. */
+  private async weihnachtssong() {
+    const season = seasonEinsetzen(this.m.state.season);
+    if (!season.xmas2026 || season.song) return;
+    try {
+      const d = xmasSong90er();
+      if (!verfuegbar({ season }, 'songs', d.name)) return;
+      if (!this.liste.some((k) => k.id === d.id)) {
+        const mit = await projektSchreiben(this.ablage, d, this.liste, false);
+        this.liste = mit.filter((k) => k.id !== d.id).concat(mit.filter((k) => k.id === d.id));
+      }
+      this.ohneVerlauf(() => this.m.setState({ season: { ...season, song: true } }));
+      this.listeZeigen();
+    } catch (e) {
+      this.fehler(e);
+    }
   }
 
   /** Nach jeder Zustandsänderung aufrufen. Billig: vergleicht nur Referenzen. */

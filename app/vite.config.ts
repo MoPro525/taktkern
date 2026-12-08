@@ -21,5 +21,6 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
+    setupFiles: ['src/test-uhr.ts'], // Season-Uhr nach dem Stichtag (logik/season.ts)
   },
 });

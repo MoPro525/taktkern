@@ -1,7 +1,7 @@
 // Lauf 14 (B32, Funktionskarte Lauf 14 Regeln 5–11): Die Blender-Bilder folgen der Bedienung — Druckbild je Finger mit
 // allen Enden der Halte-Bedienung (FEHLER E2), SHIFT-Hebel, Rad, Regler, Master, Schieber, Leuchtstufen.
-import { test, expect, type Page } from '@playwright/test';
-import { bereit, kreisen, stellung } from './hilfe';
+import { type Page } from '@playwright/test';
+import { expect, test, bereit, kreisen, stellung } from './hilfe';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
@@ -41,7 +41,7 @@ test('B5: Pad und Taste sofort gedrückt, zurück beim Loslassen, Hinausgleiten 
   await ereignis(page, pad, 'pointercancel', 24, 2);
   await expect.poll(() => src(page, 'pad-3'), { timeout: 1000 }).toMatch(/-oben\.png$/);
   // Tasten: PLAY, ◀, SET und eine Funktionstaste.
-  for (const [aria, teil] of [['Back', 'zurueck'], ['Set or load (Shift: undo)', 'set'], ['CHORD (Shift: KEY)', 'akkord']]) {
+  for (const [aria, teil] of [['Back', 'zurueck'], ['Set or load (Shift: undo)', 'set'], ['CHORD (Shift: KEY)', 'drums'] /* 1.2.0: CHORD liegt auf dem Bauteil `drums` */]) {
     const t = `[aria-label="${aria}"]`;
     await ereignis(page, t, 'pointerdown', 30);
     expect(await src(page, teil), teil).toMatch(/-gedrueckt\.png$/);

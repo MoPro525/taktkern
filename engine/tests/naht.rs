@@ -82,10 +82,11 @@ fn schleifenpunkte_liegen_nur_mit_entferntem_vorlauf_richtig() {
             ohne.push((roh.daten, ls, le));
         }
     }
-    // 348 aus 019, Runde 23: 102 dazu (Wow-Bass, Wobble-Bass, drei Flächen, zwei Leads)
+    // 348 aus 019, Runde 23: 102 dazu (Wow-Bass, Wobble-Bass, drei Flächen, zwei Leads); XMAS-Update 1.2.0: 36 dazu
+    // (Okarina 11, Piccolo 5, Weingläser 5, Chor 2, Mundharmonika 13)
     assert_eq!(
         mit.len(),
-        450,
+        486,
         "alle geschleiften Stützstellen der Bibliothek"
     );
     let (min_mit, wert_mit, n, schlechteste) = kurve(&mit);

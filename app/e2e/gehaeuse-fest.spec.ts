@@ -1,8 +1,8 @@
 // Willis Lauf-2-Punkt 4: Das Gehäuse ist fest. In keinem Modus darf Text eine Zone, ein Pad oder eine Taste
 // verschieben oder vergrößern. Geprüft wird jeder Pad-Modus × SHIFT × Ansicht, dazu Listen und Namenseingabe —
 // mit den längsten echten Namen aus der Klangbibliothek auf allen 16 Spuren.
-import { test, expect, type Page } from '@playwright/test';
-import { bereit } from './hilfe';
+import { type Page } from '@playwright/test';
+import { expect, test, bereit } from './hilfe';
 
 import { readFileSync } from 'node:fs';
 
@@ -33,7 +33,8 @@ async function messen(p: Page) {
     const raus = [...display.querySelectorAll('span,div')]
       .filter((e) => e.children.length === 0 && e.textContent)
       .filter((e) => {
-        const b = e.getBoundingClientRect();
+        // F18: Der Name der markierten Zeile läuft in seinem Rahmen durch und ist dort abgeschnitten; gemessen wird der Rahmen.
+        const b = (e.parentElement?.hasAttribute('data-lauf') ? e.parentElement : e).getBoundingClientRect();
         return b.width > 0 && (b.right > db.right + 0.5 || b.left < db.left - 0.5 || b.bottom > db.bottom + 0.5);
       })
       .map((e) => e.textContent);
@@ -111,7 +112,7 @@ async function messen(p: Page) {
 // Lauf 6: PROJEKT/SETUP sind keine Pad-Modi mehr (Ansicht bzw. Listeneintrag), dafür SPUR und BEARBEITEN.
 // Lauf 9: TEIL statt SZENE und SONG.
 // Lauf 9, T4: Tastenfeld 2 × 4 — ARP und HILFE sind keine Pad-Modi mehr, dazu FORMEN, MIX, MASTER.
-const MODI = ['spiel', 'spuren', 'akkord', 'tonart', 'teil', 'bearbeiten', 'stumm', 'solo', 'kit', 'sample', 'spurfx', 'fx',
+const MODI = ['spiel', 'spuren', 'step' /* 1.2.0 */, 'akkord', 'tonart', 'teil', 'bearbeiten', 'stumm', 'solo', 'kit', 'spurfx', 'fx',
   'sound', 'formen', 'mix', 'master'];
 
 test('Gehäuse, Zonen und Pads bleiben in jedem Modus gleich groß, kein Text ragt heraus', async ({ page }) => {
@@ -239,7 +240,7 @@ test('Gehäuse, Zonen und Pads bleiben in jedem Modus gleich groß, kein Text ra
     l.setState({ overlay: 'hilfe', helpIdx: 0, view: 'setup' });
     return Number(l.renderVals().ctxRight.split('/')[1]);
   });
-  expect(themen).toBe(21); // Lauf 16: NOTE, VOCALS; F15: DRUMS entfällt
+  expect(themen).toBe(22); // Lauf 16: NOTE, VOCALS; F15: DRUMS entfällt; 1.2.0: STEP
   for (let thema = 0; thema < themen; thema++) {
     await page.evaluate((i) => (globalThis as any).__groovebox.setState({ overlay: 'hilfe', helpIdx: i, view: 'setup' }), thema);
     const m = await messen(page);
@@ -344,7 +345,7 @@ test('Gehäuse, Zonen und Pads bleiben in jedem Modus gleich groß, kein Text ra
     tracks[8] = { ...tracks[8], form: { ...tracks[8].form, freq: 40 } };
     l.setState({ tracks, eigene: [{ name: 'WWWWWWWWWWWW', sound: tracks[8].sound, form: tracks[8].form, decay: tracks[8].knobs.DECAY ?? 100 }] });
   });
-  for (const [modus, shift, view] of [['spuren', true, 'spur'], ['mix', false, 'spur'], ['stumm', false, 'alle'], ['solo', true, 'alle'], ['kit', false, 'spur'], ['sample', true, 'spur']] as const) {
+  for (const [modus, shift, view] of [['spuren', true, 'spur'], ['mix', false, 'spur'], ['stumm', false, 'alle'], ['solo', true, 'alle'], ['kit', true, 'spur'], ['step', false, 'spur']] as const) {
     for (const sel of [0, 8, 15]) {
       await page.evaluate(([m, s, v, sl]) => (globalThis as any).__groovebox.setState({ padMode: m, shift: s, view: v, sel: sl, overlay: null, ovHide: false }), [modus, shift, view, sel] as const);
       const m = await messen(page);
@@ -470,7 +471,7 @@ test('Gehäuse, Zonen und Pads bleiben in jedem Modus gleich groß, kein Text ra
   const lage = await page.evaluate((G) => {
     const ZU: Record<string, string> = { 'Play / Stop': 'play', Record: 'rec', Back: 'zurueck', Forward: 'vor', 'Set or load (Shift: undo)': 'set' };
     // Funktionstasten: englische Beschriftung → Bauteil im Manifest (Dateinamen bleiben deutsch).
-    const TASTE: Record<string, string> = { PLAY: 'spiel', CHORD: 'akkord', EDIT: 'bearbeiten', MUTE: 'stumm', KIT: 'drums' /* F15: Taste KIT/SAMPLE, Bauteil `drums` */ };
+    const TASTE: Record<string, string> = { PLAY: 'spiel', STEP: 'akkord', EDIT: 'bearbeiten', MUTE: 'stumm', CHORD: 'drums' /* 1.2.0: die Bauteile heißen nach ihrem alten Platz */ };
     const aus: string[] = [];
     const geh = document.querySelector('[data-zone="gehaeuse"]')!.getBoundingClientRect();
     const mitte = (e: Element) => { const t = e.getBoundingClientRect(); return [t.left - geh.left + t.width / 2, t.top - geh.top + t.height / 2]; };

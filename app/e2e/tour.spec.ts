@@ -3,15 +3,15 @@
 // END und Verkleinern sind Tippflächen im Display; die Zeilen passen in jedem Layout ins Feld. Die Schritte selbst prüft
 // `src/logik/tour.test.ts`.
 import { readFileSync } from 'node:fs';
-import { test, expect, type Page } from '@playwright/test';
-import { bereit, stellung } from './hilfe';
+import { type Page } from '@playwright/test';
+import { expect, test, bereit, stellung } from './hilfe';
+import { LAYOUTS, schattenUndHelles, verdecktVomFeld, zeilenUndRahmen } from './tour-pruefung';
 
 const zustand = (p: Page) => p.evaluate(() => (globalThis as any).__groovebox.state);
 const kopf = (p: Page) => p.locator('[data-zone="tour"] span').first().innerText();
 const rahmen = (p: Page) => p.locator('[data-zone="tour-ziele"] > div').evaluateAll((ds) => ds.map((d) => (d as HTMLElement).dataset.ziel));
 const knopf = (p: Page, name: string) => p.getByRole('button', { name: 'Tour: ' + name, exact: true });
 const HOCH = JSON.parse(readFileSync(new URL('../src/geraet-hoch.json', import.meta.url), 'utf8'));
-const LAYOUTS = { hoch: [390, 844], quer: [844, 390], ipadQuer: [1180, 820], ipadHoch: [820, 1180] } as const;
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
@@ -83,24 +83,7 @@ test('jede Zeile jedes Schritts passt in jedem Layout ins Feld; Tippflächen gro
   for (const [layout, [w, h]] of Object.entries(LAYOUTS)) {
     await page.setViewportSize({ width: w, height: h });
     await expect(page.locator('[data-layout]').first()).toHaveAttribute('data-layout', layout);
-    const fehler = await page.evaluate(async (anzahl) => {
-      const g = (globalThis as any).__groovebox, aus: string[] = [];
-      const geraet = document.querySelector('[data-zone="gehaeuse"]')!.getBoundingClientRect();
-      for (let i = 0; i < anzahl; i++) {
-        // Direkt setzen: `tourSchritt` überspränge Schritte, die schon erfüllt sind.
-        g.setState({ tour: { i }, tourKlein: false });
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-        const feld = document.querySelector('[data-zone="tour"]')!, inhalt = document.querySelector('[data-zone="inhalt"]')!.getBoundingClientRect();
-        for (const z of feld.querySelectorAll('div > div, span')) if (z.scrollWidth > z.clientWidth + 0.5) aus.push(`${i}: zu breit: ${z.textContent}`);
-        const f = feld.getBoundingClientRect();
-        if (f.left < inhalt.left - 0.5 || f.right > inhalt.right + 0.5 || f.bottom > inhalt.bottom + 0.5 || f.top < inhalt.top - 0.5) aus.push(`${i}: Feld ragt aus dem Inhalt`);
-        for (const d of document.querySelectorAll('[data-zone="tour-ziele"] > div')) {
-          const r = d.getBoundingClientRect();
-          if (r.width < 10 || r.height < 10 || r.left < geraet.left - 0.5 || r.right > geraet.right + 0.5 || r.top < geraet.top - 0.5 || r.bottom > geraet.bottom + 0.5) aus.push(`${i}: Rahmen ${(d as HTMLElement).dataset.ziel} außerhalb`);
-        }
-      }
-      return aus;
-    }, anzahl);
+    const fehler = await zeilenUndRahmen(page, 'basics', anzahl);
     expect(fehler, layout).toEqual([]);
     for (const k of await page.getByRole('button', { name: /^Tour: / }).all()) expect((await k.boundingBox())!.height, layout + ': Höhe der Tippfläche').toBeGreaterThanOrEqual(22);
   }
@@ -111,23 +94,8 @@ test('das offene Feld verdeckt in keinem Layout, was gewählt ist oder blinkt (L
   for (const [layout, [w, h]] of Object.entries(LAYOUTS)) {
     await page.setViewportSize({ width: w, height: h });
     await expect(page.locator('[data-layout]').first()).toHaveAttribute('data-layout', layout);
-    const fehler = await page.evaluate(async () => {
-      const g = (globalThis as any).__groovebox, aus: string[] = []; let geprueft = 0;
-      // Je Layout ein frisches FIRST BEAT: Im schon gebauten Beat wären die meisten Schritte erfüllt und übersprungen.
-      g.tourProjekt();
-      g.tourStarten(true);
-      for (let n = 0; n < 200 && g.state.tour; n++) {
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-        const feld = document.querySelector('[data-zone="tour"]')!, f = feld.getBoundingClientRect();
-        for (const e of document.querySelectorAll('[data-zone="inhalt"] [data-wahl], [data-zone="inhalt"] .tour-ziel, [data-zone="inhalt"] .tour-soll')) {
-          if (feld.contains(e)) continue;
-          const r = e.getBoundingClientRect(); geprueft++;
-          if (r.bottom > f.top + 0.5) aus.push(`${g.state.tour.i} ${g.renderVals().tour.zeilen[0]}: verdeckt ${(e.textContent || e.className).slice(0, 30)}`);
-        }
-        g.tourWeiter();
-      }
-      return { aus, geprueft };
-    });
+    // Je Layout ein frisches FIRST BEAT: Im schon gebauten Beat wären die meisten Schritte erfüllt und übersprungen.
+    const fehler = await verdecktVomFeld(page, 'tourAnnehmen');
     expect(fehler.aus, layout).toEqual([]);
     expect(fehler.geprueft, layout + ': geprüfte Zeilen und Steps').toBeGreaterThan(20);
   }
@@ -163,37 +131,7 @@ test('eingerastet: Gesperrtes ändert nichts und bringt den Schatten; hell bleib
   for (const [layout, [w, h]] of Object.entries(LAYOUTS)) {
     await page.setViewportSize({ width: w, height: h });
     await expect(page.locator('[data-layout]').first()).toHaveAttribute('data-layout', layout);
-    const fehler = await page.evaluate(async () => {
-      const g = (globalThis as any).__groovebox, aus: string[] = []; let geprueft = 0;
-      g.tourProjekt();
-      g.tourStarten(true);
-      for (let n = 0; n < 200 && g.state.tour; n++) {
-        // Fährt der PAGE-Schieber noch (Motorfader), erfüllt sich ein Tipp von selbst und der nächste beginnt ohne
-        // Schatten: dann noch einmal setzen.
-        for (let versuch = 0; versuch < 3 && !(g.state.tourDunkel && document.querySelector('[data-zone="tour-schatten"]')); versuch++) {
-          g.setState({ tourDunkel: true, tourReif: true });
-          for (let k = 0; k < 3; k++) await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-        }
-        const svg = document.querySelector('[data-zone="tour-schatten"]');
-        const wo = `${g.state.tour.i} ${g.renderVals().tour.zeilen[0]}`;
-        if (!svg) { aus.push(`${wo}: kein Schatten`); g.tourWeiter(); continue; }
-        const s = svg.getBoundingClientRect(), geraet = document.querySelector('[data-zone="gehaeuse"]')!.getBoundingClientRect();
-        if (Math.abs(s.left - geraet.left) > 1 || Math.abs(s.top - geraet.top) > 1 || Math.abs(s.width - geraet.width) > 1 || Math.abs(s.height - geraet.height) > 1) aus.push(`${wo}: Schatten deckt das Gerät nicht`);
-        const loecher = [...svg.querySelectorAll('mask rect')].slice(1).map((r) => { const q = r as SVGRectElement; return { l: s.left + q.x.baseVal.value / 100 * s.width, t: s.top + q.y.baseVal.value / 100 * s.height, b: q.width.baseVal.value / 100 * s.width, h: q.height.baseVal.value / 100 * s.height }; });
-        const hell = [...document.querySelectorAll('[data-zone="tour-ziele"] > div, .tour-ziel, .tour-hell, [data-zone="tour"]')];
-        // Freies Einspielen: alle 16 Pads wirken und bleiben hell. Regler-Tipp: alle vier Regler.
-        const zeile = g.renderVals().tour.zeilen[0];
-        if (zeile === 'NOW PLAY A MELODY LIVE ON THE PADS' && document.querySelectorAll('[data-zone="pad"].tour-hell').length !== 16) aus.push(`${wo}: beim Einspielen sind nicht alle Pads hell`);
-        if (zeile === 'TURN KNOB 1 · DRIVE' && document.querySelectorAll('[data-hell^="regler"], [data-ziel^="regler"]').length !== 4) aus.push(`${wo}: nicht alle vier Regler hell`);
-        if (hell.length < 2) aus.push(`${wo}: nur ${hell.length} helle Stelle(n) — Ziel oder Feld fehlt`);
-        for (const e of hell) {
-          const r = e.getBoundingClientRect(); geprueft++;
-          if (!loecher.some((o) => r.left >= o.l - 1 && r.top >= o.t - 1 && r.right <= o.l + o.b + 1 && r.bottom <= o.t + o.h + 1)) aus.push(`${wo}: liegt im Schatten: ${(e as HTMLElement).dataset.ziel || e.textContent?.slice(0, 20) || e.className}`);
-        }
-        g.tourWeiter();
-      }
-      return { aus, geprueft };
-    });
+    const fehler = await schattenUndHelles(page, 'tourAnnehmen');
     expect(fehler.aus, layout).toEqual([]);
     expect(fehler.geprueft, layout).toBeGreaterThan(150);
   }

@@ -327,6 +327,9 @@ def bauen(rz: dict, messen_nur: bool, tmp: Path) -> dict:
         if rz.get("fester_ton") is not None:
             # Akkord- oder Geräuschklang ohne eindeutigen Grundton: Ton aus dem Rezept, keine Stimmkorrektur
             ton, streu, anteil, hinweis = float(rz["fester_ton"]), None, None, "Ton aus dem Rezept"
+        elif rz.get("nach_name") and erwartet is not None:
+            # Glocken (XMAS, Röhrenglocken): YIN greift bei unharmonischen Teiltönen daneben; gestimmte Sätze nach Name
+            ton, streu, anteil, hinweis = float(erwartet), None, None, "Ton nach Name (Glocke)"
         elif erwartet is not None:
             r = ton_nahe(x, erwartet, **rz.get("yin", {}))
             ton = r["ton"] if r else None
@@ -409,7 +412,7 @@ def bauen(rz: dict, messen_nur: bool, tmp: Path) -> dict:
                     kodieren(x, ziel_datei, tmp)
         # Nachweis der Stimmung an der fertigen Datei
         y = lesen(ziel_datei)
-        r = ton_nahe(y, ziel, **rz.get("yin", {})) if rz.get("fester_ton") is None else None
+        r = ton_nahe(y, ziel, **rz.get("yin", {})) if rz.get("fester_ton") is None and not rz.get("nach_name") else None
         nach = r["ton"] if r else None
         info["nachher_cent"] = round((nach - ziel) * 100, 1) if nach is not None else None
         noten.append(note)

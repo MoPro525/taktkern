@@ -30,7 +30,8 @@ assert_no_alloc = "1.1"
 [target.'cfg(target_os = "ios")'.dependencies]
 objc2-avf-audio = { version = "0.3", features = ["std", "AVAudioSession", "AVAudioSessionTypes", "AVAudioSessionRoute", "block2"] }
 # Meldungen über Unterbrechungen und Routenwechsel (L13).
-objc2-foundation = { version = "0.3", features = ["NSNotification", "NSString", "NSOperation", "block2", "NSURL", "NSArray", "NSDictionary", "NSValue"] }
+# Season (XMAS-Update 1.2.0): Weihnachts-Freischaltung im iCloud-Schlüsselwertspeicher (`icloud.rs`).
+objc2-foundation = { version = "0.3", features = ["NSNotification", "NSString", "NSOperation", "block2", "NSURL", "NSArray", "NSDictionary", "NSValue", "NSUbiquitousKeyValueStore"] }
 block2 = "0.6"
 # Haptik über die Taptic Engine (Lauf 2, F3).
 # `UIApplication`: Bildschirmsperre aussetzen, solange gespielt oder aufgenommen wird (`sitzung::wach_bleiben`).

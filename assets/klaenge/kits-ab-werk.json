@@ -1,0 +1,187 @@
+{
+  "_lies_mich": "Fertige Kits ab Werk unter KIT › LOAD KIT (F25, XMAS-Update 1.2.0, Willi 2026-11-30). Je Kit ein Name (höchstens 12 Zeichen, wie eigene Kits) und acht Teile „Kit/Teil“ aus instruments.json für die Drum-Spuren 1–8 (Kick, Snare, Clap, Hat zu, Hat offen, Spur 6, 7, 8); jedes Teil in Grundstellung (Pan 0, Lautstärke 80, DECAY 100, FILTER 50, FORMEN Grundstellung). Regeln (Willi bestätigt): oben PRESETS, darunter USER; SET lädt wie ein eigenes Kit; Löschen und Umbenennen geht nicht (PRESET KIT); SAVE KIT unter einem dieser Namen meldet NAME TAKEN; LOAD KIT öffnet immer. Hörproben: docs/design/hoerproben/xmas (Bereich Fertige Kits). F24 (2026-12-01): RHYTHM 78 und ANALOG 606 dazu.",
+  "kits": [
+    {
+      "name": "808 CLASSIC",
+      "slots": [
+        "fischer-tr808-kit/r808-kick",
+        "fischer-tr808-kit/r808-snare",
+        "fischer-tr808-kit/r808-clap",
+        "fischer-tr808-kit/r808-hat-closed",
+        "fischer-tr808-kit/r808-hat-open",
+        "fischer-tr808-kit/r808-tom-lo",
+        "fischer-tr808-kit/r808-rim",
+        "fischer-tr808-kit/r808-cowbell"
+      ]
+    },
+    {
+      "name": "RHYTHM 78",
+      "slots": [
+        "a78-kit/a78-kick",
+        "a78-kit/a78-snare",
+        "a78-kit/a78-maracas",
+        "a78-kit/a78-hat-closed",
+        "a78-kit/a78-open-cymbal",
+        "a78-kit/a78-bongo-lo",
+        "a78-kit/a78-rim",
+        "a78-kit/a78-conga"
+      ]
+    },
+    {
+      "name": "ANALOG 606",
+      "slots": [
+        "a606-kit/a606-kick",
+        "a606-kit/a606-snare",
+        "a606-kit/a606-snare-mod",
+        "a606-kit/a606-hat-closed",
+        "a606-kit/a606-hat-open",
+        "a606-kit/a606-tom-lo",
+        "a606-kit/a606-rim",
+        "a606-kit/a606-tom-hi"
+      ]
+    },
+    {
+      "name": "909 HOUSE",
+      "slots": [
+        "r909-kit/r909-kick",
+        "r909-kit/r909-snare",
+        "r909-kit/r909-clap",
+        "r909-kit/r909-hat-closed",
+        "r909-kit/r909-hat-open",
+        "r909-kit/r909-tom-lo",
+        "r909-kit/r909-rim",
+        "r909-kit/r909-ride"
+      ]
+    },
+    {
+      "name": "TRAP",
+      "slots": [
+        "mb-trap-drill-kit/td-kick-punch",
+        "mb-trap-drill-kit/td-snare-trap",
+        "mb-trap-drill-kit/td-clap-stack",
+        "mb-trap-drill-kit/td-hat-2",
+        "mb-trap-drill-kit/td-hat-open",
+        "mb-trap-drill-kit/td-808-deep",
+        "mb-trap-drill-kit/td-rim",
+        "mb-trap-drill-kit/td-snap"
+      ]
+    },
+    {
+      "name": "BOOM BAP",
+      "slots": [
+        "bb-boombap-kit/bb-kick-vintage",
+        "bb-boombap-kit/bb-snare-ludwig",
+        "lf-lofi-staub-kit/lf-snap",
+        "bb-boombap-kit/bb-hat-closed-vintage",
+        "bb-boombap-kit/bb-hat-open",
+        "bb-boombap-kit/bb-tamburin",
+        "bb-boombap-kit/bb-rim-warm",
+        "bb-boombap-kit/bb-ride-glocke"
+      ]
+    },
+    {
+      "name": "LO-FI DUST",
+      "slots": [
+        "lf-lofi-staub-kit/lf-kick-fett",
+        "dr-lofi-kit/lf-snare-2",
+        "lf-lofi-staub-kit/lf-snap-trocken",
+        "lf-lofi-staub-kit/lf-hat-closed-oldschool",
+        "lf-lofi-staub-kit/lf-hat-open-lang",
+        "dr-lofi-kit/lf-tom",
+        "bb-boombap-kit/bb-sidestick",
+        "lf-lofi-staub-kit/lf-perc"
+      ]
+    },
+    {
+      "name": "HOUSE",
+      "slots": [
+        "wp-house-kit/wp-kick",
+        "wp-house-kit/wp-snare",
+        "wp-house-kit/wp-clap",
+        "wp-house-kit/wp-hat-closed",
+        "wp-house-kit/wp-hat-open",
+        "ap-amapiano-kit/ap-conga",
+        "ap-amapiano-kit/ap-rim",
+        "ap-amapiano-kit/ap-shaker"
+      ]
+    },
+    {
+      "name": "AMAPIANO",
+      "slots": [
+        "ap-amapiano-kit/ap-kick-round",
+        "ap-amapiano-kit/ap-rim-hi",
+        "ap-amapiano-kit/ap-clap",
+        "ap-amapiano-kit/ap-shaker",
+        "ap-amapiano-kit/ap-shaker-hi",
+        "ap-amapiano-kit/ap-udu-lo",
+        "ap-amapiano-kit/ap-rim",
+        "ap-amapiano-kit/ap-cabasa"
+      ]
+    },
+    {
+      "name": "ELECTRO",
+      "slots": [
+        "sp-electro-kit/sp-kick-808",
+        "menegass-nord-kit/nd-snare",
+        "menegass-nord-kit/nd-clap",
+        "sp-electro-kit/sp-hat-closed",
+        "menegass-mopho-kit/mp-hat-open",
+        "sp-electro-kit/sp-tom",
+        "menegass-nord-kit/nd-wood",
+        "sp-electro-kit/sp-blip"
+      ]
+    },
+    {
+      "name": "HARD TECHNO",
+      "slots": [
+        "ht-industrial-kit/ht-kick",
+        "ht-industrial-kit/ht-snare",
+        "ht-industrial-kit/ht-clap",
+        "ht-industrial-kit/ht-hat-closed",
+        "ht-industrial-kit/ht-hat-open",
+        "ht-industrial-kit/ht-brake",
+        "ht-industrial-kit/ht-hat-pedal",
+        "ht-industrial-kit/ht-anvil"
+      ]
+    },
+    {
+      "name": "HARDSTYLE",
+      "slots": [
+        "hsk-hardstyle-kit/hsk-kick-layered",
+        "hsk-hardstyle-kit/hsk-snare",
+        "hsk-hardstyle-kit/hsk-clap",
+        "hsk-hardstyle-kit/hsk-hat-closed",
+        "hsk-hardstyle-kit/hsk-hat-open",
+        "hsk-hardstyle-kit/hsk-clap-reverse",
+        "ht-industrial-kit/ht-hat-pedal",
+        "hsk-hardstyle-kit/hsk-screech"
+      ]
+    },
+    {
+      "name": "ACOUSTIC",
+      "slots": [
+        "big-rusty-kit/brd-kick",
+        "big-rusty-kit/brd-snare",
+        "vcsl-hand-percussion/vcsl-clap",
+        "big-rusty-kit/brd-hat-closed",
+        "big-rusty-kit/brd-hat-open",
+        "big-rusty-kit/brd-tom-lo",
+        "big-rusty-kit/brd-sidestick",
+        "big-rusty-kit/brd-ride"
+      ]
+    },
+    {
+      "name": "PERCUSSION",
+      "slots": [
+        "vcsl-hand-percussion/vcsl-cajon",
+        "vcsl-hand-percussion/vcsl-cajon-slap",
+        "vcsl-hand-percussion/vcsl-clap",
+        "vcsl-hand-percussion/vcsl-shaker",
+        "vcsl-hand-percussion/vcsl-tambourine-shake",
+        "vcsl-hand-percussion/vcsl-conga",
+        "vcsl-hand-percussion/vcsl-bongo-hi",
+        "vcsl-hand-percussion/vcsl-cowbell"
+      ]
+    }
+  ]
+}

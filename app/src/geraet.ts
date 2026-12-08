@@ -2,13 +2,16 @@
 // `scripts/app-bilder-uebernehmen.mjs`, Bilder in `public/geraet/`. Alle Angaben in App-Pixeln der Front des Layouts;
 // Bildpixel (0,0) = App-Punkt rect.x/rect.y. Hochkant ist die Front 390×844, die breiten Layouts sind größer, ihre Teile
 // aber gleich groß (Regeln in docs/design/breite-layouts/README.md).
-// Skins (Willi 2026-10-30, S1–S6): BUTTER und SAGE liegen mit denselben Namen und Maßen in `public/geraet/<skin>/`.
+// Skins (Willi 2026-10-30, S1–S6): weitere Skins liegen mit denselben Namen und Maßen in `public/geraet/<skin>/`
+// (BUTTER und SAGE sind mit 1.2.0 entfallen, XMAS ist dazugekommen). Was ein Skin außer den Bildern anders hat, steht
+// in `geraet-skins.json` (ebenfalls aus dem Übernahme-Skript): XMAS hat am Rad 32 statt 8 Bilder.
 import { createContext, useContext } from 'react';
 import { SKINS, type Skin } from './design';
 import hoch from './geraet-hoch.json';
 import quer from './geraet-quer.json';
 import ipadQuer from './geraet-ipadQuer.json';
 import ipadHoch from './geraet-ipadHoch.json';
+import skinDaten from './geraet-skins.json';
 
 /** x, y, Breite, Höhe */
 type Rechteck = number[];
@@ -67,8 +70,18 @@ function imSkin(x: unknown, skin: Skin): unknown {
   return x;
 }
 
+/** Skins mit längerer Bildfolge am Rad (XMAS: Zuckerstangen-Streifen, die sich erst nach 4 Rillen wiederholen): mehr
+ * Bilder bei gleichem Schritt je Bild, darum wächst der Weg einer Bildfolge (`rillenabstandPx`) im selben Maß. */
+function mitRad(m: any, skin: Skin) {
+  const n = (skinDaten as Record<string, { radBilder?: number }>)[skin]?.radBilder;
+  const rad = m.teile.auswahlrad;
+  if (!n || n === rad.bilder.length) return m;
+  const bilder = Array.from({ length: n }, (_, i) => rad.bilder[0].replace(/\d+(?=\.png$)/, String(i).padStart(2, '0')));
+  return { ...m, teile: { ...m.teile, auswahlrad: { ...rad, bilder, rillenabstandPx: rad.rillenabstandPx * n / rad.bilder.length } } };
+}
+
 const IM_SKIN = Object.fromEntries(SKINS.map((skin) => [skin, Object.fromEntries(
-  Object.entries(MANIFESTE).map(([name, m]) => [name, geraet(imSkin(m, skin))]),
+  Object.entries(MANIFESTE).map(([name, m]) => [name, geraet(mitRad(imSkin(m, skin), skin))]),
 )])) as Record<Skin, Record<LayoutName, Geraet>>;
 
 /** Das Gerät in einem Layout und Skin (gleiche Maße in allen Skins, nur andere Bilder). */
@@ -122,7 +135,9 @@ export function padSchriften(pads: { main?: unknown; size: number }[], breiten: 
  * deutsch). Auch Kennung des Fingers in Maschine.tsx, damit das Druckbild zur Taste passt und PLAY (Funktion) nicht
  * mit PLAY (Transport) zusammenfällt. */
 export const FUNKTIONSTASTE: Record<string, string> = {
-  PLAY: 'spiel', CHORD: 'akkord', EDIT: 'bearbeiten', MUTE: 'stumm', KIT: 'drums' /* das Bauteil heißt in den Bildern weiter `drums` */, FX: 'fx', SOUND: 'sound', MIX: 'mix',
+  // XMAS-Update 1.2.0: Die Bauteile heißen nach ihrem Platz von früher — `akkord` (Reihe 1, Platz 2) trägt STEP/KIT,
+  // `drums` (Reihe 2, Platz 1) trägt CHORD/KEY.
+  PLAY: 'spiel', STEP: 'akkord', EDIT: 'bearbeiten', MUTE: 'stumm', CHORD: 'drums', FX: 'fx', SOUND: 'sound', MIX: 'mix',
 };
 
 export const GeraetKontext = createContext<Geraet>(GERAETE.hoch);

@@ -6,9 +6,9 @@
 //      (`docs/design/app-bilder/bilder/referenz.png`), mittlere Abweichung je Bereich in Stufen von 255 wie
 //      `docs/design/app-bilder/nachweis.mjs`.
 // Bilder nach `nachweisOrdner('bildvergleich')` (`hilfe.ts`; FEHLER.md Nr. 56).
-import { test, expect, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { bereit, nachweisOrdner } from './hilfe';
+import { expect, test, bereit, nachweisOrdner, seasonUhrSetzen } from './hilfe';
 
 const ZIEL = nachweisOrdner('bildvergleich');
 const APP = 'http://localhost:1420/';
@@ -62,8 +62,9 @@ test('Lage und Größe der Bedienstücke wie im Blender-Layout', async ({ page }
 });
 
 // ---------- 2. Aussehen gegen das Blender-Bild aus einem Stück ----------
-test('Aussehen wie das Blender-Bild: Grundstellung ohne Live-Ebenen, Abweichung je Bauteil', async ({ browser }) => {
+test('Aussehen wie das Blender-Bild: Grundstellung ohne Live-Ebenen, Abweichung je Bauteil', async ({ browser, seasonUhr }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+  await seasonUhrSetzen(ctx, seasonUhr); // nach der Season: SILVER wie die Referenz
   const p = await ctx.newPage();
   await frisch(p, APP);
   // Grundstellung der Referenz: Master Mitte, Regler auf 12 Uhr, Schieber in Stellung 0, SHIFT aus, nichts gedrückt.

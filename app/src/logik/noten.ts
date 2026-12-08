@@ -57,7 +57,8 @@ export function taktAbschneiden(notes: (Note | null)[], von: number) {
 export function musterVon(tracks: TeilSpur[]): TeilSpur[] { return tracks.map(function (t) { const m: Record<string, unknown> = {}; TEIL_FELDER.forEach(function (f) { m[f] = t[f]; }); return m as unknown as TeilSpur; }); }
 // Ein leerer Teil: keine Noten, 16 Steps, die Klänge und Einstellungen von `tracks` (NEUER TEIL; Vorbild Elektron: ein
 // neues Pattern beginnt mit dem Kit, das gerade spielt).
-export function leeresMuster(tracks: TeilSpur[]): TeilSpur[] { return musterVon(tracks).map(function (m) { return Object.assign(m, { notes: emptyNotes(), tl: undefined, len: 16 }); }); }
+/** Leeres Muster eines Teils: jede Spur einen Takt lang (`takt` Steps: 16 in 4/4, 12 in 3/4 und 6/8). */
+export function leeresMuster(tracks: TeilSpur[], takt: number): TeilSpur[] { return musterVon(tracks).map(function (m) { return Object.assign(m, { notes: emptyNotes(), tl: undefined, len: takt }); }); }
 // Automation L3: leere Steps mit Locks (`tl`, Step → Locks) — umsetzen wie die Noten: `abbild(k)` gibt den neuen Step
 // (oder `null` = weg), `extra` kommt dazu.
 // Automation L1/L3: alle Locks von Step `k` einer Spur (leerer Step `tl` und Note `lk`; die Note gilt vor `tl`).

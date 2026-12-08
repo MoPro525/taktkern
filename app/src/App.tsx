@@ -1,11 +1,12 @@
 import { useContext, useEffect, useReducer, useRef } from 'react';
 import { Maschine } from './Maschine';
 import { Maschine as Logik } from './logik/maschine';
-import { befehleAus, einstimmig, kennung, klangWahl, takeWahl, ORDNER, SOUNDS, spurFxListe, spurKennung, spurTon, ton, wachBleiben, type SampleInfo, type Zustand } from './logik/musik';
+import { befehleAus, mitMithoeren, einstimmig, kennung, klangWahl, takeWahl, ORDNER, SOUNDS, spurFxListe, spurKennung, spurTon, ton, wachBleiben, type SampleInfo, type Zustand } from './logik/musik';
 import { abfrageFaellig, MotorVerbindung } from './motor';
 import { haptik, protokoll as haptikProtokoll, staerken as haptikStaerken } from './haptik';
 import { ablageWaehlen, neueId, werkseinstellung } from './logik/projekt';
 import { Speicherung } from './logik/speicherung';
+import { seasonKontoVerbinden } from './logik/season-konto';
 import { Bewertungen, type Anlass } from './logik/bewertung';
 import { SkinWahl } from './Rahmen';
 import type { Rueckrufe } from './logik/rueckrufe';
@@ -134,7 +135,8 @@ export function App() {
     let puffer = 0;
     const abgleichen = () => {
       geplant = false;
-      const jetzt = logik.state;
+      // F17: Beim Mithören spielt die Spur schon den markierten Klang (nur hier, nicht im Projekt).
+      const jetzt = mitMithoeren(logik.state);
       // SETUP → AUDIO-PUFFER (Lauf 7, T16): nur bei einer Änderung; der Motor baut dann den Strom neu auf.
       const f = pufferFrames(jetzt.setup);
       if (f !== puffer) {
@@ -151,7 +153,7 @@ export function App() {
       // Lauf 16 (B34): dazu der aktive Take je Teil und Vocals-Spur (nur aktive Takes liegen im Speicher, Regel 2).
       const klaenge = [...klangWahl(letzter, jetzt), ...takeWahl(letzter, jetzt)];
       // L12: Ladezustand sichtbar, bis wirklich geladen ist (Meldungsfeld des Mockups, ohne Ablaufzeit).
-      if (klaenge.some((k) => k.kennung) && motor.verbunden) logik.setState({ toast: { l: 'LOADING SOUNDS', v: 'PLEASE WAIT' } });
+      if (klaenge.some((k) => k.kennung) && motor.verbunden && !logik.state.mithoer /* F17: Blättern verdeckt die Liste nicht */) logik.setState({ toast: { l: 'LOADING SOUNDS', v: 'PLEASE WAIT' } });
       motor.abgleich(klaenge, befehleAus(letzter, jetzt), () => {
         const toast = logik.state.toast;
         if (!motor.ladend && toast?.l === 'LOADING SOUNDS') logik.setState({ toast: null });
@@ -169,14 +171,24 @@ export function App() {
     abgleichen();
     // Der Motor konnte Befehle nicht lesen: Das Projekt klingt nicht ganz wie gespeichert, und das Display sagt es.
     motor.beiAbgelehnt = () => logik.say('BAD VALUES', 'PROJECT');
-    void speicherung?.starten();
+    // F19: Ein Link `taktkern://tour` bietet die Tour an — beim Kaltstart erst, wenn das Projekt geladen ist.
+    const link = () => void motor.linkAbholen().then((l) => { if (l) logik.linkOeffnen(l); });
+    // Season (Regeln 7–10): nach dem Start das iCloud-Konto lesen, später Geliefertes übernehmen, Freischaltung merken.
+    let konto: { pruefen: () => void } | null = null, aktiv = true;
+    void Promise.resolve(speicherung?.starten()).then(() => {
+      if (!aktiv) return; // StrictMode: Der erste, schon abgebaute Durchlauf verbindet nichts.
+      link();
+      const k = motor.seasonKonto;
+      if (k && speicherung) konto = seasonKontoVerbinden(logik, k, () => void speicherung.weihnachtssongNachreichen());
+    });
+    motor.beiLink(link);
     void ref.current?.bewertungen?.starten();
     // Regel 1: beim Wechsel in den Hintergrund sofort speichern (danach kann iOS die App jederzeit beenden).
     // RÜCKGÄNGIG (Lauf 8, B4): Jede neue Berührung beginnt eine neue Stufe — gemeldet vor allen Bedienstücken.
     const geste = () => logik.geste();
     document.addEventListener('pointerdown', geste, true);
     const verstecken = () => {
-      if (document.visibilityState !== 'hidden') return;
+      if (document.visibilityState !== 'hidden') { konto?.pruefen(); return; }
       void speicherung?.jetzt();
       // B75 (Willi 2026-11-17): Eine laufende Aufnahme (AUFNEHMEN, Take) läuft beim Sperren und App-Wechsel weiter —
       // Text aus den Notizen ablesen und dabei einsingen. Der Motor nimmt ohne die Oberfläche zu Ende auf; ihr Stand
@@ -272,6 +284,7 @@ export function App() {
     requestAnimationFrame(abfragen);
     return () => {
       lauf = false;
+      aktiv = false;
       logik.beiAenderung = null;
       motor.beiAbgelehnt = null;
       document.removeEventListener('pointerdown', geste, true);

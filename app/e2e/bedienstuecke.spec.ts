@@ -1,7 +1,7 @@
 // Lauf 2, F2 (Willi Punkt 1 und 2): Regler, Rad und Schieber reagieren beim ersten Kontakt und lassen sich genau
 // einstellen. Jeder Test beginnt direkt mit dem Drehen bzw. Ziehen — kein Antippen vorher.
-import { test, expect, type Page } from '@playwright/test';
-import { bereit, grundstellung, kreisen, stellung, ziehen } from './hilfe';
+import { type Page } from '@playwright/test';
+import { expect, test, bereit, grundstellung, kreisen, stellung, ziehen } from './hilfe';
 
 const zustand = (p: Page) => p.evaluate(() => (globalThis as any).__groovebox.state);
 const mitte = async (p: Page, name: RegExp) => {

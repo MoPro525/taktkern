@@ -49,7 +49,7 @@ export function formbild(self: Maschine, st: Stand, fo: Form, t60: number | null
     const lk: Punkt[] = [], tiefe = fo.ltiefe / 100;
     for (let li = 0; li <= 80; li++) {
       const ph = li / 40, pp = ph - Math.floor(ph);
-      const wv = [Math.sin(pp * 2 * Math.PI), 1 - 4 * Math.abs(pp - 0.5), pp < 0.5 ? 1 : -1, 2 * pp - 1][fo.lform];
+      const wv = [Math.sin(pp * 2 * Math.PI), 1 - 4 * Math.abs(((pp + 0.25) % 1) - 0.5) /* B11 */, pp < 0.5 ? 1 : -1, 2 * pp - 1, 1 - 2 * pp][fo.lform];
       lk.push([li * 1.25, 20 - wv * tiefe * 17]);
     }
     welle = { bild: 'LFO', balken: [], huelle: pkt(lk) };

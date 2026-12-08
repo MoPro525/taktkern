@@ -1,7 +1,7 @@
 // T5 im Browser (WebKit 390×844): Die Kernbedienung mit echten Klicks. Geprüft wird an Elementen (aria-Label,
 // Rolle), nie am Seitentext (FEHLER.md Nr. 16). Ohne Tauri bleibt der Motor stumm; die Logik ist dieselbe.
-import { test, expect, type Page } from '@playwright/test';
-import { bereit, grundstellung, stellung } from './hilfe';
+import { type Page } from '@playwright/test';
+import { expect, test, bereit, grundstellung, stellung, ziehen } from './hilfe';
 
 const taste = (p: Page, name: string) => p.getByRole('button', { name: new RegExp('^' + name + '( |$)') }).click();
 // Lauf 10 (B24): Spurnamen sind Ordnernamen (SYNTH-BASS, 808).
@@ -40,10 +40,12 @@ test('ANSICHT-Schieber ALLE, Rad wählt Spur, SET öffnet sie', async ({ page })
 
 test('KIT: 16 Pads wie überall (Lauf 13, D15); Funktionstaste leuchtet allein', async ({ page }) => {
   const hoeheSpiel = (await page.locator('[data-zone="pad"]').first().boundingBox())!.height;
-  await taste(page, 'KIT'); // F15: die Taste heißt KIT/SAMPLE, ihr Bauteil in den Bildern weiter `drums`
+  // XMAS-Update 1.2.0: KIT ist SHIFT + STEP; die Taste STEP/KIT ist in den Bildern das Bauteil `akkord` (Reihe 1, Platz 2).
+  await taste(page, 'STEP');
+  await page.evaluate(() => { const v = (globalThis as any).__groovebox.renderVals(); v.fkShift.down(); v.fkShift.up(); });
   // Lauf 14 (C10): Die Leuchte liegt über der Linse im Blender-Bild (`Front.tsx`), nicht mehr in der Taste.
   const leuchtend = await page.locator('[data-zone="led"]').evaluateAll((ls) => ls.map((l) => (l as HTMLElement).dataset.taste));
-  expect(leuchtend).toEqual(['drums']);
+  expect(leuchtend).toEqual(['akkord']);
   await expect(page.locator('[data-zone="pad"]')).toHaveCount(16);
   // KIT: Reihe 1–2 = die acht Slots (Kennzeile 01–08), darunter die Werkzeuge (PICK SAMPLE …).
   const pads = page.locator('[data-zone="pad"]', { hasText: /^0[1-8]/ });
@@ -157,4 +159,97 @@ test('Kit-Pad auf einem Melodie-Slot halten und loslassen: der Ton endet, obwohl
   await ereignis('pointerout');
   await ereignis('pointerleave');
   expect(await zustand()).toEqual({ klingt: [], sel: 5, kit: false });
+});
+
+test('XMAS 1.2.0 · STEP mit echten Klicks: Pad setzt und löscht, ▶ blättert; F18: langer Name läuft nur in der markierten Zeile', async ({ page }) => {
+  await page.evaluate(() => (globalThis as any).__groovebox.setState({ sel: 2, view: 'spur', cursor: 0 }));
+  await taste(page, 'STEP');
+  const pads = page.locator('[data-zone="pad"]');
+  const noten = () => page.evaluate(() => (globalThis as any).__groovebox.state.tracks[2].notes.map((n: unknown, i: number) => (n ? i : -1)).filter((i: number) => i >= 0));
+  await pads.nth(1).click();
+  expect(await noten()).toEqual([1, 12, 28, 30]);
+  await pads.nth(1).click();
+  expect(await noten()).toEqual([12, 28, 30]);
+  await page.getByRole('button', { name: 'Forward' }).click();
+  await pads.nth(3).click();
+  expect(await noten()).toEqual([12, 19, 28, 30]);
+  // F18: SOUND › SAMPLE mit einem langen Dateinamen; nur die markierte Zeile hat eine laufende Animation.
+  await page.evaluate(() => (globalThis as any).__groovebox.setState({ padMode: 'sound', shift: false, cat: 7, ordner: 0, sel2: 1, ovHide: false, overlay: null,
+    samples: [{ id: 's-1', name: 'KICK HARD', datei: 'KICK HARD FROM THE BASEMENT SESSION 2026 TAKE 03', art: 'schlag', grundton: 60, laenge: 1, zeit: 2, gruppe: 'MY KICKS' },
+      { id: 's-2', name: 'KICK SOFT FROM THE GARAGE', art: 'schlag', grundton: 60, laenge: 1, zeit: 1, gruppe: 'MY KICKS' }] }));
+  const lauf = page.locator('[data-lauf]');
+  await expect(lauf).toHaveCount(1);
+  await expect(lauf).toHaveText('KICK HARD FROM THE BASEMENT SESSION 2026 TAKE 03');
+  expect(await lauf.evaluate((e) => e.firstElementChild!.getAnimations().length)).toBe(1);
+});
+
+// F23 (Willi 2026-11-30; Vorbild MPC ERASE): Ein Finger hält SET, ein zweiter wischt über das Rad — jede überfahrene
+// Note der Spur ist weg, Loslassen meldet CLEARED. Der SET-Finger ist ein eigener Zeiger (Kennung 7), wie am iPhone.
+test('SET halten und Rad wischen löscht die überfahrenen Steps, Loslassen meldet CLEARED', async ({ page }) => {
+  const zustand = () => page.evaluate(() => (globalThis as any).__groovebox.state);
+  await page.getByRole('button', { name: 'Bar 3 step 9', exact: true }).click(); // Step 40
+  const vorher = await zustand();
+  const noten = (s: any) => s.tracks[s.sel].notes.map((n: unknown, i: number) => (n ? i : -1)).filter((i: number) => i >= 40 && i <= 45);
+  expect(noten(vorher).length).toBeGreaterThan(0);
+  const set = page.getByRole('button', { name: 'Set or load' });
+  const sb = (await set.boundingBox())!;
+  const finger = (typ: string) => set.dispatchEvent(typ, { pointerId: 7, pointerType: 'touch', isPrimary: false, bubbles: true, clientX: sb.x + sb.width / 2, clientY: sb.y + sb.height / 2 });
+  await finger('pointerdown');
+  await expect(page.getByText('HOLD SET · WHEEL CLEARS')).toBeVisible();
+  const r = (await page.getByRole('slider', { name: /^Wheel/ }).boundingBox())!;
+  await ziehen(page, r.x + r.width / 2 - 40, r.y + r.height / 2, 60, 0); // 5 Steps weiter
+  const nachher = await zustand();
+  expect(nachher.cursor).toBe(45);
+  expect(noten(nachher)).toEqual([]);
+  await finger('pointerup');
+  await expect(page.getByText(/^CLEARED \d+$/)).toBeVisible();
+  expect((await zustand()).setZug).toBeNull();
+});
+
+// F28 (Willi 2026-12-01 nach Build 55): In STEP wählt das Rad alle 16 Spuren, SET halten + Rad löscht wie in PLAY, ein
+// gehaltenes Step-Pad + Rad ändert auf einer melodischen Spur den Ton des Steps. Die haltenden Finger sind eigene Zeiger
+// (Kennung 7 und 8), wie am iPhone; das Rad dreht die Maus.
+test('F28 · STEP: Rad über alle 16 Spuren, SET halten + Rad löscht, Step halten + Rad wählt den Ton', async ({ page }) => {
+  const zustand = () => page.evaluate(() => (globalThis as any).__groovebox.state);
+  const r = (await page.getByRole('slider', { name: /^Wheel/ }).boundingBox())!;
+  // je Wisch höchstens 5 Rasten (12 px), damit der Finger auf dem Rad bleibt
+  const rad = async (rasten: number) => {
+    for (let rest = rasten; rest !== 0;) { const n = Math.sign(rest) * Math.min(5, Math.abs(rest)); await ziehen(page, r.x + r.width / 2 - n * 6, r.y + r.height / 2, n * 12, 0); rest -= n; }
+  };
+  const finger = async (ort: ReturnType<typeof page.locator>, id: number, typ: string) => {
+    const b = (await ort.boundingBox())!;
+    await ort.dispatchEvent(typ, { pointerId: id, pointerType: 'touch', isPrimary: false, bubbles: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 });
+  };
+  await page.evaluate(() => (globalThis as any).__groovebox.setState({ sel: 6, view: 'spur', cursor: 0 }));
+  await taste(page, 'STEP');
+  // Regel 2: über Spur 08 hinaus bis zur 16.
+  await rad(15);
+  const s1 = await zustand();
+  expect([s1.sel, s1.padMode]).toEqual([15, 'step']);
+  await rad(-7);
+  expect((await zustand()).sel).toBe(8); // BASS
+  // Regel 3: Step 1 halten, Rad dreht seinen Ton.
+  const pad0 = page.locator('[data-zone="pad"]').nth(0);
+  const vorher = (await zustand()).tracks[8].notes[0].toene[0];
+  await finger(pad0, 8, 'pointerdown');
+  await page.waitForTimeout(450);
+  expect((await zustand()).stepHalt).toBe(0);
+  await rad(3);
+  const s2 = await zustand();
+  expect(s2.sel).toBe(8);
+  expect(s2.tracks[8].notes[0].toene[0]).toBeGreaterThan(vorher);
+  await finger(pad0, 8, 'pointerup');
+  expect((await zustand()).stepHalt ?? null).toBeNull();
+  // Regel 1: SET halten + Rad löscht auf der KICK (Spur 1).
+  await page.evaluate(() => (globalThis as any).__groovebox.setState({ sel: 0, cursor: 0 }));
+  const set = page.getByRole('button', { name: 'Set or load' });
+  await finger(set, 7, 'pointerdown');
+  await expect(page.getByText('HOLD SET · WHEEL CLEARS')).toBeVisible();
+  await rad(8);
+  const s3 = await zustand();
+  expect(s3.tracks[0].notes.slice(0, 9).filter(Boolean)).toEqual([]);
+  expect(s3.sel).toBe(0);
+  await finger(set, 7, 'pointerup');
+  await expect(page.getByText(/^CLEARED \d+$/)).toBeVisible();
+  expect((await zustand()).setZug).toBeNull();
 });

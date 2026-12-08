@@ -2,7 +2,7 @@
 // Jedes Verhalten bis zu den Befehlen, die beim Klangmotor ankommen. Lauf und Befund stehen im Titel des Blocks.
 import { describe, expect, it } from 'vitest';
 import { Maschine } from './maschine';
-import { befehle, drehen, neu, taste, v } from './bedien-hilfe';
+import { befehle, drehen, neu, taste, v, kitOeffnen } from './bedien-hilfe';
 
 describe('Lauf 8, T4 · RÜCKGÄNGIG mit SHIFT + SET (B4)', () => {
   /** Eine Berührung: `geste` meldet die App bei jedem pointerdown. */
@@ -128,7 +128,7 @@ describe('Lauf 8, T4 · RÜCKGÄNGIG mit SHIFT + SET (B4)', () => {
     const f = neu();
     const { m } = f;
     m.setState({ sel: 2 });
-    taste(m, 'KIT'); // KIT (seit F15 ohne SHIFT)
+    kitOeffnen(m); // KIT (seit F15 ohne SHIFT)
     m.setState({ shift: true }); // ein eingerasteter SHIFT ändert in den KIT-Listen nichts: SET führt aus
     geste(m, () => v(m).pads[8].down()); // SAMPLE WÄHLEN
     const vorher = m.state.tracks[2].sound;

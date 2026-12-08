@@ -1,0 +1,380 @@
+{
+ "_lies_mich": "F24 (XMAS-Update 1.2.0, eingebaut 2026-12-01): Lizenzbelege der Kits Analog 78 und Analog 606. Lizenz je Datei auf der Freesound-Seite geprüft (Link creativecommons.org/publicdomain/zero/1.0) am Tag in „geprueft“; geladen wurde die HQ-Hörfassung (Ogg, ohne Konto), abgelegt unter assets/originale/_F24-Quellen (nicht in Git). Nur Aufnahmen von Maschinen, die ihre Klänge selbst erzeugen (analog bzw. Bauteil-Nachbildung); Maschinen mit eingebauten Aufnahmen (LinnDrum, DMX, TR-707) sind ausgeschlossen, weil der Uploader die Rechte an deren Samples nicht hält. Rezepte: scripts/kit-f24-analog78.json, scripts/kit-f24-analog606.json.",
+ "freesound": {
+  "723610": {
+   "titel": "Freesound - CR78_Bassdrum by wikter",
+   "user": "wikter",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/wikter/packs/40417/",
+    "Roland CR78 Sounds"
+   ],
+   "beschreibung": "Collection of Samples registered using a Midiman MAudio Delta44 & a Roland CR78.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/723610/",
+   "hoerfassung": "https://cdn.freesound.org/previews/723/723610_95338-hq.ogg"
+  },
+  "723611": {
+   "titel": "Freesound - CR78_Clave by wikter",
+   "user": "wikter",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/wikter/packs/40417/",
+    "Roland CR78 Sounds"
+   ],
+   "beschreibung": "Collection of Samples registered using a Midiman MAudio Delta44 & a Roland CR78.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/723611/",
+   "hoerfassung": "https://cdn.freesound.org/previews/723/723611_95338-hq.ogg"
+  },
+  "723612": {
+   "titel": "Freesound - CR78_Cymbal by wikter",
+   "user": "wikter",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/wikter/packs/40417/",
+    "Roland CR78 Sounds"
+   ],
+   "beschreibung": "Collection of Samples registered using a Midiman MAudio Delta44 & a Roland CR78.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/723612/",
+   "hoerfassung": "https://cdn.freesound.org/previews/723/723612_95338-hq.ogg"
+  },
+  "723613": {
+   "titel": "Freesound - CR78_Hb Hi Bongo by wikter",
+   "user": "wikter",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/wikter/packs/40417/",
+    "Roland CR78 Sounds"
+   ],
+   "beschreibung": "Hi Bongo sound Collection of Samples registered using a Midiman MAudio Delta44 & a Roland CR78.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/723613/",
+   "hoerfassung": "https://cdn.freesound.org/previews/723/723613_95338-hq.ogg"
+  },
+  "723614": {
+   "titel": "Freesound - CR78_Hhat by wikter",
+   "user": "wikter",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/wikter/packs/40417/",
+    "Roland CR78 Sounds"
+   ],
+   "beschreibung": "Collection of Samples registered using a Midiman MAudio Delta44 & a Roland CR78.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/723614/",
+   "hoerfassung": "https://cdn.freesound.org/previews/723/723614_95338-hq.ogg"
+  },
+  "723615": {
+   "titel": "Freesound - CR78_Low bongo by wikter",
+   "user": "wikter",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/wikter/packs/40417/",
+    "Roland CR78 Sounds"
+   ],
+   "beschreibung": "Collection of Samples registered using a Midiman MAudio Delta44 & a Roland CR78.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/723615/",
+   "hoerfassung": "https://cdn.freesound.org/previews/723/723615_95338-hq.ogg"
+  },
+  "723616": {
+   "titel": "Freesound - CR78_Low conga by wikter",
+   "user": "wikter",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/wikter/packs/40417/",
+    "Roland CR78 Sounds"
+   ],
+   "beschreibung": "Collection of Samples registered using a Midiman MAudio Delta44 & a Roland CR78.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/723616/",
+   "hoerfassung": "https://cdn.freesound.org/previews/723/723616_95338-hq.ogg"
+  },
+  "723617": {
+   "titel": "Freesound - CR78_Maraca by wikter",
+   "user": "wikter",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/wikter/packs/40417/",
+    "Roland CR78 Sounds"
+   ],
+   "beschreibung": "Collection of Samples registered using a Midiman MAudio Delta44 & a Roland CR78.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/723617/",
+   "hoerfassung": "https://cdn.freesound.org/previews/723/723617_95338-hq.ogg"
+  },
+  "723618": {
+   "titel": "Freesound - CR78_Rimshot by wikter",
+   "user": "wikter",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/wikter/packs/40417/",
+    "Roland CR78 Sounds"
+   ],
+   "beschreibung": "Collection of Samples registered using a Midiman MAudio Delta44 & a Roland CR78.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/723618/",
+   "hoerfassung": "https://cdn.freesound.org/previews/723/723618_95338-hq.ogg"
+  },
+  "723619": {
+   "titel": "Freesound - CR78_Snare drum by wikter",
+   "user": "wikter",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/wikter/packs/40417/",
+    "Roland CR78 Sounds"
+   ],
+   "beschreibung": "Collection of Samples registered using a Midiman MAudio Delta44 & a Roland CR78.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/723619/",
+   "hoerfassung": "https://cdn.freesound.org/previews/723/723619_95338-hq.ogg"
+  },
+  "825913": {
+   "titel": "Freesound - 606ModBD_OneShot_03 by oceansonmars",
+   "user": "oceansonmars",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/oceansonmars/packs/44238/",
+    "Modified 606"
+   ],
+   "beschreibung": "Sounds made using a Modified TR 606 Drum Machine",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/825913/",
+   "hoerfassung": "https://cdn.freesound.org/previews/825/825913_15225418-hq.ogg"
+  },
+  "825914": {
+   "titel": "Freesound - 606ModBD_OneShot_04 by oceansonmars",
+   "user": "oceansonmars",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/oceansonmars/packs/44238/",
+    "Modified 606"
+   ],
+   "beschreibung": "Sounds made using a Modified TR 606 Drum Machine",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/825914/",
+   "hoerfassung": "https://cdn.freesound.org/previews/825/825914_15225418-hq.ogg"
+  },
+  "825915": {
+   "titel": "Freesound - 606ModCY_OneShot_01 by oceansonmars",
+   "user": "oceansonmars",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/oceansonmars/packs/44238/",
+    "Modified 606"
+   ],
+   "beschreibung": "Sounds made using a Modified TR 606 Drum Machine",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/825915/",
+   "hoerfassung": "https://cdn.freesound.org/previews/825/825915_15225418-hq.ogg"
+  },
+  "825916": {
+   "titel": "Freesound - 606ModCY_OneShot_02 by oceansonmars",
+   "user": "oceansonmars",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/oceansonmars/packs/44238/",
+    "Modified 606"
+   ],
+   "beschreibung": "Sounds made using a Modified TR 606 Drum Machine",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/825916/",
+   "hoerfassung": "https://cdn.freesound.org/previews/825/825916_15225418-hq.ogg"
+  },
+  "825919": {
+   "titel": "Freesound - 606ModHH_OneShot_01 by oceansonmars",
+   "user": "oceansonmars",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/oceansonmars/packs/44238/",
+    "Modified 606"
+   ],
+   "beschreibung": "Sounds made using a Modified TR 606 Drum Machine",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/825919/",
+   "hoerfassung": "https://cdn.freesound.org/previews/825/825919_15225418-hq.ogg"
+  },
+  "825922": {
+   "titel": "Freesound - 606ModHH_OneShot_04 by oceansonmars",
+   "user": "oceansonmars",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/oceansonmars/packs/44238/",
+    "Modified 606"
+   ],
+   "beschreibung": "Sounds made using a Modified TR 606 Drum Machine",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/825922/",
+   "hoerfassung": "https://cdn.freesound.org/previews/825/825922_15225418-hq.ogg"
+  },
+  "825925": {
+   "titel": "Freesound - TR-606-mod-sn_OneShot_02 by oceansonmars",
+   "user": "oceansonmars",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/oceansonmars/packs/44238/",
+    "Modified 606"
+   ],
+   "beschreibung": "Sounds made using a Modified TR 606 Drum Machine",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/825925/",
+   "hoerfassung": "https://cdn.freesound.org/previews/825/825925_15225418-hq.ogg"
+  },
+  "825927": {
+   "titel": "Freesound - TR-606-mod-sn_OneShot_05 by oceansonmars",
+   "user": "oceansonmars",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/oceansonmars/packs/44238/",
+    "Modified 606"
+   ],
+   "beschreibung": "Sounds made using a Modified TR 606 Drum Machine",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/825927/",
+   "hoerfassung": "https://cdn.freesound.org/previews/825/825927_15225418-hq.ogg"
+  },
+  "834068": {
+   "titel": "Freesound - TR06-02-BD by isaacMedina",
+   "user": "isaacMedina",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/isaacMedina/packs/44634/",
+    "TR-06"
+   ],
+   "beschreibung": "Sounds from the Boutique TR-06.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/834068/",
+   "hoerfassung": "https://cdn.freesound.org/previews/834/834068_10182895-hq.ogg"
+  },
+  "834069": {
+   "titel": "Freesound - TR06-03-SD by isaacMedina",
+   "user": "isaacMedina",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/isaacMedina/packs/44634/",
+    "TR-06"
+   ],
+   "beschreibung": "Sounds from the Boutique TR-06.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/834069/",
+   "hoerfassung": "https://cdn.freesound.org/previews/834/834069_10182895-hq.ogg"
+  },
+  "834070": {
+   "titel": "Freesound - TR06-04-LT by isaacMedina",
+   "user": "isaacMedina",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/isaacMedina/packs/44634/",
+    "TR-06"
+   ],
+   "beschreibung": "Sounds from the Boutique TR-06.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/834070/",
+   "hoerfassung": "https://cdn.freesound.org/previews/834/834070_10182895-hq.ogg"
+  },
+  "834071": {
+   "titel": "Freesound - TR06-05-HT by isaacMedina",
+   "user": "isaacMedina",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/isaacMedina/packs/44634/",
+    "TR-06"
+   ],
+   "beschreibung": "Sounds from the Boutique TR-06.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/834071/",
+   "hoerfassung": "https://cdn.freesound.org/previews/834/834071_10182895-hq.ogg"
+  },
+  "834072": {
+   "titel": "Freesound - TR06-06-CY-RS by isaacMedina",
+   "user": "isaacMedina",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/isaacMedina/packs/44634/",
+    "TR-06"
+   ],
+   "beschreibung": "Sounds from the Boutique TR-06.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/834072/",
+   "hoerfassung": "https://cdn.freesound.org/previews/834/834072_10182895-hq.ogg"
+  },
+  "834073": {
+   "titel": "Freesound - TR06-07-OH by isaacMedina",
+   "user": "isaacMedina",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/isaacMedina/packs/44634/",
+    "TR-06"
+   ],
+   "beschreibung": "Sounds from the Boutique TR-06.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/834073/",
+   "hoerfassung": "https://cdn.freesound.org/previews/834/834073_10182895-hq.ogg"
+  },
+  "834074": {
+   "titel": "Freesound - TR06-08-CH by isaacMedina",
+   "user": "isaacMedina",
+   "lizenz": [
+    "publicdomain/zero/1.0"
+   ],
+   "pack": [
+    "/people/isaacMedina/packs/44634/",
+    "TR-06"
+   ],
+   "beschreibung": "Sounds from the Boutique TR-06.",
+   "geprueft": "2026-12-01",
+   "freesound": "https://freesound.org/s/834074/",
+   "hoerfassung": "https://cdn.freesound.org/previews/834/834074_10182895-hq.ogg"
+  }
+ }
+}

@@ -206,33 +206,23 @@ impl Default for Muster {
     }
 }
 
-/// Dehnung des Schlags (T-2): Zählzeiten bleiben fest, der Achtel-Offbeat wandert bei vollem Ausschlag um ein
-/// Sechstel des Schlags nach hinten, die Sechzehntel dazwischen wandern mit ihrer Umgebung mit.
-/// `x` = Lage im Schlag (0–1), Ergebnis = gedehnte Lage.
-pub fn dehnen(x: f64, swing: f64) -> f64 {
-    let d = swing.clamp(0.0, 1.0) / 6.0;
-    if x <= 0.5 {
-        x * (0.5 + d) / 0.5
-    } else {
-        0.5 + d + (x - 0.5) * (0.5 - d) / 0.5
-    }
-}
-
-/// Umkehrung von `dehnen`: Aus der gehörten Lage im Schlag die Lage im Raster.
-pub fn stauchen(y: f64, swing: f64) -> f64 {
-    let d = swing.clamp(0.0, 1.0) / 6.0;
-    if y <= 0.5 + d {
-        y * 0.5 / (0.5 + d)
-    } else {
-        0.5 + (y - 0.5 - d) * 0.5 / (0.5 - d)
-    }
+/// D1 (Effekt-Prüfung, Willi 2026-11-30; Vorbild MPC, Elektron, TR-909): SWING verschiebt jedes zweite Sechzehntel
+/// einer Spur nach hinten, die Achtel bleiben gerade; 0 = gerade, 1 = triolisch (der verschobene Step liegt auf 2/3 des
+/// Paars, also `1/3` eines Steps später). Vorher dehnte SWING den Achtel-Offbeat im Schlag (T-2). Gilt auch für alte
+/// Projekte (Willi: wie bei B5/B7 rechnen alte Projekte neu).
+fn versatz(swing: f64) -> f64 {
+    swing.clamp(0.0, 1.0) / 3.0
 }
 
 /// Einsatz des n-ten Steps einer Spur in globalen Sechzehnteln (Swing und Spur-Tempo eingerechnet).
 pub fn einsatz(n: u64, swing: f64, faktor: f64) -> f64 {
-    let schlag = (n / 4) as f64;
-    let lage = (n % 4) as f64 / 4.0;
-    4.0 * (schlag + dehnen(lage, swing)) / faktor
+    let paar = (n - n % 2) as f64;
+    let lage = if n % 2 == 1 {
+        1.0 + versatz(swing)
+    } else {
+        0.0
+    };
+    (paar + lage) / faktor
 }
 
 /// Welcher Step einer Spur bei globaler Position `pos` (Sechzehntel) gerade klingt (für die Anzeige, L9).
@@ -240,10 +230,10 @@ pub fn step_bei(pos: f64, swing: f64, faktor: f64) -> u64 {
     if pos <= 0.0 {
         return 0;
     }
-    let t = pos * faktor / 4.0;
-    let schlag = t.floor();
-    let lage = stauchen(t - schlag, swing);
-    schlag as u64 * 4 + ((lage * 4.0 + 1e-9).floor() as u64).min(3)
+    let t = pos * faktor;
+    let paar = (t / 2.0).floor();
+    let rest = t - 2.0 * paar;
+    paar as u64 * 2 + u64::from(rest + 1e-9 >= 1.0 + versatz(swing))
 }
 
 /// Lage in Steps einer Spur (mit Bruchteil) bei Position `rel` (Sechzehntel seit Teilanfang): 3,0 = genau auf Step
@@ -932,21 +922,18 @@ mod tests {
     use super::*;
 
     #[test]
-    fn swing_dehnt_den_schlag_nach_t2() {
-        // ohne Swing gleichmäßig
-        assert_eq!(einsatz(2, 0.0, 1.0), 2.0);
-        // voller Ausschlag = Triole: Offbeat-Achtel auf 2/3 des Schlags (67 % MPC)
-        assert!((einsatz(2, 1.0, 1.0) - 4.0 * (0.5 + 1.0 / 6.0)).abs() < 1e-12);
-        // Zählzeiten bleiben fest
-        assert_eq!(einsatz(4, 1.0, 1.0), 4.0);
-        assert_eq!(einsatz(0, 0.7, 1.0), 0.0);
-        // Sechzehntel wandern mit: Step 1 liegt zwischen Step 0 und dem verschobenen Offbeat
-        let s1 = einsatz(1, 1.0, 1.0);
-        assert!(s1 > 1.0 && s1 < einsatz(2, 1.0, 1.0));
-        // die Stufen aus T-2 als Anteil des Ausschlags: leicht 56 % ≈ 0,36; deutlich 61 % ≈ 0,66; stark 67 % = 1
-        assert!((dehnen(0.5, 0.36) * 100.0 - 56.0).abs() < 0.1);
-        assert!((dehnen(0.5, 0.66) * 100.0 - 61.0).abs() < 0.1);
-        assert!((dehnen(0.5, 1.0) * 100.0 - 66.7).abs() < 0.1);
+    fn swing_verschiebt_jedes_zweite_sechzehntel() {
+        // D1: ohne Swing gleichmäßig
+        assert_eq!(einsatz(1, 0.0, 1.0), 1.0);
+        // voller Ausschlag = triolisch: der zweite Step des Paars auf 2/3 des Paars
+        assert!((einsatz(1, 1.0, 1.0) - 4.0 / 3.0).abs() < 1e-12);
+        // gerade Steps (Achtel) bleiben fest
+        assert_eq!(einsatz(2, 1.0, 1.0), 2.0);
+        assert_eq!(einsatz(4, 0.7, 1.0), 4.0);
+        // SWING 0,6 = 20 % eines Steps später (die Probe, die Willi gehört hat)
+        assert!((einsatz(3, 0.6, 1.0) - 3.2).abs() < 1e-12);
+        // Spur-Tempo halb: doppelt so lang
+        assert!((einsatz(1, 1.0, 0.5) - 8.0 / 3.0).abs() < 1e-12);
     }
 
     #[test]

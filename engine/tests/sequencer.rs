@@ -177,7 +177,7 @@ fn limiter_greift_nur_ueber_der_schwelle_und_gibt_wieder_frei() {
 }
 
 #[test]
-fn swing_verschiebt_nur_die_offbeats_nach_t2() {
+fn swing_verschiebt_jedes_zweite_sechzehntel() {
     let (mut st, mut m) = aufbau(&[(0, &[0, 1, 2, 3, 4])]);
     st.senden(Befehl::Swing {
         teil: None,
@@ -187,12 +187,12 @@ fn swing_verschiebt_nur_die_offbeats_nach_t2() {
     .ok();
     st.senden(Befehl::Start).ok();
     let t = treffer(&laufen(&mut m, 5 * D, 128));
-    // Achtel-Offbeat (Step 2) bei 2/3 des Schlags = 16000 Frames, Step 1 und 3 wandern mit.
+    // D1 (Willi 2026-11-30): die Achtel (Step 0, 2, 4) bleiben, Step 1 und 3 liegen auf 2/3 ihres Paars (triolisch).
     assert_eq!(t[0], 0);
-    assert_eq!(t[2], 16_000);
-    assert_eq!(t[4], 4 * D, "Zählzeit bleibt");
     assert_eq!(t[1], 8_000);
+    assert_eq!(t[2], 2 * D, "Achtel bleibt");
     assert_eq!(t[3], 20_000);
+    assert_eq!(t[4], 4 * D, "Zählzeit bleibt");
 }
 
 #[test]
@@ -729,9 +729,10 @@ fn ratchet_teilt_den_step_in_gleiche_schlaege_auch_mit_swing_und_ueber_blockgren
         .ok();
         st.senden(Befehl::Start).ok();
         let t = treffer(&laufen(&mut m, 4 * D, block));
-        // Der Ratchet teilt den Step, wie er klingt: Mit vollem Swing reicht Step 0 bis 8000 (Step 1 wandert mit),
-        // also drei Schläge bei 0, 2667, 5333. Step 2 liegt bei 16000 und endet bei Step 3 (20000): zwei Schläge.
-        assert_eq!(t, vec![0, 2667, 5333, 16_000, 18_000], "Block {block}");
+        // Der Ratchet teilt den Step, wie er klingt: Mit vollem Swing reicht Step 0 bis 8000 (Step 1 liegt triolisch
+        // später), also drei Schläge bei 0, 2667, 5333. Step 2 bleibt bei 12000 und endet bei Step 3 (20000): zwei
+        // Schläge (D1).
+        assert_eq!(t, vec![0, 2667, 5333, 12_000, 16_000], "Block {block}");
     }
 }
 
@@ -1456,6 +1457,9 @@ fn metronom_klickt_nur_beim_aufnehmen_auf_den_vierteln_messung_1_bis_3() {
     assert!(klicks(&laufen(&mut m, 16 * D, 250)).is_empty(), "aus");
     metronom(&mut st, true);
     st.senden(Befehl::Master(0.0)).ok();
+    // B8: MASTER wirkt seit 1.2.0 am Ende auch auf das Metronom und gleitet dort wie überall (K1, bis zur Stille
+    // unter 1e-5 etwa 5 500 Frames).
+    laufen(&mut m, 8_000, 250);
     assert!(
         laufen(&mut m, 16 * D, 250).iter().all(|&x| x == 0.0),
         "Master 0"

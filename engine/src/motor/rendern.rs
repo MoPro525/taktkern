@@ -69,13 +69,10 @@ impl Motor {
         // K1: MASTER (einer für alle), PAN, REVERB- und ECHO-Anteil je Spur.
         let glaettung = self.glaettung;
         let mengen_schritt = 1.0 - (1.0 - glaettung).powi(MENGEN_RASTER as i32);
-        let master_soll = self.master;
-        let master_bewegt = gleiten(
-            &mut self.master_ist,
-            master_soll,
-            glaettung,
-            &mut self.master_lauf[..n / 2],
-        );
+        // B8 (Effekt-Prüfung, Willi 2026-11-30): MASTER ist die Lautstärke am Ende, nach Summen-Effekten und PUNCH-IN
+        // (`rendern`); hier rechnet der Mix mit 1, damit GLUE, TAPE, LOUDER und MAXIMIZER nicht an MASTER hängen.
+        let master_soll = 1.0f32;
+        let master_bewegt = false;
         // Auf dem direkten Weg steckt MASTER in der Stimme: Sie rechnet mit dem Ziel (bei Ziel 0 mit 1), und am Ende
         // wird jeder Frame mit Ist/Ziel (bzw. Ist) multipliziert — angekommen ist das genau 1.
         let master_basis = if master_bewegt && master_soll == 0.0 {
@@ -137,14 +134,19 @@ impl Motor {
             let form = form.mit_locks(&st.locks);
             // BEWEGUNG (T10): Schritt je Frame aus Tempo und LFO-TEMPO; auf die Tonhöhe rechnet ihn die Stimme selbst.
             if form.lfo_tiefe > 0.0 {
-                let periode = crate::formen::LFO_TEMPI
-                    [form.lfo_tempo as usize % crate::formen::LFO_TEMPI.len()]
-                    * fjs;
+                let periode = crate::formen::lfo_periode(form.lfo_tempo, fjs, self.rate as f64);
                 let f = st.frames;
                 st.lfo.schritt_ab(f, 1.0 / periode.max(1.0));
                 st.lfo.tiefe = form.lfo_tiefe;
                 st.lfo.form = form.lfo_form;
                 st.lfo.ton = form.lfo_ziel == crate::formen::LfoZiel::Tonhoehe;
+                // Willi 2026-11-30: nur Melodie-Klänge blenden das Vibrato ein; Drum- und FX-Teile (`perkussiv`) bewegen
+                // ihre Tonhöhe sofort in voller Tiefe wie vor F27. Am Klang entschieden, nicht an der Spur (wie CHOKE).
+                st.lfo.einblende = if st.klang.as_ref().is_some_and(|k| k.perkussiv) {
+                    0
+                } else {
+                    form.lfo_einblende_ms as u64 * self.rate as u64 / 1000
+                };
             } else {
                 st.lfo.ton = false;
             }
@@ -230,10 +232,35 @@ impl Motor {
             // FORMEN · DRECK (Lauf 8 Kit-Editor, seit Lauf 9 für alle Klänge): DRIVE, dann BITCRUSH je Stimme — in Grundstellung nicht gerechnet (bitgleich).
             // DRIVE sitzt vor Spur-Lautstärke und Master (wie am Gerät vor dem Fader): durch den Pegel teilen, sättigen,
             // wieder mal Pegel — sonst bestimmte der Master, wie stark es zerrt (vgl. Prüfbefund 2, Lauf 5).
-            if st.drive > 0.0 && pegel > 0.0 {
+            // C1 (Effekt-Prüfung, Willi 2026-11-30): vierfach überabgetastet (Halbband-Stufen aus `fuzz.rs`), damit keine
+            // gespiegelten Obertöne entstehen; nur gerechnet, wenn DRIVE in dieser Note einmal über 0 stand.
+            if st.drive > 0.0 && !st.drive_an {
+                st.drive_an = true;
+                // Am Frame vor diesem Abschnitt gemessen: der Anschlag selbst (Frame 0) läuft gleich verzögert.
+                if frames_vorher > 0 {
+                    st.drive_einlauf = Some(crate::effekte::Einlauf::default());
+                }
+            }
+            if st.drive_an && pegel > 0.0 {
                 let (vor, nach) = crate::formen::drive_werte(st.drive);
-                for x in puffer.iter_mut() {
-                    *x = crate::formen::drive(*x / pegel, vor, nach) * pegel;
+                let an = st.drive > 0.0;
+                for frame in puffer.as_chunks_mut::<2>().0 {
+                    let gew = match st.drive_einlauf.as_mut() {
+                        Some(e) => e.gewicht(crate::fuzz::TROCKEN as u32, rate, 1.0),
+                        None => 1.0,
+                    };
+                    let ein = *frame;
+                    for (k, x) in frame.iter_mut().enumerate() {
+                        *x = st.drive_vierfach[k].rechnen(*x / pegel, |y| {
+                            // DRIVE per Lock wieder auf 0: der Weg bleibt (keine Zeitverschiebung), ohne Sättigung.
+                            if an {
+                                crate::formen::drive(y, vor, nach)
+                            } else {
+                                y
+                            }
+                        }) * pegel;
+                        *x = ein[k] + gew * (*x - ein[k]);
+                    }
                 }
             }
             // BITCRUSH ebenso vor dem Pegel (Abschluss-Gegenprüfung Lauf 8, Befund 1: sonst quantisierte er bei leisem
@@ -585,13 +612,7 @@ impl Motor {
             let p = self.spur_bus[spur * ABSCHNITT * 2..][..n]
                 .iter()
                 .fold(0.0f32, |a, x| a.max(x.abs()));
-            let p = if ueber_bus[spur] {
-                p
-            } else if self.master > 0.0 {
-                p / self.master
-            } else {
-                0.0
-            };
+            // B8: MASTER kommt erst am Ende, die Spitze der Spur ist schon die ohne MASTER.
             *spitze = spitze.max(p);
         }
         // Echo: mit Kette, ECHO-Anteil einer Spur oder Nachklang.
@@ -641,7 +662,8 @@ impl Motor {
                 von = bis;
             }
         }
-        self.metronom.rechnen(out, self.master);
+        // B8: MASTER wirkt am Ende auf alles, auch auf das Metronom.
+        self.metronom.rechnen(out, 1.0);
     }
 
     /// Takt am Anfang des Blocks für PUNCH-IN (ganzer Mix, mit den Kicks des Teils).
@@ -706,6 +728,27 @@ impl Motor {
         if self.summe {
             let takt = self.takt_jetzt();
             self.punchin.rechnen(out, frames, takt);
+        }
+        // B8 (Effekt-Prüfung, Willi 2026-11-30): MASTER nach Summen-Effekten und PUNCH-IN, vor dem Schutz-Limiter; gleitet
+        // wie bisher (K1). Auch in Stems (dort steckte MASTER vorher auf dem direkten Weg).
+        let soll = self.master;
+        let glaettung = self.glaettung;
+        if self.master_ist.is_nan() {
+            // Nach dem Leeren (Laden, Export) gilt MASTER sofort, ohne Gleiten.
+            self.master_ist = soll;
+        }
+        if self.master_ist == soll {
+            if soll != 1.0 {
+                for x in out.iter_mut() {
+                    *x *= soll;
+                }
+            }
+        } else {
+            for frame in out.as_chunks_mut::<2>().0 {
+                self.master_ist = naeher(self.master_ist, soll, glaettung, 1e-5);
+                frame[0] *= self.master_ist;
+                frame[1] *= self.master_ist;
+            }
         }
         // Vorhören (Lauf 10, B19): nach PUNCH-IN (das gehört zum Stück), vor dem Schutz-Limiter; ohne Vorhör-Stimme wird nichts gerechnet
         // (Grundstellung bitgleich).

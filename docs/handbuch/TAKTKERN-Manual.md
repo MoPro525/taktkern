@@ -19,39 +19,102 @@ CAPITALS, exactly as they appear on the device. "A › B" means: go to A, then c
 ## 0. Quick start: your first loop
 
 On the first start TAKTKERN opens an empty project, FIRST BEAT, and the display offers the **guided tour**: tap
-**START** and the device walks you through your first own beat, one action per step (a four-on-the-floor beat at 120 BPM
-in A minor: drums, chords, bass, a melody played live, effects, an automation, MIX and MASTER and a second part).
-**DISMISS** closes the question; it stays until you tap one of the two. Each step shows two short lines in the display,
-and everything you are meant to touch has a blinking orange frame: sliders with their target position, the wheel, knobs,
-SET, ▶, REC, the SHIFT lever, function buttons, pads and steps. A step moves on as soon as you have done exactly what
-it says.
+**START** and the device walks you through your first own beat, one action per step. **DISMISS** closes the question;
+it stays until you tap one of the two.
 
-While the tour runs the device is **locked to the step**: only the framed controls work, so you cannot wander off or
-change something by accident. Everything else stays where it is until a later step needs it. Three things always
-work: **▶** (listen whenever you like), the pads in PLAY, CHORD and SHAPE (they sound, but change nothing), and on a
-step that asks you to turn a knob all four knobs, for as long as you like; such a step moves on with **NEXT**. If you
-press something that is locked, or do nothing right for 15 seconds, a shadow falls over the device; everything you
-can use in this step stays bright. **END** leaves the tour at any time and unlocks everything.
+**First start with version 1.2.0 by 31 December 2026:** the device wears the XMAS skin, and the display shows the
+window XMAS UPDATE instead of the question: **START** begins the Christmas tour, **SWITCH SKIN** changes between XMAS
+and SILVER (the window stays open), **DISMISS** closes it and names SETUP › TOUR and SETUP › SKIN, where both stay. The
+window comes once per device and also stays until you tap one of the three.
+
+### The Christmas content (1.2.0)
+
+Opening version 1.2.0 by the end of 31 December 2026 (the device's own time) unlocks the Christmas content on that
+device for good: it stays after the season, after updates and after FACTORY RESET. It is stored on the device and, with
+iCloud on, also in your own iCloud, so it comes back after reinstalling and on your other devices with the same Apple
+Account; without iCloud, deleting the app removes it. The Christmas content is everything called XMAS:
+
+- the XMAS skin (SETUP › SKIN, chapter 17);
+- the Christmas tour (SETUP › TOUR, below) and the full song **TINSEL SWING** (13 parts), placed once under
+  PROJECT › LOAD; if you delete it, it does not come back;
+- the drum genre XMAS with the kit XMAS Pop (SOUND › DRUMS and KIT › PICK SAMPLE) and the ready-made kit XMAS POP under
+  KIT › LOAD KIT;
+- the folder FX › XMAS and the folders XMAS with 14 ready-made sounds in BASS, KEYS, SYNTH and PADS (chapter 10).
+
+If the device first opens 1.2.0 later, the app starts as before, with the question about the tour, and none of these
+entries appear in the lists. The other new things of 1.2.0 are there for everyone: the new instruments (tubular bells,
+music box, accordion, choir …), the other ready-made kits, STEP and the rest of this manual. A project that uses a
+Christmas sound plays it on any device.
+
+### The guided tours
+
+There are two tours. Both start under VIEW › SETUP › **TOUR**: knob 1 (VALUE) chooses BASICS or XMAS (XMAS only with
+the Christmas content; after the window it is chosen already), SET asks "PRESS SET AGAIN · TOUR STARTS A NEW PROJECT",
+and SET again starts the tour from the beginning in a new project. Your open project is saved before and stays under
+PROJECT › LOAD.
+
+- **BASICS** builds your first beat in FIRST BEAT: a four-on-the-floor beat at 120 BPM in A minor with drums, chords,
+  bass, a melody played live, effects, an automation, MIX and MASTER and a second part. A finished demo beat, BEAT 01,
+  is in PROJECT › LOAD.
+- **XMAS** needs no prior knowledge and builds a Christmas song with you in thirteen chapters, in a new project
+  MY XMAS SONG (F major, 6/8 at 113 BPM: a bar has twelve steps, a beat three). First you listen: ▶ plays the finished
+  song, and ALL moves on with every bar so you see all 16 tracks. Then the project is empty and like any new one: one
+  part, 4/4, A minor, 90 BPM; only tracks 1 to 8 already carry the drum sounds of the song. From here on **the tour
+  sets nothing by itself**: every note, every sound of tracks 9 to 16 and every value of the song is yours. In FIRST
+  STEPS you move the sliders, turn the wheel, press SET and set the tempo, the time signature and the key. GROOVE
+  starts with four shakes of sleigh bells in part 1; they become the intro, so the hook gets part 2 (COPY, NEW, PASTE:
+  parts keep their order). There one bar of drums is built in **STEP** (chapter 7). BASS RIFF writes the bass in
+  **PLAY** with the beat stopped: the wheel moves the cursor to the step, a pad writes the note; a chord is one pad held
+  and the others tapped, its length comes afterwards from NOTE · LENGTH. Two bars are written, the other six are made with
+  BAR · COPY and BAR · PASTE and get their own notes by tapping over them; a note outside the key is moved with
+  LOCK › PITCH. PIANO sets the chords bar by bar in CHORD, LEFT HAND copies whole tracks (TRACK · COPY, TRACK · PASTE,
+  TRACK · + SOUND), HORNS writes three horn voices, CHRISTMAS adds bells, claps, a tambourine, a tuned timpani with a
+  roll and a crash. SOUND is the mix: LEVEL, PAN and REVERB for every track, two track effects and the MASTER. VERSE,
+  BRIDGE, OUTRO and SONG turn the hook into a song of six parts: copy and name parts, mute tracks, give a part its own
+  sounds, put a late vibrato on a single step, double bars, carry tracks into the intro and chain the parts. Whenever a
+  step asks you to listen, ▶ plays from the start of what you just built.
+
+**How a tour works.** Each step shows two short lines in the display, and everything you are meant to touch has a
+blinking orange frame: sliders with their target position, the wheel, ◀ ▶, knobs, SET, ▶, REC, the SHIFT lever,
+function keys, pads and steps. A step moves on as soon as you have done exactly what it says. A step can hold several
+moves (a whole bar of notes, a sound with its folder and list); the frame always shows the next one. When a step asks
+you to **hold** a pad: in STEP a short tap changes nothing, and the wheel works only while you hold the pad; in PLAY
+the held pad takes more notes from other pads (a chord) and its length from the wheel, and letting go finishes the
+note.
+
+While a tour runs the device is **locked to the step**: only the framed controls work, so you cannot wander off or
+change something by accident. Everything else stays where it is until a later step needs it. Three things always work:
+**▶** (listen whenever you like), the pads in PLAY, CHORD and SHAPE (they sound, but change nothing), and on a step
+that asks you to turn a knob all four knobs, for as long as you like; such a step moves on with **NEXT**. If you press
+something that is locked, or do nothing right for 15 seconds, a shadow falls over the device; everything you can use in
+this step stays bright. **END** leaves the tour at any time and unlocks everything.
 
 The tap targets in the tour field: **BACK** rewinds one tip: view, function, SHIFT and everything made since then are
 as they were at that tip · **SKIP** does the step for you (it places the four kicks, loads the sound …) · **NEXT**
-appears on steps that only explain or let you look around; it gets its frame after a few seconds · **END** pauses the
-tour · **–** shrinks the field to its header line, **+** opens it again. While the field is open, lists, ALL and SONG
-show fewer rows around the selected one, so the field never covers your selection. To take the tour again: VIEW ›
-SETUP › **TOUR**, SET, SET (it starts from the beginning in a new empty project; your open project is saved before).
-A finished demo beat, BEAT 01, is in PROJECT › LOAD.
+appears on steps that only explain or let you look around; it gets its frame after a few seconds · **END** stops the
+tour · **–** shrinks the field to its header line, **+** opens it again. While the field is open, the display arranges
+itself above it: lists show four narrow rows around the selected one, ALL seven tracks, SONG three parts,
+and the step grid four bars that follow the cursor. If the step's target lies in a bar you do not see, a line at the
+edge of the grid points there (▼ BAR 7). When a step wants the cursor moved while SHAPE or MIX is open, the grid
+shows for that step.
 
-For a loop of your own without the tour:
+**Continuing the Christmas tour.** If you leave it from the chapter GROOVE on, END says TOUR PAUSED. The next start
+(SETUP › TOUR with XMAS, or START in the window) asks **CONTINUE** (the song as it stood at the beginning of that
+chapter, in a new project; what you had set in the unfinished chapter is gone), **RESTART** (from the beginning) or
+**DISMISS** (the place stays remembered). If you close the app in the middle of the tour, this question comes once by
+itself at the next start. Whatever was open before stays under PROJECT › LOAD. BASICS always starts from the beginning.
+
+### A loop of your own
 
 - **New project:** VIEW slider to PROJECT, the wheel to NEW PROJECT, then SET. Choose a name and a tempo.
-- **Drums step by step:** VIEW slider to TRACK. Press SHIFT + PLAY (TRACK) and tap the first pad: track 1, the kick, is
-  selected and PLAY lights again. Turn the wheel to a step and press SET to place a hit; SET again removes it. Steps 1,
-  5, 9 and 13 make a solid start.
+- **Drums with STEP:** VIEW slider to TRACK, press STEP. The 16 pads are the 16 steps of the bar. Turn the wheel to
+  track 1, the kick (the context line shows SETS 01 KICK), and tap pads 1, 5, 9 and 13; a second tap clears a step.
+  Turn the wheel on to the snare and tap pads 5 and 13.
 - **Let it run:** START/STOP (▶, top left).
-- **Play along:** while it runs, tap REC and play the snare or hi-hat pads in time. What you play lands in the loop.
-  SHIFT + SET takes the last recording back.
-- **Change a sound:** press SOUND, pick a category on the top pads, turn the wheel (the marked sound plays briefly) and
-  press SET to load it onto the track.
+- **Play along:** press PLAY (on a drum track the pads are the kit). While it runs, tap REC and play the snare or
+  hi-hat pads in time. What you play lands in the loop. SHIFT + SET takes the last recording back.
+- **Change a sound:** press SOUND, pick a category on the top pads and a folder below, turn the wheel and press SET to
+  load the marked sound onto the track. While the beat runs you already hear it in the beat when the wheel stops.
 - **Shape it:** PAGE slider to TONE. The four knobs change DJ FILTER, DECAY, SWING and REVERB of the track.
 - **Keep it:** AUTOSAVE is on, nothing gets lost. VIEW › PROJECT › EXPORT WAV turns the loop into an audio file.
 
@@ -74,7 +137,7 @@ No piano roll, no song timeline, no mixer window other than the pad view MIX/MAS
 
 ## 2. The device from top to bottom
 
-![TAKTKERN on an iPhone: header with START/STOP and REC, display, wheel, knobs, function keys and sixteen pads](../../website/public/assets/manual/device.jpg "The whole device on the iPhone, from START/STOP and REC at the top to the sixteen pads.")
+![TAKTKERN on an iPhone: header with START/STOP and REC, display, wheel, knobs, function keys and sixteen pads](bilder/device.jpg "The whole device on the iPhone, from START/STOP and REC at the top to the sixteen pads.")
 
 | Part | What it does |
 |---|---|
@@ -86,25 +149,25 @@ No piano roll, no song timeline, no mixer window other than the pad view MIX/MAS
 | **VIEW slider** | 5 positions: TRACK · ALL · SONG · PROJECT · SETUP — sets what the main display shows. |
 | **Main display** | Sequencer, lists, images, levels, messages. Top: function, track, sound; below that the context line. |
 | **PAGE slider** (left) | 6 positions: TONE · NOTE · TIMING · LOCK · TRACK · MODE — sets what the 4 knobs do. MODE shows the knobs of the current function; a function without its own shows TEMPO · SWING · METRONOME · TIME SIG. Motor fader: moves by itself when the function changes. |
-| **◀ wheel ▶** | Wheel: scroll, move the cursor, choose values. ◀ ▶: one step back/forward. |
+| **◀ wheel ▶** | Wheel: scroll, move the cursor, choose values. ◀ ▶: one step back/forward; in STEP one bar. |
 | **SET** (second label UNDO) | Confirm, set a step, load. SHIFT + SET = UNDO. |
 | **4 endless knobs** | Values of the current knob page. Turn with a finger in a circle, 24 detents per turn; the display shows the value. |
 | **SHIFT lever** | Switches to the second key layer. Lever up = off, down = on. Stays on until you tap SHIFT again. |
-| **8 function keys** | Set what the 16 pads do. Each has a second function (small print) via SHIFT. |
+| **8 function keys** | Two rows of four. Set what the 16 pads do. Each has a second function (small print) via SHIFT. |
 | **16 pads** (4 × 4) | Play, select, switch — depending on the function key. |
 
-**The 8 function keys** (main function / with SHIFT):
+**The 8 function keys** (row 1, then row 2; main function / with SHIFT):
 
 | Key | Main function | With SHIFT |
 |---|---|---|
-| PLAY | Pads play the selected track | TRACK |
-| CHORD | Chords of the key | KEY |
-| EDIT | Copy, paste, parts | PART |
+| PLAY | Pads play the selected track | TRACK: select a track |
+| STEP | Pads are the 16 steps of the bar | KIT: build the drum kit |
+| EDIT | Copy, paste, parts | PART: switch parts |
 | MUTE | Mute tracks | SOLO |
-| KIT | Build the drum kit | SAMPLE |
-| FX | Track effects | PUNCH-IN |
-| SOUND | Load a sound | SHAPE |
-| MIX | Levels of all tracks | MASTER |
+| CHORD | Chords of the key | KEY: root note and scale |
+| FX | Track effects | PUNCH-IN: live effects on the mix |
+| SOUND | Load a sound; sampling under SAMPLE | SHAPE: shape the sound |
+| MIX | Levels of all tracks | MASTER: bus effects |
 
 ---
 
@@ -112,13 +175,15 @@ No piano roll, no song timeline, no mixer window other than the pad view MIX/MAS
 
 - **Exactly one function key is always lit.** It sets what the pads do. The display shows the matching list or view.
 - **SHIFT** switches layers: the active function jumps straight to its counterpart (e.g. SOUND → SHAPE). SHIFT stays on
-  until you tap it again. Exception: in TRACK, a pad selects the track, jumps back to PLAY, and SHIFT turns off.
+  until you tap it again. Exception: in TRACK, a pad selects the track, SHIFT turns off, and the pads go back to
+  STEP if that was the function you used last, otherwise to PLAY.
 - **Wheel + SET:** the wheel selects, SET executes. In lists: the wheel marks, SET loads/opens.
-- **Knobs:** the PAGE position sets their meaning. Functions with their own MODE page (CHORD, SHAPE, KIT,
-  MIX, MASTER, PROJECT, SETUP) move the PAGE slider to MODE automatically; going back to PLAY etc. returns it to the page
+- **Knobs:** the PAGE position sets their meaning. CHORD, KEY, SHAPE, MIX and MASTER and the views PROJECT and
+  SETUP move the PAGE slider to MODE automatically; going back to PLAY etc. returns it to the page
   that was last open there. Moving it by hand always works. A finger on the slider holds it in place.
 - **Confirmations:** deleting and replacing ask "PRESS SET AGAIN · … ?" — SET confirms, any other press or change cancels.
-- **Undo:** SHIFT + SET, up to 50 steps. Exceptions: in name entry and in the KIT lists, SET has its normal meaning there.
+- **Undo:** SHIFT + SET, up to 50 steps. Exceptions: in name entry and in the KIT lists PICK SAMPLE and LOAD KIT
+  (KIT itself is SHIFT + STEP), SET has its normal meaning.
 - **Messages** appear briefly in the display (e.g. "DELETED", "ALL 16 USED").
 - **Haptics and UI sounds:** every control gives a small pulse and a quiet mechanical sound
   (adjustable in SETUP). Pads that play a note do not click. UI sounds are never in a recording or export.
@@ -139,7 +204,8 @@ No piano roll, no song timeline, no mixer window other than the pad view MIX/MAS
   SOLO applies everywhere. A part is as long as its longest track. Parts can have a name (up to 12 characters).
 - **CHAIN on:** START/STOP plays all parts in order from the selected part, then part 1 again. CHAIN off: the selected
   part loops.
-- **Time signature:** 4/4, 3/4, 6/8 (PROJECT, MODE). One bar = 16 or 12 steps.
+- **Time signature:** 4/4, 3/4, 6/8 (PROJECT, MODE). One bar = 16 or 12 steps. When you change it, an empty track
+  that is one bar long stays one bar long; tracks with notes keep their length.
 - **Key:** one for the whole project (SHIFT + CHORD). Notes are stored as absolute pitches; changing the key does not change existing notes.
 
 ---
@@ -149,18 +215,19 @@ No piano roll, no song timeline, no mixer window other than the pad view MIX/MAS
 - **TRACK:** the step sequencer of the selected track. One row = one bar (up to 8 rows); rows beyond the track length
   are dimmed. Cursor = orange frame. Context line: BAR · STEP · LENGTH. Marks in the grid: lines for notes
   (short line = mini note), slant = glide, orange dot = lock, ticks = ratchet, offset = micro timing.
-  In KIT the display shows the slot's waveform, in SHAPE an image of the section.
+  In KIT the display shows the slot's waveform, in SHAPE an image of the section. In STEP the pads show the bar at
+  the cursor (chapter 7, STEP).
 - **ALL:** all 16 tracks in the current bar. The wheel selects a track, SET opens it in TRACK. Shows how many tracks are muted/soloed.
 - **SONG:** list of the parts (with names) and their bars, the playing part with progress. The wheel selects, SET jumps there (while playing: at the end of the bar).
-- **PROJECT:** list NAME · ARTIST · SAVE · SAVE AS · LOAD · DELETE · NEW PROJECT · EXPORT WAV · EXPORT STEMS · TAP TEMPO · KEY. Knobs (MODE):
+- **PROJECT:** list NAME · ARTIST · SAVE · SAVE AS · LOAD · DELETE · NEW PROJECT · EXPORT WAV · EXPORT STEMS · TAP TEMPO. Knobs (MODE):
   TEMPO · SWING (sets all tracks) · METRONOME (volume) · TIME SIG. See chapter 16.
 - **SETUP:** device settings, HELP and INFO. See chapter 17.
 
-![TRACK view: the steps of the selected track in rows of one bar](../../website/public/assets/manual/view-track.jpg "TRACK: the steps of one track.")
-![ALL view: all 16 tracks in the current bar](../../website/public/assets/manual/view-all.jpg "ALL: all 16 tracks in one bar.")
-![SONG view: the list of parts with their bars](../../website/public/assets/manual/view-song.jpg "SONG: the parts of the song.")
-![PROJECT view: name, artist, save, load and export](../../website/public/assets/manual/view-project.jpg "PROJECT: save, load, export.")
-![SETUP view: device settings, HELP and INFO](../../website/public/assets/manual/view-setup.jpg "SETUP: device settings, HELP and INFO.")
+![TRACK view: the steps of the selected track in rows of one bar](bilder/view-track.jpg "TRACK: the steps of one track.")
+![ALL view: all 16 tracks in the current bar](bilder/view-all.jpg "ALL: all 16 tracks in one bar.")
+![SONG view: the list of parts with their bars](bilder/view-song.jpg "SONG: the parts of the song.")
+![PROJECT view: name, artist, save, load and export](bilder/view-project.jpg "PROJECT: save, load, export.")
+![SETUP view: device settings, HELP and INFO](bilder/view-setup.jpg "SETUP: device settings, HELP and INFO.")
 
 ---
 
@@ -201,11 +268,15 @@ No piano roll, no song timeline, no mixer window other than the pad view MIX/MAS
 
 ## 7. The function keys and their pads
 
+In the order of the keys: row 1 PLAY · STEP · EDIT · MUTE, row 2 CHORD · FX · SOUND · MIX; each with its second
+function (SHIFT) right after it.
+
 ### PLAY (pads play the selected track)
 - **Melodic track:** 14 notes = two octaves of the key. Top right **OCT ↓ / OCT ↑** (−2 … +2, remembered per track).
   **Coach light:** ROOT = root note brightest, PLAYING = notes currently sounding on other tracks, TRY = notes
   coming on other tracks in the next bar.
-- **Kit track (1–8):** 16 pads: rows 1–2 = kit tracks 1–8, rows 3–4 = hits on tracks 9–16 (melodic and empty tracks dark).
+- **Kit track (1–8):** 16 pads: rows 1–2 = kit tracks 1–8, rows 3–4 = hits on tracks 9–16 (melodic and empty tracks
+  dark). Play the kit live; record with REC.
 - **Drum track 9–16:** 16 velocities of the same hit (MPC "16 Levels").
 - **Vocal track:** pads 1–8 = takes, row 3 = DELETE TAKE (chapter 15).
 - **Stopped:** a pad writes the note to the step under the cursor, the cursor moves on. Hold a pad + more pads =
@@ -214,7 +285,73 @@ No piano roll, no song timeline, no mixer window other than the pad view MIX/MAS
 - **Playing:** pads only play; with REC they record.
 
 ### TRACK (SHIFT + PLAY)
-16 pads = 16 tracks; a tap selects the track and jumps back to PLAY (SHIFT turns off). Lit pads = track is playing.
+16 pads = 16 tracks; a tap selects the track, SHIFT turns off, and the pads return to STEP if STEP was the last
+function you used without SHIFT, otherwise to PLAY. Lit pads = track is playing.
+
+### STEP (step sequencer)
+Like the step keys of a Roland TR: choose the instrument, tap the steps. In VIEW › TRACK the 16 pads are the 16 steps
+of the bar at the cursor, row by row from the top left (in 3/4 and 6/8 a bar has twelve steps and the last row stays
+dark). The first pad names the bar, and the first pad of every beat carries BEAT 2, BEAT 3 …: a beat is four steps in
+4/4 (BEAT on pads 5, 9, 13) and 3/4 (pads 5, 9) and three steps in 6/8 (pads 4, 7, 10). Set steps are orange, the tail of a long note pale
+orange, empty steps dark; steps past the end of the track are dark and do nothing.
+- **Tap** sets a step (it sounds once) or clears it. A tap in the middle of a long note starts a new note there; the
+  long one ends before it. **Hold** a pad (about 0.3 s) to select that step without setting it: TIMING, LOCK and NOTE
+  then work on it.
+- **◀ ▶** page through the bars; at the first and last bar they stop (FIRST BAR, LAST BAR). The context line shows
+  BAR 2/4 · STEP 1.
+- **Wheel:** selects the track, all 16 of them; the new track sounds once (empty and vocal tracks stay silent). The
+  context line shows on the right what a tap sets, e.g. SETS 02 SNARE or SETS C3. In ALL and SONG the wheel selects a
+  track or part as usual.
+- **Melodic track:** a tap sets the note shown under SETS. **Hold a step and turn the wheel** to change its note
+  (one of the 14 notes of the PLAY pads, in the track's octave); it sounds, and the next taps set the same note. Several
+  notes on the step move together. On an empty held step the wheel only chooses the note for the next tap. On a drum
+  track the wheel does nothing while a step is held.
+- **SET** sets or clears the step at the cursor; **hold SET and turn the wheel** to clear every step the cursor passes
+  (chapter 8).
+- **While the beat plays** the playing step is bright; setting and clearing go on, the pads do not play live.
+- A vocal track has no steps (VOCALS · NO STEPS).
+
+### KIT (SHIFT + STEP)
+Builds the drum kit of tracks 1–8.
+- Rows 1–2: select slot = track 1–8. The display shows the slot's waveform.
+- Rows 3–4: PICK SAMPLE · PREVIEW · SAVE KIT · LOAD KIT · COPY SLOT · PASTE SLOT · CLEAR SLOT.
+- **PICK SAMPLE** shows all kit pieces by folder and genre, like SOUND › DRUMS (only the last chosen genre open,
+  chapter 10), and after them your own samples. The marked piece plays briefly; while the beat runs, the slot already
+  plays it in the beat. SET puts it into the slot.
+- **LOAD KIT** lists the ready-made kits under PRESETS and your own kits under USER; SET loads either. Ready-made kits:
+  808 CLASSIC, RHYTHM 78, ANALOG 606, 909 HOUSE, TRAP, BOOM BAP, LO-FI DUST, HOUSE, AMAPIANO, ELECTRO, HARD TECHNO,
+  HARDSTYLE, ACOUSTIC, PERCUSSION and, with the Christmas content, XMAS POP. They cannot be renamed or deleted
+  (PRESET KIT), and SAVE KIT cannot use their names (NAME TAKEN).
+- User kits apply across the whole device; while the kit list is open, the pads RENAME and DELETE (with confirmation)
+  act on the marked kit.
+- SAVE KIT includes all SHAPE values of the 8 drum tracks. Shaping a slot: SHIFT + SOUND (SHAPE).
+- Because SHIFT is lit here, SET in PICK SAMPLE and LOAD KIT keeps its normal meaning (not UNDO).
+
+### EDIT
+- Row 1: COPY PART · PASTE PART · NAME PART · DELETE PART (asks first; the last part stays)
+- Row 2: COPY TRACK · PASTE TRACK · CLEAR TRACK · PASTE + SOUND
+- Row 3: COPY BAR · PASTE BAR · CLEAR BAR · DOUBLE BAR
+- Row 4: NUDGE ← · NUDGE → · NEW PART · CHAIN on/off
+- **COPY PART** stores the whole current part (notes, lengths, mutes, takes, sounds, knobs, effects,
+  mix). **PASTE PART** overwrites the current part with it; the copy is independent afterwards, the name stays. To
+  make part 3 like part 1: select part 1, COPY PART, select part 3, PASTE PART. Pasted into another project, the part
+  arrives without takes: recordings belong to the project they were made in.
+- **NEW PART** creates an empty part after the current one, one bar long in the project's time signature, with its
+  sounds and settings, and selects it.
+- **NAME PART** opens name entry (wheel = letter, ◀ ▶ = position, DONE). Empty = back to "PART n".
+- **PASTE TRACK** takes over notes, length, track tempo, track effects, level, pan and echo of the copied track;
+  sound, SHAPE and sound knobs of the target track stay. **PASTE + SOUND** pastes the same plus the instrument,
+  SHAPE (including sample start, length etc.) and sound knobs — a complete copy of the track.
+- Acts on the selected track in the selected part, or on the bar under the cursor. With 16 parts: "ALL 16 USED".
+- Undo: SHIFT + SET.
+
+### PART (SHIFT + EDIT)
+Pads = parts (bright = exists, orange = playing, dark = empty); a named part shows its name in large type. Tap
+when stopped = immediately, when playing = at the end of the bar.
+Because SHIFT is on, SET means UNDO here; to jump in the SONG view, turn SHIFT off first.
+
+### MUTE / SOLO (SHIFT + MUTE)
+MUTE: a pad mutes the track in the current part. SOLO: hear only these tracks, applies in the whole song.
 
 ### CHORD
 - **Rows 1–2:** the 7 chords of the key (name on the pad), on the right **ARP** (tap: ARP OFF → ARP ↑ → ARP ↓ → ARP ↑↓).
@@ -238,47 +375,13 @@ No piano roll, no song timeline, no mixer window other than the pad view MIX/MAS
   Drum and vocal track: "—". ARP plays the notes of the step one after another.
 
 ### KEY (SHIFT + CHORD)
-The pads show 12 root notes + 4 scales (MINOR · MAJOR · DORIAN · PENTA). Applies to PLAY pads, CHORD, coach light and
-TUNE/HARMONY. The PAGE slider moves to MODE, where the knobs set TEMPO · SWING · METRONOME · TIME SIG.
-
-### EDIT
-- Row 1: COPY PART · PASTE PART · NAME PART · DELETE PART (asks first; the last part stays)
-- Row 2: COPY TRACK · PASTE TRACK · CLEAR TRACK · PASTE + SOUND
-- Row 3: COPY BAR · PASTE BAR · CLEAR BAR · DOUBLE BAR
-- Row 4: NUDGE ← · NUDGE → · NEW PART · CHAIN on/off
-- **COPY PART** stores the whole current part (notes, lengths, mutes, takes, sounds, knobs, effects,
-  mix). **PASTE PART** overwrites the current part with it; the copy is independent afterwards, the name stays. To
-  make part 3 like part 1: select part 1, COPY PART, select part 3, PASTE PART. Pasted into another project, the part
-  arrives without takes: recordings belong to the project they were made in.
-- **NEW PART** creates an empty part after the current one, with its sounds and settings, and selects it.
-- **NAME PART** opens name entry (wheel = letter, ◀ ▶ = position, DONE). Empty = back to "PART n".
-- **PASTE TRACK** takes over notes, length, track tempo, track effects, level, pan and echo of the copied track;
-  sound, SHAPE and sound knobs of the target track stay. **PASTE + SOUND** pastes the same plus the instrument,
-  SHAPE (including sample start, length etc.) and sound knobs — a complete copy of the track.
-- Acts on the selected track in the selected part, or on the bar under the cursor. With 16 parts: "ALL 16 USED".
-- Undo: SHIFT + SET.
-
-### PART (SHIFT + EDIT)
-Pads = parts (bright = exists, orange = playing, dark = empty); a named part shows its name in large type. Tap
-when stopped = immediately, when playing = at the end of the bar.
-Because SHIFT is on, SET means UNDO here; to jump in the SONG view, turn SHIFT off first.
-
-### MUTE / SOLO (SHIFT + MUTE)
-MUTE: a pad mutes the track in the current part. SOLO: hear only these tracks, applies in the whole song.
-
-### KIT
-- Playing the kit: PLAY on a drum track shows the kit pads — rows 1–2 = kit tracks 1–8, rows 3–4 = drum sounds on
-  tracks 9–16 (dark = melodic or empty). Play live; record with REC.
-- Rows 1–2: select slot = track 1–8.
-- Rows 3–4: PICK SAMPLE · PREVIEW · SAVE KIT · LOAD KIT · COPY SLOT · PASTE SLOT · CLEAR SLOT.
-- PICK SAMPLE shows all kit pieces by folder and genre, like SOUND › DRUMS (only the last chosen genre open, chapter 10).
-- User kits apply across the whole device; in the kit list SET loads, RENAME and DELETE (with confirmation) are pads.
-- SAVE KIT includes all SHAPE values of the 8 drum tracks. Shaping a slot: SHIFT + SOUND (SHAPE).
+The pads show 12 root notes + 4 scales (MINOR · MAJOR · DORIAN · PENTA). Applies to PLAY pads, CHORD, STEP, coach light
+and TUNE/HARMONY. The PAGE slider moves to MODE, where the knobs set TEMPO · SWING · METRONOME · TIME SIG.
 
 ### FX = TRACK FX (effects of the selected track)
 Pads show only effects that suit the sound (list in chapter 12). Tap = add/remove, **at most 3 per track**.
 MODE: knobs 1–3 = amount of effect 1–3; on tracks 1–8 knob 4 = **GLUE** (glues the drums together, acts on all
-kit tracks). The chain is shown in the display. Vocal effects: see chapter 15.
+kit tracks). The chain is shown in the display. Bottom right: **PEDALS ▸** (chapter 12). Vocal effects: see chapter 15.
 
 ### PUNCH-IN (SHIFT + FX)
 16 performance effects on the whole mix: **hold = on while your finger stays down; double-tap = latch**,
@@ -286,8 +389,10 @@ double-tap again = release. List in chapter 12.
 
 ### SOUND (load a sound)
 Top 8 categories, bottom up to 7 folders + **PREVIEW** (bottom right). List in the display, the wheel marks (the marked
-sound plays briefly as soon as the wheel stops), SET loads it onto the track. More than 7 folders: the seventh pad
-pages on with each tap. List of sounds in chapter 10.
+sound plays briefly as soon as the wheel stops; while the beat runs, the track already plays it in the beat), SET loads
+it onto the track. More than 7 folders: the seventh pad pages on with each tap. In the category **SAMPLE** the bottom
+pads are the sampling tools RECORD · IMPORT · RESAMPLE · TYPE · NAME · DELETE · VOCALS · PREVIEW (chapter 14). List of
+sounds in chapter 10.
 
 ### SHAPE (SHIFT + SOUND)
 Shape the track's sound — chapter 11.
@@ -298,8 +403,10 @@ level; a line shows where LEVEL is set; the peak holds briefly.
 
 ### MASTER (SHIFT + MIX)
 Bus effects (chapter 12), tap = on/off, **at most 4 at once**, knobs 1–4 = amount. Row 4: **REVERB** and
-**ECHO** — tapping shows their knobs (tap again = back to the amounts). Display top: bus level L/R,
-"LIMIT −x DB" when the protection limiter kicks in, "TOO LOUD" from 6 dB. MASTER applies in the WAV export, not in the stems.
+**ECHO** — tapping shows their knobs (tap again = back to the amounts); bottom right **PEDALS ▸**. Display top: bus
+level L/R, "LIMIT −x DB" when the protection limiter kicks in, "TOO LOUD" from 6 dB. MASTER applies in the WAV export,
+not in the stems. The MASTER volume (MIX page) sits at the very end, after the bus effects and PUNCH-IN: it changes how
+loud the result is, not how hard GLUE, TAPE, LOUDER or MAXIMIZER work.
 
 ---
 
@@ -308,6 +415,11 @@ Bus effects (chapter 12), tap = on/off, **at most 4 at once**, knobs 1–4 = amo
 - TRACK view, stopped: the wheel or ◀ ▶ moves the cursor, **SET sets/deletes the step** (melodic track: sets the note
   A2, drum track: the hit; the set note sounds once). The right note is better entered with a pad: in PLAY
   tapping a pad writes that note at the cursor. Tapping a cell in the display also works.
+- **Clearing many steps:** hold SET and turn the wheel; every note of the track the cursor passes is cleared, the
+  context line says HOLD SET · WHEEL CLEARS, letting go shows CLEARED and the number. The whole move is one UNDO.
+  Works in the TRACK view, also while the beat plays and in STEP (the pads follow the bar), not on vocal tracks.
+- **STEP** sets steps by tapping pads, like a drum machine; hold a step pad and turn the wheel to change its note
+  (chapter 7, STEP).
 - A step can hold up to 8 notes (chord). NOTE values apply to the whole step.
 - **Mini notes:** NOTE › LENGTH below 1 STP → 1/2, 1/4, 1/8 STP. Can be combined with MICRO, RATCHET (the mini length then applies to
   each hit) and GLIDE (a glide note directly after a mini note does not glide, the mini note is already over).
@@ -350,7 +462,10 @@ Bus effects (chapter 12), tap = on/off, **at most 4 at once**, knobs 1–4 = amo
   PART takes them along. A value stays until the next one comes, also across the end of the part; when stopped the
   knobs show and set the basic value. ECHO TIME and PING-PONG are choices and do not record.
 - Length of a played-in note = how long the pad was held, at least 1 step. Pads pressed together = chord.
-- **CAPTURE (SHIFT + REC):** brings into the track, after the fact, what you played without REC during the last REC LENGTH bars. On SHAPE and MASTER (themselves already SHIFT + SOUND and SHIFT + MIX), REC always switches recording.
+- **CAPTURE (SHIFT + REC):** brings into the track, after the fact, what you played without REC during the last REC
+  LENGTH bars. Whenever SHIFT is lit, REC means CAPTURE, also in the second functions TRACK, KIT, PART, SOLO, KEY and
+  PUNCH-IN. Only in SHAPE and MASTER (SHIFT + SOUND and SHIFT + MIX) REC always switches recording, so that knob moves
+  can be recorded there.
 - Undoing a recording: SHIFT + SET.
 
 ---
@@ -359,22 +474,37 @@ Bus effects (chapter 12), tap = on/off, **at most 4 at once**, knobs 1–4 = amo
 
 **Categories (top pads):** DRUMS · BASS · KEYS · SYNTH · PADS · LEADS · FX · SAMPLE
 
-| Category | Folders (bottom pads) |
+| Category | Folders (bottom pads) and what is in them |
 |---|---|
-| DRUMS | KICK · SNARE · CLAP · HI-HAT · CYMBAL · TOM · PERC (+ USER); in the list grouped by genre (only the last chosen one open): ANALOG 808/909 (Analog 808, Analog 909) · HIP-HOP/TRAP · LO-FI (with the kits Boom-Bap and Lo-Fi Dust) · HOUSE/TECHNO (with Amapiano) · ELECTRO · HARD (with Hardstyle and Hardtekk) · ACOUSTIC |
-| BASS | SYNTH BASS · 808 (13 long 808s, root note measured, play notes) · ELECTRIC BASS · UPRIGHT BASS |
-| KEYS | GRAND PIANO · E-PIANO (tine and reed e-piano, FM e-piano, stage piano, reed piano) · ORGAN · MALLETS · PLUCKED |
-| SYNTH | PLUCK · STAB · CLAVI |
-| PADS | SYNTH PAD · CHOIR · STRINGS · SOLO STRINGS |
-| LEADS | SYNTH LEAD · SAX · FLUTE · WOODWIND · BRASS |
-| FX | RISER · IMPACT · SWEEP · SIREN · LASER · GLITCH · VINYL · SCRATCH (scratches, rewinds, record stop) |
-| SAMPLE | your samples and the actions (chapter 14) |
+| DRUMS | KICK, SNARE, CLAP, HI-HAT, CYMBAL, TOM, PERC (+ USER). In the list grouped by genre (only the last chosen one open): ANALOG 808/909 (Analog 808, Analog 909, Analog 78 rhythm box, Analog 606), HIP-HOP/TRAP, LO-FI (with the kits Boom-Bap and Lo-Fi Dust), HOUSE/TECHNO (with Amapiano), ELECTRO, HARD (with Hardstyle and Hardtekk), ACOUSTIC, XMAS (kit XMAS Pop: concert bass drum, 80s snare, church clap, sleigh bells as hi-hats, tambourine, tubular bell, cymbal bell, orchestra snare, timpani) |
+| BASS | SYNTH BASS, 808 (13 long 808s, root note measured, play notes), ELECTRIC BASS, UPRIGHT BASS, XMAS |
+| KEYS | GRAND PIANO, E-PIANO (tine and reed e-piano, FM e-piano, stage piano, reed piano), ORGAN, MALLETS (with steel tongue drum), BELLS (tubular bells, hand chimes, toy glockenspiel, music box), PLUCKED, XMAS |
+| SYNTH | PLUCK, STAB · CLAVI, XMAS |
+| PADS | SYNTH PAD, CHOIR (with choir aah and ooh), STRINGS, SOLO STRINGS, BOWED (bowed psaltery, wine glasses), XMAS |
+| LEADS | SYNTH LEAD, SAX, FLUTE (with ocarina and piccolo), WOODWIND, REED (harmonica, accordion), BRASS |
+| FX | RISER, IMPACT, SWEEP, SIREN · LASER, GLITCH, VINYL · SCRATCH (crackle, needle drop, scratches, rewinds, record stop), XMAS (fireplace, ho ho ho, church bells, match and candle, toy train whistle, wind chimes) |
+| SAMPLE | your samples and the sampling tools (chapter 14) |
+
+New in 1.2.0, for everyone: steel tongue drum, tubular bells, hand chimes, toy glockenspiel, music box, choir aah and
+ooh, bowed psaltery, wine glasses, ocarina, piccolo, harmonica and accordion, and the drum machines Analog 78 and
+Analog 606. The genre XMAS, the folder FX › XMAS and the folders XMAS in BASS, KEYS, SYNTH and PADS are part of the
+Christmas content (chapter 0); without it they are not in the list.
+
+**XMAS presets:** in BASS, KEYS, SYNTH and PADS the folder XMAS holds 14 ready-made Christmas settings of sounds the
+app already has (for example FM Snow Bells, Warm Winter Pad, Sleigh Bass, Angel Choir, Xmas 808, Candy Pluck). Each
+one is the original sound with its SHAPE values and DECAY, loads like one of your own sounds and is marked PRESET; it
+cannot be deleted or renamed. The original stays in its own folder. Effects of the track are not changed.
 
 - **Drum genres collapsed:** in DRUMS only the genre you last chose a drum sound from is expanded
   ("−" before the name); the others each appear as one row with "+" (SET OPENS). SET on a
   "+" row expands it and collapses the other, SET on the open one collapses everything. A new project starts with
   ANALOG 808/909 (the starting kit); the open genre is saved with the project.
-- **Preview:** when the wheel stops on an entry, it plays briefly (also in KIT › PICK SAMPLE). The PREVIEW pad plays the marked entry. Genre rows do not sound.
+- **Preview:** when the wheel stops on an entry, it plays briefly (also in KIT › PICK SAMPLE). The PREVIEW pad plays
+  the marked entry. Genre and group rows do not sound.
+- **Hear it in the beat:** while the beat runs, the track already plays the marked sound in the running part as soon as
+  the wheel rests on it (also in KIT › PICK SAMPLE). SET keeps it; turning on, another function, view, list, track,
+  part or project, or stopping brings the old sound back.
+- **Ready-made kits** for tracks 1–8 are under KIT › LOAD KIT (chapter 7, KIT).
 - **User sounds:** SHAPE › SAVE stores a shaped sound in its category in the subfolder USER (message e.g. "BASS · USER").
 - Changing the sound changes the track name and track type immediately; notes stay.
 
@@ -389,11 +519,11 @@ melodic = root, third, fifth, octave of the key; drum = 4 velocities.
 | Section | Knobs |
 |---|---|
 | SAMPLE | START · LENGTH · TUNE (±24 semitones, whole track) · REVERSE |
-| ENVELOPE | ATTACK · DECAY · SUSTAIN · RELEASE |
-| FILTER | TYPE · CUTOFF · RESONANCE · ENV AMT |
-| LFO | TARGET (pitch/filter/level) · RATE · DEPTH · WAVE |
-| DIRT | DRIVE (rounded clipping) · BITCRUSH (stair steps) |
-| VOICE | MONO/POLY (melodic only) · GLIDE (monophonic only) · UNISON · CHOKE (drums only: hits of the same group cut each other off, e.g. hi-hat closed/open) |
+| ENVELOPE | ATTACK · DECAY (time until silence) · SUSTAIN (only with DECAY below NATURAL, else —) · RELEASE (curved fade like DECAY) |
+| FILTER | TYPE · CUTOFF · RESONANCE · ENV AMT (with DECAY NATURAL the filter opens on each hit and closes in 0.45 s) |
+| LFO | TARGET (pitch/filter/level) · RATE (4 BARS … 1/16, 1/8T, 6 HZ for a vibrato at any tempo) · DEPTH · WAVE. On pitch, DEPTH shows cents (a vibrato sits around ±15–35 CT) and the vibrato fades in over 0.35 s after each note (drum and FX sounds move at once). WAVE: SINE · TRIANGLE (starts in the middle) · SQUARE · SAW · RAMP DOWN |
+| DIRT | DRIVE (rounded clipping, oversampled) · BITCRUSH (stair steps, audible from the first steps) |
+| VOICE | MONO/POLY (melodic only) · GLIDE (monophonic only) · UNISON (2–4 voices, spread ±8 cents) · CHOKE (drums only: hits of the same group cut each other off, e.g. hi-hat closed/open) |
 | GRANULAR | POSITION · SIZE (grain 10–250 ms) · DENSITY (0 = off) · SPREAD |
 | PITCH (envelope) | START (±24 semitones at the attack) · TIME · CURVE — for kicks, 808 glides, toms, zaps |
 | LOOP | MODE (AUTO = like the instrument · ON · OFF) · START · LENGTH · X-FADE |
@@ -470,13 +600,16 @@ A protection limiter sits at the end.
 
 ---
 
-## 14. Sampling (SAMPLE = SHIFT + KIT)
+## 14. Sampling (SOUND › SAMPLE)
 
-Top two rows of pads: **RECORD · IMPORT · RESAMPLE · VOCALS** and **TYPE · NAME · DELETE · PREVIEW**. The display lists
-your samples; the wheel scrolls, SET loads the marked one onto the selected track. To undo, leave SAMPLE first (here SET
-loads and deletes, so SHIFT + SET is not UNDO). Samples also appear in SOUND › SAMPLE (to load one like any other
-sound) and in KIT › PICK SAMPLE.
+Press SOUND and tap the category **SAMPLE** (top pads, bottom right). The display lists your samples; the bottom pads
+are the tools: **RECORD · IMPORT · RESAMPLE · TYPE** and **NAME · DELETE · VOCALS · PREVIEW**. The wheel marks a
+sample (it plays briefly; while the beat runs, the track already plays it in the beat), SET loads it onto the selected
+track. Samples also appear in KIT › PICK SAMPLE, after the kit pieces.
 
+- **Groups:** the list sorts your samples into groups that open and close like the drum genres: RECORDINGS (RECORD and
+  RESAMPLE), IMPORTS (single files) and one group per imported folder, named after the folder. Only the group you used
+  last is open; SET on a group row opens it and closes the other, SET on the open one closes it.
 - **RECORD:** the display shows READY, input level and which mic is recording (AIRPODS · IPHONE · WIRED). Recording
   starts by itself as soon as you are louder than the **threshold** (knob 1). End: RECORD again or SET, after 30 s
   by itself; changing function or app discards it. Afterwards silence at start/end is removed, normalized, name via the wheel
@@ -486,19 +619,26 @@ sound) and in KIT › PICK SAMPLE.
   speaker, it gets into the mic and disturbs TUNE and HARMONY. Sound never comes from the earpiece. While recording you do not hear yourself, the
   beat keeps playing but does not go into the recording. Without headphones the mic can pick up the beat from the speaker.
   First recording: iOS asks for the mic; denied → "MIC OFF · SETTINGS".
-- **IMPORT:** Files app, WAV · AIFF · MP3 · M4A · FLAC, at most 30 s (longer is cut off). Lands in SAMPLE, not automatically on a track.
-- **RESAMPLE:** records one pass of the current part as it sounds (like the export), as a sample in SAMPLE.
+- **IMPORT:** opens the Files app. Choose one or several files, or a **whole folder** (its subfolders are read too, at
+  most 200 files per import): WAV · AIFF · MP3 · M4A · FLAC, each at most 30 s (longer is cut off). The display then says
+  what arrived, e.g. "3 SAMPLES" with "IMPORTED · 1 CUT AT 30 S · 2 UNREADABLE"; a single file shows its name. Imports
+  land in the list, not automatically on a track. An imported sample keeps its file name (up to 48 characters) in the
+  list; the marked row scrolls slowly through a long name, the others end with "…". Pads, track name and messages use
+  the short name of up to 12 characters.
+- **RESAMPLE:** records one pass of the current part as it sounds (like the export), as a sample in the list.
 - **TYPE:** suggests MELODIC (with recognizable pitch, root note detected) or ONE-SHOT; TYPE switches, knob 1 = ROOT.
   Type and root note apply across the whole device. The track type follows the type.
-- **NAME** renames (projects remember the sample by ID, renaming does not change any sound). **DELETE** asks first and
-  says how many projects/kits use it. If a sample is missing, the track stays silent and the display shows "SAMPLE MISSING".
+- **NAME** renames (the short name; projects remember the sample by ID, renaming does not change any sound). **DELETE**
+  asks first and says how many projects/kits use it. If a sample is missing, the track stays silent and the display
+  shows "SAMPLE MISSING".
+- **VOCALS** turns the selected track into a vocal track (chapter 15).
 - Slicing does not exist (yet).
 
 ---
 
 ## 15. VOCALS — recording your voice over the beat
 
-- **Creating:** select a track → SAMPLE (SHIFT + KIT) › **VOCALS**. The track becomes a vocal track and is immediately 8 bars long (only
+- **Creating:** select a track → SOUND › SAMPLE › **VOCALS**. The track becomes a vocal track and is immediately 8 bars long (only
   in the current part). Another sound via SOUND makes it normal again; takes stay saved.
 - **Recording:** REC on (the REC page appears), START/STOP → count-in (at least 1 bar) → the beat plays, you rap/sing →
   after **one pass** of the track REC turns off by itself, the beat keeps playing. If everything is already running, the
@@ -557,7 +697,8 @@ sound) and in KIT › PICK SAMPLE.
 - **SAVE AS:** copy under a new name (vocal takes come along, random sounds the same); afterwards you work in the
   copy, the original stays as it was a moment ago. Its own name is not allowed; another existing one only after
   "PRESS DONE AGAIN · REPLACE …?".
-- **LOAD:** list, wheel + SET. NEW/LOAD reset the octave to 0.
+- **LOAD:** list, wheel + SET. NEW/LOAD reset the octave to 0. The list holds your projects, the demo beat BEAT 01
+  and, with the Christmas content, the song TINSEL SWING (chapter 0).
 - **DELETE:** the same project list as LOAD; SET asks "PRESS SET AGAIN · DELETE NAME?", the second SET deletes (with its
   takes; user samples and kits stay). The loaded project is protected ("LOAD ANOTHER FIRST"). No undo.
 - **NEW PROJECT:** asks for name and tempo; factory state (starting sounds, effects off, knobs at their defaults).
@@ -565,7 +706,6 @@ sound) and in KIT › PICK SAMPLE.
   in order, regardless of CHAIN. "RENDERING …", then: SAVE TO FILES · SHARE · DONE (wheel + SET). The file
   is in the Files app under "On My iPhone" (or "On My iPad") in the app's folder. UI sounds are never in the export.
 - **TAP TEMPO:** mark it and tap SET in time; the interval between two taps (0.2–1.5 s) sets the tempo.
-- **KEY:** SET shows the key pads (chapter 7, KEY).
 - MODE: TEMPO · SWING · METRONOME · TIME SIG.
 
 ---
@@ -578,12 +718,14 @@ AUDIO BUFFER (64, 128, 256, 512 — also shows the actual value) · AUTOSAVE (OF
 MID, HIGH, OFF; the master knob does not change them) · FACTORY RESET · **HELP** (topics per function, starts at the topic of the
 function currently in use; the wheel selects, SET goes back) · INFO (credits; the last line SOFTWARE LICENSES lists the
 libraries inside the app with their license, SET shows the full license text, the wheel scrolls, SET goes back) · LATENCY AIRPODS · LATENCY IPHONE · LATENCY WIRED ·
-**SKIN** (SILVER, BUTTER, SAGE — the colour of the device; LEDs, pad colours and the signal colour in the display change
-with it. It belongs to the device, not to the project, and stays after a restart; FACTORY RESET sets SILVER. Sound and
-exports stay the same). · BACKGROUND PLAY (OFF, ON — the beat keeps playing when the iPhone is
+**SKIN** (SILVER, XMAS — the look of the device; XMAS dresses it in fir green and gold with a garland and snow, the
+wheel becomes a candy cane; LEDs, pad colours and the signal colour in the display change with it. It belongs to the
+device, not to the project, and stays after a restart; FACTORY RESET sets SILVER. Sound and exports stay the same.
+XMAS is part of the Christmas content, chapter 0; without it the list ends at SILVER). · BACKGROUND PLAY (OFF, ON — the beat keeps playing when the iPhone is
 locked or you switch apps; a running recording always continues) · **RATE TAKTKERN** (SET opens the rating page in the
-App Store) · **TOUR** (the guided tour: SET asks once, SET again starts it from the beginning in a new empty project; your open
-project is saved before) ·
+App Store) · **TOUR** (the guided tours: VALUE chooses BASICS or, with the Christmas content, XMAS; SET asks once, SET again
+starts the tour from the beginning in a new project, your open project is saved before; a paused Christmas tour asks
+CONTINUE · RESTART · DISMISS instead, see chapter 0) ·
 **MANUAL** (SET opens this manual as a PDF, also without internet: scroll, zoom and search in it, **Done** goes back to
 the device. The share button keeps a copy in the Files app or sends it by AirDrop, mail or to an AI app such as ChatGPT
 or Claude, which can then answer questions about the app).
@@ -600,6 +742,8 @@ two seconds cancels it.
 | What | How |
 |---|---|
 | Second function of a key | SHIFT, then the key (SHIFT stays on until the next SHIFT) |
+| Build the drum kit | SHIFT + STEP (KIT) |
+| Sample, import, resample, VOCALS | SOUND, category SAMPLE |
 | Undo | SHIFT + SET |
 | Capture (grab what you played afterwards) | SHIFT + REC |
 | REC settings | REC on while stopped → REC page |
@@ -610,6 +754,10 @@ two seconds cancels it.
 | Expand a drum genre | in the drum list on the "+" row, SET |
 | Lengthen a note | stopped, in PLAY: hold a pad + wheel, or NOTE › LENGTH |
 | Glide live | monophonic track: hold a pad + a second pad |
+| Clear many steps | hold SET + turn the wheel (TRACK view, also in STEP) |
+| Change the note of a step | STEP, melodic track: hold the step pad + turn the wheel |
+| Other bar in STEP | ◀ ▶ |
+| Hear a sound in the running beat | while it plays: SOUND or KIT › PICK SAMPLE, let the wheel rest on the sound; SET keeps it |
 | Punch-in | hold = on; double-tap = latch/release |
 | Vocal effect knobs | tap the effect pad (select first, then switch) |
 | Hold the motor fader | finger on the PAGE slider |
@@ -625,7 +773,7 @@ two seconds cancels it.
 
 - 16 tracks, 16 parts, at most 8 bars per track, 8 notes per step, 3 effects per track, 4 master effects.
 - 64 voices for notes (+16 for takes). If very many chords play at once, the oldest notes drop out.
-- Samples at most 30 s. No slicing. No monitoring while recording, no stretching of takes on tempo changes.
+- Samples at most 30 s, at most 200 files per import. No slicing. No monitoring while recording, no stretching of takes on tempo changes.
 - No song timeline, no piano roll; the song is built from parts and CHAIN.
 - Live glide is short (about 60 ms); audible gliding via NOTE › GLIDE.
 - TUNE with fast-gliding vocals: the steps sit slightly (15–20 cents) too high there; held notes are accurate.
@@ -643,6 +791,9 @@ two seconds cancels it.
 - **Coach light:** lit pads in PLAY that show suitable notes.
 - **ADVANCE:** how far the cursor jumps after a chord is set.
 - **Borrowed chord:** a chord from outside the key (e.g. E major in A minor) that is common in pop and hip-hop.
+- **Beat (in STEP):** the steps of one count: four in 4/4 and 3/4, three in 6/8; its first pad says BEAT 2, BEAT 3 ….
+- **Christmas content:** everything called XMAS, unlocked for good by opening version 1.2.0 by 31 December 2026
+  (chapter 0).
 
 ---
 
@@ -651,10 +802,17 @@ two seconds cancels it.
 Common tasks with the way there. Each answer names the chapter with the details.
 
 ### Getting started
-- **… learn the device step by step?** VIEW › SETUP › TOUR, SET, SET: the guided tour starts from the beginning in a
-  new empty project (chapter 0).
+- **… learn the device step by step?** VIEW › SETUP › TOUR, SET, SET: the guided tour BASICS starts from the
+  beginning in a new empty project (chapter 0).
+- **… build a Christmas song with the tour?** VIEW › SETUP › TOUR, knob 1 VALUE to XMAS, SET, SET (needs the
+  Christmas content; chapter 0).
+- **… continue the Christmas tour where I stopped?** VIEW › SETUP › TOUR, VALUE to XMAS, SET, then CONTINUE: it
+  starts at the beginning of the chapter you were in (chapter 0).
+- **… get the Christmas skin, sounds and song?** Open version 1.2.0 by 31 December 2026; they stay for good,
+  and with iCloud on they come back after reinstalling and on your other devices (chapter 0).
 - **… start a new song?** VIEW › PROJECT › NEW PROJECT, SET, enter a name and a tempo (chapter 16).
-- **… hear the demo beat?** VIEW › PROJECT › LOAD, choose BEAT 01, SET, then START/STOP (chapter 16).
+- **… hear the demo beat?** VIEW › PROJECT › LOAD, choose BEAT 01, SET, then START/STOP (chapter 16). With the
+  Christmas content the list also holds the song TINSEL SWING.
 - **… start and stop playback?** START/STOP (▶, top left). SHIFT + START/STOP while stopped plays from the top of the
   part (chapter 2).
 - **… change the tempo?** VIEW › PROJECT, PAGE slider to MODE, knob 1 TEMPO; or TAP TEMPO in PROJECT (chapter 16).
@@ -663,8 +821,16 @@ Common tasks with the way there. Each answer names the chapter with the details.
   (chapter 17).
 
 ### Beats and steps
-- **… place a drum hit on a step?** VIEW › TRACK, select the drum track (SHIFT + PLAY, tap its pad), turn the wheel to
-  the step, SET. SET again removes it (chapter 8).
+- **… tap in a beat like on a drum machine?** VIEW › TRACK, STEP: the pads are the steps of the bar, the wheel picks
+  the track, a tap sets or clears a step (chapter 7, STEP).
+- **… place a drum hit without STEP?** VIEW › TRACK, select the drum track (SHIFT + PLAY, tap its pad), turn the wheel
+  to the step, SET. SET again removes it (chapter 8).
+- **… set a bass line in STEP?** Select the bass track with the wheel, tap the rhythm, then hold each step and turn the
+  wheel to its note (chapter 7, STEP).
+- **… go to the next bar in STEP?** ◀ ▶ next to the wheel; the context line shows BAR 2/4 (chapter 7, STEP).
+- **… set timing or a lock on one step in STEP?** Hold the step pad (about 0.3 s): it is selected, and TIMING, LOCK
+  and NOTE act on it (chapter 7, STEP).
+- **… clear several steps at once?** Hold SET and turn the wheel over them, also in STEP (chapter 8).
 - **… select a track?** SHIFT + PLAY (TRACK), tap one of the 16 pads; or VIEW › ALL, the wheel, SET (chapter 7, TRACK).
 - **… enter a melody note by note?** Stopped, in PLAY: put the cursor on the step and tap a pad; the cursor moves on
   (chapter 7, PLAY).
@@ -675,7 +841,7 @@ Common tasks with the way there. Each answer names the chapter with the details.
   orange dot (chapter 6).
 - **… add a drum roll inside one step?** Cursor on the step, PAGE › TIMING, knob 1 RATCHET (chapter 6).
 - **… let a step play only sometimes?** PAGE › TIMING, knob 3 CONDITION or knob 4 CHANCE (chapter 6).
-- **… add swing?** PAGE › TONE, knob 3 SWING for the track; VIEW › PROJECT › MODE, SWING for all tracks (chapter 6).
+- **… add swing?** PAGE › TONE, knob 3 SWING for the track; VIEW › PROJECT › MODE, SWING for all tracks (chapter 6). SWING moves every second 16th note later and leaves the 8ths in place: 0 is straight, 100 is a triplet feel.
 - **… copy a bar, a track or a part?** EDIT: COPY BAR / COPY TRACK / COPY PART, then PASTE at the new place
   (chapter 7, EDIT).
 - **… undo a mistake?** SHIFT + SET (UNDO), up to 50 steps (chapter 3).
@@ -690,6 +856,8 @@ Common tasks with the way there. Each answer names the chapter with the details.
 - **… play notes that fit the song?** In PLAY on a melodic track the pads already hold the notes of the key; ROOT,
   PLAYING and TRY light up as a guide (chapter 7, PLAY).
 - **… let a bass slide between notes?** SHAPE › VOICE: MONO, then NOTE › GLIDE high on the second note (chapter 8).
+- **… add a vibrato?** SHIFT + SOUND (SHAPE) › LFO: TARGET pitch, RATE 6 HZ, DEPTH about 15–35 CT; it fades in after
+  each note (chapter 11). Only on one note: select that step, REC on while stopped, turn DEPTH, REC off (chapter 6).
 
 ### Recording
 - **… record what I play live?** Tap REC, then START/STOP; after the count-in play the pads in time (chapter 9).
@@ -704,16 +872,22 @@ Common tasks with the way there. Each answer names the chapter with the details.
 ### Sounds
 - **… change the sound of a track?** SOUND, a category on the top pads, a folder below, the wheel to the sound
   (it plays briefly), SET (chapter 10).
-- **… build my own drum kit?** KIT: select a slot on rows 1–2, PICK SAMPLE, then SAVE KIT (chapter 7, KIT).
+- **… try sounds while the beat plays?** Let the beat run, SOUND, turn the wheel: the track plays the marked sound in
+  the beat; SET keeps it, turning on brings the next (chapter 10).
+- **… load a ready-made drum kit?** SHIFT + STEP (KIT) › LOAD KIT, choose a kit under PRESETS, SET (chapter 7, KIT).
+- **… build my own drum kit?** SHIFT + STEP (KIT): select a slot on rows 1–2, PICK SAMPLE, then SAVE KIT (chapter 7,
+  KIT).
 - **… shape a sound (envelope, filter, LFO)?** SHIFT + SOUND (SHAPE), tap a section, turn the four knobs; SAVE keeps
   it as a user sound (chapter 11).
-- **… record my own sample?** SHIFT + KIT (SAMPLE) › RECORD; it starts as soon as you are louder than the threshold
+- **… record my own sample?** SOUND › SAMPLE › RECORD; it starts as soon as you are louder than the threshold
   (chapter 14).
-- **… import an audio file?** SAMPLE › IMPORT, choose a WAV, AIFF, MP3, M4A or FLAC of up to 30 s (chapter 14).
-- **… turn my beat into a sample?** SAMPLE › RESAMPLE (chapter 14).
+- **… import an audio file?** SOUND › SAMPLE › IMPORT, choose a WAV, AIFF, MP3, M4A or FLAC of up to 30 s (chapter 14).
+- **… import a whole folder of samples?** SOUND › SAMPLE › IMPORT, choose the folder in the Files app; it becomes a
+  group with the folder's name (chapter 14).
+- **… turn my beat into a sample?** SOUND › SAMPLE › RESAMPLE (chapter 14).
 
 ### Vocals
-- **… record my voice over the beat?** Select a track, SAMPLE › VOCALS, then REC and START/STOP; the take records for
+- **… record my voice over the beat?** Select a track, SOUND › SAMPLE › VOCALS, then REC and START/STOP; the take records for
   one pass of the track. Use headphones (chapter 15).
 - **… choose between takes?** In PLAY on the vocal track, pads 1–8 are the takes (chapter 15).
 - **… add autotune?** FX on the vocal track, tap TUNE; SPEED fully right gives the hard autotune effect (chapter 15).

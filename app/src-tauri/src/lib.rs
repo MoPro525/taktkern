@@ -11,6 +11,7 @@ mod bewertung;
 mod export;
 mod handbuch;
 mod haptik;
+mod icloud;
 mod jetzt_laeuft;
 mod mikro;
 mod samples;
@@ -589,31 +590,32 @@ async fn wellenform(
     .map_err(|e| e.to_string())?
 }
 
-/// IMPORTIEREN (Lauf 15, B33, Regel 9): Dateien-App mit WAV, AIFF, MP3, M4A, FLAC; die gewählte Datei wird dekodiert,
-/// nach 30 s abgeschnitten und als Sample angelegt (Audiodatei und Beschreibung, bevor die Oberfläche davon erfährt).
-/// `None` = abgebrochen. Außerhalb des iPhones gibt es keinen Dateien-Dialog.
+/// IMPORTIEREN (Lauf 15, B33, Regel 9; F21): Dateien-App mit WAV, AIFF, MP3, M4A, FLAC und Ordnern, mehrere auf
+/// einmal; jede Datei wird dekodiert, nach 30 s abgeschnitten und als Sample angelegt (Audiodatei und Beschreibung,
+/// bevor die Oberfläche davon erfährt). `None` = abgebrochen. Außerhalb des iPhones gibt es keinen Dateien-Dialog.
 #[tauri::command]
-async fn sample_importieren(app: tauri::AppHandle) -> Result<Option<samples::Import>, String> {
+async fn sample_importieren(app: tauri::AppHandle) -> Result<Option<samples::Sammlung>, String> {
     let ordner = ablage_ordner(&app, "samples")?;
     #[cfg(target_os = "ios")]
     {
         let fenster = app.get_webview_window("main").ok_or("kein Fenster")?;
         let (tx, rx) = std::sync::mpsc::channel();
         samples::dialog::zeigen(&fenster, tx)?;
-        let Some(pfad) = tauri::async_runtime::spawn_blocking(move || rx.recv().ok().flatten())
+        let Some(wahl) = tauri::async_runtime::spawn_blocking(move || rx.recv().ok().flatten())
             .await
             .map_err(|e| e.to_string())?
         else {
             return Ok(None);
         };
         let erg = tauri::async_runtime::spawn_blocking(move || {
-            let r = samples::aus_datei(&ordner, &pfad);
-            // Die Kopie aus der Dateien-App liegt im Eingang der App; sie wird nicht mehr gebraucht.
-            let _ = std::fs::remove_file(&pfad);
-            r
+            let pfade: Vec<std::path::PathBuf> = wahl.iter().map(|z| z.pfad.clone()).collect();
+            // Der Zugriff auf die gewählten Orte endet mit `wahl` nach dem Lesen.
+            let s = samples::importieren(&ordner, &pfade);
+            drop(wahl);
+            s
         })
         .await
-        .map_err(|e| e.to_string())??;
+        .map_err(|e| e.to_string())?;
         Ok(Some(erg))
     }
     #[cfg(not(target_os = "ios"))]
@@ -856,6 +858,18 @@ fn bewertung_oeffnen() {
     bewertung::oeffnen();
 }
 
+/// Season (XMAS-Update 1.2.0): Steht die Weihnachts-Freischaltung im iCloud-Konto? Außerhalb des iPhones `false`.
+#[tauri::command]
+fn season_icloud_lesen() -> bool {
+    icloud::lesen()
+}
+
+/// Season: schreibt die Weihnachts-Freischaltung ins iCloud-Konto (ohne iCloud nur lokal, ohne Fehler).
+#[tauri::command]
+fn season_icloud_merken() {
+    icloud::merken();
+}
+
 /// Anleitung (F13): SETUP › MANUAL zeigt das Handbuch-PDF aus den Ressourcen in Apples PDF-Ansicht. Außerhalb des
 /// iPhones ohne Wirkung.
 #[tauri::command]
@@ -1042,6 +1056,7 @@ pub fn run() {
     }
     // Ohne laufende Tauri-Laufzeit gibt es keine App; ein Fehler hier ist ein Bau- oder Konfigurationsfehler.
     tauri::Builder::default()
+        .manage(OffenerLink::default())
         .setup(|app| {
             let mut fehler = Stoerungen::default();
             let bib = match Bibliothek::oeffnen(&klangordner(app)) {
@@ -1104,6 +1119,13 @@ pub fn run() {
                 // Regel 5: PLAY und STOP auf dem Sperrbildschirm, in der Dynamic Island und am Kopfhörer.
                 let h = app.handle().clone();
                 jetzt_laeuft::tasten(move |f| fernbedienen(&h.state::<Zustand>(), f));
+                // Season: Liefert iCloud die Weihnachts-Freischaltung (auch Minuten nach dem Start), erfährt es die
+                // Oberfläche sofort.
+                let h = app.handle().clone();
+                icloud::beobachten(move |frei| {
+                    use tauri::Emitter;
+                    let _ = h.emit(icloud::EREIGNIS, frei);
+                });
             }
             waechter(app.handle().clone());
             Ok(())
@@ -1115,6 +1137,8 @@ pub fn run() {
             export_zeigen,
             bewertung_fragen,
             bewertung_oeffnen,
+            season_icloud_lesen,
+            season_icloud_merken,
             handbuch_zeigen,
             sample_importieren,
             sample_resample,
@@ -1140,10 +1164,45 @@ pub fn run() {
             ablage_liste,
             ablage_lesen,
             ablage_schreiben,
-            ablage_loeschen
+            ablage_loeschen,
+            link_abholen
         ])
-        .run(tauri::generate_context!())
-        .expect("Tauri-App konnte nicht starten");
+        .build(tauri::generate_context!())
+        .expect("Tauri-App konnte nicht starten")
+        .run(|_app, _ereignis| {
+            // F19: Ein Link `taktkern://…` öffnet die App (auch aus dem Kaltstart); die Oberfläche holt ihn ab.
+            #[cfg(any(target_os = "ios", target_os = "macos"))]
+            if let tauri::RunEvent::Opened { urls } = &_ereignis {
+                link_merken(_app, urls);
+            }
+        });
+}
+
+/// F19 (Link für das In-App-Event): der zuletzt geöffnete Link `taktkern://…`, bis die Oberfläche ihn abholt.
+#[derive(Default)]
+struct OffenerLink(Mutex<Option<String>>);
+
+/// Ein Link mit dem Schema der App wird gemerkt und der Oberfläche gemeldet (Ereignis `link`); andere bleiben liegen.
+#[cfg(any(target_os = "ios", target_os = "macos"))]
+fn link_merken(app: &tauri::AppHandle, urls: &[tauri::Url]) {
+    use tauri::Emitter;
+    let Some(u) = urls.iter().find(|u| u.scheme() == LINK_SCHEMA) else {
+        return;
+    };
+    if let Ok(mut l) = app.state::<OffenerLink>().0.lock() {
+        *l = Some(u.to_string());
+    }
+    let _ = app.emit("link", u.to_string());
+}
+
+/// Schema der Links in die App (`Info.plist`, `CFBundleURLSchemes`).
+#[cfg(any(target_os = "ios", target_os = "macos"))]
+const LINK_SCHEMA: &str = "taktkern";
+
+/// F19: holt den gemerkten Link ab (einmal; danach `None`).
+#[tauri::command]
+fn link_abholen(link: tauri::State<'_, OffenerLink>) -> Option<String> {
+    link.0.lock().ok().and_then(|mut l| l.take())
 }
 
 #[cfg(test)]

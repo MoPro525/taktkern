@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Season (XMAS-Update 1.2.0): Die Weihnachts-Freischaltung steht zusätzlich im iCloud-Schlüsselwertspeicher des Nutzers
+  (app/src-tauri/src/icloud.rs). Braucht die Fähigkeit „iCloud“ an der App-ID de.mopro.groovebox; scripts/testflight.sh
+  setzt die Berechtigung beim Archivieren aufgelöst ein.
+-->
 <plist version="1.0">
-<dict/>
+<dict>
+  <key>com.apple.developer.ubiquity-kvstore-identifier</key>
+  <string>$(TeamIdentifierPrefix)$(CFBundleIdentifier)</string>
+</dict>
 </plist>

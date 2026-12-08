@@ -11380,6 +11380,1054 @@
           "file": "tk-reed-epiano/96.m4a"
         }
       ]
+    },
+    {
+      "id": "xm-tubular-bells",
+      "name": "Tubular Bells",
+      "variant": "VCSL",
+      "kind": "sample",
+      "role": "pitched",
+      "category": "Mallets",
+      "credit": "vcsl",
+      "release": 1.2,
+      "notes": [
+        {
+          "midi": 60,
+          "file": "xm-tubular-bells/60.m4a"
+        },
+        {
+          "midi": 62,
+          "file": "xm-tubular-bells/62.m4a"
+        },
+        {
+          "midi": 64,
+          "file": "xm-tubular-bells/64.m4a"
+        },
+        {
+          "midi": 65,
+          "file": "xm-tubular-bells/65.m4a"
+        },
+        {
+          "midi": 67,
+          "file": "xm-tubular-bells/67.m4a"
+        },
+        {
+          "midi": 69,
+          "file": "xm-tubular-bells/69.m4a"
+        },
+        {
+          "midi": 71,
+          "file": "xm-tubular-bells/71.m4a"
+        },
+        {
+          "midi": 72,
+          "file": "xm-tubular-bells/72.m4a"
+        },
+        {
+          "midi": 74,
+          "file": "xm-tubular-bells/74.m4a"
+        },
+        {
+          "midi": 76,
+          "file": "xm-tubular-bells/76.m4a"
+        },
+        {
+          "midi": 77,
+          "file": "xm-tubular-bells/77.m4a"
+        }
+      ]
+    },
+    {
+      "id": "xm-hand-chimes",
+      "name": "Hand Chimes",
+      "variant": "VCSL",
+      "kind": "sample",
+      "role": "pitched",
+      "category": "Mallets",
+      "credit": "vcsl",
+      "release": 1.0,
+      "notes": [
+        {
+          "midi": 60,
+          "file": "xm-hand-chimes/60.m4a"
+        },
+        {
+          "midi": 62,
+          "file": "xm-hand-chimes/62.m4a"
+        },
+        {
+          "midi": 64,
+          "file": "xm-hand-chimes/64.m4a"
+        },
+        {
+          "midi": 66,
+          "file": "xm-hand-chimes/66.m4a"
+        },
+        {
+          "midi": 68,
+          "file": "xm-hand-chimes/68.m4a"
+        },
+        {
+          "midi": 70,
+          "file": "xm-hand-chimes/70.m4a"
+        },
+        {
+          "midi": 72,
+          "file": "xm-hand-chimes/72.m4a"
+        },
+        {
+          "midi": 74,
+          "file": "xm-hand-chimes/74.m4a"
+        },
+        {
+          "midi": 76,
+          "file": "xm-hand-chimes/76.m4a"
+        },
+        {
+          "midi": 78,
+          "file": "xm-hand-chimes/78.m4a"
+        },
+        {
+          "midi": 80,
+          "file": "xm-hand-chimes/80.m4a"
+        },
+        {
+          "midi": 81,
+          "file": "xm-hand-chimes/81.m4a"
+        },
+        {
+          "midi": 84,
+          "file": "xm-hand-chimes/84.m4a"
+        },
+        {
+          "midi": 86,
+          "file": "xm-hand-chimes/86.m4a"
+        },
+        {
+          "midi": 88,
+          "file": "xm-hand-chimes/88.m4a"
+        },
+        {
+          "midi": 90,
+          "file": "xm-hand-chimes/90.m4a"
+        },
+        {
+          "midi": 92,
+          "file": "xm-hand-chimes/92.m4a"
+        },
+        {
+          "midi": 94,
+          "file": "xm-hand-chimes/94.m4a"
+        },
+        {
+          "midi": 96,
+          "file": "xm-hand-chimes/96.m4a"
+        }
+      ]
+    },
+    {
+      "id": "xm-music-box",
+      "name": "Music Box",
+      "variant": "hand-crank",
+      "kind": "sample",
+      "role": "pitched",
+      "category": "Mallets",
+      "credit": "moodyfingers",
+      "release": 0.6,
+      "notes": [
+        {
+          "midi": 76,
+          "file": "xm-music-box/76.m4a"
+        },
+        {
+          "midi": 81,
+          "file": "xm-music-box/81.m4a"
+        },
+        {
+          "midi": 83,
+          "file": "xm-music-box/83.m4a"
+        },
+        {
+          "midi": 84,
+          "file": "xm-music-box/84.m4a"
+        },
+        {
+          "midi": 86,
+          "file": "xm-music-box/86.m4a"
+        },
+        {
+          "midi": 88,
+          "file": "xm-music-box/88.m4a"
+        },
+        {
+          "midi": 89,
+          "file": "xm-music-box/89.m4a"
+        },
+        {
+          "midi": 92,
+          "file": "xm-music-box/92.m4a"
+        },
+        {
+          "midi": 93,
+          "file": "xm-music-box/93.m4a"
+        },
+        {
+          "midi": 95,
+          "file": "xm-music-box/95.m4a"
+        },
+        {
+          "midi": 96,
+          "file": "xm-music-box/96.m4a"
+        }
+      ]
+    },
+    {
+      "id": "xm-toy-glockenspiel",
+      "name": "Toy Glockenspiel",
+      "variant": "vintage",
+      "kind": "sample",
+      "role": "pitched",
+      "category": "Mallets",
+      "credit": "hollandm",
+      "release": 0.6,
+      "notes": [
+        {
+          "midi": 84,
+          "file": "xm-toy-glockenspiel/84.m4a"
+        },
+        {
+          "midi": 85,
+          "file": "xm-toy-glockenspiel/85.m4a"
+        },
+        {
+          "midi": 86,
+          "file": "xm-toy-glockenspiel/86.m4a"
+        },
+        {
+          "midi": 87,
+          "file": "xm-toy-glockenspiel/87.m4a"
+        },
+        {
+          "midi": 88,
+          "file": "xm-toy-glockenspiel/88.m4a"
+        },
+        {
+          "midi": 89,
+          "file": "xm-toy-glockenspiel/89.m4a"
+        },
+        {
+          "midi": 90,
+          "file": "xm-toy-glockenspiel/90.m4a"
+        },
+        {
+          "midi": 91,
+          "file": "xm-toy-glockenspiel/91.m4a"
+        },
+        {
+          "midi": 92,
+          "file": "xm-toy-glockenspiel/92.m4a"
+        },
+        {
+          "midi": 93,
+          "file": "xm-toy-glockenspiel/93.m4a"
+        },
+        {
+          "midi": 94,
+          "file": "xm-toy-glockenspiel/94.m4a"
+        },
+        {
+          "midi": 95,
+          "file": "xm-toy-glockenspiel/95.m4a"
+        },
+        {
+          "midi": 96,
+          "file": "xm-toy-glockenspiel/96.m4a"
+        },
+        {
+          "midi": 97,
+          "file": "xm-toy-glockenspiel/97.m4a"
+        },
+        {
+          "midi": 98,
+          "file": "xm-toy-glockenspiel/98.m4a"
+        },
+        {
+          "midi": 99,
+          "file": "xm-toy-glockenspiel/99.m4a"
+        },
+        {
+          "midi": 100,
+          "file": "xm-toy-glockenspiel/100.m4a"
+        },
+        {
+          "midi": 101,
+          "file": "xm-toy-glockenspiel/101.m4a"
+        },
+        {
+          "midi": 102,
+          "file": "xm-toy-glockenspiel/102.m4a"
+        },
+        {
+          "midi": 103,
+          "file": "xm-toy-glockenspiel/103.m4a"
+        }
+      ]
+    },
+    {
+      "id": "xm-tongue-drum",
+      "name": "Steel Tongue Drum",
+      "variant": "hollandm",
+      "kind": "sample",
+      "role": "pitched",
+      "category": "Mallets",
+      "credit": "hollandm",
+      "release": 0.8,
+      "notes": [
+        {
+          "midi": 60,
+          "file": "xm-tongue-drum/60.m4a"
+        },
+        {
+          "midi": 62,
+          "file": "xm-tongue-drum/62.m4a"
+        },
+        {
+          "midi": 64,
+          "file": "xm-tongue-drum/64.m4a"
+        },
+        {
+          "midi": 65,
+          "file": "xm-tongue-drum/65.m4a"
+        },
+        {
+          "midi": 67,
+          "file": "xm-tongue-drum/67.m4a"
+        },
+        {
+          "midi": 69,
+          "file": "xm-tongue-drum/69.m4a"
+        },
+        {
+          "midi": 70,
+          "file": "xm-tongue-drum/70.m4a"
+        },
+        {
+          "midi": 72,
+          "file": "xm-tongue-drum/72.m4a"
+        },
+        {
+          "midi": 74,
+          "file": "xm-tongue-drum/74.m4a"
+        },
+        {
+          "midi": 76,
+          "file": "xm-tongue-drum/76.m4a"
+        },
+        {
+          "midi": 77,
+          "file": "xm-tongue-drum/77.m4a"
+        }
+      ]
+    },
+    {
+      "id": "xm-ocarina",
+      "name": "Ocarina",
+      "variant": "VCSL",
+      "kind": "sample",
+      "role": "pitched",
+      "category": "Woodwinds",
+      "credit": "vcsl",
+      "release": 0.25,
+      "notes": [
+        {
+          "midi": 69,
+          "file": "xm-ocarina/69.m4a",
+          "loopStart": 3.937098,
+          "loopEnd": 5.076939
+        },
+        {
+          "midi": 71,
+          "file": "xm-ocarina/71.m4a",
+          "loopStart": 3.924762,
+          "loopEnd": 4.679887
+        },
+        {
+          "midi": 73,
+          "file": "xm-ocarina/73.m4a",
+          "loopStart": 4.277347,
+          "loopEnd": 4.881202
+        },
+        {
+          "midi": 74,
+          "file": "xm-ocarina/74.m4a",
+          "loopStart": 4.542789,
+          "loopEnd": 4.93034
+        },
+        {
+          "midi": 76,
+          "file": "xm-ocarina/76.m4a",
+          "loopStart": 3.906916,
+          "loopEnd": 4.165215
+        },
+        {
+          "midi": 78,
+          "file": "xm-ocarina/78.m4a",
+          "loopStart": 4.103515,
+          "loopEnd": 5.298458
+        },
+        {
+          "midi": 80,
+          "file": "xm-ocarina/80.m4a",
+          "loopStart": 5.203764,
+          "loopEnd": 5.817302
+        },
+        {
+          "midi": 81,
+          "file": "xm-ocarina/81.m4a",
+          "loopStart": 3.901224,
+          "loopEnd": 4.670136
+        },
+        {
+          "midi": 82,
+          "file": "xm-ocarina/82.m4a",
+          "loopStart": 3.965669,
+          "loopEnd": 4.079093
+        },
+        {
+          "midi": 84,
+          "file": "xm-ocarina/84.m4a",
+          "loopStart": 3.588435,
+          "loopEnd": 3.835147
+        },
+        {
+          "midi": 85,
+          "file": "xm-ocarina/85.m4a",
+          "loopStart": 3.28576,
+          "loopEnd": 3.789819
+        }
+      ]
+    },
+    {
+      "id": "xm-piccolo",
+      "name": "Piccolo",
+      "variant": "VSCO",
+      "kind": "sample",
+      "role": "pitched",
+      "category": "Woodwinds",
+      "credit": "vsco",
+      "release": 0.25,
+      "notes": [
+        {
+          "midi": 79,
+          "file": "xm-piccolo/79.m4a",
+          "loopStart": 4.496349,
+          "loopEnd": 5.028617
+        },
+        {
+          "midi": 84,
+          "file": "xm-piccolo/84.m4a",
+          "loopStart": 4.57517,
+          "loopEnd": 4.760068
+        },
+        {
+          "midi": 91,
+          "file": "xm-piccolo/91.m4a",
+          "loopStart": 5.987007,
+          "loopEnd": 6.823288
+        },
+        {
+          "midi": 96,
+          "file": "xm-piccolo/96.m4a",
+          "loopStart": 4.888821,
+          "loopEnd": 5.076553
+        },
+        {
+          "midi": 103,
+          "file": "xm-piccolo/103.m4a",
+          "loopStart": 4.731882,
+          "loopEnd": 4.88576
+        }
+      ]
+    },
+    {
+      "id": "xm-bowed-psaltery",
+      "name": "Bowed Psaltery",
+      "variant": "VCSL",
+      "kind": "sample",
+      "role": "pitched",
+      "category": "Strings",
+      "credit": "vcsl",
+      "release": 0.5,
+      "notes": [
+        {
+          "midi": 70,
+          "file": "xm-bowed-psaltery/70.m4a"
+        },
+        {
+          "midi": 72,
+          "file": "xm-bowed-psaltery/72.m4a"
+        },
+        {
+          "midi": 74,
+          "file": "xm-bowed-psaltery/74.m4a"
+        },
+        {
+          "midi": 76,
+          "file": "xm-bowed-psaltery/76.m4a"
+        },
+        {
+          "midi": 78,
+          "file": "xm-bowed-psaltery/78.m4a"
+        },
+        {
+          "midi": 80,
+          "file": "xm-bowed-psaltery/80.m4a"
+        },
+        {
+          "midi": 82,
+          "file": "xm-bowed-psaltery/82.m4a"
+        },
+        {
+          "midi": 84,
+          "file": "xm-bowed-psaltery/84.m4a"
+        },
+        {
+          "midi": 86,
+          "file": "xm-bowed-psaltery/86.m4a"
+        },
+        {
+          "midi": 88,
+          "file": "xm-bowed-psaltery/88.m4a"
+        },
+        {
+          "midi": 90,
+          "file": "xm-bowed-psaltery/90.m4a"
+        }
+      ]
+    },
+    {
+      "id": "xm-wine-glasses",
+      "name": "Wine Glasses",
+      "variant": "VCSL, bowed",
+      "kind": "sample",
+      "role": "pitched",
+      "category": "Strings",
+      "credit": "vcsl",
+      "release": 0.6,
+      "notes": [
+        {
+          "midi": 75,
+          "file": "xm-wine-glasses/75.m4a",
+          "loopStart": 4.731791,
+          "loopEnd": 5.455125
+        },
+        {
+          "midi": 78,
+          "file": "xm-wine-glasses/78.m4a",
+          "loopStart": 4.418617,
+          "loopEnd": 5.263129
+        },
+        {
+          "midi": 82,
+          "file": "xm-wine-glasses/82.m4a",
+          "loopStart": 4.732313,
+          "loopEnd": 5.680249
+        },
+        {
+          "midi": 83,
+          "file": "xm-wine-glasses/83.m4a",
+          "loopStart": 4.417982,
+          "loopEnd": 5.316735
+        },
+        {
+          "midi": 86,
+          "file": "xm-wine-glasses/86.m4a",
+          "loopStart": 5.987052,
+          "loopEnd": 6.712177
+        }
+      ]
+    },
+    {
+      "id": "xm-choir-aah",
+      "name": "Choir Aah",
+      "variant": "amateur group",
+      "kind": "sample",
+      "role": "pitched",
+      "category": "Synth Pads",
+      "credit": "shangusburger",
+      "release": 0.5,
+      "notes": [
+        {
+          "midi": 65,
+          "file": "xm-choir-aah/65.m4a",
+          "loopStart": 3.456372,
+          "loopEnd": 4.357846
+        }
+      ]
+    },
+    {
+      "id": "xm-choir-ooh",
+      "name": "Choir Ooh",
+      "variant": "amateur group",
+      "kind": "sample",
+      "role": "pitched",
+      "category": "Synth Pads",
+      "credit": "shangusburger",
+      "release": 0.5,
+      "notes": [
+        {
+          "midi": 65,
+          "file": "xm-choir-ooh/65.m4a",
+          "loopStart": 4.142041,
+          "loopEnd": 4.467029
+        }
+      ]
+    },
+    {
+      "id": "xm-harmonica",
+      "name": "Harmonica",
+      "variant": "chromatic",
+      "kind": "sample",
+      "role": "pitched",
+      "category": "Woodwinds",
+      "credit": "vcsl",
+      "release": 0.25,
+      "notes": [
+        {
+          "midi": 48,
+          "file": "xm-harmonica/48.m4a",
+          "loopStart": 2.909229,
+          "loopEnd": 2.970204
+        },
+        {
+          "midi": 52,
+          "file": "xm-harmonica/52.m4a",
+          "loopStart": 3.162812,
+          "loopEnd": 3.229569
+        },
+        {
+          "midi": 55,
+          "file": "xm-harmonica/55.m4a",
+          "loopStart": 2.759116,
+          "loopEnd": 2.90254
+        },
+        {
+          "midi": 60,
+          "file": "xm-harmonica/60.m4a",
+          "loopStart": 2.964082,
+          "loopEnd": 3.017755
+        },
+        {
+          "midi": 64,
+          "file": "xm-harmonica/64.m4a",
+          "loopStart": 3.9122,
+          "loopEnd": 4.278798
+        },
+        {
+          "midi": 67,
+          "file": "xm-harmonica/67.m4a",
+          "loopStart": 3.659932,
+          "loopEnd": 3.767188
+        },
+        {
+          "midi": 72,
+          "file": "xm-harmonica/72.m4a",
+          "loopStart": 3.241088,
+          "loopEnd": 3.292698
+        },
+        {
+          "midi": 76,
+          "file": "xm-harmonica/76.m4a",
+          "loopStart": 3.31873,
+          "loopEnd": 3.374853
+        },
+        {
+          "midi": 79,
+          "file": "xm-harmonica/79.m4a",
+          "loopStart": 2.878526,
+          "loopEnd": 2.935964
+        },
+        {
+          "midi": 84,
+          "file": "xm-harmonica/84.m4a",
+          "loopStart": 2.655669,
+          "loopEnd": 2.799274
+        },
+        {
+          "midi": 88,
+          "file": "xm-harmonica/88.m4a",
+          "loopStart": 3.929048,
+          "loopEnd": 3.986032
+        },
+        {
+          "midi": 91,
+          "file": "xm-harmonica/91.m4a",
+          "loopStart": 3.389615,
+          "loopEnd": 3.486803
+        },
+        {
+          "midi": 96,
+          "file": "xm-harmonica/96.m4a",
+          "loopStart": 2.993039,
+          "loopEnd": 3.095941
+        }
+      ]
+    },
+    {
+      "id": "xm-accordion",
+      "name": "Accordion",
+      "variant": "Cellini",
+      "kind": "sample",
+      "role": "pitched",
+      "category": "Woodwinds",
+      "credit": "miles-thompson",
+      "release": 0.2,
+      "notes": [
+        {
+          "midi": 41,
+          "file": "xm-accordion/41.m4a"
+        },
+        {
+          "midi": 42,
+          "file": "xm-accordion/42.m4a"
+        },
+        {
+          "midi": 43,
+          "file": "xm-accordion/43.m4a"
+        },
+        {
+          "midi": 44,
+          "file": "xm-accordion/44.m4a"
+        },
+        {
+          "midi": 45,
+          "file": "xm-accordion/45.m4a"
+        },
+        {
+          "midi": 46,
+          "file": "xm-accordion/46.m4a"
+        },
+        {
+          "midi": 47,
+          "file": "xm-accordion/47.m4a"
+        },
+        {
+          "midi": 48,
+          "file": "xm-accordion/48.m4a"
+        },
+        {
+          "midi": 49,
+          "file": "xm-accordion/49.m4a"
+        },
+        {
+          "midi": 50,
+          "file": "xm-accordion/50.m4a"
+        },
+        {
+          "midi": 51,
+          "file": "xm-accordion/51.m4a"
+        },
+        {
+          "midi": 52,
+          "file": "xm-accordion/52.m4a"
+        },
+        {
+          "midi": 53,
+          "file": "xm-accordion/53.m4a"
+        },
+        {
+          "midi": 54,
+          "file": "xm-accordion/54.m4a"
+        },
+        {
+          "midi": 55,
+          "file": "xm-accordion/55.m4a"
+        },
+        {
+          "midi": 56,
+          "file": "xm-accordion/56.m4a"
+        },
+        {
+          "midi": 57,
+          "file": "xm-accordion/57.m4a"
+        },
+        {
+          "midi": 58,
+          "file": "xm-accordion/58.m4a"
+        },
+        {
+          "midi": 59,
+          "file": "xm-accordion/59.m4a"
+        },
+        {
+          "midi": 60,
+          "file": "xm-accordion/60.m4a"
+        },
+        {
+          "midi": 61,
+          "file": "xm-accordion/61.m4a"
+        },
+        {
+          "midi": 62,
+          "file": "xm-accordion/62.m4a"
+        },
+        {
+          "midi": 63,
+          "file": "xm-accordion/63.m4a"
+        },
+        {
+          "midi": 64,
+          "file": "xm-accordion/64.m4a"
+        },
+        {
+          "midi": 65,
+          "file": "xm-accordion/65.m4a"
+        },
+        {
+          "midi": 66,
+          "file": "xm-accordion/66.m4a"
+        },
+        {
+          "midi": 67,
+          "file": "xm-accordion/67.m4a"
+        },
+        {
+          "midi": 68,
+          "file": "xm-accordion/68.m4a"
+        },
+        {
+          "midi": 69,
+          "file": "xm-accordion/69.m4a"
+        },
+        {
+          "midi": 70,
+          "file": "xm-accordion/70.m4a"
+        },
+        {
+          "midi": 71,
+          "file": "xm-accordion/71.m4a"
+        },
+        {
+          "midi": 72,
+          "file": "xm-accordion/72.m4a"
+        },
+        {
+          "midi": 73,
+          "file": "xm-accordion/73.m4a"
+        },
+        {
+          "midi": 74,
+          "file": "xm-accordion/74.m4a"
+        },
+        {
+          "midi": 75,
+          "file": "xm-accordion/75.m4a"
+        },
+        {
+          "midi": 76,
+          "file": "xm-accordion/76.m4a"
+        },
+        {
+          "midi": 77,
+          "file": "xm-accordion/77.m4a"
+        },
+        {
+          "midi": 78,
+          "file": "xm-accordion/78.m4a"
+        },
+        {
+          "midi": 79,
+          "file": "xm-accordion/79.m4a"
+        },
+        {
+          "midi": 80,
+          "file": "xm-accordion/80.m4a"
+        },
+        {
+          "midi": 81,
+          "file": "xm-accordion/81.m4a"
+        }
+      ]
+    },
+    {
+      "id": "a78-kit",
+      "name": "Analog 78",
+      "variant": "rhythm box",
+      "kind": "sample",
+      "role": "percussive",
+      "category": "Drums",
+      "credit": "wikter",
+      "pieces": [
+        {
+          "id": "a78-kick",
+          "name": "Kick",
+          "category": "Kick",
+          "file": "a78-kit/a78-kick.m4a"
+        },
+        {
+          "id": "a78-snare",
+          "name": "Snare",
+          "category": "Snare",
+          "file": "a78-kit/a78-snare.m4a"
+        },
+        {
+          "id": "a78-hat-closed",
+          "name": "Hi-Hat",
+          "category": "Hat",
+          "file": "a78-kit/a78-hat-closed.m4a"
+        },
+        {
+          "id": "a78-open-cymbal",
+          "name": "Cymbal",
+          "category": "Hat",
+          "file": "a78-kit/a78-open-cymbal.m4a"
+        },
+        {
+          "id": "a78-bongo-lo",
+          "name": "Bongo Low",
+          "category": "Perc",
+          "file": "a78-kit/a78-bongo-lo.m4a"
+        },
+        {
+          "id": "a78-rim",
+          "name": "Rimshot",
+          "category": "Perc",
+          "file": "a78-kit/a78-rim.m4a"
+        },
+        {
+          "id": "a78-maracas",
+          "name": "Maracas",
+          "category": "Perc",
+          "file": "a78-kit/a78-maracas.m4a"
+        },
+        {
+          "id": "a78-conga",
+          "name": "Conga",
+          "category": "Perc",
+          "file": "a78-kit/a78-conga.m4a"
+        },
+        {
+          "id": "a78-bongo-hi",
+          "name": "Bongo High",
+          "category": "Perc",
+          "file": "a78-kit/a78-bongo-hi.m4a"
+        },
+        {
+          "id": "a78-clave",
+          "name": "Claves",
+          "category": "Perc",
+          "file": "a78-kit/a78-clave.m4a"
+        }
+      ]
+    },
+    {
+      "id": "a606-kit",
+      "name": "Analog 606",
+      "variant": "80s analog",
+      "kind": "sample",
+      "role": "percussive",
+      "category": "Drums",
+      "credit": "isaacmedina",
+      "pieces": [
+        {
+          "id": "a606-kick",
+          "name": "Kick",
+          "category": "Kick",
+          "file": "a606-kit/a606-kick.m4a"
+        },
+        {
+          "id": "a606-snare",
+          "name": "Snare",
+          "category": "Snare",
+          "file": "a606-kit/a606-snare.m4a"
+        },
+        {
+          "id": "a606-hat-closed",
+          "name": "Hi-Hat Closed",
+          "category": "Hat",
+          "file": "a606-kit/a606-hat-closed.m4a"
+        },
+        {
+          "id": "a606-hat-open",
+          "name": "Hi-Hat Open",
+          "category": "Hat",
+          "file": "a606-kit/a606-hat-open.m4a"
+        },
+        {
+          "id": "a606-tom-lo",
+          "name": "Tom Low",
+          "category": "Perc",
+          "file": "a606-kit/a606-tom-lo.m4a"
+        },
+        {
+          "id": "a606-tom-hi",
+          "name": "Tom High",
+          "category": "Perc",
+          "file": "a606-kit/a606-tom-hi.m4a"
+        },
+        {
+          "id": "a606-rim",
+          "name": "Rimshot",
+          "category": "Perc",
+          "file": "a606-kit/a606-rim.m4a"
+        },
+        {
+          "id": "a606-kick-mod",
+          "name": "Kick Modified",
+          "category": "Kick",
+          "credit": "oceansonmars",
+          "file": "a606-kit/a606-kick-mod.m4a"
+        },
+        {
+          "id": "a606-kick-boom",
+          "name": "Kick Boom",
+          "category": "Kick",
+          "credit": "oceansonmars",
+          "file": "a606-kit/a606-kick-boom.m4a"
+        },
+        {
+          "id": "a606-snare-mod",
+          "name": "Snare Modified",
+          "category": "Snare",
+          "credit": "oceansonmars",
+          "file": "a606-kit/a606-snare-mod.m4a"
+        },
+        {
+          "id": "a606-snare-mod-2",
+          "name": "Snare Modified 2",
+          "category": "Snare",
+          "credit": "oceansonmars",
+          "file": "a606-kit/a606-snare-mod-2.m4a"
+        },
+        {
+          "id": "a606-hat-mod",
+          "name": "Hi-Hat Modified",
+          "category": "Hat",
+          "credit": "oceansonmars",
+          "file": "a606-kit/a606-hat-mod.m4a"
+        },
+        {
+          "id": "a606-hat-mod-2",
+          "name": "Hi-Hat Modified 2",
+          "category": "Hat",
+          "credit": "oceansonmars",
+          "file": "a606-kit/a606-hat-mod-2.m4a"
+        },
+        {
+          "id": "a606-cymbal-mod",
+          "name": "Cymbal Modified",
+          "category": "Perc",
+          "credit": "oceansonmars",
+          "file": "a606-kit/a606-cymbal-mod.m4a"
+        },
+        {
+          "id": "a606-cymbal-mod-2",
+          "name": "Cymbal Modified 2",
+          "category": "Perc",
+          "credit": "oceansonmars",
+          "file": "a606-kit/a606-cymbal-mod-2.m4a"
+        }
+      ]
     }
   ],
   "credits": [
@@ -11880,7 +12928,7 @@
     },
     {
       "id": "hollandm",
-      "title": "hollandm (freesound) — tambourine (Boom-Bap)",
+      "title": "hollandm (freesound) — tambourine (Boom-Bap), Toy Glockenspiel and Steel Tongue Drum (XMAS)",
       "author": "hollandm",
       "license": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -12092,6 +13140,60 @@
       "license": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "url": "https://freesound.org/people/Hard3eat/",
+      "required": false
+    },
+    {
+      "id": "moodyfingers",
+      "title": "moodyfingers (freesound) — Music Box (XMAS)",
+      "author": "moodyfingers",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/moodyfingers/",
+      "required": false
+    },
+    {
+      "id": "shangusburger",
+      "title": "ShangusBurger (freesound) — Choir Aah and Ooh (XMAS)",
+      "author": "ShangusBurger",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/ShangusBurger/",
+      "required": false
+    },
+    {
+      "id": "miles-thompson",
+      "title": "Miles_Thompson (freesound) — Accordion (XMAS)",
+      "author": "Miles_Thompson",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Miles_Thompson/",
+      "required": false
+    },
+    {
+      "id": "wikter",
+      "title": "wikter (freesound) — analog rhythm box 1978 (Analog 78)",
+      "author": "wikter",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/wikter/",
+      "required": false
+    },
+    {
+      "id": "isaacmedina",
+      "title": "isaacMedina (freesound) — 80s analog drum machine (Analog 606)",
+      "author": "isaacMedina",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/isaacMedina/",
+      "required": false
+    },
+    {
+      "id": "oceansonmars",
+      "title": "oceansonmars (freesound) — modified 80s analog drum machine (Analog 606)",
+      "author": "oceansonmars",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/oceansonmars/",
       "required": false
     }
   ]

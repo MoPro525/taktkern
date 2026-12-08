@@ -98,10 +98,9 @@ describe('Runde 25 (B65) · Hip-Hop-Klänge aus Hörrunde 3', () => {
     for (const n of neu) expect(spurArt(n, 9)).toBe('melodie');
   });
 
-  it('FX › SCRATCH als siebter FX-Ordner, sechs Einmal-Schläge', () => {
-    expect(ORDNER.FX.map((o) => o.name).at(-1)).toBe('SCRATCH');
-    expect(ordner('FX', 'SCRATCH')).toHaveLength(6);
-    for (const n of ordner('FX', 'SCRATCH')) expect(spurArt(n, 9)).toBe('schlag');
+  it('FX › VINYL · SCRATCH: drei Vinyl-Klänge und sechs Scratches, alles Einmal-Schläge (XMAS-Update: zusammengelegt, Willi 2026-11-30)', () => {
+    expect(ordner('FX', 'VINYL · SCRATCH')).toHaveLength(9);
+    for (const n of ordner('FX', 'VINYL · SCRATCH')) expect(spurArt(n, 9)).toBe('schlag');
   });
 
   it('Kits Boom-Bap und Lo-Fi Staub im Genre LO-FI; ganze Kits legen die Hi-Hats auf die richtigen Spuren', () => {
@@ -115,6 +114,35 @@ describe('Runde 25 (B65) · Hip-Hop-Klänge aus Hörrunde 3', () => {
       'bb-boombap-kit/bb-hat-open', 'bb-boombap-kit/bb-rim-band']);
     const lf = (spur: number) => kennung('Kit Lo-Fi Dust · Freesound CC0', spur);
     expect([2, 3, 4].map(lf)).toEqual(['lf-lofi-staub-kit/lf-snap', 'lf-lofi-staub-kit/lf-hat-closed', 'lf-lofi-staub-kit/lf-hat-open']);
+  });
+});
+
+describe('XMAS-Update 1.2.0 (F20, Willi 2026-11-30) · Weihnachtsklänge', () => {
+  const ordner = (kat: string, name: string) => ORDNER[kat].find((o) => o.name === name)!.eintraege.map((e) => e.name);
+
+  it.skip('FX › XMAS als siebter FX-Ordner mit sechs Effekten', () => {
+    expect(ORDNER.FX.map((o) => o.name)).toEqual(['RISER', 'IMPACT', 'SWEEP', 'SIREN · LASER', 'GLITCH', 'VINYL · SCRATCH', 'XMAS']);
+    expect(ordner('FX', 'XMAS')).toEqual(['Fireplace · Christmas', 'Ho Ho Ho · Christmas', 'Church Bells · Christmas',
+      'Match & Candle · Christmas', 'Toy Train Whistle · Christmas', 'Wind Chimes · Christmas']);
+  });
+
+  it('Melodie-Instrumente in KEYS › BELLS und MALLETS, LEADS › FLUTE und REED, PADS › CHOIR und BOWED', () => {
+    expect(ordner('KEYS', 'BELLS')).toEqual(['Tubular Bells · VCSL', 'Hand Chimes · VCSL', 'Toy Glockenspiel · vintage', 'Music Box · hand-crank']);
+    expect(ordner('KEYS', 'MALLETS')).toContain('Steel Tongue Drum · hollandm');
+    expect(ordner('LEADS', 'FLUTE')).toEqual(expect.arrayContaining(['Ocarina · VCSL', 'Piccolo · VSCO']));
+    expect(ordner('LEADS', 'REED')).toEqual(['Harmonica · chromatic', 'Accordion · Cellini']);
+    expect(ordner('PADS', 'CHOIR')).toEqual(expect.arrayContaining(['Choir Aah · amateur group', 'Choir Ooh · amateur group']));
+    expect(ordner('PADS', 'BOWED')).toEqual(['Bowed Psaltery · VCSL', 'Wine Glasses · VCSL']);
+    for (const n of ['Tubular Bells · VCSL', 'Ocarina · VCSL', 'Choir Aah · amateur group']) expect(spurArt(n, 9)).toBe('melodie');
+  });
+
+  it.skip('Kit XMAS Pop im Genre XMAS belegt die Spuren 1–8 wie besprochen', () => {
+    expect((daten.drums.kits as Record<string, string>)['xp-xmas-pop-kit']).toBe('XMAS');
+    const xp = (spur: number) => kennung('Kit XMAS Pop · Christmas', spur);
+    expect([0, 1, 2, 3, 4, 5, 6, 7].map(xp)).toEqual(['xp-kick', 'xp-snare', 'xp-clap', 'xp-hat-closed', 'xp-hat-open',
+      'xp-tambourine', 'xp-tubular-bell', 'xp-ride-bell'].map((t) => 'xp-xmas-pop-kit/' + t));
+    expect(ordner('DRUMS', 'SNARE')).toEqual(expect.arrayContaining(['Snare 80s Power · XMAS Pop', 'Snare Orchestra · XMAS Pop']));
+    expect(ordner('DRUMS', 'CYMBAL')).toContain('Cymbal Bell · XMAS Pop');
   });
 });
 

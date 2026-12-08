@@ -51,6 +51,13 @@ The private original tests voice processing with phrases from the macOS speech v
 made from a CC BY piano. Neither may be published under the licences above, so `engine/tests/daten/` is missing here
 and the tests that read it are marked `#[ignore]`.
 
+## Not published: Christmas content
+
+The Christmas update of version 1.2.0 stays with the App Store version: the XMAS skin and its renders, the Christmas
+tour and song, the kit XMAS Pop, the folder FX › XMAS and the XMAS presets. The code that unlocks it during the season
+is here, but the season never unlocks in this repository, and the tests that check the unlocked content are skipped.
+The manual still describes the Christmas content as it appears in the App Store version.
+
 ## Not licensed: name and logo
 
 None of the licences above grants any right to the name TAKTKERN, its wordmark or its app icon, including where they

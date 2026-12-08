@@ -1,8 +1,8 @@
 // Ausnahme beim Zeichnen (Auffang.tsx): Vorher blieb der Bildschirm schwarz, bis man die App beendete. Jetzt baut sich
 // die App einmal neu auf und lädt den letzten gespeicherten Stand; kommt gleich die nächste Ausnahme, steht eine Meldung
 // im Gehäuse, ein Tipp lädt neu. Die Entscheidung selbst prüft `src/logik/robustheit.test.ts`.
-import { test, expect, type Page } from '@playwright/test';
-import { bereit } from './hilfe';
+import { type Page } from '@playwright/test';
+import { expect, test, bereit } from './hilfe';
 
 const zustand = (p: Page) => p.evaluate(() => (globalThis as any).__groovebox.state);
 

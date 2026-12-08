@@ -6,7 +6,7 @@
 // Look (Vorbild: the Elektron manuals): white paper, graphite text, cognac chapter numbers and rules, key names in
 // Martian Mono, body in IBM Plex Sans — the website's typefaces; colours from the Produktbibel (Silber/Graphit/Cognac).
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -73,6 +73,8 @@ blockquote p { margin: 0; }
 table { width: 100%; border-collapse: collapse; margin: 1mm 0 3.5mm; font-size: 7.4pt; line-height: 1.38; }
 caption { text-align: left; font-size: 7pt; color: var(--leise); margin-bottom: 1mm; }
 th, td { overflow-wrap: anywhere; text-align: left; vertical-align: top; padding: 1.2mm 1.6mm 1.2mm 0; border-bottom: 0.2mm solid var(--linie); }
+/* The first column holds names (TONE, DRUMS, START/STOP): it breaks between words only, so it takes its longest word. */
+th:first-child, td:first-child { overflow-wrap: normal; }
 thead th { font-weight: 600; color: var(--cognac); border-bottom: 0.35mm solid var(--cognac); font-size: 6.8pt; }
 tbody th { font-weight: 600; }
 tr { break-inside: avoid; }
@@ -134,7 +136,9 @@ await browser.close();
 if (!process.env.DRUCK_BEHALTEN) rmSync(tmp);
 writeFileSync(join(hier, 'TAKTKERN-Manual.pdf'), pdf);
 // Fingerprint: SHA-256 over these files (paths from the repo root, in this order), as app/src/handbuch.test.ts recomputes it.
-const QUELLEN = ['docs/handbuch/TAKTKERN-Manual.md', 'docs/handbuch/handbuch-html.mjs', 'docs/handbuch/pdf.mjs'];
+// The images in bilder/ count too (taken by docs/design/website/manual-aufnahmen.mjs).
+const QUELLEN = ['docs/handbuch/TAKTKERN-Manual.md', 'docs/handbuch/handbuch-html.mjs', 'docs/handbuch/pdf.mjs',
+  ...readdirSync(join(hier, 'bilder')).sort().map((b) => `docs/handbuch/bilder/${b}`)];
 const hash = createHash('sha256');
 for (const q of QUELLEN) hash.update(readFileSync(join(repo, q)));
 writeFileSync(join(hier, 'TAKTKERN-Manual.pdf.json'), JSON.stringify({ quellen: QUELLEN, sha256: hash.digest('hex') }, null, 2) + '\n');

@@ -254,6 +254,8 @@ fn rendern_ohne_speicheranforderung_auch_bei_klangwechsel_stopp_stimmenklau_und_
                     zufall_lautst: (i % 3) as f32 / 2.0,
                     zufall_start: (i % 4) as f32 / 3.0,
                     zufall_filter: (i % 5) as f32 / 4.0,
+                    unison_cent: 8,
+                    lfo_einblende_ms: 350,
                 },
             });
             // Lauf 9, T14: TAKTART wechselt (Taktenden, Metronom, Teilwechsel).

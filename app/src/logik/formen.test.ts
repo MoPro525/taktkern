@@ -5,7 +5,7 @@ import { Maschine } from './maschine';
 import { befehleAus, FORM_GRUND, formEinsetzen, kornSek, tonZeitSek, kategorieVon, klangWahl } from './musik';
 import { FELDER } from './projekt';
 import { PAD } from '../design';
-import { befehle, drehen, fertig, neu, taste, v, z } from './bedien-hilfe';
+import { befehle, drehen, fertig, neu, taste, v, z, kitOeffnen } from './bedien-hilfe';
 
 describe('Lauf 10, T6 · FORMEN anspielen (B19)', () => {
   const mit = () => {
@@ -220,7 +220,7 @@ describe('Lauf 9, T11 · FORMEN bedienen', () => {
     expect(v(m).pads.slice(0, 8).map((p: { main: string }) => p.main)).toEqual(['SAMPLE', 'ENVELOPE', 'FILTER', 'LFO', 'DIRT', 'VOICE', 'INIT', 'SAVE']);
     const erwartet: [number, string, string][] = [
       [0, 'START,LENGTH,TUNE,REVERSE', '0%,100%,0,OFF'],
-      [1, 'ATTACK,DECAY,SUSTAIN,RELEASE', '0 MS,NATURAL,0%,NATURAL'],
+      [1, 'ATTACK,DECAY,SUSTAIN,RELEASE', '0 MS,NATURAL,—,NATURAL' /* B13: SUSTAIN wirkt erst mit DECAY unter NATURAL */],
       [2, 'TYPE,CUTOFF,RESONANCE,ENV AMT', 'LOWPASS,20.0 KHZ,0%,0%'],
       [3, 'TARGET,RATE,DEPTH,WAVE', 'PITCH,1 BAR,OFF,SINE'],
       [4, 'DRIVE,BITCRUSH,—,—', 'OFF,OFF,—,—'],
@@ -330,14 +330,14 @@ describe('Lauf 9, T11 · FORMEN bedienen', () => {
 
   it('KIT: ein Slot wählt die Drum-Spur, FORMEN formt sie; die KIT-Reglerseiten aus Lauf 8 sind weg', () => {
     const { m } = neu();
-    taste(m, 'KIT'); // KIT
+    kitOeffnen(m); // KIT
     v(m).pads[3].down(); // Spur 4 (Hi-Hat zu)
     expect(m.state.sel).toBe(3);
     m.setState({ page: 'modus' });
     expect(v(m).pageName).toBe('MODE · PROJECT'); // F15: ohne eigene MODE-Seite stehen dort die Projekt-Regler
     m.setState({ page: 'klang' });
     expect(labels(m)).toBe('DJ FILTER,DECAY,SWING,REVERB');
-    taste(m, 'SHIFT'); taste(m, 'SOUND'); // SHIFT + SOUND: FORMEN (KIT braucht seit F15 kein SHIFT mehr)
+    taste(m, 'SOUND'); // SHIFT ist von KIT (SHIFT + STEP, seit 1.2.0) noch an: SOUND wird FORMEN
     expect(m.state.padMode).toBe('formen');
     m.setState({ page: 'modus', formAb: 5 });
     drehen(m, 'CHOKE', 1);
@@ -419,7 +419,7 @@ describe('Lauf 13, T3 (Regeln A1, A2, A7): FORMEN Reihe 3 und 4', () => {
     const alt = { ...FORM_GRUND } as Record<string, number>;
     for (const k of ['gpos', 'ggroesse', 'gdichte', 'gstreu', 'pstart', 'pzeit', 'pkurve', 'sart', 'sstart', 'slaenge', 'sblende', 'zton', 'zlaut', 'zstart', 'zfilter']) delete alt[k];
     expect(formEinsetzen(alt)).toEqual(FORM_GRUND);
-    expect(formEinsetzen({ pstart: 99, sart: 7.6, gdichte: -3, zton: 12.4 })).toMatchObject({ pstart: 24, sart: 2, gdichte: 0, zton: 12 });
+    expect(formEinsetzen({ pstart: 99, sart: 7.6, gdichte: -3, zton: 12.4, lv: 1 })).toMatchObject({ pstart: 24, sart: 2, gdichte: 0, zton: 12 });
   });
 });
 

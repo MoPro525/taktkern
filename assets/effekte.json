@@ -20,13 +20,13 @@
     { "name": "Perc Echo", "ziel": ["perc", "clap"], "kette": [
       { "art": "echo", "anteil": 0.28 } ] },
     { "name": "Bigger Transition", "ziel": ["fx"], "kette": [
-      { "art": "chorus", "anteil": 0.6, "hz": 0.6, "tiefe": 0.8 },
+      { "art": "chorus", "anteil": 0.6, "hz": 0.6, "tiefe": 0.25 },
       { "art": "hall", "anteil": 0.45 } ] },
     { "name": "Tighter Bass", "ziel": ["bass"], "kette": [
       { "art": "kompressor", "staerke": 0.6, "zupacken_ms": 8, "loslassen_ms": 100 },
       { "art": "eq", "bass": 3, "mitte": -1.5, "hoehe": -6 } ] },
     { "name": "Wider", "ziel": ["flaeche"], "kette": [
-      { "art": "chorus", "anteil": 0.55, "hz": 0.8, "tiefe": 0.75 },
+      { "art": "chorus", "anteil": 0.55, "hz": 0.8, "tiefe": 0.15 },
       { "art": "hall", "anteil": 0.3 } ] },
     { "name": "Softer", "ziel": ["instrument", "bass", "flaeche"], "kette": [
       { "art": "eq", "bass": 1, "mitte": -1.5, "hoehe": -4 },

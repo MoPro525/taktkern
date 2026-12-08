@@ -31,6 +31,10 @@ export function taste(m: Maschine, name: string) {
   tasten(m).find((k: { label: string }) => k.label === name)!.down();
   tasten(m).find((k: { label: string }) => k.label === name)!.up();
 }
+/** KIT öffnen: seit 1.2.0 die zweite Funktion von STEP (SHIFT + STEP); SHIFT bleibt danach an. */
+export function kitOeffnen(m: Maschine) {
+  if (!m.state.shift) { taste(m, 'STEP'); taste(m, 'SHIFT'); } else taste(m, 'STEP');
+}
 export const drehen = (m: Maschine, label: string, wert: number) =>
   v(m).encs.find((e: { label: string }) => e.label === label)!.change({ target: { value: String(wert) } });
 /** Befehle, die eine Bedienhandlung beim Motor auslöst. */

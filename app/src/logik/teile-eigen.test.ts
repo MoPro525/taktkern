@@ -75,6 +75,35 @@ describe('T1 · Jeder Teil hat eigene Klänge, Regler, Effekte und Mix', () => {
     expect([spur(m, 8).knobs.SWING, spur(m, 8).tf]).toEqual([40, 2]);
   });
 
+  it('ein neuer Teil ist einen Takt lang, in der Taktart des Projekts (4/4: 16 Steps, 3/4 und 6/8: 12)', () => {
+    // Vorher bekam er immer 16 Steps; in 6/8 liefen seine Spuren dann über 1⅓ Takte und gegen die anderen Teile.
+    for (const [meter, steps] of [[0, 16], [1, 12], [2, 12]]) {
+      const m = neu();
+      m.taktartSetzen(meter);
+      m.teilAktion('NEW PART');
+      expect([m.state.teil, [...new Set(m.state.tracks.map((t) => t.len))]], 'Taktart ' + meter).toEqual([m.state.teile.length > 1 ? m.state.teil : -1, [steps]]);
+      expect(m.state.tracks.every((t) => !t.notes.some(Boolean))).toBe(true);
+    }
+  });
+
+  it('Taktart wechseln: eine leere Spur von einem Takt bleibt einen Takt lang; Spuren mit Noten behalten ihre Länge', () => {
+    // Vorher blieb ein neues Projekt nach dem Wechsel auf 6/8 bei 16 Steps je Spur (1⅓ Takte).
+    const m = neu();
+    m.teilAktion('NEW PART'); // Teil 2: leer, jede Spur 16 Steps
+    teilWahl(m, 1);
+    m.putNote(0, 4, { toene: [57], len: 1 });
+    m.updTrack(2, (t) => { t.len = 32; });
+    m.taktartSetzen(2);
+    expect([m.state.tracks[0].len, m.state.tracks[1].len, m.state.tracks[2].len, m.state.tracks[0].notes[4] !== null]).toEqual([16, 12, 32, true]);
+    // Zurück auf 4/4: Die leere Spur ist wieder 16 Steps lang, die anderen bleiben.
+    m.taktartSetzen(0);
+    expect([m.state.tracks[0].len, m.state.tracks[1].len, m.state.tracks[2].len]).toEqual([16, 16, 32]);
+    // Das Höchstmaß gilt weiter: acht Takte von zwölf Steps sind 96.
+    m.updTrack(3, (t) => { t.len = 128; });
+    m.taktartSetzen(1);
+    expect(m.state.tracks[3].len).toBe(96);
+  });
+
   it('Speichern und Laden behalten die Einstellungen je Teil', async () => {
     const ablage = new Speicher();
     const m = neu();

@@ -3,7 +3,7 @@
 // darum vor jedem Aufruf `if (this.props.x)`. `App.tsx` muss alle liefern (`satisfies Record<keyof Rueckrufe, unknown>`).
 // Ein Tippfehler auf einer der beiden Seiten ist seit der Umstellung auf TypeScript ein Typfehler im Build.
 import type { Anlass } from './bewertung';
-import type { SampleInfo } from './musik';
+import type { Sammlung, SampleInfo } from './musik';
 import type { ProjektZeile, Stand } from './typen';
 
 /** Wellenform eines Klangs für FORMEN · SAMPLE: Spitzen je Punkt, Länge, Schleife als Anteil 0–1. */
@@ -25,7 +25,7 @@ export interface Rueckrufe {
   // ---- Klangmotor: Export, Samples, Takes (fehlen im Browser) ----
   exportieren?: (art: 'wav' | 'stems') => void;
   exportZeigen?: (weg: 'dateien' | 'teilen') => void;
-  sampleImportieren?: () => Promise<{ info: SampleInfo; abgeschnitten: boolean } | null>;
+  sampleImportieren?: () => Promise<Sammlung | null>;
   resample?: (teil: number, name: string) => Promise<SampleInfo>;
   aufnahmeStarten?: (schwelle: number, nr: number) => Promise<string>;
   aufnahmeSchwelle?: (schwelle: number) => void;

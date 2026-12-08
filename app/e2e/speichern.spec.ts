@@ -1,8 +1,9 @@
 // Lauf 4, T2: Projekte überleben einen Neustart (Willis Regeln 1 und 2). Prüft die Verdrahtung in `App.tsx`
 // (Ablage im Browser = localStorage, Hintergrund-Ereignis, Start lädt „zuletzt“); die Regeln selbst prüft
 // `src/logik/speicherung.test.ts`.
-import { test, expect, type Page } from '@playwright/test';
-import { bereit } from './hilfe';
+import { type Page } from '@playwright/test';
+import { expect, test, bereit } from './hilfe';
+import kitsAbWerk from '../../assets/klaenge/kits-ab-werk.json' with { type: 'json' };
 
 // Direkt nach `page.reload()` gibt es die Bedienlogik noch nicht; dann ist der Zustand leer und `expect.poll` fragt erneut
 // (vorher warf die Abfrage in diesem Augenblick und der Test fiel gelegentlich um, 2026-11-20).
@@ -70,13 +71,16 @@ test('Lauf 7, T15: eigenes Kit liegt im Gerät — nach dem Neustart und in eine
   await page.reload();
   await expect.poll(async () => (await zustand(page)).kits.length).toBe(1);
   // Anderes Projekt (neue Kennung, Werkseinstellung der Spuren): das Kit bleibt und lädt Stimmung und Pan.
-  await page.evaluate(() => {
+  await page.evaluate((zeile: number) => {
     const m = (globalThis as any).__groovebox;
     m.updTrack(0, (t: any) => { t.form = { ...t.form, tune: 0 }; t.pan = 0; });
     m.setState({ projId: 'p-anderes', projName: 'ANDERES', padMode: 'kit', sel: 0 });
     m.renderVals().pads.find((p: any) => p.main === 'LOAD KIT').down();
+    // F25: oben stehen die fertigen Kits (PRESETS), das eigene Kit ist die erste Zeile unter USER.
+    m.setState({ kitSel: zeile });
     m.renderVals().toggle();
-  });
+    // Der Test läuft nach der Season (hilfe.ts): Das fertige Kit XMAS POP steht dort nicht in der Liste (season.ts).
+  }, 1 + kitsAbWerk.kits.filter((k: { name: string }) => k.name !== 'XMAS POP').length + 1);
   const st = await zustand(page);
   expect(st.kits.map((k: any) => k.name)).toEqual(['K']);
   expect([st.tracks[0].form.tune, st.tracks[0].pan]).toEqual([4, -20]);

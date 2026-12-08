@@ -24,7 +24,10 @@ const kopiert = new Set();
 const quellen = new Map();
 // Skins S1–S6 (Willi 2026-10-30): App-Ordner → Render-Ordner unter docs/design/app-bilder/bilder/ (Werte in
 // docs/design/produktbibel/farbvarianten.py). SILVER ist die Hauptvariante und liegt direkt in app/public/geraet/.
-const SKINS = { butter: '02-pastellgelb-blau', sage: '03-grau-gruen' };
+// BUTTER und SAGE sind entfallen (Willi 2026-11-29, XMAS-Update 1.2.0). XMAS (Entwurf „Tannenbaum“,
+// docs/design/xmas-skin/xmas_tanne.py): `radBilder` = eigene Länge der Rad-Bildfolge, weil die Zuckerstangen-Streifen
+// des Rads sich erst nach 4 Rillen wiederholen (32 Bilder statt 8, gleicher Schritt von 1/8 Rille).
+const SKINS = { xmas: { ordner: '04-xmas', radBilder: 32 } };
 const hoch = lies('zuordnung.json');
 const hochTeile = Object.fromEntries(hoch.teile.map((t) => [t.id, t]));
 
@@ -106,9 +109,19 @@ for (const l of LAYOUTS) uebernehmen(l);
 
 /** Skins: dieselben Dateien aus bilder/<render-ordner>/… nach app/public/geraet/<skin>/…; ein unvollständiger Skin
  * bricht ab, damit nie ein halber Skin in die App kommt; ein noch nicht gerenderter wird ausgelassen. */
-for (const [skin, ordner] of Object.entries(SKINS)) {
+const skinDaten = {};
+for (const [skin, { ordner, radBilder }] of Object.entries(SKINS)) {
   if (!existsSync(join(quelle, 'bilder', ordner))) { console.warn(`Skin ${skin}: noch nicht gerendert, ausgelassen`); continue; }
   const paare = [...quellen].map(([name, datei]) => [join(quelle, datei.replace(/^bilder\//, `bilder/${ordner}/`)), `${skin}/${name}`]);
+  if (radBilder) {
+    // Längere Bildfolge am Rad: die Bilder über die der Hauptvariante hinaus, aus dem Hochformat wie alle Rad-Bilder.
+    const muster = hochTeile.auswahlrad.datei.replace(/^bilder\//, `bilder/${ordner}/`);
+    for (let i = hochTeile.auswahlrad.bilder; i < radBilder; i++) {
+      const datei = muster.replace('{nn}', String(i).padStart(2, '0'));
+      paare.push([join(quelle, datei), `${skin}/${basename(datei)}`]);
+    }
+    skinDaten[skin] = { radBilder };
+  }
   const fehlt = paare.filter(([von]) => !existsSync(von)).map(([von]) => relative(quelle, von));
   if (fehlt.length) throw new Error(`Skin ${skin} unvollständig (${fehlt.length} Bilder fehlen), z. B. ${fehlt.slice(0, 3).join(', ')}`);
   for (const [von, name] of paare) {
@@ -127,4 +140,6 @@ const aufraeumen = (ordner) => {
 };
 aufraeumen(zielWurzel);
 if (existsSync(join(repo, 'app/src/geraet.json'))) rmSync(join(repo, 'app/src/geraet.json'));
+// Was ein Skin über die Bilder hinaus anders hat als die Hauptvariante (geraet.ts liest es).
+writeFileSync(join(repo, 'app/src/geraet-skins.json'), JSON.stringify(skinDaten, null, 2) + '\n');
 console.log(`${kopiert.size} Bilder → app/public/geraet/, Manifeste → app/src/geraet-{${LAYOUTS.join(',')}}.json`);

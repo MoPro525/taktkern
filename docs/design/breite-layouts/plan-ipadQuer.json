@@ -186,8 +186,8 @@
    "w": 86.16442500000159,
    "h": 67.41000000000125,
    "farbe": "dunkel",
-   "haupt": "CHORD",
-   "zweit": "KEY",
+   "haupt": "STEP",
+   "zweit": "KIT",
    "led": true
   },
   {
@@ -219,8 +219,8 @@
    "w": 86.16442500000159,
    "h": 67.41000000000125,
    "farbe": "dunkel",
-   "haupt": "KIT",
-   "zweit": "SAMPLE",
+   "haupt": "CHORD",
+   "zweit": "KEY",
    "led": true
   },
   {

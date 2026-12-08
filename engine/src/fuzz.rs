@@ -59,9 +59,13 @@ impl FuzzWerte {
 /// geraden Abstände sind 0). Sperrt ab 0,75 × halber Rate mit ≥ 59 dB.
 const HALB: [f32; 4] = [0.303_486, -0.069_02, 0.017_200_1, -0.001_666_1];
 
-/// Verzögerung des sauberen Signals in Frames (der Effekt liegt 10,5 Frames zurück).
-pub(crate) const TROCKEN: usize = 11;
+/// Verzögerung des sauberen Signals in Frames: Schwerpunkt der Impulsantwort der Kaskade 9,75 Frames (N1; vorher 11
+/// für die getrennten Filter, die in Wahrheit 13 Frames verzögerten).
+pub(crate) const TROCKEN: usize = 10;
 
+/// N1 (Effekt-Prüfung, 2026-12-01): Die zweite Stufe ist eine Kaskade — ein `Hoch` und ein `Runter`, nacheinander mit
+/// beiden Werten der ersten Stufe gefüttert. Vorher je Wert ein eigenes Filter: jedes sah nur jeden zweiten Wert, die
+/// Überabtastung rechnete in Wahrheit zweifach (Spiegelton −32 statt −72 dB).
 /// Eine Stufe hinauf: aus einem Wert zwei bei doppelter Rate.
 #[derive(Debug, Clone, Copy, Default)]
 pub(crate) struct Hoch {
@@ -102,12 +106,40 @@ impl Runter {
     }
 }
 
+/// C1 (Effekt-Prüfung, Willi 2026-11-30): vierfache Überabtastung für DRIVE in FORMEN, je Kanal einer Stimme.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Vierfach {
+    hoch1: Hoch,
+    hoch2: Hoch,
+    runter2: Runter,
+    runter1: Runter,
+}
+
+impl Vierfach {
+    /// Ein Wert durch `f` bei vierfacher Rate; der Ausgang liegt 10,5 Frames zurück.
+    #[inline]
+    pub fn rechnen(&mut self, x: f32, f: impl Fn(f32) -> f32) -> f32 {
+        let a = self.hoch1.schritt(x);
+        let mut vier = [0.0f32; 4];
+        for (j, &y) in a.iter().enumerate() {
+            let b = self.hoch2.schritt(y);
+            vier[j * 2] = f(b[0]);
+            vier[j * 2 + 1] = f(b[1]);
+        }
+        let h = [
+            self.runter2.schritt(vier[0], vier[1]),
+            self.runter2.schritt(vier[2], vier[3]),
+        ];
+        self.runter1.schritt(h[0], h[1])
+    }
+}
+
 /// Zustand je Kanal bei vierfacher Rate.
 #[derive(Debug, Clone, Copy, Default)]
 struct Kanal {
     hoch1: Hoch,
-    hoch2: [Hoch; 2],
-    runter2: [Runter; 2],
+    hoch2: Hoch,
+    runter2: Runter,
     runter1: Runter,
     /// Mittelwert des Betrags (Gleichanteil des Oktav-Zweigs).
     mittel: f32,
@@ -176,6 +208,9 @@ pub(crate) struct FuzzZustand {
     /// Das saubere Signal, `TROCKEN` Frames verzögert (Ring, stereo).
     trocken: [[f32; 2]; 16],
     i: usize,
+    /// A1: Übergang vom unverzögerten Eingang nach dem Leeren und beim Ausschalten.
+    einlauf: crate::effekte::Einlauf,
+    rate: f32,
 }
 
 /// Unter diesem Pegel gilt der Eingang als still (−80 dBFS): nichts wird hochgezogen.
@@ -197,6 +232,8 @@ impl FuzzZustand {
             tor: 0.0,
             trocken: [[0.0; 2]; 16],
             i: 0,
+            einlauf: crate::effekte::Einlauf::default(),
+            rate: rate as f32,
         }
     }
 
@@ -208,6 +245,7 @@ impl FuzzZustand {
         self.tor = 0.0;
         self.trocken = [[0.0; 2]; 16];
         self.i = 0;
+        self.einlauf = crate::effekte::Einlauf::default();
     }
 }
 
@@ -262,6 +300,8 @@ pub(crate) fn fuzz(z: &mut FuzzZustand, daten: &mut [f32], menge: f32, werte: Fu
         klein(&mut z.tor);
         let aus = bezug * AUSGLEICH * z.tor;
         let alt = z.trocken[(z.i + 16 - TROCKEN) % 16];
+        let jetzt = *frame;
+        let gew = z.einlauf.gewicht(TROCKEN as u32, z.rate, menge);
         z.trocken[z.i] = *frame;
         z.i = (z.i + 1) % 16;
         for (c, x) in frame.iter_mut().enumerate() {
@@ -270,7 +310,7 @@ pub(crate) fn fuzz(z: &mut FuzzZustand, daten: &mut [f32], menge: f32, werte: Fu
             let a = kn.hoch1.schritt(*x / bezug);
             let mut vier = [0.0f32; 4];
             for (j, &y) in a.iter().enumerate() {
-                let b = kn.hoch2[j].schritt(y);
+                let b = kn.hoch2.schritt(y);
                 vier[j * 2] = b[0];
                 vier[j * 2 + 1] = b[1];
             }
@@ -292,8 +332,8 @@ pub(crate) fn fuzz(z: &mut FuzzZustand, daten: &mut [f32], menge: f32, werte: Fu
             }
             // Hinunter.
             let h = [
-                kn.runter2[0].schritt(vier[0], vier[1]),
-                kn.runter2[1].schritt(vier[2], vier[3]),
+                kn.runter2.schritt(vier[0], vier[1]),
+                kn.runter2.schritt(vier[2], vier[3]),
             ];
             let nass = kn.runter1.schritt(h[0], h[1]);
             // Gleichanteil-Sperre (der ungleiche Clip schiebt die Welle).
@@ -305,7 +345,8 @@ pub(crate) fn fuzz(z: &mut FuzzZustand, daten: &mut [f32], menge: f32, werte: Fu
             klein(&mut kn.tp[0]);
             klein(&mut kn.tp[1]);
             klein(&mut kn.sperre[1]);
-            *x = alt[c] + menge * (frei * aus - alt[c]);
+            let y = alt[c] + menge * (frei * aus - alt[c]);
+            *x = jetzt[c] + gew * (y - jetzt[c]);
         }
     }
 }
@@ -313,6 +354,36 @@ pub(crate) fn fuzz(z: &mut FuzzZustand, daten: &mut [f32], menge: f32, werte: Fu
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn vierfach_ist_eine_kaskade_und_verzoegert_um_trocken() {
+        // N1: Rampe x[n] = n ergibt vier gleich weit auseinanderliegende Zeitpunkte je Frame (Abstand 0,25).
+        let mut v = Vierfach::default();
+        let mut werte = Vec::new();
+        let mut h1 = Hoch::default();
+        let mut h2 = Hoch::default();
+        for n in 0..200 {
+            let a = h1.schritt(n as f32);
+            for y in a {
+                werte.extend(h2.schritt(y));
+            }
+            v.rechnen(n as f32, |y| y);
+        }
+        let d: Vec<f32> = werte[400..408].windows(2).map(|p| p[1] - p[0]).collect();
+        assert!(d.iter().all(|x| (x - 0.25).abs() < 0.01), "{d:?}");
+        // Impuls: Schwerpunkt der Antwort ≈ TROCKEN Frames.
+        let mut v = Vierfach::default();
+        let r: Vec<f32> = (0..64)
+            .map(|n| v.rechnen(if n == 0 { 1.0 } else { 0.0 }, |y| y))
+            .collect();
+        let s: f32 = r.iter().sum();
+        let schwer: f32 = r.iter().enumerate().map(|(i, x)| i as f32 * x).sum::<f32>() / s;
+        eprintln!("Schwerpunkt {schwer:.2}, Summe {s:.3}");
+        assert!(
+            (schwer - TROCKEN as f32).abs() <= 0.5,
+            "Schwerpunkt {schwer:.2} gegen TROCKEN {TROCKEN}"
+        );
+    }
 
     const RATE: u32 = 48_000;
 
@@ -358,12 +429,31 @@ mod tests {
     }
 
     #[test]
-    fn mix_null_ist_das_saubere_signal_elf_frames_spaeter() {
+    fn mix_null_ist_das_saubere_signal_ohne_verzoegerung() {
+        // A1: ohne MIX läuft der unverzögerte Eingang durch (so endet auch das Ausschalten ohne Sprung).
         let ein = sinus(220.0, 0.4, 4800);
         let aus = rechnen(ein.clone(), 0.0, FuzzWerte::default());
-        for i in TROCKEN..4800 {
-            assert_eq!(aus[i * 2], ein[(i - TROCKEN) * 2]);
-        }
+        assert_eq!(aus, ein);
+    }
+
+    #[test]
+    fn mix_voll_nach_dem_einlauf_ist_elf_frames_spaeter_und_springt_beim_einschalten_nicht() {
+        // A1: erst unverzögert, nach TROCKEN Frames über 5 ms auf den verzögerten Weg; kein Sprung größer als im Ton.
+        let ein = sinus(110.0, 0.4, 4800);
+        let aus = rechnen(ein.clone(), 1.0, w(0.0, 0.5, 0.0));
+        let sprung = |d: &[f32]| {
+            d.chunks(2)
+                .collect::<Vec<_>>()
+                .windows(2)
+                .map(|p| (p[1][0] - p[0][0]).abs())
+                .fold(0.0f32, f32::max)
+        };
+        assert!(
+            sprung(&aus[..1200]) < 3.0 * sprung(&ein[..1200]),
+            "{} gegen {}",
+            sprung(&aus[..1200]),
+            sprung(&ein[..1200])
+        );
     }
 
     #[test]
@@ -374,7 +464,8 @@ mod tests {
             for ton in [0.0, 0.5, 1.0] {
                 for oktave in [0.0, 0.5, 1.0] {
                     let aus = rechnen(ein.clone(), 0.01, w(gain, ton, oktave));
-                    let diff: Vec<f32> = (TROCKEN..9600)
+                    // A1: nach dem Einlauf (TROCKEN Frames, dann 5 ms Blende)
+                    let diff: Vec<f32> = (TROCKEN + 260..9600)
                         .map(|i| aus[i * 2] - ein[(i - TROCKEN) * 2])
                         .collect();
                     assert!(

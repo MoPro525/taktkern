@@ -26,10 +26,27 @@ pub const ATTACK_MAX_S: f32 = 0.5;
 pub const RELEASE_MAX_S: f32 = 4.0;
 /// GLIDE: längste Gleitzeit.
 pub const GLIDE_MAX_S: f32 = 0.5;
-/// LFO-Tempi in Sechzehnteln: 4 Takte, 2 Takte, 1 Takt, 1/2, 1/4, 1/8, 1/16.
-pub const LFO_TEMPI: [f64; 7] = [64.0, 32.0, 16.0, 8.0, 4.0, 2.0, 1.0];
+/// LFO-Tempi in Sechzehnteln: 4 Takte, 2 Takte, 1 Takt, 1/2, 1/4, 1/8, 1/16; F27 (Effekt-Prüfung, Willi 2026-11-30)
+/// hinten angehängt, damit gespeicherte Werte gelten: 1/8T (6 Hz bei 120 BPM) und danach der feste Wert
+/// `LFO_FEST_HZ` (Index `LFO_TEMPI.len()`) — ein Vibrato liegt bei 5 bis 7 Hz, unabhängig vom Tempo.
+pub const LFO_TEMPI: [f64; 8] = [64.0, 32.0, 16.0, 8.0, 4.0, 2.0, 1.0, 4.0 / 3.0];
+pub const LFO_FEST_HZ: f64 = 6.0;
+
+/// Periode des LFO in Frames zu RATE `tempo` (Index), Frames je Sechzehntel und Abtastrate.
+pub fn lfo_periode(tempo: u8, frames_je_step: f64, rate: f64) -> f64 {
+    match LFO_TEMPI.get(tempo as usize) {
+        Some(s) => s * frames_je_step,
+        None => rate / LFO_FEST_HZ,
+    }
+}
 /// UNISON: Verstimmung der äußersten Stimmen in Cent und Breite im Panorama.
-pub const UNISON_CENT: f32 = 15.0;
+/// F27 (Willi 2026-11-30, nach Gehör): ±8 statt ±15 Cent — mit 15 klangen Instrumente verstimmt.
+pub const UNISON_CENT: f32 = 8.0;
+/// F27: Grenzen der UNISON-Verstimmung und der Vibrato-Einblende.
+pub const UNISON_CENT_MAX: u8 = 50;
+pub const LFO_EINBLENDE_MAX_MS: u16 = 2000;
+/// F27 (Willi 2026-11-30): Vibrato (BEWEGUNG auf die Tonhöhe) blendet nach jedem Anschlag in 0,35 s ein.
+pub const LFO_EINBLENDE_MS: u16 = 350;
 pub const UNISON_BREITE: f32 = 0.5;
 
 /// Filtertyp des FORMEN-Filters.
@@ -58,6 +75,8 @@ pub enum LfoForm {
     Dreieck,
     Rechteck,
     Saege,
+    /// B11 (Effekt-Prüfung, Willi 2026-11-30): fallende Säge, hinten angehängt, damit gespeicherte Werte gelten.
+    SaegeAb,
 }
 
 /// SCHLEIFE · ART (Lauf 13, Regel A5).
@@ -137,6 +156,12 @@ pub struct Form {
     pub zufall_lautst: f32,
     pub zufall_start: f32,
     pub zufall_filter: f32,
+    /// F27 (XMAS-Update 1.2.0): Verstimmung der äußersten UNISON-Stimmen in ganzen Cent (bisher fest `UNISON_CENT`).
+    /// Ganzzahlig, damit `Befehl` klein bleibt (Clippy `result_large_err` am Ring zum Audio-Thread).
+    pub unison_cent: u8,
+    /// F27: BEWEGUNG auf die Tonhöhe blendet nach dem Anschlag über so viele Millisekunden ein (Vibrato-DELAY wie am
+    /// Juno, FADE bei Elektron); Grundstellung `LFO_EINBLENDE_MS`, 0 = sofort in voller Tiefe (wie vor F27).
+    pub lfo_einblende_ms: u16,
 }
 
 impl Default for Form {
@@ -176,6 +201,8 @@ impl Default for Form {
             zufall_lautst: 0.0,
             zufall_start: 0.0,
             zufall_filter: 0.0,
+            unison_cent: UNISON_CENT as u8,
+            lfo_einblende_ms: LFO_EINBLENDE_MS,
         }
     }
 }
@@ -193,7 +220,7 @@ impl Form {
             frequenz: f(self.frequenz, 0.0, 1.0),
             resonanz: f(self.resonanz, 0.0, 1.0),
             filter_huelle: f(self.filter_huelle, 0.0, 1.0),
-            lfo_tempo: self.lfo_tempo.min(LFO_TEMPI.len() as u8 - 1),
+            lfo_tempo: self.lfo_tempo.min(LFO_TEMPI.len() as u8),
             lfo_tiefe: f(self.lfo_tiefe, 0.0, 1.0),
             drive: f(self.drive, 0.0, 1.0),
             bitcrush: f(self.bitcrush, 0.0, 1.0),
@@ -213,6 +240,8 @@ impl Form {
             zufall_ton: f(self.zufall_ton, 0.0, 1.0),
             zufall_lautst: f(self.zufall_lautst, 0.0, 1.0),
             zufall_start: f(self.zufall_start, 0.0, 1.0),
+            unison_cent: self.unison_cent.min(UNISON_CENT_MAX),
+            lfo_einblende_ms: self.lfo_einblende_ms.min(LFO_EINBLENDE_MAX_MS),
             zufall_filter: f(self.zufall_filter, 0.0, 1.0),
             ..self
         }
@@ -313,10 +342,12 @@ pub fn guete(resonanz: f32) -> f32 {
 }
 
 /// Pegelausgleich der RESONANZ: Die Betonung an der Eckfrequenz hebt den Klang bis zur Güte an; geteilt durch
-/// √(Güte / 0,7) bleibt er bei voller Resonanz ungefähr gleich laut (gemessen mit dem JX-8P-Pad, `formen.rs`). Ohne
+/// (Güte / 0,7)^0,25 wird der Durchlass bei voller Resonanz um 6 dB leiser, die Spitze trägt den Rest (B4). Ohne
 /// Resonanz 1.
 pub fn resonanz_ausgleich(resonanz: f32) -> f32 {
-    1.0 / (guete(resonanz) / 0.7).max(1.0).sqrt()
+    // B4 (Effekt-Prüfung 2026-11-30, Willi freigegeben): vierte statt zweiter Wurzel — vorher machte RESONANCE den
+    // Durchlass um bis zu 12 dB leiser (−6 dB bei 50), jetzt −3 dB bei 50 und −6 dB bei 100.
+    1.0 / (guete(resonanz) / 0.7).max(1.0).powf(0.25)
 }
 
 /// LFO-Welle an der Phase `p` (0–1): −1 … +1.
@@ -324,7 +355,11 @@ pub fn welle(form: LfoForm, p: f64) -> f32 {
     let p = p - p.floor();
     match form {
         LfoForm::Sinus => (p * std::f64::consts::TAU).sin() as f32,
-        LfoForm::Dreieck => (1.0 - 4.0 * (p - 0.5).abs()) as f32,
+        // B11: beginnt in der Mitte und steigt (vorher am unteren Ende: eine Note begann eine volle Tiefe zu tief).
+        LfoForm::Dreieck => {
+            let q = (p + 0.25).fract();
+            (1.0 - 4.0 * (q - 0.5).abs()) as f32
+        }
         LfoForm::Rechteck => {
             if p < 0.5 {
                 1.0
@@ -333,17 +368,23 @@ pub fn welle(form: LfoForm, p: f64) -> f32 {
             }
         }
         LfoForm::Saege => (2.0 * p - 1.0) as f32,
+        LfoForm::SaegeAb => (1.0 - 2.0 * p) as f32,
     }
 }
 
-/// Hüllkurve ohne RELEASE nach `t` Sekunden seit dem Anschlag: Attack linear, danach DECAY (Zeit bis −60 dB, `None` =
-/// natürlich, bleibt oben) auf den SUSTAIN-Pegel. Für die Filter-Hüllkurve.
+/// B5 (Effekt-Prüfung, Willi 2026-11-30): Zeit, in der die Filter-Hüllkurve bei DECAY NATURAL schließt (bis −60 dB).
+pub const FILTER_HUELLE_NATUERLICH_S: f32 = 0.45;
+
+/// Hüllkurve ohne RELEASE nach `t` Sekunden seit dem Anschlag: Attack linear, danach DECAY (Zeit bis −60 dB) auf den
+/// SUSTAIN-Pegel. Für die Filter-Hüllkurve. B5 (Willi 2026-11-30, Vorbild Digitakt/Digitone mit eigener
+/// Filter-Hüllkurve): bei DECAY NATURAL (`None`) schließt sie in `FILTER_HUELLE_NATUERLICH_S` auf 0, die Lautstärke
+/// klingt dabei natürlich weiter — vorher blieb sie oben und ENV AMT war nur ein fester Versatz.
 pub fn huelle(t: f32, attack_s: f32, decay_t60: Option<f32>, sustain: f32) -> f32 {
     if t < attack_s {
         return t / attack_s;
     }
     match decay_t60 {
-        None => 1.0,
+        None => (-6.907_755 * (t - attack_s) / FILTER_HUELLE_NATUERLICH_S).exp(),
         Some(t60) => sustain + (1.0 - sustain) * (-6.907_755 * (t - attack_s) / t60).exp(),
     }
 }
@@ -541,7 +582,7 @@ mod tests {
         );
         assert_eq!(
             (b.sustain, b.release_s, b.frequenz, b.lfo_tempo),
-            (1.0, Some(RELEASE_MAX_S), 0.0, 6)
+            (1.0, Some(RELEASE_MAX_S), 0.0, 8)
         );
         assert_eq!((b.lfo_tiefe, b.glide_s, b.unison), (1.0, GLIDE_MAX_S, 1));
     }
@@ -553,18 +594,25 @@ mod tests {
             LfoForm::Dreieck,
             LfoForm::Rechteck,
             LfoForm::Saege,
+            LfoForm::SaegeAb,
         ] {
             for i in 0..100 {
                 let w = welle(f, i as f64 / 100.0 + 3.0);
                 assert!((-1.0..=1.0).contains(&w), "{f:?} {w}");
             }
         }
-        assert_eq!(welle(LfoForm::Dreieck, 0.5), 1.0);
-        assert_eq!(welle(LfoForm::Dreieck, 0.0), -1.0);
+        // B11: Dreieck beginnt in der Mitte und steigt; RAMP DOWN fällt.
+        assert_eq!(welle(LfoForm::Dreieck, 0.0), 0.0);
+        assert_eq!(welle(LfoForm::Dreieck, 0.25), 1.0);
+        assert_eq!(welle(LfoForm::Dreieck, 0.75), -1.0);
+        assert_eq!(welle(LfoForm::SaegeAb, 0.0), 1.0);
         assert!((filter_hz(1.0, 0.0) - 20_000.0).abs() < 1.0);
         assert!((filter_hz(0.0, 1.0) - 40.0).abs() < 0.01);
         assert_eq!(huelle(0.005, 0.01, None, 0.0), 0.5);
-        assert_eq!(huelle(1.0, 0.0, None, 0.0), 1.0);
+        // B5: bei DECAY NATURAL schließt die Filter-Hüllkurve in 0,45 s (−60 dB), ATTACK wirkt mit.
+        assert_eq!(huelle(0.0, 0.0, None, 0.0), 1.0);
+        assert!((huelle(FILTER_HUELLE_NATUERLICH_S, 0.0, None, 0.5) - 0.001).abs() < 1e-4);
+        assert!((huelle(0.01 + FILTER_HUELLE_NATUERLICH_S, 0.01, None, 0.0) - 0.001).abs() < 1e-4);
         assert!(
             (huelle(1.0, 0.0, Some(1.0), 0.5) - 0.5).abs() < 0.001,
             "nach t60 beim Sustain"

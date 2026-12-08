@@ -1,0 +1,6 @@
+{
+  "ignoreIssues": {
+    "src/logik/tour.ts": ["exports", "types"],
+    "src/logik/tour-hilfe.ts": ["exports"]
+  }
+}

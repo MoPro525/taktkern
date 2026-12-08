@@ -64,8 +64,10 @@ print(f'SHIFT_LEGEND_CLEARANCE_BOTH_STOPS {shift_clearance:.2f}px',flush=True)
 switch_records=[{'name':'SHIFT','zone':[14,503,52,84],'centre':[40,537],'type':'metal lever / latching SHIFT (up = off, down = on)','legend_centre':[40,568],'legend_clearance_both_stops_px':shift_clearance}]
 # Willi 2026-10-25: EDIT ohne SHIFT (groß), PART mit SHIFT (klein). Englische Gravur (Glossar B, 2026-10-27);
 # die Objektnamen bleiben deutsch, weil export_app_bilder.py daraus die Dateinamen (spiel-oben.png …) bildet.
-# SHIFT + CHORD = KEY; die Taste DRUMS/KIT heißt KIT/SAMPLE (F15, Willi 2026-11-27; das Bauteil heißt weiter DRUMS).
-for row,items in enumerate([[('SPIEL','PLAY','TRACK'),('AKKORD','CHORD','KEY'),('BEARBEITEN','EDIT','PART'),('STUMM','MUTE','SOLO')],[('DRUMS','KIT','SAMPLE'),('FX','FX','PUNCH-IN'),('SOUND','SOUND','SHAPE'),('MIX','MIX','MASTER')]]):
+# Belegung seit 2026-11-29 (Willi): Reihe 1 PLAY·TRACK, STEP·KIT, EDIT·PART, MUTE·SOLO; Reihe 2 CHORD·KEY, FX·PUNCH-IN,
+# SOUND·SHAPE, MIX·MASTER. Die Bauteilnamen bleiben, weil die App die Bilder so lädt: AKKORD trägt STEP/KIT,
+# DRUMS trägt CHORD/KEY.
+for row,items in enumerate([[('SPIEL','PLAY','TRACK'),('AKKORD','STEP','KIT'),('BEARBEITEN','EDIT','PART'),('STUMM','MUTE','SOLO')],[('DRUMS','CHORD','KEY'),('FX','FX','PUNCH-IN'),('SOUND','SOUND','SHAPE'),('MIX','MIX','MASTER')]]):
  for col,(name,a,b) in enumerate(items):
     keycap(name,73+77.5*col,503+45.5*row,70.5,38.5,'dark',[(a,35.25,11,GH['taste'])]+([(b,35.25,22.5,GH['zweit'])] if b else []),a=='PLAY')
 

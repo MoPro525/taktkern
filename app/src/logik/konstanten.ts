@@ -11,8 +11,8 @@ export const OR = F.akzent;
 // Gegenprüfung Befund 8: So lange schützt der Riegel einen offenen Dateien-Dialog vor einem zweiten.
 export const IMPORT_FRIST_MS = 10000;
 // Lauf 16 (B34, Regel 1): Das freie Pad heißt VOCALS und macht die gewählte Spur zur Vocals-Spur.
-// F15 (Willi 2026-11-27): die Pads von SAMPLE (SHIFT + KIT), Reihe 1 und 2; bis dahin lagen sie in SOUND › SAMPLE.
-export const SAMPLE_AKTIONEN = ['RECORD', 'IMPORT', 'RESAMPLE', 'VOCALS', 'TYPE', 'NAME', 'DELETE'];
+// XMAS-Update 1.2.0 (Regel 10): wieder unten in SOUND › SAMPLE, in der Reihenfolge von 1.0.0; das achte Pad ist PREVIEW.
+export const SAMPLE_AKTIONEN = ['RECORD', 'IMPORT', 'RESAMPLE', 'TYPE', 'NAME', 'DELETE', 'VOCALS'];
 // Lauf 15 (Regel 3): Bereich der Schwelle (wie `motor::aufnahme`) und Display während AUFNEHMEN — Pegel als Balken
 // (−60 … 0 dBFS, „|“ = Schwelle), Schwelle, Zeit, was als Nächstes kommt.
 export const SCHWELLE_MIN = -60, SCHWELLE_MAX = -6;
@@ -57,11 +57,12 @@ export function tickTop(m: number, okt?: number) { const p = Math.max(0, Math.mi
 const NUTZER_FEHLER = ['MIC BUSY', 'MIC FAILED', 'NO OUTPUT', 'AUDIO SESSION'];
 export function fehlerText(err: unknown) { const t = String(err || '').replace(/^Error:\s*/, '').split(':')[0].trim().toUpperCase(); return NUTZER_FEHLER.indexOf(t) >= 0 ? t : 'ERROR'; }
 // Jede Funktionstaste hat zwei Ebenen: [ohne SHIFT, mit SHIFT]. null = keine Pad-Funktion auf dieser Ebene.
-// Lauf 9 (Willi): Tastenfeld 2 × 4 plus SHIFT — SPIEL/SPUR · AKKORD/TONART · BEARBEITEN/TEIL · STUMM/SOLO, darunter
-// DRUMS/KIT · FX/PUNCH-IN · SOUND/FORMEN · MIX/MASTER. Willi 2026-10-25: BEARBEITEN liegt ohne SHIFT, TEIL mit SHIFT
-// (vorher umgekehrt).
-// „Akkorde neu“ (A1, Willi 2026-10-27): TONART liegt unter PROJEKT › TONART; SHIFT + AKKORD ist frei für später.
-export const KEY_MODES: Record<string, (string | null)[]> = { PLAY: ['spiel', 'spuren'], CHORD: ['akkord', 'tonart'] /* F15 (Willi 2026-11-27): SHIFT + CHORD = KEY */, EDIT: ['bearbeiten', 'teil'], MUTE: ['stumm', 'solo'], KIT: ['kit', 'sample'] /* F15 (Willi 2026-11-27): die Taste DRUMS/KIT heißt KIT/SAMPLE; DRUMS als eigene Funktion entfällt (PLAY zeigt auf einer Drum-Spur dieselben Kit-Pads) */, FX: ['spurfx', 'fx'], SOUND: ['sound', 'formen'], MIX: ['mix', 'master'] };
+// Lauf 9 (Willi): Tastenfeld 2 × 4 plus SHIFT. Willi 2026-10-25: EDIT liegt ohne SHIFT, PART mit SHIFT.
+// XMAS-Update 1.2.0 (Willi 2026-11-29, Regel 1): Reihe 1 PLAY·TRACK, STEP·KIT, EDIT·PART, MUTE·SOLO; Reihe 2 CHORD·KEY,
+// FX·PUNCH-IN, SOUND·SHAPE, MIX·MASTER. STEP ist neu (F22), KIT liegt auf SHIFT + STEP, SAMPLE ist zurück in SOUND ›
+// SAMPLE (wie in 1.0.0). Die Bauteile der Tasten heißen in den Bildern weiter nach ihrem Platz von früher: `akkord`
+// (Reihe 1, Platz 2) trägt STEP/KIT, `drums` (Reihe 2, Platz 1) trägt CHORD/KEY.
+export const KEY_MODES: Record<string, (string | null)[]> = { PLAY: ['spiel', 'spuren'], STEP: ['step', 'kit'], EDIT: ['bearbeiten', 'teil'], MUTE: ['stumm', 'solo'], CHORD: ['akkord', 'tonart'], FX: ['spurfx', 'fx'], SOUND: ['sound', 'formen'], MIX: ['mix', 'master'] };
 export function keyOfMode(m: string) { for (const k in KEY_MODES) if (KEY_MODES[k].indexOf(m) >= 0) return k; return null; }
 // SHIFT schaltet die Ebene um: die aktive Funktion springt auf das Gegenstück derselben Taste (falls vorhanden).
 export function counterpart(m: string, shift: boolean) { const k = keyOfMode(m); if (!k) return m; const x = KEY_MODES[k][shift ? 1 : 0]; return x || m; }
@@ -75,8 +76,10 @@ export const KIT_ACTIONS = ['PICK SAMPLE', 'PREVIEW', 'SAVE KIT', 'LOAD KIT', 'C
 export const FORM_AB = ['SAMPLE', 'ENVELOPE', 'FILTER', 'LFO', 'DIRT', 'VOICE', 'GRANULAR', 'PITCH', 'LOOP', 'RANDOM'] /* Lauf 13 (A1): Reihe 3 */;
 export const FILTER_TYPEN = ['LOWPASS', 'HIGHPASS', 'BANDPASS'];
 export const LFO_ZIELE = ['PITCH', 'FILTER', 'LEVEL'];
-export const LFO_TEMPI_N = ['4 BARS', '2 BARS', '1 BAR', '1/2', '1/4', '1/8', '1/16'];
-export const LFO_FORMEN = ['SINE', 'TRIANGLE', 'SQUARE', 'SAW'];
+// F27 (Willi 2026-11-30): 1/8T und fest 6 HZ für Vibrato hinten angehängt (gespeicherte Werte gelten weiter).
+export const LFO_TEMPI_N = ['4 BARS', '2 BARS', '1 BAR', '1/2', '1/4', '1/8', '1/16', '1/8T', '6 HZ'];
+// B11 (Willi 2026-11-30): RAMP DOWN hinten angehängt.
+export const LFO_FORMEN = ['SINE', 'TRIANGLE', 'SQUARE', 'SAW', 'RAMP DOWN'];
 export function zeitText(s: number) { return s < 1 ? Math.round(s * 1000) + ' MS' : s.toFixed(1) + ' S'; }
 export function hzText(hz: number) { return hz < 1000 ? Math.round(hz) + ' HZ' : (hz / 1000).toFixed(1) + ' KHZ'; }
 export const ALPH = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-';
@@ -115,7 +118,7 @@ export const MODUS_OF: Record<string, string> = { formen: 'formen' /* Lauf 9, T1
 // App (Lauf 7, T16): SETUP-Liste aus logik/setup.ts (eine Quelle mit Speichern und Motor); PAD-EMPFINDL. entfällt, INFO neu.
 export const SETUP_VORZ = VORZAEHLER;
 // Lauf 9: HILFE ist ein Eintrag der Stellung SETUP; Themen = Funktionen des Tastenfelds, Ansicht SONG, Bedienung.
-export const HELP_TOPICS = ['bedienung', 'spiel', 'note' /* Lauf 16: Regler-Seite NOTE, Mini-Längen */, 'spuren', 'akkord', 'tonart', 'teil', 'bearbeiten', 'song', 'projekt' /* Lauf 12: Export */, 'stumm', 'solo', 'kit', 'spurfx', 'fx', 'sound', 'sample' /* Lauf 15 (B33) */, 'vocals' /* Lauf 16 (B34) */, 'formen', 'mix', 'master'];
+export const HELP_TOPICS = ['bedienung', 'spiel', 'note' /* Lauf 16: Regler-Seite NOTE, Mini-Längen */, 'spuren', 'step' /* XMAS-Update 1.2.0, F22 */, 'akkord', 'tonart', 'teil', 'bearbeiten', 'song', 'projekt' /* Lauf 12: Export */, 'stumm', 'solo', 'kit', 'spurfx', 'fx', 'sound', 'sample' /* Lauf 15 (B33) */, 'vocals' /* Lauf 16 (B34) */, 'formen', 'mix', 'master'];
 // App (Willi, Lauf 9): BEARBEITEN (seit 2026-10-25 ohne SHIFT, TEIL mit SHIFT). Reihe 1 Teil, Reihe 2 Spur, Reihe 3 Takt,
 // Reihe 4 Verschieben, neuer Teil, Kette (T5, Willi 2026-10-25; Vorbild Elektron Kopieren/Einfügen/Leeren). KOPIE
 // DAHINTER und LEER DAHINTER entfallen (TEIL KOPIEREN + EINFÜGEN, NEUER TEIL). Willi 2026-10-26: Das Pad ZURÜCK entfällt
@@ -125,9 +128,9 @@ export const EDIT_ACTIONS = ['COPY PART', 'PASTE PART', 'NAME PART', 'DELETE PAR
 // Pad-Beschriftung: Gruppe in der Kennzeile, Aktion groß (Bild-Gate Lauf 6: „VERSCHIEBEN ←“ brach mitten im Wort um).
 export const EDIT_PAD: Record<string, string[]> = { 'COPY PART': ['PART', 'COPY'], 'PASTE PART': ['PART', 'PASTE'], 'NAME PART': ['PART', 'NAME'], 'DELETE PART': ['PART', 'DELETE'], 'COPY TRACK': ['TRACK', 'COPY'], 'PASTE TRACK': ['TRACK', 'PASTE'], 'CLEAR TRACK': ['TRACK', 'CLEAR'], 'PASTE + SOUND': ['TRACK', '+ SOUND'], 'COPY BAR': ['BAR', 'COPY'], 'PASTE BAR': ['BAR', 'PASTE'], 'CLEAR BAR': ['BAR', 'CLEAR'], 'DOUBLE BAR': ['BAR', 'DOUBLE'], 'NUDGE ←': ['NUDGE', '← 1 STEP'], 'NUDGE →': ['NUDGE', '1 STEP →'], 'NEW PART': ['PART', 'NEW'], 'CHAIN': ['PART', 'CHAIN'] };
 // Namen der Pad-Modi (Titelzeile, HILFE); `song` = Ansicht SONG, `bedienung` = allgemeine Bedienung.
-export const PAD_NAMES: Record<string, string> = { projekt: 'PROJECT' /* Lauf 12: Ansicht, HILFE-Thema */, spiel: 'PLAY', spuren: 'TRACK', akkord: 'CHORD', tonart: 'KEY', teil: 'PART', bearbeiten: 'EDIT', song: 'SONG', stumm: 'MUTE', solo: 'SOLO', kit: 'KIT', spurfx: 'TRACK FX', fx: 'PUNCH-IN', sound: 'SOUND', sample: 'SAMPLE' /* Lauf 15: HILFE-Thema der Kategorie SAMPLE */, note: 'NOTE', vocals: 'VOCALS' /* Lauf 16: HILFE-Themen */, formen: 'SHAPE', mix: 'MIX', master: 'MASTER', bedienung: 'BASICS' };
-export const KEYS_TOP = [['PLAY', 'TRACK'], ['CHORD', 'KEY'], ['EDIT', 'PART'], ['MUTE', 'SOLO']];
-export const KEYS_BOTTOM = [['KIT', 'SAMPLE'], ['FX', 'PUNCH-IN'], ['SOUND', 'SHAPE'], ['MIX', 'MASTER']];
+export const PAD_NAMES: Record<string, string> = { projekt: 'PROJECT' /* Lauf 12: Ansicht, HILFE-Thema */, spiel: 'PLAY', spuren: 'TRACK', step: 'STEP', akkord: 'CHORD', tonart: 'KEY', teil: 'PART', bearbeiten: 'EDIT', song: 'SONG', stumm: 'MUTE', solo: 'SOLO', kit: 'KIT', spurfx: 'TRACK FX', fx: 'PUNCH-IN', sound: 'SOUND', sample: 'SAMPLE' /* Lauf 15: HILFE-Thema der Kategorie SAMPLE */, note: 'NOTE', vocals: 'VOCALS' /* Lauf 16: HILFE-Themen */, formen: 'SHAPE', mix: 'MIX', master: 'MASTER', bedienung: 'BASICS' };
+export const KEYS_TOP = [['PLAY', 'TRACK'], ['STEP', 'KIT'], ['EDIT', 'PART'], ['MUTE', 'SOLO']];
+export const KEYS_BOTTOM = [['CHORD', 'KEY'], ['FX', 'PUNCH-IN'], ['SOUND', 'SHAPE'], ['MIX', 'MASTER']];
 // Lauf 9 (Willi): fünfte Stellung (Gerät, HILFE, INFO); Lauf 10 (B17): heißt SETUP statt EINSTELLUNG.
 export const VIEWS = ['spur', 'alle', 'song', 'projekt', 'setup'];
 // Englisch überall: Name der Ansicht oben links im Display, wie die Gravur am VIEW-Schieber.

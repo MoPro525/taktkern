@@ -10,19 +10,24 @@ import { anzeige } from './anzeige';
 import { BEWERTUNG_RUHE } from './bewertung';
 import type { Anlass } from './bewertung';
 import { DEMO_TEILE, SOUND0, TRACKS } from './grundstellung';
-import { CATS, eigenVon, ortVon } from './klanglisten';
+import { CATS, eigenVon, ersterKlang, gruppeVon, ordnerVon, ortVon } from './klanglisten';
 import { FADER_MODUS, FADER_MS, IMPORT_FRIST_MS, KEY_MODES, LEERER_NAME, LOCK_SEITEN, MODUS_OF, PAGES_FIXED, PEGEL_FALL, PEGEL_HALT, PEGEL_MIN, REC_LEN, REC_TEIL, VIEWS, VORHOER_MS, ZU_LAUT_DB, fehlerText, keyOfMode } from './konstanten';
 import type { AkkordWahl, Lk, Note, PedalName, SampleInfo, Spur, TakeListe, Teil, TeilSpur } from './musik';
-import { AKKORD_GRUND, DRUM_GENRE_START, kategorieVon, ECHO_GRUND, FORM_GRUND, LOCK_SCHLUESSEL, MASTER_PLAETZE, RAUM_GRUND, SUMME, VOCALS, ZUSATZ_LOCKS, akkordGrundton, akkordToene, spurArt as artVon, istVocals, spurName as nameVon, padTon, sampleSound, samplesSetzen, takeVersatz, takeVerweise, takesVon, taktSteps, teilSechzehntel, tonName, vorschubSteps } from './musik';
-import { SCHRITTE, TOUR_DUNKEL_MS, TOUR_NEXT_SCHAUEN_MS, TOUR_NEXT_ZEIGEN_MS, TOUR_ORT, TOUR_PROJEKT, TOUR_START, istZeigen } from './tour';
-import { OKT_MAX, akkordWerte, copyNotes, emptyNotes, leeresMuster, lockAenderung, lockSicht, locksAn, mitLocks, mitTon, musterVon, ohneUeberlappen, owners, stepGrenze, taktAbschneiden, teilNameVon, teilSpurIn, tlUmsetzen } from './noten';
-import { FELDER } from './projekt';
+import { AKKORD_GRUND, DRUM_GENRE_START, kategorieVon, ECHO_GRUND, FORM_GRUND, LOCK_SCHLUESSEL, MASTER_PLAETZE, RAUM_GRUND, SUMME, VOCALS, ZUSATZ_LOCKS, akkordGrundton, akkordToene, einstimmig, spurArt as artVon, spurFxListe, istVocals, spurName as nameVon, padTon, sampleSound, samplesSetzen, takeVersatz, takeVerweise, takesVon, taktSteps, teilSechzehntel, tonName, vorschubSteps } from './musik';
+import { TOUR_DUNKEL_MS, TOUR_NEXT_SCHAUEN_MS, TOUR_NEXT_ZEIGEN_MS, TOUR_ORT, istZeigen, kapitelStart } from './tour';
+import type { TourDef, TourId, TourStand } from './tour';
+import { TOUREN } from './touren';
+import { OKT_MAX, akkordWerte, copyNotes, emptyNotes, leeresMuster, lockAenderung, lockSicht, locksAn, mitLocks, mitTon, musterVon, ohneUeberlappen, oktaveVon, owners, stepGrenze, taktAbschneiden, teilNameVon, teilSpurIn, tlUmsetzen } from './noten';
+import { FELDER, einsetzen } from './projekt';
 import type { Rueckrufe, TakeBild } from './rueckrufe';
-import { SETUP_ITEMS, latenzKorrektur } from './setup';
+import { SEASON_LEER, XMAS_SKIN, seasonFrei, seasonJetzt, seasonStart } from './season';
+import { SETUP_ITEMS, SKIN, TOUR, TOUR_XMAS, latenzKorrektur } from './setup';
 import type { Aenderung, Klangzeile, Pegel, SampleFrage, Stand, TakeAufnahme } from './typen';
 import type { Stufe } from './verlauf';
 import { VERLAUF_STUFEN, beschreiben, imAssistenten, standSetzen, standVon } from './verlauf';
 import { aendert, ohneStimmFx, ohneTakes, ohneZuschlag, takeAbbruch } from './zustandsregeln';
+/** F22, Regel 5: So lange liegt ein Step-Pad, bis es den Step wählt statt ihn zu setzen. */
+export const STEP_HALTEN_MS = 300;
 
 type Zeitgeber = ReturnType<typeof setTimeout>;
 /** Eine Note, die REC gerade aufnimmt: Spur; `fertig` = die Lage aus dem Motor ist da; Step (`null` = nichts gesetzt);
@@ -37,6 +42,10 @@ interface Ablage {
   spur?: Spur; takt?: (Note | null)[]; taktTl?: Record<number, Lk>;
   teil?: { pat: TeilSpur[]; mute: Record<number, boolean>; takes?: Record<number, TakeListe>; summe?: Record<number, Lk>; proj: string; von: string };
 } // App: PROJEKT als Stellung des ANSICHT-Schiebers (Willi, Lauf 6; Vorbild Elektron/TE: Projekt und Einstellungen als Display-Menü)
+/** Ein gerechneter Stand der Tour (`tourGespielt`): die Projektfelder und wo das Gerät steht. */
+interface TourBild { projekt: Aenderung; ort: Aenderung }
+/** Die gerechneten Stände je Tour (Index = Kapitel, vor dem der Stand gilt). */
+const TOUR_BILDER = new WeakMap<TourDef, TourBild[]>();
 export class Maschine {
   props: Rueckrufe; state!: Stand; beiAenderung: (() => void) | null;
   // Zeitgeber: Meldung, Pad-Blitz, Vorhören, Motorfader.
@@ -46,9 +55,9 @@ export class Maschine {
   /** F12: gerade im Weiterschalten (kein zweites Prüfen); Stand, als der laufende Schritt begann. */
   _tourIn?: boolean; _tourAb?: Stand; _tourWeg?: { i: number; stand: Stand }[]; _tourT1?: Zeitgeber; _tourT2?: Zeitgeber;
   /** Ziel des Motorfaders (Regler-Seite), ob sein Motor surrt. */
-  _fZiel?: string | null; _motorAn?: boolean;
+  _fZiel?: string | null; _motorAn?: boolean; _faderSofort?: boolean;
   /** RÜCKGÄNGIG: abgelegte Stufen, die offene Stufe der laufenden Geste, gelöschte Takes, „diese Änderung zählt nicht“. */
-  _verlauf?: Stufe[]; _stufe?: Stufe | null; _takesWeg?: Record<string, boolean> | null; _ohneVerlauf?: boolean;
+  _setZugNeu?: number | null; _setZugGedreht?: boolean; _setZugKann?: { neu: number | null; weg: number } | null; _verlauf?: Stufe[]; _stufe?: Stufe | null; _takesWeg?: Record<string, boolean> | null; _ohneVerlauf?: boolean;
   /** BEARBEITEN: kopierte Spur, kopierter Takt, kopierter Teil. */
   _ablage?: Ablage;
   /** Gehaltene Töne je Pad (Schlüssel wie `spiel:3`), offene Noten der Live-Aufnahme, schon aufgenommene Steps. */
@@ -72,6 +81,8 @@ export class Maschine {
   /** Pegelanzeige: gehaltene Spitzen je Spur und Zeitpunkt von „ZU LAUT“. */
   _halt?: Record<string, { db: number; t: number }>; _zuLaut?: number;
   _tap: Record<number, number>; _buf: Mitschnitt[];
+  /** STEP (F22, Regel 5): das Step-Pad, das gerade liegt; `gewaehlt` = es liegt lange genug und ist jetzt der Cursor. */
+  _stepHalt?: { idx: number; t: Zeitgeber; gewaehlt: boolean } | null;
   constructor(props?: Rueckrufe) {
     this.props = props || {}; this.beiAenderung = null;
     const tracks = TRACKS.map(function (t, i) {
@@ -87,20 +98,21 @@ export class Maschine {
       return { mute: mute, pat: ti === 0 ? null : musterVon(tracks) };
     });
     this.state = { tracks: tracks, teile: teile, sel: 8, view: 'spur', padMode: 'spiel', overlay: null, page: 'klang', prevPage: 'klang',
-      cursor: 42, cat: 1, ordner: 0, sel2: 0 /* App: Liste steht auf dem geladenen Bass (unten, `ortVon`) */, hit: -1, held: {}, latch: {}, hold: null, pressed: null, shift: false,
+      cursor: 42, cat: 1, ordner: 0, sel2: 0 /* App: Liste steht auf dem geladenen Bass (unten, `ortVon`) */, hit: -1, held: {}, latch: {}, hold: null, setZug: null, stepHalt: null, pressed: null, shift: false,
       playing: false, ovHide: false, g: 0, rec: false, korr: 100, recMode: 1 /* A2 (Willi 2026-11-27): ab Werk REPLACE */, recStart: null /* App (Lauf 7, T9): Position, ab der die laufende Aufnahme zählt */, note: '', solo: {},
       teil: 0, queued: null, kette: false, teilNr: 0 /* Lauf 9: Teil-Wahl durch Willi (nur dann geht sie an den Motor) */, tSel: 0 /* Ansicht SONG: gewählter Teil */,
-      krot: [0, 0, 0, 0], kitWahl: null /* Lauf 13 (D16) */, root: 9, scale: 0, toast: null, bpm: 90, projSel: 0,
+      krot: [0, 0, 0, 0], kitWahl: null /* Lauf 13 (D16) */, ablageVon: {}, root: 9, scale: 0, toast: null, bpm: 90, projSel: 0,
       master: 80, gswing: 0, metro: 60, meter: 0, recLen: 4,
       akk: Object.assign({}, AKKORD_GRUND) /* Lauf 9, T7: Einstellung für den nächsten Akkord */, drumGenre: DRUM_GENRE_START /* D3: offenes Drum-Genre */, tStart: 0 /* Lauf 9: Position, an der der laufende Teil begann (meldet der Motor) */,
       kits: [] /* App (Lauf 7, T15, D4): eigene Kits des Geräts {name, slots[8]}; die drei Mockup-Namen waren ohne Inhalt */, eigene: [] /* Lauf 9, T11: eigene Klänge des Geräts {name, sound, form, decay} */, samples: [] /* Lauf 15 (B33): eigene Samples des Geräts (musik.ts `SampleInfo`), neueste zuerst */, aufnahme: null, schwelle: -40 /* Lauf 15: AUFNEHMEN und Schwelle (dBFS, Regler 1) */, takeAufn: null /* Lauf 16: Take-Aufnahme einer Vocals-Spur */, takeLoesch: null /* Lauf 16: TAKE LÖSCHEN wartet auf SET {teil, spur, platz, id} */, fxSeite: null /* Lauf 18 (R2): Regler-Seite eines Stimm-Effekts {spur, name} */, sampleLoesch: null /* Lauf 15: LÖSCHEN wartet auf SET {id, n} */, projLoesch: null /* Willi 2026-10-25: PROJEKT › LÖSCHEN wartet auf SET (Kennung) */, formAb: 0, formFrage: false, eigenFrage: null, kitLoesch: null /* Lauf 9, T13 */, kitName: 'KIT TR-808', kitSel: 0, smpSel: 0, slotClip: null,
-      masterFx: [] /* Lauf 9, T12: MASTER */, drumPedal: {}, drumPedalMerk: {}, pedaleDrums: {}, pedaleMaster: {}, pedalPads: false /* F11: die Pedale */, tour: null, tourDunkel: false, tourReif: false, tourFrage: false, tourNeu: false, tourKlein: false, tourStand: { gefragt: false } /* F12: Rundgang */, drumKleber: 0 /* App: „Drums zusammenkleben“ auf allen Drum-Spuren, Menge 0–100 (Willi, Lauf 6) */, kleberMerk: 100 /* App: zuletzt eingestellte Menge (Lauf 7) */, projName: 'BEAT 01', projId: 'groovebox-projekt-1' /* App: feste Kennung, ergibt den Chance-Seed (Lauf 4) */, seedVon: '' /* B59 (P1): Kennung des Originals einer Kopie */, interpret: '' /* B60 (P2): Interpret im Export */, projects: [{ name: 'BEAT 01', bpm: 90 }, { name: 'NIGHT BUS', bpm: 130 }, { name: 'DUSTLIGHT', bpm: 80 }], plSel: 0,
+      masterFx: [] /* Lauf 9, T12: MASTER */, drumPedal: {}, drumPedalMerk: {}, pedaleDrums: {}, pedaleMaster: {}, pedalPads: false /* F11: die Pedale */, tour: null, tourDunkel: false, tourReif: false, tourFrage: false, tourWeiterFrage: false, tourNeu: false, tourKlein: false, tourStand: { gefragt: false } /* F12: Rundgang */, season: SEASON_LEER, xmasFrage: false /* XMAS-Update 1.2.0: Season */, drumKleber: 0 /* App: „Drums zusammenkleben“ auf allen Drum-Spuren, Menge 0–100 (Willi, Lauf 6) */, kleberMerk: 100 /* App: zuletzt eingestellte Menge (Lauf 7) */, projName: 'BEAT 01', projId: 'groovebox-projekt-1' /* App: feste Kennung, ergibt den Chance-Seed (Lauf 4) */, seedVon: '' /* B59 (P1): Kennung des Originals einer Kopie */, interpret: '' /* B60 (P2): Interpret im Export */, projects: [{ name: 'BEAT 01', bpm: 90 }, { name: 'NIGHT BUS', bpm: 130 }, { name: 'DUSTLIGHT', bpm: 80 }], plSel: 0,
       newConfirm: false, nameEd: null, teilFrage: false /* Lauf 9: TEIL LÖSCHEN wartet auf das zweite Tippen */, projFrage: null /* Lauf 11 (B26): SPEICHERN wartet aufs zweite SET */,
       setup: SETUP_ITEMS.map(function (x) { return x.d; }), setupSel: 0, helpIdx: 0, recSeite: false /* Lauf 18 (R1): REC im Stand an → die Regler zeigen REC */, resetConfirm: false,
       seiten: {} /* Lauf 10 (B25): zuletzt offene Seite je Pad-Funktion */, seiteGehalten: false, okt: {} /* Lauf 11 (B28): Oktave der SPIEL-Pads je Spur */,
       exportFertig: null, exportSel: 0 /* Lauf 12 (B41): Auswahl nach dem Export {titel, n} */,
       raum: Object.assign({}, RAUM_GRUND), echoW: Object.assign({}, ECHO_GRUND) /* Lauf 12, T5: MASTER · HALL und ECHO, im ganzen Song */,
-      masterSeite: null /* Lauf 12, T5: 'hall' | 'echo' — die Regler stellen den Raum statt der Summen-Mengen */ };
+      masterSeite: null /* Lauf 12, T5: 'hall' | 'echo' — die Regler stellen den Raum statt der Summen-Mengen */,
+      stepTon: {} /* F22: Ton je melodischer Spur, den ein Step-Tipp setzt (Platz 0–13 der PLAY-Pads) */, ebene1: 'spiel' /* Regel 2: zuletzt ohne SHIFT gewählte Funktion */ };
     const ort = ortVon(this.state, SOUND0[8]);
     if (ort) Object.assign(this.state, ort);
     this._tap = {}; this._buf = [];
@@ -147,8 +159,19 @@ export class Maschine {
     if (alt && alt.moveFrage && o && !('moveFrage' in o) && aendert(alt, o, ['sel', 'teil', 'padMode', 'view', 'page', 'overlay', 'cursor', 'shift', 'rec', 'playing', 'projId', 'tracks', 'formAb', 'masterSeite', 'fxSeite'])) o = Object.assign({}, o, { moveFrage: null });
     // F12 (FEHLER E2/E3): Die Nachfrage vor dem neuen Projekt endet mit jedem anderen Schritt. Die Frage „TOUR“ selbst
     // bleibt, bis START oder DISMISS gedrückt ist (Willi 2026-11-28: nicht jede Bedienung soll sie beenden).
-    if (alt && alt.tourNeu && o && !('tourNeu' in o) && aendert(alt, o, ['view', 'padMode', 'overlay', 'setupSel', 'projId', 'shift', 'playing'])) o = Object.assign({}, o, { tourNeu: false });
-    if (alt && o && 'sel' in o && o.sel !== alt.sel && !('kitWahl' in o)) o = Object.assign({}, o, { kitWahl: null }); // Lauf 13 (D16): nur ein Kit-Pad wählt „im Kit“
+    if (alt && alt.tourNeu && o && !('tourNeu' in o) && aendert(alt, o, ['view', 'padMode', 'overlay', 'setupSel', 'setup' /* VALUE wählt eine andere Tour */, 'projId', 'shift', 'playing'])) o = Object.assign({}, o, { tourNeu: false });
+    if (alt && o && 'sel' in o && o.sel !== alt.sel && !('kitWahl' in o)) o = Object.assign({}, o, { kitWahl: null });
+    // F23 (FEHLER E2/E3): Der Löschzug mit gehaltenem SET endet auch, wenn Ansicht, Funktion, Liste, Spur, Teil, Projekt,
+    // SHIFT oder eine Aufnahme wechseln — nicht nur beim Loslassen.
+    if (alt && alt.setZug != null && o && !('setZug' in o) && aendert(alt, o, ['view', 'padMode', 'overlay', 'ovHide', 'sel', 'teil', 'projId', 'shift', 'aufnahme', 'takeAufn'])) o = Object.assign({}, o, { setZug: null });
+    // F28 (FEHLER E2/E3): Ein gehaltener Step endet auch mit Ansicht, Funktion, Liste, Spur, Teil, Projekt oder SHIFT.
+    if (alt && alt.stepHalt != null && o && !('stepHalt' in o) && aendert(alt, o, ['view', 'padMode', 'overlay', 'ovHide', 'sel', 'teil', 'projId', 'shift', 'aufnahme', 'takeAufn'])) {
+      o = Object.assign({}, o, { stepHalt: null });
+      if (this._stepHalt) { clearTimeout(this._stepHalt.t); this._stepHalt = null; }
+    }
+    // F17 (Regel 14; FEHLER E2/E3): Das Mithören endet, sobald das Rad weiterdreht, SET lädt, die Liste, Funktion, Ansicht,
+    // Spur, der Teil oder das Projekt wechselt oder der Beat steht — dann gilt wieder der Klang der Spur.
+    if (alt && alt.mithoer && o && !('mithoer' in o) && (('playing' in o && !o.playing) || aendert(alt, o, ['sel2', 'smpSel', 'ordner', 'cat', 'padMode', 'overlay', 'ovHide', 'view', 'sel', 'teil', 'projId', 'tracks', 'shift']))) o = Object.assign({}, o, { mithoer: null }); // Lauf 13 (D16): nur ein Kit-Pad wählt „im Kit“
     o = ohneZuschlag(alt, o); // Hotfix B44 (H3–H5): Oktave und TONHÖHE-Lock auf Melodie-Spuren werden zur Note, an einer Stelle
     o = ohneStimmFx(alt, o); // Fixes nach Build 21 (F2, B49)
     this.state = Object.assign({}, alt, o);
@@ -437,7 +460,7 @@ export class Maschine {
     const imTakt = function () { if (von >= L) { self.say('BAR PAST TRACK END', taktName); return false; } return true; };
     if (a === 'COPY TRACK') {
       const kopie: Record<string, unknown> = {}; FELDER_KLANG.forEach(function (f) { kopie[f] = f === 'notes' ? copyNotes(tr.notes) : tr[f]; });
-      this._ablage.spur = kopie as unknown as Spur; this.say('COPIED', spurOrt); return;
+      this._ablage.spur = kopie as unknown as Spur; this.setState({ ablageVon: Object.assign({}, st.ablageVon, { spur: st.projId + ':' + st.teil + ':' + sel }) }); this.say('COPIED', spurOrt); return;
     }
     if (a === 'PASTE TRACK' || a === 'PASTE + SOUND') {
       const sp = this._ablage.spur, felder = a === 'PASTE + SOUND' ? FELDER_KLANG : FELDER_SPUR; if (!sp) { this.say('NOTHING COPIED', 'TRACK'); return; }
@@ -446,7 +469,7 @@ export class Maschine {
     // Automation L3: leere Steps mit Locks gehen mit den Noten mit (Leeren, Takt kopieren, Verdoppeln, Verschieben).
     const imBereich = function (k: number) { return k >= von && k < bis; };
     if (a === 'CLEAR TRACK') { setzen(function (t) { t.notes = emptyNotes(); delete t.tl; }, 'CLEARED'); return; }
-    if (a === 'COPY BAR') { if (!imTakt()) return; this._ablage.takt = copyNotes(tr.notes.slice(von, bis)); this._ablage.taktTl = tlUmsetzen(tr.tl, function (k) { return imBereich(k) ? k - von : null; }); this.say('COPIED', taktName); return; }
+    if (a === 'COPY BAR') { if (!imTakt()) return; this._ablage.takt = copyNotes(tr.notes.slice(von, bis)); this._ablage.taktTl = tlUmsetzen(tr.tl, function (k) { return imBereich(k) ? k - von : null; }); this.setState({ ablageVon: Object.assign({}, st.ablageVon, { takt: st.projId + ':' + st.teil + ':' + sel + ':' + takt }) }); this.say('COPIED', taktName); return; }
     if (a === 'PASTE BAR') {
       const tk = this._ablage.takt, tkl = this._ablage.taktTl || {}; if (!tk) { this.say('NOTHING COPIED', 'BAR'); return; } if (!imTakt()) return;
       setzen(function (t) {
@@ -491,6 +514,7 @@ export class Maschine {
     if (a === 'COPY PART') {
       this._ablage = this._ablage || {};
       this._ablage.teil = { pat: musterVon(st.tracks), mute: st.teile[i].mute, takes: st.teile[i].takes, summe: st.teile[i].summe /* B4 */, proj: st.projId, von: name };
+      this.setState({ ablageVon: Object.assign({}, st.ablageVon, { teil: st.projId + ':' + i }) });
       this.say('COPIED', name); return;
     }
     if (a === 'PASTE PART') {
@@ -516,7 +540,7 @@ export class Maschine {
     }
     if (a === 'NEW PART') {
       if (n >= 16) { this.say('ALL 16 USED', a); return; }
-      const neu: Teil = { mute: {}, pat: leeresMuster(st.tracks) };
+      const neu: Teil = { mute: {}, pat: leeresMuster(st.tracks, taktSteps(st.meter)) };
       const teile = st.teile.slice(); teile.splice(i + 1, 0, neu);
       const nr = (st.teilNr || 0) + 1, p = { teile: teile, teilNr: nr };
       this.setState(p);
@@ -530,7 +554,7 @@ export class Maschine {
     if (n <= 1) { this.say('STAYS', 'LAST PART'); return; }
     if (!st.teilFrage) { this.setState({ teilFrage: true }); this.say('TAP AGAIN', 'DELETE ' + name + '?'); return; }
     const rest = st.teile.slice(); rest.splice(i, 1);
-    const ziel = Math.min(i, rest.length - 1), nach = rest[ziel], pat = nach.pat || leeresMuster(st.tracks);
+    const ziel = Math.min(i, rest.length - 1), nach = rest[ziel], pat = nach.pat || leeresMuster(st.tracks, taktSteps(st.meter));
     rest[ziel] = Object.assign({}, nach, { pat: null });
     // Gegenprüfung Lauf 9, Befund 7: `teilNr` + 1 schickt `teilWahl` — die Vormerkung endet auch im Motor.
     this.setState({ teile: rest, teil: ziel, tSel: ziel, queued: null, teilNr: (st.teilNr || 0) + 1, teilFrage: false, tracks: st.tracks.map(function (t, k) { return teilSpurIn(t, pat[k]); }) });
@@ -551,60 +575,213 @@ export class Maschine {
   /** W4: keine Aufnahme (Noten, Sample, Take), keine offene Nachfrage, keine Namenseingabe. */
   bewertungRuhig() {
     const st = this.state;
-    if (st.rec || st.aufnahme || st.takeAufn || st.nameEd || st.tour || st.tourFrage) return false; // F12: kein Dialog im Rundgang
+    if (st.rec || st.aufnahme || st.takeAufn || st.nameEd || st.tour || st.tourFrage || st.xmasFrage || st.tourWeiterFrage) return false; // F12: kein Dialog im Rundgang
     return !(st.takeLoesch || st.sampleLoesch || st.projLoesch || st.moveFrage || st.formFrage || st.eigenFrage || st.kitLoesch || st.kitFrage
       || st.newConfirm || st.teilFrage || st.projFrage || st.resetConfirm);
   }
   // ---- F12 · Rundgang (Willi 2026-11-28; Regeln in `docs/design/rundgang/vorschlag.md`, Schritte in tour.ts) ----
-  /** Nach dem Start (Speicherung): die Frage „TOUR“, genau einmal je Gerät — beim ersten Start und einmal nach dem Update. */
-  tourAnbieten() {
-    const st = this.state;
-    if (st.tourStand.gefragt || st.tour) return;
-    this.ohneVerlauf(() => this.setState({ tourFrage: true, tourKlein: false, tourStand: Object.assign({}, st.tourStand, { gefragt: true }) }));
+  /** Nach dem Start (Speicherung), Regeln in season.ts: Season prüfen und freischalten; beim ersten Start mit 1.2.0 in
+   * der Season der XMAS-Skin und das Weihnachts-Fenster (einmal je Gerät, auch nach der Anfänger-Tour; ein neuer Nutzer
+   * bekommt dann nicht mehr die Frage „TOUR“). Sonst die Frage „TOUR“, genau einmal je Gerät — beim ersten Start und
+   * einmal nach dem Update. */
+  startAnbieten() {
+    const st = this.state, s = seasonStart(st.season, st.setup[SKIN], seasonJetzt());
+    const o: Aenderung = {}; // nur Geändertes, sonst schriebe jeder Start die Geräte-Datei neu
+    if (s.season.xmas2026 !== st.season.xmas2026 || s.season.fenster !== st.season.fenster) o.season = s.season;
+    // Mit dem Fenster steht auch unter SETUP › TOUR die Weihnachts-Tour vorgewählt.
+    if (s.skin !== st.setup[SKIN] || (s.fenster && st.setup[TOUR] !== TOUR_XMAS)) { const setup = st.setup.slice(); setup[SKIN] = s.skin; if (s.fenster) setup[TOUR] = TOUR_XMAS; o.setup = setup; }
+    // Weitermachen, Regel 5: Lief die Tour, als das Gerät zuletzt schrieb, wurde die App mittendrin geschlossen. Dann
+    // kommt die Frage einmal von selbst (nach END nicht).
+    const da = st.tourStand.stelle, offen = !st.tour && !!da && da.laeuft;
+    const stand = offen && da ? Object.assign({}, st.tourStand, { stelle: Object.assign({}, da, { laeuft: false }) }) : st.tourStand;
+    if (offen) o.tourStand = stand;
+    if (!st.tour && s.fenster) Object.assign(o, { xmasFrage: true, tourFrage: false, tourKlein: false, tourStand: Object.assign({}, stand, { gefragt: true }) });
+    else if (offen && da && this.tourWeiterGeht(da)) Object.assign(o, { tourWeiterFrage: true, tourKlein: false });
+    else if (!st.tour && !st.tourStand.gefragt) Object.assign(o, { tourFrage: true, tourKlein: false, tourStand: Object.assign({}, stand, { gefragt: true }) });
+    this.ohneVerlauf(() => this.setState(o));
   }
+  /** F19 (Regel 16): Ein Link von außen (`taktkern://tour`, Ziel des In-App-Events) bietet die Tour an, auch wer sie
+   * schon einmal gesehen oder abgelehnt hat. Läuft sie schon, bleibt alles, wie es ist. Ein freigeschaltetes Gerät
+   * bekommt das Weihnachts-Fenster, alle anderen die Frage nach der Anfänger-Tour. */
+  linkOeffnen(url: string) {
+    if (!/^taktkern:\/\/tour\b/i.test(url)) return;
+    if (this.state.tour) { this.say('ALREADY RUNNING', 'TOUR'); return; }
+    if (seasonFrei(this.state)) { this.ohneVerlauf(() => this.setState({ xmasFrage: true, tourFrage: false, tourWeiterFrage: false, tourKlein: false })); return; }
+    this.ohneVerlauf(() => this.setState({ tourFrage: true, tourKlein: false, tourStand: Object.assign({}, this.state.tourStand, { gefragt: true }) }));
+  }
+  /** Weihnachts-Fenster · START: die Weihnachts-Tour (`tour-xmas.ts`); kennt das Gerät eine Stelle zum Weitermachen,
+   * fragt es erst. */
+  xmasStarten() { this.tourWaehlen(TOUREN.xmas, 'frei'); }
+  /** Weihnachts-Fenster · SWITCH SKIN: wechselt zwischen XMAS und SILVER; das Fenster bleibt offen (Regel 3). */
+  xmasSkinWechseln() {
+    const setup = this.state.setup.slice();
+    setup[SKIN] = setup[SKIN] === XMAS_SKIN ? 0 : XMAS_SKIN;
+    this.ohneVerlauf(() => this.setState({ setup: setup }));
+    this.say('SKIN · ' + SETUP_ITEMS[SKIN].v[setup[SKIN]], 'SETUP');
+  }
+  /** Weihnachts-Fenster · DISMISS: weg; der Hinweis nennt SETUP › TOUR und SETUP › SKIN. */
+  xmasAblehnen() { this.ohneVerlauf(() => this.setState({ xmasFrage: false })); this.say('SETUP › TOUR · SKIN', 'XMAS LATER'); }
   /** DISMISS: die Frage weg; ein Hinweis nennt den Weg zurück. */
   tourAblehnen() { this.ohneVerlauf(() => this.setState({ tourFrage: false })); this.say('SETUP › TOUR', 'TOUR LATER'); }
-  /** START auf die Frage: Steht nicht das unberührte FIRST BEAT da (bestehende Nutzer nach dem Update), legt der Rundgang
-   * es neu an; das offene Projekt schreibt die Speicherung vorher. */
-  tourAnnehmen() {
-    const st = this.state;
-    this.setState({ tourFrage: false });
-    if (!(st.projName === TOUR_PROJEKT && st.tracks.every(function (t) { return !t.notes.some(Boolean); }))) this.tourProjekt();
-    this.tourStarten(true);
+  /** START auf die Frage „TOUR“: die Anfänger-Tour. */
+  tourAnnehmen() { this.tourBeginnen(TOUREN.basics, 0); }
+  /** Leeres Projekt FIRST BEAT bei 90 BPM in C-Dur, Ansicht ALL: der allererste Start (dort beginnt die Anfänger-Tour). */
+  tourProjekt() { this.tourStandSetzen(TOUREN.basics, 0, 'neu'); }
+  /** SETUP › TOUR (Willi 2026-12-01: „Ja, beides so“): VALUE wählt zwischen BASICS und XMAS (XMAS nur für freigeschaltete
+   * Geräte), SET startet die gewählte Tour nach einer Nachfrage, weil sie ein neues Projekt anlegt. Kennt das Gerät
+   * eine Stelle der Weihnachts-Tour zum Weitermachen, kommt stattdessen gleich die Frage CONTINUE · RESTART · DISMISS
+   * (sie ist die Nachfrage). */
+  tourStarten() {
+    const st = this.state, def = st.setup[TOUR] === TOUR_XMAS && seasonFrei(st) ? TOUREN.xmas : TOUREN.basics;
+    if (st.tourStand.stelle && st.tourStand.stelle.tour === def.id && this.tourWeiterGeht(st.tourStand.stelle)) { this.tourWaehlen(def, 'neu'); return; }
+    if (!st.tourNeu) { this.setState({ tourNeu: true }); this.say('PRESS SET AGAIN', 'TOUR STARTS A NEW PROJECT'); return; }
+    this.tourBeginnen(def, 0, 'neu');
   }
-  /** Leeres Projekt FIRST BEAT bei 90 BPM in C-Dur, Ansicht ALL: Hier beginnt der Rundgang (und der allererste Start). */
-  tourProjekt() {
-    const werk = this.props.werk ? this.props.werk() : null, id = this.props.neueId ? this.props.neueId() : this.state.projId;
-    const leer: Aenderung = werk || { tracks: this.state.tracks.map(function (t) { const x: Spur = Object.assign({}, t, { notes: emptyNotes(), len: 16, chain: [], chainMenge: [] }); delete x.tl; return x; }), teile: [{ mute: {}, pat: null }], teil: 0, kette: false, masterFx: [] };
-    this.setState(Object.assign({}, leer, TOUR_START, { projName: TOUR_PROJEKT, projId: id, view: 'alle', padMode: 'spiel', page: 'klang', shift: false, cursor: 0, playing: false, rec: false, g: 0, tStart: 0, overlay: null, nameEd: null }));
+  // ---- Weitermachen in der Weihnachts-Tour (sechs Regeln, von Willi bestätigt 2026-12-01: „Ja, so bauen“) ----
+  // 1. Das Gerät merkt sich das Kapitel, in dem ich bin; ist die Tour zu Ende gespielt, vergisst es die Stelle.
+  // 2. END meldet „TOUR PAUSED · SETUP › TOUR CONTINUES IT“.
+  // 3. Starte ich die Tour wieder (SETUP › TOUR, START im Weihnachts-Fenster, Link) und war ich schon über FIRST STEPS
+  //    hinaus, fragt das Feld „YOU STOPPED IN <KAPITEL> · CONTINUE THERE OR START OVER?“ mit CONTINUE · RESTART · DISMISS.
+  // 4. CONTINUE: Der Song steht wie am Anfang dieses Kapitels (der Stand der Tour), die Tour beginnt mit dem ersten
+  //    Schritt des Kapitels. RESTART beginnt bei LISTEN. DISMISS schließt die Frage, die Stelle bleibt gemerkt.
+  // 5. Schließe ich die App mitten in der Tour, kommt die Frage beim nächsten Öffnen einmal von selbst; nach END nicht.
+  // 6. CONTINUE und RESTART legen ein neues Projekt an; was vorher offen war, bleibt unter LOAD.
+  /** Bietet das Gerät an dieser Stelle Weitermachen an? (Regel 3: erst ab dem Kapitel `weiterAb`.) */
+  tourWeiterGeht(s: NonNullable<TourStand['stelle']>) { const def = TOUREN[s.tour]; return def.weiterAb !== null && s.kap >= def.weiterAb && kapitelStart(def, s.kap) >= 0; }
+  /** Eine Tour starten: mit einer gemerkten Stelle erst die Frage (Regel 3), sonst von vorn. */
+  tourWaehlen(def: TourDef, wie: 'neu' | 'frei') {
+    const s = this.state.tourStand.stelle;
+    if (this.state.tour) return;
+    if (s && s.tour === def.id && this.tourWeiterGeht(s)) { this.ohneVerlauf(() => this.setState({ tourWeiterFrage: true, tourFrage: false, xmasFrage: false, tourNeu: false, tourKlein: false, overlay: null })); return; }
+    this.tourBeginnen(def, 0, wie);
   }
-  /** Den Rundgang von vorn beginnen. Er baut auf einem leeren Projekt auf: Beim ersten Start steht es schon da
-   * (`frisch`), sonst fragt die Maschine einmal nach und legt es an (das offene Projekt schreibt die Speicherung vorher). */
-  tourStarten(frisch?: boolean) {
-    const st = this.state;
-    if (!frisch) {
-      if (!st.tourNeu) { this.setState({ tourNeu: true }); this.say('PRESS SET AGAIN', 'TOUR STARTS A NEW PROJECT'); return; }
-      this.tourProjekt();
+  /** Die Frage · CONTINUE: am Anfang des gemerkten Kapitels weiter (Regel 4). */
+  tourFortsetzen() {
+    const s = this.state.tourStand.stelle;
+    if (s && !this.state.tour && this.tourWeiterGeht(s)) this.tourBeginnen(TOUREN[s.tour], s.kap);
+  }
+  /** Die Frage · RESTART: die Tour von vorn. */
+  tourVonVorn() {
+    const s = this.state.tourStand.stelle;
+    if (s && !this.state.tour) this.tourBeginnen(TOUREN[s.tour], 0);
+  }
+  /** Die Frage · DISMISS: weg, die Stelle bleibt gemerkt. */
+  tourWeiterAblehnen() { this.ohneVerlauf(() => this.setState({ tourWeiterFrage: false })); this.say('SETUP › TOUR', 'TOUR LATER'); }
+  /** Die laufende Tour (Schritte, Kapitel, Kapitelstände) bzw. `null`. */
+  tourDef(): TourDef | null { const t = this.state.tour; return t ? TOUREN[t.t] : null; }
+  /** Projektfelder des Stands, mit dem Kapitel `kap` beginnt: aus seiner Projektdatei, die Werkseinstellung mit den
+   * Werten der Tour, oder der Stand, den die Schritte bis dorthin hinterlassen (`gespielt`). `null`, wenn die Tour dort
+   * keinen Stand kennt. */
+  tourStand(def: TourDef, kap: number): Aenderung | null {
+    const ks = def.stand(kap);
+    if (!ks) return null;
+    if (ks.gespielt !== undefined) return Object.assign({}, this.tourGespielt(def, ks.gespielt).projekt, ks.werte);
+    const leer: Aenderung = (this.props.werk ? this.props.werk() : null) || { tracks: this.state.tracks.map(function (t) { const x: Spur = Object.assign({}, t, { notes: emptyNotes(), len: 16, chain: [], chainMenge: [] }); delete x.tl; return x; }), teile: [{ mute: {}, pat: null }], teil: 0, kette: false, masterFx: [] };
+    if (!ks.datei) {
+      // Ohne Datei: die Werkseinstellung, jede Spur einen Takt lang in der Taktart der Tour.
+      const p = Object.assign({}, leer, ks.werte), takt = taktSteps(p.meter ?? this.state.meter), klaenge = ks.klaenge || {};
+      return Object.assign(p, { tracks: (p.tracks || this.state.tracks).map(function (t, i) { return t.len === takt && !klaenge[i] ? t : Object.assign({}, t, { len: takt }, klaenge[i] ? { sound: klaenge[i] } : {}); }) });
     }
-    this.setState({ tourFrage: false, tourNeu: false, overlay: null });
+    return Object.assign(einsetzen(Object.assign({}, this.state, leer) as unknown as Record<string, unknown>, JSON.stringify(ks.datei())) as Aenderung, ks.werte);
+  }
+  /** Wo das Gerät am Anfang von Kapitel `kap` steht: bei einem gespielten Stand dort, wo die Schritte es hinterlassen,
+   * darüber der Ort aus der Tour. */
+  tourOrt(def: TourDef, kap: number): Aenderung {
+    const ks = def.stand(kap);
+    if (!ks) return {};
+    return Object.assign({}, ks.gespielt !== undefined ? this.tourGespielt(def, ks.gespielt).ort : null, ks.ort);
+  }
+  /** Der Stand vor Kapitel `bis`, wenn jeder Schritt ab Kapitel `gespieltAb` erledigt ist (Willi 2026-12-02: Die Tour
+   * ändert nie etwas von selbst, jeder Stand folgt aus den Griffen des Nutzers). Gerechnet wird einmal je Tour, auf
+   * einem eigenen Gerät ohne Klang: Dort erledigt SKIP Schritt für Schritt, was der Nutzer von Hand tut. */
+  tourGespielt(def: TourDef, bis: number): TourBild {
+    let bilder = TOUR_BILDER.get(def);
+    if (!bilder) {
+      bilder = [];
+      const ab = def.gespieltAb ?? 0, anfang = def.stand(ab);
+      if (!anfang || anfang.gespielt !== undefined) throw new Error('Tour ' + def.id + ': Kapitel ' + ab + ' braucht einen festen Stand');
+      const probe: Maschine = new Maschine({
+        werk: this.props.werk,
+        spurFx: function (i: number) { return spurFxListe(probe.state.tracks[i].sound, i, probe.state.tracks[i].chain || []); },
+        einstimmig: function (i: number) { return einstimmig(probe.state.tracks[i].sound, i); },
+      });
+      // Was am Gerät hängt (Season, eigene Kits und Klänge), steht dort wie hier: Davon hängen die Listen ab.
+      probe._faderSofort = true;
+      probe.state = Object.assign({}, probe.state, { season: this.state.season, setup: this.state.setup, kits: this.state.kits, eigene: this.state.eigene });
+      probe.tourStandSetzen(def, ab, 'hier');
+      const bild = function (): TourBild {
+        const z = probe.state as unknown as Record<string, unknown>, projekt: Record<string, unknown> = {}, ort: Record<string, unknown> = {};
+        for (const f of FELDER) if (f !== 'projId' && f !== 'projName') projekt[f] = z[f];
+        for (const f of TOUR_ORT) ort[f] = z[f];
+        return { projekt: projekt as Aenderung, ort: ort as Aenderung };
+      };
+      for (let k = ab; k < def.kapitel.length; k++) {
+        for (const s of def.schritte) {
+          if (s.kap !== k) continue;
+          if (s.beginn) s.beginn(probe);
+          if (s.tun && !(s.fertig && s.fertig(probe.state, probe.state))) s.tun(probe);
+          probe.stepHaltEnde();
+          if (s.verlassen) s.verlassen(probe);
+        }
+        bilder[k + 1] = bild();
+      }
+      probe.zeitgeberAus();
+      TOUR_BILDER.set(def, bilder);
+    }
+    const b = bilder[bis];
+    if (!b) throw new Error('kein gespielter Stand vor Kapitel ' + bis);
+    return b;
+  }
+  /** Den Stand am Anfang von Kapitel `kap` als Projekt der Tour hinlegen, samt dem Ort des Geräts dort. `wie`: 'neu' =
+   * als neues Projekt (das offene schreibt die Speicherung vorher); 'frei' = ebenso, aber ein unberührtes leeres
+   * Tour-Projekt wird weiterbenutzt (der allererste Start legt eines an); 'hier' = im offenen Projekt (ein Kapitel der
+   * Tour tauscht seinen Inhalt). */
+  tourStandSetzen(def: TourDef, kap: number, wie: 'neu' | 'frei' | 'hier') {
+    const ks = def.stand(kap), p = this.tourStand(def, kap), st = this.state;
+    if (!ks || !p) return;
+    const unberuehrt = Object.keys(TOUREN).some(function (k) { return TOUREN[k as TourId].projekt === st.projName; }) && st.teile.length === 1 && st.tracks.every(function (t) { return !t.notes.some(Boolean); });
+    const id = wie !== 'hier' && !(wie === 'frei' && unberuehrt) && this.props.neueId ? this.props.neueId() : st.projId;
+    this.stepHaltEnde();
+    // `teilNr` zählt weiter: Der Klangmotor erfährt den gewählten Teil nur bei einem anderen Projekt oder über diesen
+    // Zähler (`befehleAus`, „teilWahl“). Tauscht ein Kapitel den Inhalt des offenen Projekts ('hier'), bliebe er sonst
+    // auf dem Teil von vorher: Nach LISTEN spielte er Teil 1, während in Teil 2 gesetzt wurde (Willi, Build 56: die
+    // ersten Schellen blieben stumm).
+    this.setState(Object.assign({}, p, { projName: def.projekt, projId: id, teilNr: (st.teilNr || 0) + 1, shift: false, cursor: 0, playing: false, rec: false, g: 0, tStart: 0, queued: null, tSel: 0, held: {}, latch: {}, hold: null, okt: {}, stepTon: {}, overlay: null, nameEd: null }, this.tourOrt(def, kap)));
+  }
+  /** Eine Tour beginnen, am Anfang von Kapitel `kap` (0 = von vorn; sonst Weitermachen): Der Stand des Kapitels liegt als
+   * neues Projekt da, und der erste Schritt des Kapitels steht im Feld. */
+  tourBeginnen(def: TourDef, kap: number, wie: 'neu' | 'frei' = 'frei') {
+    if (kapitelStart(def, kap) < 0 || !def.stand(kap)) return;
+    this.tourUhrenAus();
+    this.ohneVerlauf(() => {
+      this.setState({ tour: null, tourFrage: false, xmasFrage: false, tourWeiterFrage: false, tourNeu: false, overlay: null });
+      this.tourStandSetzen(def, kap, wie);
+    });
+    // Rückgängig-Stufen des vorigen Projekts passen nicht zu diesem.
+    this.verlaufLeeren();
     this._tourWeg = [];
-    this.tourSchritt(0);
+    this.tourSchritt(kapitelStart(def, kap), def);
   }
   /** Schritt `i` beginnt; ist er schon erfüllt (z. B. „STOP“, wenn nichts läuft), geht es gleich weiter. Schritte zum
    * Umschauen (`vonHand`) bleiben stehen, bis NEXT gedrückt ist. */
-  tourSchritt(i: number) {
+  tourSchritt(i: number, def0?: TourDef) {
+    const def = def0 || this.tourDef();
+    if (!def) return;
     this._tourIn = true;
     try {
-      while (i < SCHRITTE.length) {
-        const s = SCHRITTE[i];
+      while (i < def.schritte.length) {
+        const s = def.schritte[i];
         if (s.beginn) { const beginn = s.beginn; this.ohneVerlauf(() => beginn(this)); }
-        this.ohneVerlauf(() => this.setState({ tour: { i: i }, tourKlein: false, tourDunkel: false, tourReif: false }));
+        // Die Stelle zum Weitermachen: das Kapitel dieses Schritts (nur Touren mit Weitermachen).
+        const ts = this.state.tourStand, da = ts.stelle;
+        const merk = def.weiterAb !== null && !(da && da.tour === def.id && da.kap === s.kap && da.laeuft) ? Object.assign({}, ts, { stelle: { tour: def.id, kap: s.kap, laeuft: true } }) : ts;
+        this.ohneVerlauf(() => this.setState({ tour: { t: def.id, i: i }, tourKlein: false, tourDunkel: false, tourReif: false, tourStand: merk }));
         this._tourAb = this.state;
         const ok = !!s.fertig && s.fertig(this.state, this._tourAb);
         if (!ok || s.vonHand) {
           // Der Stand, mit dem dieser Tipp beginnt: Dorthin spult BACK zurück.
           (this._tourWeg = this._tourWeg || []).push({ i: i, stand: this.state });
-          if (ok) this.ohneVerlauf(() => this.setState({ tour: { i: i, ok: true } }));
+          if (ok) this.ohneVerlauf(() => this.setState({ tour: { t: def.id, i: i, ok: true } }));
           this.tourUhr();
           return;
         }
@@ -617,9 +794,9 @@ export class Maschine {
   /** Nach jeder Änderung: Steht, was der Schritt verlangt? Dann weiter — bei einem Tipp zum Umschauen leuchtet
    * stattdessen NEXT. */
   tourPruefen() {
-    const t = this.state.tour;
-    if (!t) return;
-    const s = SCHRITTE[t.i];
+    const t = this.state.tour, def = this.tourDef();
+    if (!t || !def) return;
+    const s = def.schritte[t.i];
     if (!s.fertig || !s.fertig(this.state, this._tourAb || this.state)) return;
     if (s.vonHand) { if (!t.ok) this.tourStill({ tour: Object.assign({}, t, { ok: true }) }); return; }
     this.tourVor(t.i);
@@ -627,13 +804,13 @@ export class Maschine {
   /** Eine Änderung, die nur den Rundgang selbst betrifft: ohne Stufe im Verlauf, ohne erneute Prüfung des Schritts. */
   tourStill(o: Aenderung) { const drin = this._tourIn; this._tourIn = true; try { this.ohneVerlauf(() => this.setState(o)); } finally { this._tourIn = drin; } }
   /** Zeitgeber eines Tipps: der Schatten nach 15 Sekunden ohne richtige Bedienung; NEXT umrandet nach 5 Sekunden
-   * (Erklär-Tipp) bzw. 10 (Umschauen). Jeder neue Tipp und BACK setzen beide neu, END hält sie an. */
+   * (Erklär-Tipp) bzw. 10 (Umschauen). Jeder neue Tipp und BACK setzen sie neu, END hält sie an. */
   tourUhr() {
-    const self = this, t = this.state.tour;
+    const self = this, t = this.state.tour, def = this.tourDef();
     clearTimeout(this._tourT2);
     this.tourUhrDunkel();
-    if (!t) return;
-    const i = t.i, s = SCHRITTE[i];
+    if (!t || !def) return;
+    const i = t.i, s = def.schritte[i];
     if (!istZeigen(s) && !s.vonHand) return;
     this._tourT2 = setTimeout(function () { const jetzt = self.state.tour; if (jetzt && jetzt.i === i && !self.state.tourReif) self.tourStill({ tourReif: true }); }, istZeigen(s) ? TOUR_NEXT_ZEIGEN_MS : TOUR_NEXT_SCHAUEN_MS);
   }
@@ -644,6 +821,7 @@ export class Maschine {
     const i = t.i;
     this._tourT1 = setTimeout(function () { const jetzt = self.state.tour; if (jetzt && jetzt.i === i && !self.state.tourDunkel) self.tourStill({ tourDunkel: true }); }, TOUR_DUNKEL_MS);
   }
+  tourUhrenAus() { clearTimeout(this._tourT1); clearTimeout(this._tourT2); }
   /** Der Nutzer hat etwas bedient, das der Tipp verlangt: Der Schatten geht weg, die 15 Sekunden beginnen neu. */
   tourRege() {
     if (!this.state.tour) return;
@@ -665,21 +843,24 @@ export class Maschine {
   }
   /** Den Schritt nach vorn verlassen (still aufräumen) und den nächsten beginnen. */
   tourVor(i: number) {
-    const s = SCHRITTE[i];
+    const def = this.tourDef();
+    if (!def) return;
+    this.stepHaltEnde(); // ein Step, der noch liegt, endet mit dem Tipp (FEHLER E2/E3)
+    const s = def.schritte[i];
     if (s.verlassen) { const weg = s.verlassen; this._tourIn = true; try { this.ohneVerlauf(() => weg(this)); } finally { this._tourIn = false; } }
     this.tourSchritt(i + 1);
   }
   /** Das Ziel-Pad wurde gedrückt (Schritte ohne sichtbaren Stand, z. B. COPY PART). */
   tourTipp() {
-    const t = this.state.tour;
-    if (t && SCHRITTE[t.i].tipp && !this._tourIn) this.tourVor(t.i);
+    const t = this.state.tour, def = this.tourDef();
+    if (t && def && def.schritte[t.i].tipp && !this._tourIn) this.tourVor(t.i);
   }
   /** NEXT bzw. SKIP: Ist der Schritt noch nicht erledigt, erledigt SKIP ihn für mich (Willi 2026-11-28: sonst fehlten
    * im nächsten Schritt z. B. die Kicks). */
   tourWeiter() {
-    const t = this.state.tour;
-    if (!t) return;
-    const s = SCHRITTE[t.i], offen = !istZeigen(s) && !t.ok && !(s.fertig && s.fertig(this.state, this._tourAb || this.state));
+    const t = this.state.tour, def = this.tourDef();
+    if (!t || !def) return;
+    const s = def.schritte[t.i], offen = !istZeigen(s) && !t.ok && !(s.fertig && s.fertig(this.state, this._tourAb || this.state));
     if (offen && s.tun) { const tun = s.tun; this._tourIn = true; try { tun(this); } finally { this._tourIn = false; } }
     this.tourVor(t.i);
   }
@@ -687,8 +868,9 @@ export class Maschine {
    * seither entstanden ist, ist weg (Willi 2026-11-28: „es soll sich alles zurückspulen“). Läuft oder ruht der Beat
    * anders als damals, schaltet ▶ bzw. REC über den echten Bedienweg um. */
   tourZurueck() {
-    const t = this.state.tour, weg = this._tourWeg || [];
-    if (!t || weg.length < 2) return;
+    const t = this.state.tour, def = this.tourDef(), weg = this._tourWeg || [];
+    if (!t || !def || weg.length < 2) return;
+    this.stepHaltEnde();
     weg.pop();
     const p = weg[weg.length - 1], damals = p.stand as unknown as Record<string, unknown>, o: Record<string, unknown> = {};
     for (const f of [...FELDER, ...TOUR_ORT]) o[f] = damals[f];
@@ -697,22 +879,34 @@ export class Maschine {
     try {
       this.ohneVerlauf(() => {
         if (!!this.state.playing !== !!p.stand.playing) this.play(false);
-        this.setState(Object.assign(o as Aenderung, { tour: { i: p.i }, tourKlein: false, tourDunkel: false, tourReif: false }));
+        // BACK kann den gewählten Teil und die Teile zurückstellen: `teilNr` sagt es dem Klangmotor (siehe `tourStandSetzen`).
+        this.setState(Object.assign(o as Aenderung, { tour: { t: def.id, i: p.i }, tourKlein: false, tourDunkel: false, tourReif: false, teilNr: (this.state.teilNr || 0) + 1, queued: null }));
         if (!!this.state.rec !== !!p.stand.rec) this.recSchalten();
       });
     } finally { this._tourIn = drin; }
     // Rückgängig-Stufen aus der Zeit danach passen nicht mehr zum Stand.
     this.verlaufLeeren();
     this._tourAb = this.state;
-    const s = SCHRITTE[p.i];
-    if (s.vonHand && s.fertig && s.fertig(this.state, this._tourAb)) this.tourStill({ tour: { i: p.i, ok: true } });
+    const s = def.schritte[p.i];
+    // Die Stelle zum Weitermachen folgt zurück über eine Kapitelgrenze.
+    const ts = this.state.tourStand;
+    if (ts.stelle && ts.stelle.tour === def.id && ts.stelle.kap !== s.kap) this.tourStill({ tourStand: Object.assign({}, ts, { stelle: { tour: def.id, kap: s.kap, laeuft: true } }) });
+    if (s.vonHand && s.fertig && s.fertig(this.state, this._tourAb)) this.tourStill({ tour: { t: def.id, i: p.i, ok: true } });
     this.tourUhr();
   }
+  /** Die Tour endet: durchgespielt (`fertig`) oder mit END. Durchgespielt vergisst das Gerät die Stelle zum Weitermachen; nach END bleibt das Kapitel gemerkt. */
   tourEnde(fertig?: boolean) {
-    if (!this.state.tour) return;
-    clearTimeout(this._tourT1); clearTimeout(this._tourT2);
-    this.ohneVerlauf(() => this.setState({ tour: null, tourDunkel: false, tourReif: false }));
-    this.say(fertig ? 'WELL DONE' : 'SETUP › TOUR', fertig ? 'TOUR FINISHED' : 'TOUR ENDED');
+    const def = this.tourDef();
+    if (!def) return;
+    this.stepHaltEnde();
+    this.tourUhrenAus();
+    const ts = this.state.tourStand, da = ts.stelle && ts.stelle.tour === def.id ? ts.stelle : null;
+    const stand: TourStand = !da ? ts : fertig ? { gefragt: ts.gefragt } : Object.assign({}, ts, { stelle: Object.assign({}, da, { laeuft: false }) });
+    this.ohneVerlauf(() => this.setState({ tour: null, tourDunkel: false, tourReif: false, tourStand: stand }));
+    // Regel 2: Lässt sich die Tour an dieser Stelle fortsetzen, sagt END das.
+    if (fertig) this.say('WELL DONE', 'TOUR FINISHED');
+    else if (da && this.tourWeiterGeht(da)) this.say('SETUP › TOUR CONTINUES IT', 'TOUR PAUSED');
+    else this.say('SETUP › TOUR', 'TOUR ENDED');
   }
   // App (Lauf 8, B4): Jede neue Berührung beginnt eine neue Stufe (App.tsx meldet jedes `pointerdown`). Ausnahmen, die
   // als eine Geste zählen: Pad halten + Rad (die Note wächst) und eine laufende REC-Aufnahme. Eine Stufe entsteht erst
@@ -722,6 +916,7 @@ export class Maschine {
     this.bewertungAbbrechen(); // F5 (W2): jede Berührung beendet die Ruhezeit
 
     if (st.hold !== null || (st.rec && st.playing && !st.takeAufn)) return; // Lauf 16 (B5): eine Take-Aufnahme ist keine Geste
+    if (st.setZug != null) return; // F23: SET halten + Rad ist eine Geste (ein Schritt ZURÜCK)
     this._stufe = null;
   }
   verlaufMerken(alt: Stand, o: Aenderung) {
@@ -759,6 +954,8 @@ export class Maschine {
     const self = this;
     clearTimeout(this._fT);
     this._fZiel = ziel;
+    // Das Rechengerät der Tour wartet nicht auf die Fahrt: Der Schieber steht sofort am Ziel.
+    if (this._faderSofort) { if (PAGES_FIXED.indexOf(ziel) >= 0 && PAGES_FIXED.indexOf(this.state.page) >= 0 && this.state.page !== ziel && !this.state.seiteGehalten) this.setState({ page: ziel }); return; }
     const schritt = function () {
       const st = self.state, a = PAGES_FIXED.indexOf(st.page), b = PAGES_FIXED.indexOf(ziel);
       if (st.seiteGehalten || a < 0 || b < 0 || a === b) { self.motorLaeuft(false); return; }
@@ -776,6 +973,8 @@ export class Maschine {
     this._motorAn = an;
     if (this.props.motor) this.props.motor(an);
   }
+  /** Alle Zeitgeber aus: Dieses Gerät wird nicht mehr gebraucht (das Rechengerät der Tour). */
+  zeitgeberAus() { for (const t of [this._nT, this._t, this._vT, this._fT, this._bewT, this._tourT1, this._tourT2]) clearTimeout(t); this.stepHaltEnde(); }
   seiteVonHand(page: string) { clearTimeout(this._fT); this._fZiel = null; this.motorLaeuft(false); this.setState({ page: page, recSeite: false /* Lauf 18 (R1) */ }); }
   // Abschluss-Prüfung Lauf 10, Befunde 1, 2, 9: Die Seite, die eine Funktion „zuletzt offen“ hatte — mitten in einer Fahrt
   // ihr Ziel, nicht die Zwischenstellung; in PROJEKT/SETUP (dort steht der Schieber auf deren MODUS) bleibt der gemerkte
@@ -815,10 +1014,18 @@ export class Maschine {
   // VORHOER_MS stehen bleibt; jede weitere Bewegung verschiebt das. Was markiert ist, sagt `renderVals` (eine Quelle).
   // Abschluss-Prüfung Lauf 10, Befund 7: Es klingt nur, wenn derselbe Eintrag noch markiert ist (ein Kategorie- oder
   // Ordnerwechsel dazwischen spielt nichts).
+  // F17 (Regel 14): Läuft der Beat, spielt die Spur den Klang, auf dem das Rad stehen bleibt, gleich im Muster mit
+  // (`mithoer`); SET übernimmt ihn, alles andere lässt den alten wieder gelten (zentral in `setState`). Im Stand wird
+  // wie bisher kurz angespielt.
   vorhoerenPlanen() {
     const self = this, geplant = this.renderVals().vorhoerName;
     clearTimeout(this._vT);
-    this._vT = setTimeout(function () { const n = self.renderVals().vorhoerName; if (n && n === geplant && self.props.klangVorhoeren) self.props.klangVorhoeren(n, self.state.sel); }, VORHOER_MS);
+    this._vT = setTimeout(function () {
+      const n = self.renderVals().vorhoerName;
+      if (!n || n !== geplant) return;
+      if (self.state.playing) { self.setState({ mithoer: { spur: self.state.sel, sound: n } }); return; }
+      if (self.props.klangVorhoeren) self.props.klangVorhoeren(n, self.state.sel);
+    }, VORHOER_MS);
   }
   // Lauf 15 (B33): Aktionen in SOUND › SAMPLE (Regeln 3–13); `e` = markierte Zeile der Liste.
   sampleAktion(a: string, e?: Klangzeile | null) {
@@ -897,7 +1104,11 @@ export class Maschine {
       Promise.resolve().then(function () { return importieren(); }).then(function (r) {
         if (self._importNr !== inr) return;
         if (!r) { self.say('CANCELLED', a); return; }
-        self.sampleNeu(r.info, r.abgeschnitten ? 'CUT AT 30 S' : 'IMPORTED');
+        // F21 (Regel 11): Das Display meldet, wie viele angekommen sind (und was abgeschnitten, unlesbar, zu viel war).
+        const n = r.infos.length, rest = [r.abgeschnitten ? r.abgeschnitten + ' CUT AT 30 S' : '', r.fehler ? r.fehler + ' UNREADABLE' : '', r.zuviel ? 'FIRST 200' : ''].filter(Boolean).join(' · ');
+        if (!n) { self.say(r.fehler ? 'CAN\'T READ' : 'NO AUDIO FILES', a); return; }
+        if (n === 1 && !r.fehler && !r.zuviel) self.sampleNeu(r.infos, r.abgeschnitten ? 'CUT AT 30 S' : 'IMPORTED');
+        else self.sampleNeu(r.infos, 'IMPORTED' + (rest ? ' · ' + rest : ''), n === 1 ? '1 SAMPLE' : n + ' SAMPLES');
       }, function (err) { if (self._importNr === inr) self.say(String(err).indexOf('IPHONE ONLY') >= 0 ? 'IPHONE ONLY' : 'CAN\'T READ', a); })
         .finally(function () { if (self._importNr === inr) self._import = 0; });
       return;
@@ -906,12 +1117,17 @@ export class Maschine {
   }
   // Lauf 15 (B33): ein neues Sample (IMPORTIEREN, AUFNEHMEN, RESAMPLE) steht vorn in der Liste — es liegt schon auf der
   // Platte (die App schreibt es, bevor sie es meldet). Ist SOUND › SAMPLE noch offen, wird es markiert.
-  sampleNeu(info: SampleInfo, meldung: string) {
-    const st = this.state, samples = [info].concat((st.samples || []).filter(function (x) { return x.id !== info.id; }));
-    const p: Aenderung = { samples: samples };
-    if ((st.padMode === 'sound' || st.padMode === 'sample') && CATS[st.cat] === 'SAMPLE') Object.assign(p, { ordner: 0, sel2: 0, ovHide: false });
+  // F21: Mehrere neue (ein IMPORT) stehen in der Reihenfolge der Wahl; ihre Gruppe geht auf, das erste ist markiert.
+  sampleNeu(neu: SampleInfo | SampleInfo[], meldung: string, wert?: string) {
+    const liste = Array.isArray(neu) ? neu : [neu], info = liste[0], ids = liste.map(function (x) { return x.id; });
+    const st = this.state, samples = liste.concat((st.samples || []).filter(function (x) { return ids.indexOf(x.id) < 0; }));
+    const p: Aenderung = { samples: samples, sampleGruppe: gruppeVon(info) };
+    if (st.padMode === 'sound' && CATS[st.cat] === 'SAMPLE') {
+      const zeilen = ordnerVon(Object.assign({}, st, p), st.cat)[0].eintraege;
+      Object.assign(p, { ordner: 0, sel2: Math.max(0, zeilen.findIndex(function (e) { return !!e.sample && e.sample.id === info.id; })), ovHide: false });
+    }
     this.setState(p);
-    this.say(info.name, meldung);
+    this.say(wert || info.name, meldung);
   }
   // Lauf 15 (B33): Art, Grundton oder Name eines Samples ändern — Zustand und Ablage im selben Zug (FEHLER E14).
   sampleAendern(neu: SampleInfo) {
@@ -922,7 +1138,9 @@ export class Maschine {
   // spielten, sind danach still („SAMPLE FEHLT“, T1).
   sampleLoeschen(x: SampleInfo) {
     const st = this.state, rest = (st.samples || []).filter(function (y) { return y.id !== x.id; });
-    this.setState({ samples: rest, sampleLoesch: null, sel2: Math.max(0, Math.min(st.sel2, rest.length - 1)) });
+    // F21: Die Markierung bleibt an ihrer Stelle, sofern dort noch ein Sample steht (sonst das erste der offenen Gruppe).
+    const zeilen = ordnerVon(Object.assign({}, st, { samples: rest }), CATS.indexOf('SAMPLE'))[0].eintraege, bleibt = Math.max(0, Math.min(st.sel2, zeilen.length - 1));
+    this.setState({ samples: rest, sampleLoesch: null, sel2: zeilen[bleibt] && zeilen[bleibt].sample ? bleibt : ersterKlang(zeilen) });
     if (this.props.sampleLoeschen) this.props.sampleLoeschen(x.id);
     this.say(x.name, 'DELETED');
   }
@@ -1001,7 +1219,7 @@ export class Maschine {
       self.hinweis('SAMPLE ' + info.name);
       self._stufe = null;
       const st = self.state;
-      if ((st.padMode === 'sound' || st.padMode === 'sample') && CATS[st.cat] === 'SAMPLE' && st.view === 'spur') {
+      if (st.padMode === 'sound' && CATS[st.cat] === 'SAMPLE' && st.view === 'spur') {
         self.setState({ overlay: 'name', nameEd: { chars: (info.name + LEERER_NAME).slice(0, 12).split(''), pos: 0, mode: 'sample', sample: info.id } });
       }
     }, function (err) {
@@ -1044,21 +1262,105 @@ export class Maschine {
     if (neu === alt) return { teil: neu };
     const teile = st.teile.slice();
     teile[alt] = Object.assign({}, teile[alt], { pat: musterVon(st.tracks) });
-    const p = teile[neu].pat || leeresMuster(st.tracks);
+    const p = teile[neu].pat || leeresMuster(st.tracks, taktSteps(st.meter));
     const tracks = st.tracks.map(function (t, i) { return teilSpurIn(t, p[i]); });
     teile[neu] = Object.assign({}, teile[neu], { pat: null });
     return { teile: teile, tracks: tracks, teil: neu, tSel: neu };
   }
   // Muster eines Teils (laufender aus `tracks`), für Kopieren und die Anzeige.
-  teilMuster(t: number, st0?: Stand): TeilSpur[] { const st = st0 || this.state; return t === st.teil ? musterVon(st.tracks) : (st.teile[t].pat || leeresMuster(st.tracks)); }
+  teilMuster(t: number, st0?: Stand): TeilSpur[] { const st = st0 || this.state; return t === st.teil ? musterVon(st.tracks) : (st.teile[t].pat || leeresMuster(st.tracks, taktSteps(st.meter))); }
   // Länge eines Teils in Sechzehnteln (eine Quelle mit dem Motor, `musik.ts`).
   teilLaenge(t: number, st0?: Stand) { const st = st0 || this.state; return teilSechzehntel(this.teilMuster(t, st), taktSteps(st.meter)); }
   // Lauf 9, T14 (G10): TAKTART wechseln. Höchstens 8 Takte je Spur — längere Spuren werden gekürzt (in allen Teilen;
   // die Noten dahinter bleiben gespeichert, klingen aber nicht).
   taktartSetzen(meter: number) {
-    const max = stepGrenze(meter), kurz = function <P extends TeilSpur>(p: P): P { return p.len > max ? Object.assign({}, p, { len: max }) : p; };
-    const st = this.state;
+    const st = this.state, max = stepGrenze(meter), alt = taktSteps(st.meter), neu = taktSteps(meter);
+    // Eine leere Spur, die genau einen Takt lang ist, bleibt einen Takt lang (16 Steps in 4/4, 12 in 3/4 und 6/8): Ein
+    // neues Projekt hätte nach dem Wechsel auf 6/8 sonst Spuren von 1⅓ Takten (Willi 2026-12-02, Weihnachts-Tour).
+    // Spuren mit Noten oder Reglerbewegungen behalten ihre Länge und werden nur am Höchstmaß gekürzt, wie bisher.
+    const kurz = function <P extends TeilSpur>(p: P): P {
+      const leer = !p.notes.some(Boolean) && !(p.tl && Object.keys(p.tl).length);
+      const len = leer && p.len === alt ? neu : Math.min(p.len, max);
+      return len !== p.len ? Object.assign({}, p, { len: len }) : p;
+    };
     this.setState({ meter: meter, cursor: Math.min(st.cursor, max - 1), tracks: st.tracks.map(kurz), teile: st.teile.map(function (x) { return x.pat ? Object.assign({}, x, { pat: x.pat.map(kurz) }) : x; }) });
+  }
+  // F22 (Regeln 4, 5; Vorbild Elektron: Trig halten = Step wählen): Ein Step-Pad liegt. Bleibt es STEP_HALTEN_MS liegen,
+  // ist der Step gewählt (Cursor, TIMING/LOCK/NOTE wirken auf ihn) und nichts wird gesetzt; sonst entscheidet das
+  // Loslassen. Ein zweites Pad löst das erste ab (es setzt dann nichts mehr).
+  stepDruck(idx: number) {
+    const self = this; this.stepHaltEnde();
+    const h = { idx: idx, gewaehlt: false, t: setTimeout(function () { if (self._stepHalt !== h) return; h.gewaehlt = true; self.setState({ cursor: idx, stepHalt: idx }); }, STEP_HALTEN_MS) };
+    this._stepHalt = h;
+  }
+  /** Loslassen: kurz getippt = setzen (mit Ton `m`, klingt einmal) bzw. löschen; gehalten = nichts weiter. */
+  stepLos(idx: number, m: number) {
+    const h = this._stepHalt;
+    if (!h || h.idx !== idx) return;
+    this.stepHaltEnde();
+    if (h.gewaehlt) return;
+    const st = this.state, ti = st.sel, t = st.tracks[ti], own = owners(t.notes), o = own[idx];
+    if (o === idx) { this.delNote(ti, idx); return; }
+    // Mitten in einer langen Note beginnt hier ein neuer Schlag; die alte endet davor (wie ein Ton in PLAY, Willi 2026-10-29).
+    const len = o !== undefined ? o + (t.notes[o] as Note).len - idx : 1;
+    this.putNote(ti, idx, { toene: [m], len: len, akk: null });
+    if (this.props.vorhoeren) this.props.vorhoeren(ti, m, 0, artVon(t.sound, ti) === 'schlag' ? 0 : len);
+  }
+  /** Das Halten endet auf jedem Weg (Loslassen, anderes Pad, Funktionswechsel; FEHLER E2/E3). */
+  stepHaltEnde() {
+    if (this._stepHalt) { clearTimeout(this._stepHalt.t); this._stepHalt = null; }
+    if (this.state && this.state.stepHalt != null) this.setState({ stepHalt: null });
+  }
+  // F28 (Regel 3; Vorbild Elektron: Trig halten und NOTE drehen, Novation Circuit: Step halten und Ton wählen): Liegt ein
+  // Step einer melodischen Spur, wählt das Rad einen der 14 Töne der PLAY-Pads (Platz `k`, Oktave der Spur). Beginnt auf
+  // dem Step eine Note, bekommt sie den Ton (mehrere Töne rücken gemeinsam um denselben Abstand) und klingt an; in jedem
+  // Fall setzt der nächste Tipp diesen Ton.
+  stepTonDrehen(k: number) {
+    const st = this.state, ti = st.sel, idx = st.stepHalt;
+    if (idx == null) return;
+    k = Math.max(0, Math.min(13, k));
+    const m = Math.max(0, Math.min(127, padTon(k, st.root, st.scale) + 12 * oktaveVon(st, ti)));
+    const x = Object.assign({}, st.stepTon); x[ti] = k;
+    const n = st.tracks[ti].notes[idx];
+    if (n && n.toene.length && n.toene[0] !== m) {
+      const d = m - n.toene[0];
+      this.updTrack(ti, function (t) { const ns = t.notes.slice(); ns[idx] = Object.assign({}, n, { toene: n.toene.map(function (q) { return Math.max(0, Math.min(127, q + d)); }), akk: null }); t.notes = ns; });
+    }
+    if ((st.stepTon || {})[ti] !== k) this.setState({ stepTon: x });
+    if (this.props.vorhoeren) this.props.vorhoeren(ti, m, 0, n ? n.len : 1);
+  }
+  // F23 (Willi 2026-11-30, aus einem Reddit-Kommentar; Vorbild MPC ERASE): In der Ansicht TRACK löscht das Rad bei
+  // gehaltenem SET jede Note der gewählten Spur, über die der Cursor fährt — mit allen Tönen und ganz, auch wenn nur
+  // ihre Mitte überfahren wird; der Step, auf dem SET gedrückt wurde, gehört dazu. Beide Richtungen, zurückdrehen holt
+  // nichts wieder. Der Zug beginnt mit SET (`anzeige.ts`, toggle) und ist bis zum Loslassen ein Schritt ZURÜCK.
+  setZugDrehen(v: number) {
+    const st = this.state, z = st.setZug, ti = st.sel;
+    if (z == null) return;
+    v = Math.max(0, Math.min(stepGrenze(st.meter) - 1, v));
+    const own = owners(st.tracks[ti].notes), weg: number[] = [];
+    for (let i = Math.min(st.cursor, v); i <= Math.max(st.cursor, v); i++) { const o = own[i]; if (o !== undefined && weg.indexOf(o) < 0) weg.push(o); }
+    if (weg.length) this.updTrack(ti, function (t) { const n = t.notes.slice(); weg.forEach(function (s) { n[s] = null; }); t.notes = n; });
+    this._setZugGedreht = true;
+    const neu = this._setZugNeu, gezaehlt = weg.filter(function (s) { return s !== neu; }).length;
+    if (neu != null && weg.indexOf(neu) >= 0) this._setZugNeu = null;
+    this.setState({ cursor: v, setZug: z + gezaehlt });
+  }
+  /** Der Finger bleibt auf SET: Hat der Druck eben in TRACK gesetzt oder gelöscht, beginnt der Löschzug. */
+  setHalten() {
+    const k = this._setZugKann;
+    this._setZugKann = null;
+    if (!k) return;
+    this._setZugNeu = k.neu; this._setZugGedreht = false;
+    this.setState({ setZug: k.weg });
+  }
+  /** SET losgelassen (auch Hinausgleiten, Abbruch, App-Wechsel): der Löschzug endet und meldet, wie viel weg ist. */
+  setLos() {
+    const z = this.state.setZug;
+    if (z == null) return;
+    this.setState({ setZug: null });
+    this._stufe = null;
+    // Ein einfacher SET-Tipp (ohne Drehen) meldet wie bisher nichts.
+    if (z > 0 && this._setZugGedreht) this.say('CLEARED ' + z, 'TRACK ' + String(this.state.sel + 1).padStart(2, '0'));
   }
   delNote(ti: number, start: number) { this.updTrack(ti, function (t) { const n = t.notes.slice(); n[start] = null; t.notes = n; }); }
   flash(i: number) { const self = this; this.setState({ hit: i }); clearTimeout(this._t); this._t = setTimeout(function () { self.setState({ hit: -1 }); }, 150); }
@@ -1281,6 +1583,8 @@ export class Maschine {
     if (st.hold !== null) p.hold = null;
     if (st.pressed !== null) p.pressed = null;
     if (Object.keys(p).length) this.setState(p);
+    this.setLos();
+    this.stepHaltEnde(); // F28: ein liegender Step endet
   }
   // Lauf 10 (B24, Willi): Art und Name einer Spur folgen ihrem Klang (eine Quelle, `musik.ts`): DRUMS und FX = Schlag,
   // sonst Melodie, ohne Klang leer; Name = Unterordner des Klangs, bei einem eigenen Klang dessen Name.

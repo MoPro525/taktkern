@@ -5,6 +5,8 @@ import bediengeraeusche from '../../../assets/klaenge/bediengeraeusche/auswahl.j
 import effekte from '../../../assets/effekte.json';
 import ordnerDaten from '../../../assets/klang-ordner.json';
 import namenAlt from '../../../assets/klaenge/namen-alt.json';
+import einstellungen from '../../../assets/klaenge/einstellungen.json';
+import kitsAbWerk from '../../../assets/klaenge/kits-ab-werk.json';
 import lizenzen from './lizenzen.json';
 import { BEDIENGERAEUSCHE, GERAEUSCH_PEGEL, METRO_KLANG, VORZAEHLER } from './setup';
 
@@ -155,7 +157,11 @@ export function kategorieVon(name: string): string | null {
 // `samples.rs`). Eine Spur und ein Kit-Slot tragen `sample:<id>` — nie den Namen, darum ändert Umbenennen keinen Klang
 // (Regel 14). Das Verzeichnis kommt aus dem Zustand (`samples`) und wird nur von `Logik.setState` gesetzt.
 
-export interface SampleInfo { id: string; name: string; art: 'schlag' | 'melodie'; grundton: number; laenge: number; zeit: number }
+/** Ein eigenes Sample; `gruppe` = Gruppe in der Liste (F21: RECORDINGS, IMPORTS oder Ordnername; ältere haben keine),
+ * `datei` = langer Name aus dem Dateinamen, wenn er nicht in zwölf Stellen passt (F18, läuft in der Liste durch). */
+export interface SampleInfo { id: string; name: string; art: 'schlag' | 'melodie'; grundton: number; laenge: number; zeit: number; gruppe?: string; datei?: string }
+/** F21 (Regel 12): Ergebnis eines IMPORT mit mehreren Dateien oder Ordnern. */
+export interface Sammlung { infos: SampleInfo[]; abgeschnitten: number; fehler: number; zuviel: boolean }
 const SAMPLE_PRAEFIX = 'sample:';
 let SAMPLES = new Map<string, SampleInfo>();
 /** Spiegel des Zustandsfelds `samples` (einzige Stelle: `Logik.setState` in maschine.ts). */
@@ -339,8 +345,10 @@ const ROLLEN: { kategorie: string; muster: RegExp }[] = [
   { kategorie: 'Hat', muster: /hat-closed|hh-closed|closed/ },
   { kategorie: 'Hat', muster: /hat-open|open/ },
   { kategorie: 'Perc', muster: /tom/ },
-  { kategorie: 'Perc', muster: /rim|sidestick|stick/ },
-  { kategorie: 'Perc', muster: /maracas|shaker|perc|conga|cowbell/ },
+  // XMAS Pop (F20, 2026-11-30): Röhrenglocke auf Spur 7, Becken-Glocke auf Spur 8; Spur 6 bekommt das Tamburin als
+  // erstes Perc-Teil.
+  { kategorie: 'Perc', muster: /rim|sidestick|stick|tubular/ },
+  { kategorie: 'Perc', muster: /maracas|shaker|perc|conga|cowbell|ride-bell/ },
 ];
 
 /** Kit-Teil eines Kits für eine Drum-Spur (Rolle aus der Spurnummer). */
@@ -1186,11 +1194,11 @@ export const LOCK_ZIELE: [string, number, number, (x: number) => number][] = [
   ['v', 0, 100, (x) => pegel(x)], ['x1', 0, 100, p100], ['x2', 0, 100, p100], ['x3', 0, 100, p100],
   ['start', 0, 99, p100], ['laenge', 1, 100, p100], ['att', 0, 100, (x) => zeitQuadrat(x)], ['sus', 0, 100, p100],
   ['rel', 0, 100, (x) => releaseSek(x) ?? -1], ['freq', 0, 100, p100], ['reso', 0, 100, p100], ['fenv', 0, 100, p100],
-  ['ltiefe', 0, 100, p100], ['drive', 0, 100, p100], ['crush', 0, 100, p100], ['glide', 0, 100, (x) => glideSek(x)],
+  ['ltiefe', 0, 100, (x) => lfoTiefe(x)], ['drive', 0, 100, p100], ['crush', 0, 100, (x) => crushMenge(x)], ['glide', 0, 100, (x) => glideSek(x)],
   ['gpos', 0, 100, p100], ['ggroesse', 0, 100, (x) => kornSek(x)], ['gdichte', 0, 100, (x) => kornJeSek(x)], ['gstreu', 0, 100, p100],
   ['pstart', -24, 24, (x) => x], ['pzeit', 0, 100, (x) => tonZeitSek(x)], ['pkurve', 0, 100, p100],
   ['sstart', 0, 99, p100], ['slaenge', 1, 100, p100], ['sblende', 0, 100, p100],
-  ['zton', 0, 100, p100], ['zlaut', 0, 100, p100], ['zstart', 0, 100, p100], ['zfilter', 0, 100, p100],
+  ['zton', 0, 100, (x) => lfoTiefe(x)], ['zlaut', 0, 100, p100], ['zstart', 0, 100, p100], ['zfilter', 0, 100, p100],
   // B3 (Willi 2026-11-27): MIX · PAN und ECHO der Spur, in den Einheiten der Befehle `pan` und `echo`. Sie gelten wie
   // die Effekt-Mengen für die ganze Spur und bleiben stehen, bis der nächste Lock kommt. Reihenfolge wie `LockZiel` im Motor.
   ['pan', -50, 50, (x) => x / 50], ['echo', 0, 100, (x) => (x / 100) ** 2],
@@ -1366,6 +1374,16 @@ function stepBefehl(teil: number, spur: number, index: number, n: Note | null, t
 }
 
 /** Befehle, die aus dem Übergang `alt` → `neu` folgen (`alt = null`: alles senden). */
+/** F17 (Willi 2026-11-29, Regel 14; Vorbild Hardware-Sampler, bei denen der gewählte Klang sofort im Muster klingt):
+ * Der Stand, wie ihn der Motor spielt — beim Mithören trägt die Spur im laufenden Teil den markierten Klang. Projekt,
+ * Rückgängig und Speichern sehen ihn nie (nur `App.tsx` gleicht diesen Stand ab). */
+export function mitMithoeren<Z extends Zustand & { mithoer?: { spur: number; sound: string } | null }>(st: Z): Z {
+  const mh = st.mithoer, t = mh ? st.tracks[mh.spur] : undefined;
+  if (!mh || !t || t.sound === mh.sound) return st;
+  const tracks = st.tracks.slice();
+  tracks[mh.spur] = { ...t, sound: mh.sound };
+  return { ...st, tracks };
+}
 export function befehleAus(alt: Zustand | null, neu: Zustand): JsBefehl[] {
   const b: JsBefehl[] = [];
   if (!alt) b.push({ art: 'leeren' });
@@ -1585,7 +1603,7 @@ const FORM_FELDER: [string, number, number, number][] = [
   ['start', 0, 99, 0], ['laenge', 1, 100, 100], ['tune', -STIMMUNG_MAX, STIMMUNG_MAX, 0], ['rev', 0, 1, 0], // SAMPLE
   ['att', 0, 100, 0], ['sus', 0, 100, 0], ['rel', 0, 100, 100], // HÜLLKURVE (DECAY = knobs.DECAY)
   ['typ', 0, 2, 0], ['freq', 0, 100, 100], ['reso', 0, 100, 0], ['fenv', 0, 100, 0], // FILTER
-  ['lziel', 0, 2, 0], ['ltempo', 0, 6, 2], ['ltiefe', 0, 100, 0], ['lform', 0, 3, 0], // BEWEGUNG
+  ['lziel', 0, 2, 0], ['ltempo', 0, 8, 2], ['ltiefe', 0, 100, 0], ['lform', 0, 4, 0], // BEWEGUNG
   ['drive', 0, 100, 0], ['crush', 0, 100, 0], // DRECK
   ['mono', 0, 2, 0], ['glide', 0, 100, 0], ['unison', 1, 4, 1], ['choke', 0, 2, 0], // STIMME
   // Lauf 13 (B35, Regeln A3–A6): Reihe 3. Grundstellung klingt wie vorher — DICHTE 0 = Granular aus, START 0 = keine
@@ -1594,6 +1612,8 @@ const FORM_FELDER: [string, number, number, number][] = [
   ['pstart', -24, 24, 0], ['pzeit', 0, 100, 30], ['pkurve', 0, 100, 50], // TONHÖHE
   ['sart', 0, 2, 0], ['sstart', 0, 99, 0], ['slaenge', 1, 100, 100], ['sblende', 0, 100, 0], // SCHLEIFE
   ['zton', 0, 100, 0], ['zlaut', 0, 100, 0], ['zstart', 0, 100, 0], ['zfilter', 0, 100, 0], // ZUFALL
+  // F27 (Willi 2026-11-30): Kennung der DEPTH-Kurve. Fehlt sie (Stand vor F27), rechnet `formEinsetzen` DEPTH um.
+  ['lv', 0, 1, 1],
 ];
 export type Form = Record<string, number>;
 export const FORM_GRUND: Form = Object.fromEntries(FORM_FELDER.map(([f, , , v]) => [f, v]));
@@ -1601,14 +1621,47 @@ export const FORM_GRUND: Form = Object.fromEntries(FORM_FELDER.map(([f, , , v]) 
 /** FORMEN aus einer Datei, einem Kit oder einem eigenen Klang: jede Zahl ganzzahlig im Bereich, sonst Grundstellung. */
 export function formEinsetzen(x: unknown): Form {
   const o = (typeof x === 'object' && x !== null ? x : {}) as Record<string, unknown>;
-  return Object.fromEntries(
+  const f: Form = Object.fromEntries(
     FORM_FELDER.map(([f, lo, hi, v]) => {
       const w = o[f];
       return [f, typeof w === 'number' && Number.isFinite(w) ? Math.max(lo, Math.min(hi, Math.round(w))) : v];
     }),
   );
+  // F27: Stände vor der neuen DEPTH-Kurve (ohne `lv`) klingen nach der Umrechnung gleich tief; ebenso ZUFALL · PITCH
+  // (B9) und BITCRUSH (B12), die mit 1.2.0 ihre Kurve bekommen haben.
+  if (o.lv === undefined) { f.ltiefe = ltiefeNeu(f.ltiefe); f.zton = ltiefeNeu(f.zton); f.crush = crushNeu(f.crush); }
+  return f;
 }
 
+/** B12 (Effekt-Prüfung, Willi 2026-11-30): BITCRUSH hörbar ab den ersten Stufen — Regler 1 entspricht der alten Menge
+ * 20,8, 100 bleibt 100 (die Formel im Motor, `crush_werte`, ist unverändert). */
+export const crushMenge = (c: number) => (c <= 0 ? 0 : 0.2 + 0.8 * Math.min(100, c) / 100);
+/** Alter BITCRUSH-Wert (vor 1.2.0) → neuer mit gleichem Klang; 1–19 waren unhörbar und werden 1. */
+export const crushNeu = (alt: number) => (alt <= 0 ? 0 : Math.max(1, Math.round((Math.min(100, alt) - 20) / 0.8)));
+
+/** F27 (Willi 2026-11-30): DEPTH wirkt quadratisch (Tiefe = (DEPTH/100)², auf die Tonhöhe in Oktaven: DEPTH 10 = ±12 Cent,
+ * 20 = ±48 Cent, 100 = ±1 Oktave), damit ein Vibrato nicht nur auf den ersten Stufen liegt. Wert vor F27 (linear) → neu. */
+export const ltiefeNeu = (alt: number) => Math.round(10 * Math.sqrt(Math.max(0, Math.min(100, alt))));
+/** Wirksame Tiefe 0–1 aus DEPTH 0–100 (F27). */
+export const lfoTiefe = (d: number) => (Math.max(0, Math.min(100, d)) / 100) ** 2;
+
+/** F26 (XMAS-Update, Willi 2026-11-30): fertige Einstellungen vorhandener Instrumente — Klang, FORMEN und DECAY wie ein
+ * eigener Klang, aber ab Werk. Sie stehen im Unterordner `WERK_ORDNER` der Kategorie ihres Instruments (`klanglisten.ts`
+ * `ordnerVon`), lassen sich nicht löschen oder umbenennen; das Original bleibt in seinem Ordner. */
+const EIN = einstellungen as unknown as { ordner: string; einstellungen: { name: string; klang: string; decay: number; form: Record<string, number> }[] };
+export const WERK_ORDNER = EIN.ordner;
+export const WERK_KLAENGE: { name: string; sound: string; form: Form; decay: number }[] = EIN.einstellungen.map((e) => ({
+  name: e.name, sound: NAME_VON.get(e.klang) ?? e.klang, form: formEinsetzen(e.form), decay: e.decay,
+}));
+/** F25 (Willi 2026-11-30): fertige Kits ab Werk unter KIT › LOAD KIT, oben vor den eigenen. Acht Teile in
+ * Grundstellung; laden wie ein eigenes Kit, lassen sich nicht löschen, umbenennen oder unter ihrem Namen überschreiben. */
+export const WERK_KITS = (kitsAbWerk as { kits: { name: string; slots: string[] }[] }).kits.map((k) => ({
+  name: k.name,
+  slots: k.slots.map((s) => ({ sound: NAME_VON.get(s) ?? s, pan: 0, vol: 80, decay: 100, filter: 50, form: formEinsetzen({}) })),
+}));
+
+/** DECAY 0–99 → Zeit bis zur Stille, 50 ms … knapp 6 s (wie `decay_t60` im Motor); 100 = natürlich. */
+export const decaySek = (d: number) => 0.05 * (6 / 0.05) ** (Math.max(0, Math.min(99, d)) / 100);
 /** RELEASE 0–99 → 10 ms … 4 s (logarithmisch), 100 = Ausklang des Klangs. */
 export const releaseSek = (rel: number) => (rel >= 100 ? null : 0.01 * 400 ** (Math.max(0, rel) / 100));
 /** ATTACK 0–100 → 0–500 ms (quadratisch: die kurzen Werte fein, wie an Drum-Maschinen). */
@@ -1634,12 +1687,12 @@ function formBefehl(teil: number, spur: number, t: Spur): JsBefehl {
     art: 'form', teil, spur, start: f.start / 100, laenge: f.laenge / 100, attack: zeitQuadrat(f.att), sustain: f.sus / 100,
     ...(r === null ? {} : { release: r }),
     filter: f.typ, frequenz: f.freq / 100, resonanz: f.reso / 100, filterHuelle: f.fenv / 100,
-    lfoZiel: f.lziel, lfoTempo: f.ltempo, lfoTiefe: f.ltiefe / 100, lfoForm: f.lform,
-    drive: f.drive / 100, bitcrush: f.crush / 100, stimmen: f.mono, glide: glideSek(f.glide), unison: f.unison, choke: f.choke,
+    lfoZiel: f.lziel, lfoTempo: f.ltempo, lfoTiefe: lfoTiefe(f.ltiefe), lfoForm: f.lform,
+    drive: f.drive / 100, bitcrush: crushMenge(f.crush), stimmen: f.mono, glide: glideSek(f.glide), unison: f.unison, choke: f.choke,
     kornPos: f.gpos / 100, kornGroesse: kornSek(f.ggroesse), kornDichte: kornJeSek(f.gdichte), kornStreuung: f.gstreu / 100,
     tonStart: f.pstart, tonZeit: tonZeitSek(f.pzeit), tonKurve: f.pkurve / 100,
     schleife: f.sart, schleifeStart: f.sstart / 100, schleifeLaenge: f.slaenge / 100, schleifeBlende: f.sblende / 100,
-    zufallTon: f.zton / 100, zufallLautst: f.zlaut / 100, zufallStart: f.zstart / 100, zufallFilter: f.zfilter / 100,
+    zufallTon: lfoTiefe(f.zton), zufallLautst: f.zlaut / 100, zufallStart: f.zstart / 100, zufallFilter: f.zfilter / 100,
   };
 }
 

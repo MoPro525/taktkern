@@ -14,6 +14,10 @@ parts. No account, no ads, nothing to buy, and no AI that writes music for you.
 This repository holds the source code of the app, its sound library, the Blender files the device is rendered from,
 and the manual. It is a snapshot of the released version, published with each release.
 
+Version 1.2.0 in the App Store also carries a Christmas update (XMAS skin, Christmas tour and song, Christmas sounds and
+presets). That content is not part of this repository; here the Christmas season never unlocks, so the app starts and
+behaves as it does for anyone who installs 1.2.0 after the season. See [LICENSING.md](LICENSING.md).
+
 ## What is in here
 
 | Folder | What it is |

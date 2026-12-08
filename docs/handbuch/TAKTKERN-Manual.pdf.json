@@ -2,7 +2,13 @@
   "quellen": [
     "docs/handbuch/TAKTKERN-Manual.md",
     "docs/handbuch/handbuch-html.mjs",
-    "docs/handbuch/pdf.mjs"
+    "docs/handbuch/pdf.mjs",
+    "docs/handbuch/bilder/device.jpg",
+    "docs/handbuch/bilder/view-all.jpg",
+    "docs/handbuch/bilder/view-project.jpg",
+    "docs/handbuch/bilder/view-setup.jpg",
+    "docs/handbuch/bilder/view-song.jpg",
+    "docs/handbuch/bilder/view-track.jpg"
   ],
-  "sha256": "57a0230087e059b6a4d64bcb9efabbd4d5d80c94abf7b4651bfee0f39636dd1b"
+  "sha256": "513d88002893356649dc7480cccee69dbd5174e2d2ba5662651a54262aff61dd"
 }

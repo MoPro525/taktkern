@@ -47,12 +47,14 @@ export type Stand = Zustand & {
   drumPedal: Partial<Record<PedalName, number>>; drumPedalMerk: Partial<Record<PedalName, number>>; pedaleDrums: PedalSatz; pedaleMaster: PedalSatz;
   /** F11: Die Pads zeigen in FX bzw. MASTER die Pedale statt der Effekte („PEDALS ▸“). */
   pedalPads: boolean;
-  /** F12 · Rundgang: läuft er, steht hier der Schritt (`SCHRITTE` in tour.ts); `ok` = das Ziel eines Tipps zum
+  /** F12 · Rundgang: läuft er, stehen hier die Tour (`touren.ts`) und ihr Schritt; `ok` = das Ziel eines Tipps zum
    * Umschauen ist erreicht und NEXT leuchtet. `tourDunkel` = der Schatten liegt über allem außer dem Ziel (etwas
    * Gesperrtes gedrückt oder 15 Sekunden nichts Richtiges getan); `tourReif` = NEXT darf umrandet sein. `tourFrage` = die Frage „TOUR“ steht im Display; `tourNeu` =
    * Nachfrage vor dem neuen Projekt (SETUP › TOUR); `tourKlein` = das Feld ist
    * auf seine Kopfzeile verkleinert; `tourStand` bleibt im Gerät (einmal gefragt, bis wohin gekommen). */
-  tour: { i: number; ok?: boolean } | null; tourFrage: boolean; tourNeu: boolean; tourKlein: boolean; tourDunkel: boolean; tourReif: boolean; tourStand: import('./tour').TourStand;
+  tour: { t: import('./tour').TourId; i: number; ok?: boolean } | null; tourFrage: boolean; /** die Frage „weitermachen oder von vorn?“ der Weihnachts-Tour steht im Display */ tourWeiterFrage: boolean; tourNeu: boolean; tourKlein: boolean; tourDunkel: boolean; tourReif: boolean; tourStand: import('./tour').TourStand;
+  /** Season (XMAS-Update 1.2.0): Freischaltung im Gerät; `xmasFrage` = das Weihnachts-Fenster steht im Display. */
+  season: import('./season').SeasonStand; xmasFrage: boolean;
   projName: string; projId: string; seedVon: string; interpret: string;
   akk: AkkordWahl; kitName: string; drumGenre: string; recMode: number; recLen: number;
   // ---- Gerät (bleibt über Projekte hinweg) ----
@@ -75,6 +77,9 @@ export type Stand = Zustand & {
   /** Drehstellung der vier Regler-Bilder in Rasten. */
   krot: number[];
   kitWahl: number | null; toast: Toast | null; projSel: number; plSel: number;
+  /** EDIT: woher die Zwischenablage stammt (`Projekt:Teil:Spur`, bei einem Takt dazu `:Takt`, bei einem Teil `Projekt:Teil`).
+   * Die Tour prüft daran, dass COPY gedrückt wurde; der Inhalt lebt in der Maschine (`_ablage`). */
+  ablageVon: { spur?: string; takt?: string; teil?: string };
   aufnahme: Aufnahme | null; schwelle: number; takeAufn: TakeAufnahme | null; takeLoesch: TakeFrage | null;
   fxSeite: { spur: number; name: string } | null; sampleLoesch: SampleFrage | null; projLoesch: string | null;
   /** Rückweg aus Listen: die feste erste Zeile „‹ BACK“ ist markiert. */
@@ -96,12 +101,25 @@ export type Stand = Zustand & {
   infoSel?: number; ossSel?: number; ossZeile?: number;
   /** Zähler, die nur ein neues Bild auslösen (Wellenform bzw. Take-Spitzen sind geladen). */
   welleGeladen?: string; spitzenNr?: number;
+  /** F22 · STEP: Platz (0–13 der PLAY-Pads) des Tons, den ein Step-Tipp auf einer melodischen Spur setzt, je Spur;
+   * die zuletzt ohne SHIFT gewählte Funktion (Regel 2: Spurwahl über TRACK kehrt dorthin zurück, wenn es STEP war). */
+  stepTon: Record<number, number>; ebene1: string;
+  /** F17: Läuft der Beat und bleibt das Rad in einer Klangliste stehen, spielt diese Spur schon den markierten Klang
+   * (nur im Motor; SET übernimmt ihn, alles andere lässt den alten wieder gelten). */
+  mithoer?: { spur: number; sound: string } | null;
+  /** F23: SET gehalten in TRACK — Zahl der dabei gelöschten Noten; null = kein Löschzug. */
+  setZug?: number | null;
+  /** F28 (Regel 3): in STEP gehaltener Step (ab STEP_HALTEN_MS); solange er liegt, ändert das Rad auf einer melodischen
+   * Spur seinen Ton. null = keiner. */
+  stepHalt?: number | null;
+  /** F21: die aufgeklappte Gruppe der eigenen Samples (Name der Gruppe). */
+  sampleGruppe?: string;
   /** Gemessene Puffergröße des Audio-Ausgangs (SETUP › INFO). */
   pufferIst?: number;
 };
 
 /** Zeile einer Klangliste: Eintrag der Bibliothek, eigenes Sample oder eigener Klang. */
-export interface Klangzeile extends Eintrag { sample?: SampleInfo; eigen?: EigenerKlang }
+export interface Klangzeile extends Eintrag { sample?: SampleInfo; eigen?: EigenerKlang; /** F26: Einstellung ab Werk (XMAS) */ werk?: boolean }
 /** Eine Änderung am Zustand, wie `setState` sie nimmt. */
 export type Aenderung = Partial<Stand>;
 /** Teil, dessen Muster ausgeschrieben ist (auch das des laufenden Teils, das sonst in `tracks` steht). */

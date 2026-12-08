@@ -1,0 +1,5 @@
+{
+  "_lies_mich": "Fertige Einstellungen vorhandener Instrumente (F26, XMAS-Update 1.2.0, Willi 2026-11-30): je Eintrag ein Instrument aus instruments.json (Kennung) mit FORMEN-Werten in den Einheiten der App (musik.ts FORM_FELDER, fehlende Felder in Grundstellung) und DECAY 0–100. Die App zeigt sie im Unterordner „ordner“ der Kategorie ihres Instruments; sie laden wie ein eigener Klang und lassen sich nicht löschen oder umbenennen, das Original bleibt in seinem Ordner. Hörproben: docs/design/hoerproben/xmas (Bereich Weihnachts-Einstellungen), Willis Auswahl: alle außer dem ersten Ballad Piano (Unison klang verstimmt) und Snowflake Lead (Vibrato zu wackelig); Ballad Piano danach neu ohne Unison (Willi 2026-11-30). FORMEN tragen lv 1 (DEPTH-Kurve seit F27, quadratisch).",
+  "ordner": "XMAS",
+  "einstellungen": []
+}

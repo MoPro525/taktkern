@@ -1,6 +1,6 @@
 // Lauf 2, F3: Welche Bedienung welchen Impuls anfordert (die Wirkung selbst fühlt nur Willi am iPhone).
-import { test, expect, type Page } from '@playwright/test';
-import { bereit, kreisen, stellung, ziehen } from './hilfe';
+import { type Page } from '@playwright/test';
+import { expect, test, bereit, kreisen, stellung, ziehen } from './hilfe';
 
 const protokoll = (p: Page) => p.evaluate(() => (globalThis as any).__haptik.splice(0) as string[]);
 
@@ -22,7 +22,7 @@ test('Pad: Druckimpuls beim Berühren, Nachimpuls beim Loslassen — genau einma
 });
 
 test('Tasten klicken beim Drücken — schon vor dem Loslassen; PLAY startet beim Drücken', async ({ page }) => {
-  for (const name of [/^KIT /, /^Play/, /^Set/]) { // die Taste heißt seit F15 KIT / SAMPLE
+  for (const name of [/^STEP /, /^Play/, /^Set/]) { // seit 1.2.0 STEP / KIT
     const b = (await page.getByRole('button', { name }).boundingBox())!;
     await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
     await page.mouse.down();

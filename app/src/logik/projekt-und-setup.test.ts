@@ -1,6 +1,7 @@
 // Bedienung · Export, SETUP, Skins, Namenseingabe und Zeichenleiste, HILFE.
 // Jedes Verhalten bis zu den Befehlen, die beim Klangmotor ankommen. Lauf und Befund stehen im Titel des Blocks.
 import { describe, expect, it } from 'vitest';
+import { zeileVonEigenemKit } from './klanglisten';
 import { Maschine } from './maschine';
 import { lizenzZeilen, OPEN_SOURCE } from './musik';
 import { MotorVerbindung } from '../motor';
@@ -222,8 +223,9 @@ describe('Lauf 7, T16 · SETUP komplett', () => {
     expect(setupEinsetzen([9, -1, 'x', 1.5], 3)).toEqual([1, 0, 3, 1, 1, 1, 0, 0, 0, 0, 30, 30, 30, 0, 1, 0, 0, 0]);
     expect(setupEinsetzen(null, 3)).toEqual(SETUP_ITEMS.map((x) => x.d));
     // A2 (Willi 2026-11-27): Der Stand davor (Format 2) bleibt gültig — Skin, Latenz, Puffer bleiben —, nur COUNT-IN OFF
-    // wird einmal zu 1 BAR; ein gewähltes 2 BARS bleibt. Im neuen Format bleibt OFF, wenn ich es wähle.
-    expect(setupEinsetzen([0, 1, 0, 2, 3, 0, 0, 0, 0, 0, 12, 30, 30, 2, 0], 2)).toEqual([1, 1, 0, 2, 3, 0, 0, 0, 0, 0, 12, 30, 30, 2, 0, 0, 0, 0]);
+    // wird einmal zu 1 BAR; ein gewähltes 2 BARS bleibt. Im neuen Format bleibt OFF, wenn ich es wähle. Der Skin SAGE (2)
+    // ist seit 1.2.0 entfallen und wird SILVER.
+    expect(setupEinsetzen([0, 1, 0, 2, 3, 0, 0, 0, 0, 0, 12, 30, 30, 2, 0], 2)).toEqual([1, 1, 0, 2, 3, 0, 0, 0, 0, 0, 12, 30, 30, 0, 0, 0, 0, 0]);
     expect(setupEinsetzen([2, 1, 0, 2, 3, 0, 0, 0], 2)[0]).toBe(2);
     expect(setupEinsetzen([0, 1, 0, 2, 3, 0, 0, 0], 3)[0]).toBe(0);
   });
@@ -238,25 +240,35 @@ describe('Skins (Willi 2026-10-30, Regeln S1–S6)', () => {
     return zeile;
   };
 
-  it('S1, S2: SKIN in SETUP, SET schaltet SILVER → BUTTER → SAGE → SILVER und meldet „SKIN · …“', () => {
+  it('S1, S2: SKIN in SETUP; SET wechselt SILVER → XMAS → SILVER und meldet den Skin', () => {
     const { m } = neu();
+    m.setState({ season: { xmas2026: true, fenster: true } }); // XMAS gibt es nur mit Season-Freischaltung (season.test.ts)
     expect(skinZeile(m)).toMatchObject({ name: 'SKIN', tag: 'SILVER' });
     expect(v(m).skin).toBe('silver');
     v(m).toggle();
-    expect(skinZeile(m).tag).toBe('BUTTER');
-    expect(v(m).skin).toBe('butter');
-    expect(m.state.toast).toMatchObject({ l: 'SETUP', v: 'SKIN · BUTTER' });
+    expect(skinZeile(m).tag).toBe('XMAS');
+    expect(v(m).skin).toBe('xmas');
+    expect(m.state.toast).toMatchObject({ l: 'SETUP', v: 'SKIN · XMAS' });
     v(m).toggle();
-    expect(v(m).skin).toBe('sage');
-    v(m).toggle();
+    expect(skinZeile(m).tag).toBe('SILVER');
     expect(v(m).skin).toBe('silver');
+    expect(m.state.toast).toMatchObject({ l: 'SETUP', v: 'SKIN · SILVER' });
   });
 
   it('S3: der Skin ist ein Wert der Geräte-Datei, kein Projektfeld; unlesbar → SILVER', () => {
     expect(GERAET_FELDER).toContain('setup');
     expect(FELDER).not.toContain('setup');
     const werk = SETUP_ITEMS.map((x) => x.d);
-    expect(setupEinsetzen(Object.assign([...werk], { [SKIN]: 2 }), SETUP_FORMAT)[SKIN]).toBe(2);
+    // XMAS-Update 1.2.0: Wer BUTTER (1) oder SAGE (2) gewählt hatte (Stand 3 und älter), landet sauber auf SILVER und
+    // nicht in XMAS, das jetzt an Stelle 1 steht; alles andere aus dem alten Stand bleibt.
+    for (const alt of [2, 3]) {
+      expect(setupEinsetzen(Object.assign([...werk], { [SKIN]: 1 }), alt)[SKIN], `Stand ${alt}`).toBe(0);
+      expect(setupEinsetzen(Object.assign([...werk], { [SKIN]: 2 }), alt)[SKIN], `Stand ${alt}`).toBe(0);
+    }
+    expect(setupEinsetzen(Object.assign([...werk], { [SKIN]: 1, [AUDIO_PUFFER]: 3 }), 3)[AUDIO_PUFFER]).toBe(3);
+    expect(SETUP_FORMAT).toBe(4);
+    expect(setupEinsetzen(Object.assign([...werk], { [SKIN]: 1 }), SETUP_FORMAT)[SKIN]).toBe(1); // XMAS, im neuen Stand gewählt
+    expect(setupEinsetzen(Object.assign([...werk], { [SKIN]: 2 }), SETUP_FORMAT)[SKIN]).toBe(0);
     expect(setupEinsetzen(Object.assign([...werk], { [SKIN]: 7 }), SETUP_FORMAT)[SKIN]).toBe(0);
   });
 
@@ -332,7 +344,7 @@ describe('Lauf 10, T2 · Zeichenleiste beim Benennen (B16)', () => {
       ['rename', (m) => { m.setState({ view: 'projekt', projSel: 0 }); v(m).toggle(); }],
       ['new', (m) => { m.setState({ view: 'projekt', projSel: 6 }); v(m).toggle(); v(m).toggle(); }],
       ['kit', (m) => { m.setState({ padMode: 'kit', shift: true, sel: 0 }); v(m).pads.find((p: { main: string }) => p.main === 'SAVE KIT')!.down(); }],
-      ['kitname', (m) => { m.setState({ padMode: 'kit', shift: true, kits: [{ name: 'ALT', slots: [] }] }); v(m).pads.find((p: { main: string }) => p.main === 'LOAD KIT')!.down(); v(m).pads[0].down(); }],
+      ['kitname', (m) => { m.setState({ padMode: 'kit', shift: true, kits: [{ name: 'ALT', slots: [] }] }); v(m).pads.find((p: { main: string }) => p.main === 'LOAD KIT')!.down(); m.setState({ kitSel: zeileVonEigenemKit(m.state, 0) }); v(m).pads[0].down(); }],
       ['form', (m) => { m.setState({ padMode: 'formen', shift: true }); v(m).pads.find((p: { main: string }) => p.main === 'SAVE')!.down(); }],
     ];
     for (const [modus, oeffnen] of wege) {
@@ -375,7 +387,7 @@ describe('Lauf 9, T16 · HILFE für jede Funktion', () => {
     const themen = v(m).listRows.length >= 0 ? m.state.helpIdx : 0;
     expect(themen).toBeGreaterThan(0);
     const texte: Record<string, string[]> = {};
-    for (let i = 0; i < 21; i++) { // Lauf 12: Thema PROJEKT dazu; Lauf 15: SAMPLE; Lauf 16: NOTE, VOCALS; F15: DRUMS entfällt
+    for (let i = 0; i < 22; i++) { // Lauf 12: Thema PROJEKT dazu; Lauf 15: SAMPLE; Lauf 16: NOTE, VOCALS; F15: DRUMS entfällt; 1.2.0: STEP
       m.setState({ helpIdx: i });
       const z = v(m).listRows.map((r: { name: string }) => r.name);
       texte[v(m).ctxLeft as string] = z;
@@ -383,7 +395,7 @@ describe('Lauf 9, T16 · HILFE für jede Funktion', () => {
       expect(z.length, v(m).ctxLeft).toBeLessThanOrEqual(6);
       for (const zeile of z) expect(zeile.length, zeile).toBeLessThanOrEqual(34);
     }
-    expect(Object.keys(texte)).toHaveLength(21);
+    expect(Object.keys(texte)).toHaveLength(22);
     // Lauf 16: NOTE nennt die Mini-Längen (B45), VOCALS Anlegen, REC, Takes, Löschen, Latenz (B34).
     expect(texte['HELP · NOTE'].join(' ')).toMatch(/1\/8 1\/4 1\/2 STP.*FULL, then 1\/8/);
     // Lauf 17 (B46): dazu die drei Stimm-Effekte (der Hinweis „Take wird nicht gedehnt“ wich ihnen); Lauf 18 (R2): Tipp
@@ -392,8 +404,10 @@ describe('Lauf 9, T16 · HILFE für jede Funktion', () => {
     // Lauf 18 (R1, R2): BEDIENUNG nennt die REC-Seite; weder VOCALS noch BEDIENUNG sagen „halten“.
     expect(texte['HELP · BASICS'].join(' ')).toContain('REC · on while stopped: REC page');
     expect([...texte['HELP · VOCALS'], ...texte['HELP · BASICS']].join(' ')).not.toMatch(/hold/i);
-    // Lauf 15 (B33), F15: SAMPLE nennt den Weg dorthin, Schwelle und Ende, Formate, Resample, Art, die Gesangsspur.
-    expect(texte['HELP · SAMPLE'].join(' ')).toMatch(/SHIFT \+ KIT.*threshold.*SET ends.*FLAC.*sample.*root.*vocal track/);
+    // Lauf 15 (B33), 1.2.0: SAMPLE nennt den Weg dorthin (SOUND), Schwelle und Ende, Import vieler Dateien, Resample,
+    // Art, die Gesangsspur; STEP (F22) Tipp, Halten, Takt und Rad.
+    expect(texte['HELP · SAMPLE'].join(' ')).toMatch(/SOUND, category SAMPLE.*threshold.*SET ends.*folder.*sample.*root.*vocal track/);
+    expect(texte['HELP · STEP'].join(' ')).toMatch(/sets or clears.*HOLD · selects.*HOLD \+ WHEEL · note of the step.*WHEEL · picks the track, all 16.*SET \+ WHEEL · clears.*bar/); // F28
     const alles = Object.values(texte).flat().join(' ');
     // Neuer Stand: Teile, Akkorde mit Vorschub und Vorschlägen (seit „Akkorde neu“), TONART unter PROJEKT, FORMEN,
     // MIX/MASTER; nichts mehr von Szenen, Würfeln, FILL, Akkordspur, ARP-Seite, Folgen.
@@ -407,9 +421,10 @@ describe('Lauf 9, T16 · HILFE für jede Funktion', () => {
     for (const wort of ['save to files, share', 'Chopped, Wander', 'steps: crush', 'real level per track', 'REVERB/ECHO', 'TOO LOUD']) expect(alles).toContain(wort);
     // Lauf 13: FORMEN Reihe 4 spielt an (ersetzt „Spur anspielen“ der Reihen 3–4 aus Lauf 10), 16 Kit-Pads, Reihe 3.
     for (const wort of ['audition: notes/levels', '16 kit pads', 'DENSITY 0 off', 'same in export']) expect(alles).toContain(wort);
-    // F15 (Willi 2026-11-27): DRUMS als eigene Funktion gibt es nicht mehr; KIT nennt SAMPLE auf SHIFT.
+    // F15: DRUMS als eigene Funktion gibt es nicht mehr. 1.2.0: KIT liegt auf SHIFT + STEP, SAMPLE nicht mehr auf SHIFT + KIT.
     expect(texte['HELP · DRUMS']).toBeUndefined();
-    expect(texte['HELP · KIT'].join(' ')).toContain('SHIFT · SAMPLE: record, import');
+    expect(texte['HELP · KIT'].join(' ')).toContain('OPEN · SHIFT + STEP');
+    expect(alles).not.toContain('SHIFT + KIT');
     expect(alles).not.toContain('RECENT');
     // Englisch überall (2026-10-27): kein deutscher Buchstabe mehr in der Hilfe.
     expect(alles).not.toMatch(/[äöüÄÖÜß]/);

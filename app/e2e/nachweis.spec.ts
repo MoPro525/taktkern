@@ -2,9 +2,9 @@
 // einen Zustand über die Bedienlogik her und fotografiert ihn nach `nachweisOrdner('nachweis')`/<name>.png
 // (`hilfe.ts`). Beurteilt werden die Bilder im visuellen Gate, nicht maschinell.
 // Einzelne Bilder: `NUR=teil-pads npx playwright test e2e/nachweis.spec.ts`.
-import { test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
-import { nachweisOrdner } from './hilfe';
+import { test, nachweisOrdner } from './hilfe';
 
 const ZIEL = nachweisOrdner('nachweis');
 
@@ -39,7 +39,7 @@ const BILDER: { name: string; schritte: Schritt[] }[] = [
   { name: 'stimm-korrigieren-gehalten', schritte: [logik(VOCALS_TAKES + STIMM_FX + "l.setState({ padMode: 'spurfx', page: 'modus' });"), druecken(['[data-zone="pad"]', 7]), async (p) => { await p.waitForTimeout(600); }] },
   { name: 'stimm-vocoder', schritte: [logik(VOCALS_TAKES + STIMM_FX + "l.setState({ padMode: 'spurfx', page: 'modus', fxSeite: { spur: 5, name: 'Vocoder' } });")] },
   // Lauf 16 (B34, Regeln 1, 13): SOUND › SAMPLE mit dem Pad VOCALS (Spur 6 gerade zur Vocals-Spur gemacht); FORMEN darauf.
-  { name: 'vocals-pad', schritte: [zustand({ sel: 5, padMode: 'sample', shift: true, cat: 7 }), logik("l.renderVals().pads.find(function (p) { return p.main === 'VOCALS'; }).down();")] },
+  { name: 'vocals-pad', schritte: [zustand({ sel: 5, padMode: 'sound', shift: false, cat: 7, ovHide: false }), logik("l.renderVals().pads.find(function (p) { return p.main === 'VOCALS'; }).down();")] },
   { name: 'vocals-formen', schritte: [logik("l.setState({ sel: 5 }); l.updTrack(5, function (t) { t.sound = 'vocals'; t.len = 128; }); l.setState({ padMode: 'formen', shift: true, page: 'modus' });")] },
   // Lauf 16 (B34, Regeln 8–10): SPIEL auf einer Vocals-Spur — Takes 1, 3, 4 (3 spielt), Wellenform des aktiven Takes im
   // Raster (9,5 s gesprochene Silben, im Browser nachgebildet — ohne Motor gibt es keine), Abspielstelle in Takt 3.
@@ -118,11 +118,22 @@ const BILDER: { name: string; schritte: Schritt[] }[] = [
     schritte: [zustand({ padMode: 'formen', shift: true, page: 'modus' }), logik("l.renderVals().pads.find(function (p) { return p.main === 'SAVE'; }).down(); var A = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'; 'WUMMS'.split('').forEach(function (c, i) { if (i) l.renderVals().next(); l.renderVals().onWheel({ target: { value: String(A.indexOf(c)) } }); }); l.renderVals().pads.find(function (p) { return p.main === 'DONE'; }).down();")],
   },
   // Lauf 16: NOTE (Index 2) und VOCALS (18) dazu — die übrigen rücken nach.
-  { name: 'hilfe', schritte: [zustand({ view: 'setup', overlay: 'hilfe', helpIdx: 7 })] },
-  { name: 'hilfe-formen', schritte: [zustand({ view: 'setup', overlay: 'hilfe', helpIdx: 19 /* Lauf 12: PROJEKT davor, Lauf 15: SAMPLE, Lauf 16: NOTE, VOCALS */ })] },
+  { name: 'hilfe', schritte: [zustand({ view: 'setup', overlay: 'hilfe', helpIdx: 8 })] },
+  { name: 'hilfe-formen', schritte: [zustand({ view: 'setup', overlay: 'hilfe', helpIdx: 19 /* Lauf 12: PROJEKT davor, Lauf 15: SAMPLE, Lauf 16: NOTE, VOCALS; 1.2.0: STEP */ })] },
   { name: 'hilfe-sample', schritte: [zustand({ view: 'setup', overlay: 'hilfe', helpIdx: 17 /* Lauf 15 */ })] },
-  { name: 'hilfe-projekt', schritte: [zustand({ view: 'setup', overlay: 'hilfe', helpIdx: 9 })] },
+  { name: 'hilfe-projekt', schritte: [zustand({ view: 'setup', overlay: 'hilfe', helpIdx: 10 })] },
   { name: 'hilfe-master', schritte: [zustand({ view: 'setup', overlay: 'hilfe', helpIdx: 21 })] },
+  { name: 'hilfe-step', schritte: [zustand({ view: 'setup', overlay: 'hilfe', helpIdx: 4 /* 1.2.0: STEP */ })] },
+  // XMAS-Update 1.2.0 (F22): STEP auf der Kick, auf dem Bass (Ton gewählt) und auf einer zweitaktigen Spur im zweiten Takt.
+  { name: 'step-kick', schritte: [zustand({ padMode: 'step', sel: 0, view: 'spur', cursor: 0, overlay: null })] },
+  { name: 'step-bass', schritte: [zustand({ padMode: 'step', sel: 8, view: 'spur', cursor: 16, overlay: null, stepTon: { 8: 4 } })] },
+  { name: 'step-takt2', schritte: [zustand({ padMode: 'step', sel: 2, view: 'spur', cursor: 21, overlay: null })] },
+  // F21, F18: SOUND › SAMPLE mit Gruppen und einem langen Namen in der markierten Zeile.
+  { name: 'sample-gruppen', schritte: [zustand({ padMode: 'sound', shift: false, cat: 7, ordner: 0, sel2: 1, ovHide: false, overlay: null, samples: [
+    { id: 's-k2', name: 'KICK HARD', datei: 'KICK HARD FROM THE BASEMENT SESSION 2026 TAKE 03', art: 'schlag', grundton: 60, laenge: 0.5, zeit: 5, gruppe: 'MY KICKS' },
+    { id: 's-k1', name: 'KICK SOFT', art: 'schlag', grundton: 60, laenge: 0.5, zeit: 4, gruppe: 'MY KICKS' },
+    { id: 's-r', name: 'REC 01', art: 'melodie', grundton: 57, laenge: 2, zeit: 3, gruppe: 'RECORDINGS' },
+    { id: 's-i', name: 'LOOP', art: 'schlag', grundton: 60, laenge: 3, zeit: 2, gruppe: 'IMPORTS' }] })] },
   { name: 'hilfe-note', schritte: [zustand({ view: 'setup', overlay: 'hilfe', helpIdx: 2 /* Lauf 16 */ })] },
   { name: 'hilfe-vocals', schritte: [zustand({ view: 'setup', overlay: 'hilfe', helpIdx: 18 /* Lauf 16 */ })] },
   // T5 · Step mit drei Tönen (A3 C4 E4) auf Spur 10 (E-PIANO): Display nennt „A3 +2“.

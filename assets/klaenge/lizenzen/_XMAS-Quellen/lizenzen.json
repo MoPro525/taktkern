@@ -1,0 +1,1394 @@
+{
+ "_lies_mich": "XMAS-Update 1.2.0 (F20, eingebaut 2026-11-30): Lizenzbelege der eingebauten XMAS-Klänge. Freesound: Lizenz je Datei auf der Klangseite geprüft (Link creativecommons.org/publicdomain/zero/1.0) am Tag in „geprueft“, Originale über Willis Konto geladen (assets/originale/_XMAS-Quellen, nicht in Git). VCSL und VSCO 2 CE: CC0 für das ganze Repository (LICENSE-*.txt hier). Rezepte: scripts/klaenge-xmas.json, scripts/kit-xmas-pop.json, scripts/kit-xmas-fx.json. Alle Kandidaten der Hörprobe: docs/klaenge-xmas-lizenzen/.",
+ "vcsl": {
+  "repo": "https://github.com/sgossner/VCSL",
+  "lizenz": "CC0 1.0",
+  "readme": "This collection is under a Creative Commons 0 license. Essentially it's Public Domain- you can do whatever you want with these sounds (even make commercial software), no royalties, no credit, no special terms."
+ },
+ "vsco_2_ce": {
+  "repo": "https://github.com/sgossner/VSCO-2-CE",
+  "lizenz": "CC0 1.0 (LICENSE im Repository)"
+ },
+ "freesound": {
+  "181563": {
+   "kandidaten": [
+    "f-feuer-kingsrow"
+   ],
+   "freesound": "https://freesound.org/s/181563/",
+   "titel": "Fire Crackling 01.wav by kingsrow",
+   "urheber": "kingsrow",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": null,
+   "beschreibung": "This is a bit of a small fire crackling and burning.",
+   "hoerfassung": "https://cdn.freesound.org/previews/181/181563_1857065-hq.ogg",
+   "original_seite": "/people/kingsrow/sounds/181563/download/181563__kingsrow__fire-crackling-01.wav"
+  },
+  "422679": {
+   "kandidaten": [
+    "s-power-yellow"
+   ],
+   "freesound": "https://freesound.org/s/422679/",
+   "titel": "80's Power Snare by YellowTree",
+   "urheber": "YellowTree",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": null,
+   "beschreibung": "I layered three different snare drum takes to achieve this one. All three of those takes are from a Ludwig Black Beauty. I did a close, stereo overhead, and stereo room mic configuration. Originally recorded/used for an 80s cover song I've been working on. Sounded nice in the mix so I thought I'd throw it on here.  \n\n -YellowTree",
+   "hoerfassung": "https://cdn.freesound.org/previews/422/422679_1954411-hq.ogg",
+   "original_seite": "/people/YellowTree/sounds/422679/download/422679__yellowtree__80s-power-snare.wav"
+  },
+  "464099": {
+   "kandidaten": [
+    "f-kerze-an"
+   ],
+   "freesound": "https://freesound.org/s/464099/",
+   "titel": "StrikeMatchLightCandle.mp3 by shelbyshark",
+   "urheber": "shelbyshark",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": null,
+   "beschreibung": "Striking a match, lighting a candle, setting the candle down, blowing out match",
+   "hoerfassung": "https://cdn.freesound.org/previews/464/464099_8644110-hq.ogg",
+   "original_seite": "/people/shelbyshark/sounds/464099/download/464099__shelbyshark__strikematchlightcandle.mp3"
+  },
+  "536245": {
+   "kandidaten": [
+    "f-hoho-cloud"
+   ],
+   "freesound": "https://freesound.org/s/536245/",
+   "titel": "Ho Ho Ho, Merry Christmas! by Cloud-10",
+   "urheber": "Cloud-10",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Christmas Sounds",
+   "beschreibung": "(By far my MOST POPULAR SOUND!! Thanks everybody! 5000+ downloads!?!) \n\n Santa saying \"Ho ho ho, Merry Christmas!\" For Christmas stuff. \n\n Made on Groovepad.",
+   "hoerfassung": "https://cdn.freesound.org/previews/536/536245_10403690-hq.ogg",
+   "original_seite": "/people/Cloud-10/sounds/536245/download/536245__cloud-10__ho-ho-ho-merry-christmas.mp3"
+  },
+  "560804": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560804/",
+   "titel": "Accordion Keyboard Octave F3.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560804_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560804/download/560804__miles_thompson__accordion-keyboard-octave-f3.m4a"
+  },
+  "560805": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560805/",
+   "titel": "Accordion Keyboard Octave E5b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560805_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560805/download/560805__miles_thompson__accordion-keyboard-octave-e5b.m4a"
+  },
+  "560806": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560806/",
+   "titel": "Accordion Keyboard Octave F2.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560806_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560806/download/560806__miles_thompson__accordion-keyboard-octave-f2.m4a"
+  },
+  "560807": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560807/",
+   "titel": "Accordion Keyboard Octave C5.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560807_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560807/download/560807__miles_thompson__accordion-keyboard-octave-c5.m4a"
+  },
+  "560808": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560808/",
+   "titel": "Accordion Keyboard Octave D3.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560808_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560808/download/560808__miles_thompson__accordion-keyboard-octave-d3.m4a"
+  },
+  "560809": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560809/",
+   "titel": "Accordion Keyboard Octave F5.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560809_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560809/download/560809__miles_thompson__accordion-keyboard-octave-f5.m4a"
+  },
+  "560810": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560810/",
+   "titel": "Accordion Keyboard Octave G2.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560810_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560810/download/560810__miles_thompson__accordion-keyboard-octave-g2.m4a"
+  },
+  "560811": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560811/",
+   "titel": "Accordion Keyboard Octave G2b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560811_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560811/download/560811__miles_thompson__accordion-keyboard-octave-g2b.m4a"
+  },
+  "560812": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560812/",
+   "titel": "Accordion Keyboard Octave G3.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560812_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560812/download/560812__miles_thompson__accordion-keyboard-octave-g3.m4a"
+  },
+  "560813": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560813/",
+   "titel": "Accordion Keyboard Octave B3.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560813_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560813/download/560813__miles_thompson__accordion-keyboard-octave-b3.m4a"
+  },
+  "560814": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560814/",
+   "titel": "Accordion Keyboard Octave B3b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560814_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560814/download/560814__miles_thompson__accordion-keyboard-octave-b3b.m4a"
+  },
+  "560815": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560815/",
+   "titel": "Accordion Keyboard Octave B2.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560815_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560815/download/560815__miles_thompson__accordion-keyboard-octave-b2.m4a"
+  },
+  "560816": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560816/",
+   "titel": "Accordion Keyboard Octave B2b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560816_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560816/download/560816__miles_thompson__accordion-keyboard-octave-b2b.m4a"
+  },
+  "560817": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560817/",
+   "titel": "Accordion Keyboard Octave C3.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560817_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560817/download/560817__miles_thompson__accordion-keyboard-octave-c3.m4a"
+  },
+  "560818": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560818/",
+   "titel": "Accordion Keyboard Octave C4.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560818_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560818/download/560818__miles_thompson__accordion-keyboard-octave-c4.m4a"
+  },
+  "560819": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560819/",
+   "titel": "Accordion Keyboard Octave B4.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560819_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560819/download/560819__miles_thompson__accordion-keyboard-octave-b4.m4a"
+  },
+  "560820": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560820/",
+   "titel": "Accordion Keyboard Octave B4b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560820_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560820/download/560820__miles_thompson__accordion-keyboard-octave-b4b.m4a"
+  },
+  "560824": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560824/",
+   "titel": "Accordion Keyboard Octave G4b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560824_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560824/download/560824__miles_thompson__accordion-keyboard-octave-g4b.m4a"
+  },
+  "560827": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560827/",
+   "titel": "Accordion Keyboard Octave F4.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560827_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560827/download/560827__miles_thompson__accordion-keyboard-octave-f4.m4a"
+  },
+  "560829": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560829/",
+   "titel": "Accordion Keyboard Octave G3b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560829_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560829/download/560829__miles_thompson__accordion-keyboard-octave-g3b.m4a"
+  },
+  "560831": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560831/",
+   "titel": "Accordion Keyboard Octave G4.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560831_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560831/download/560831__miles_thompson__accordion-keyboard-octave-g4.m4a"
+  },
+  "560834": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560834/",
+   "titel": "Accordion Keyboard Octave A2b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560834_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560834/download/560834__miles_thompson__accordion-keyboard-octave-a2b.m4a"
+  },
+  "560835": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560835/",
+   "titel": "Accordion Keyboard Octave A2.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560835_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560835/download/560835__miles_thompson__accordion-keyboard-octave-a2.m4a"
+  },
+  "560838": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560838/",
+   "titel": "Accordion Keyboard Octave A4b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560838_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560838/download/560838__miles_thompson__accordion-keyboard-octave-a4b.m4a"
+  },
+  "560839": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560839/",
+   "titel": "Accordion Keyboard Octave A4.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560839_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560839/download/560839__miles_thompson__accordion-keyboard-octave-a4.m4a"
+  },
+  "560840": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560840/",
+   "titel": "Accordion Keyboard Octave A3b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560840_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560840/download/560840__miles_thompson__accordion-keyboard-octave-a3b.m4a"
+  },
+  "560841": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560841/",
+   "titel": "Accordion Keyboard Octave A3.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560841_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560841/download/560841__miles_thompson__accordion-keyboard-octave-a3.m4a"
+  },
+  "560843": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560843/",
+   "titel": "Accordion Keyboard Octave A5b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560843_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560843/download/560843__miles_thompson__accordion-keyboard-octave-a5b.m4a"
+  },
+  "560844": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560844/",
+   "titel": "Accordion Keyboard Octave A5.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560844_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560844/download/560844__miles_thompson__accordion-keyboard-octave-a5.m4a"
+  },
+  "560846": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560846/",
+   "titel": "Accordion Keyboard Octave G5b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560846_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560846/download/560846__miles_thompson__accordion-keyboard-octave-g5b.m4a"
+  },
+  "560847": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560847/",
+   "titel": "Accordion Keyboard Octave E5.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560847_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560847/download/560847__miles_thompson__accordion-keyboard-octave-e5.m4a"
+  },
+  "560848": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560848/",
+   "titel": "Accordion Keyboard Octave E4b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560848_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560848/download/560848__miles_thompson__accordion-keyboard-octave-e4b.m4a"
+  },
+  "560851": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560851/",
+   "titel": "Accordion Keyboard Octave G5.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560851_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560851/download/560851__miles_thompson__accordion-keyboard-octave-g5.m4a"
+  },
+  "560854": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560854/",
+   "titel": "Accordion Keyboard Octave D4.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560854_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560854/download/560854__miles_thompson__accordion-keyboard-octave-d4.m4a"
+  },
+  "560855": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560855/",
+   "titel": "Accordion Keyboard Octave D3b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560855_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560855/download/560855__miles_thompson__accordion-keyboard-octave-d3b.m4a"
+  },
+  "560856": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560856/",
+   "titel": "Accordion Keyboard Octave D5.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560856_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560856/download/560856__miles_thompson__accordion-keyboard-octave-d5.m4a"
+  },
+  "560857": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560857/",
+   "titel": "Accordion Keyboard Octave D4b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560857_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560857/download/560857__miles_thompson__accordion-keyboard-octave-d4b.m4a"
+  },
+  "560858": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560858/",
+   "titel": "Accordion Keyboard Octave E3.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560858_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560858/download/560858__miles_thompson__accordion-keyboard-octave-e3.m4a"
+  },
+  "560859": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560859/",
+   "titel": "Accordion Keyboard Octave D5b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560859_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560859/download/560859__miles_thompson__accordion-keyboard-octave-d5b.m4a"
+  },
+  "560860": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560860/",
+   "titel": "Accordion Keyboard Octave E4.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560860_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560860/download/560860__miles_thompson__accordion-keyboard-octave-e4.m4a"
+  },
+  "560861": {
+   "kandidaten": [
+    "r2-akkordeon"
+   ],
+   "freesound": "https://freesound.org/s/560861/",
+   "titel": "Accordion Keyboard Octave E3b.m4a by Miles_Thompson",
+   "urheber": "Miles_Thompson",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Cellini Accordion",
+   "beschreibung": "Sampled accordion keys.  \n\n Long is a sustained portion. Major and minor are chords played staccato. Keyboard Octave and Bass should be self-explanatory.  \n\n I also have sampled the seventh chords, as well as non-octave keyboard and staccato bass. I can upload the raw samples if you'd like, but I haven't trimmed them and don't really plan to.",
+   "hoerfassung": "https://cdn.freesound.org/previews/560/560861_12390108-hq.ogg",
+   "original_seite": "/people/Miles_Thompson/sounds/560861/download/560861__miles_thompson__accordion-keyboard-octave-e3b.m4a"
+  },
+  "579205": {
+   "kandidaten": [
+    "c-kirche"
+   ],
+   "freesound": "https://freesound.org/s/579205/",
+   "titel": "Clap at Two Church 6.wav by jonsept",
+   "urheber": "jonsept",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Clap Impulse Responses in Faraway Places",
+   "beschreibung": "Clapping in echoey spots to map the reverb. This means you can use it make your own convolution reverbs",
+   "hoerfassung": "https://cdn.freesound.org/previews/579/579205_4185768-hq.ogg",
+   "original_seite": "/people/jonsept/sounds/579205/download/579205__jonsept__clap-at-two-church-6.wav"
+  },
+  "622816": {
+   "kandidaten": [
+    "f-kirche-klankbeeld"
+   ],
+   "freesound": "https://freesound.org/s/622816/",
+   "titel": "Church bells for Ukraine 220302_033.flac by klankbeeld",
+   "urheber": "klankbeeld",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "carillon & church bells NL EU 2022",
+   "beschreibung": "Cathedral bells for Ukraine. Church bells for peace and justice. The Dutch make all church bells ring for the Ukraine. Freedom for the Ukrainians. The bells from Sint Jan’s Kathedraal (Saint John’s Cathedral) and in the background the bell from the Grote Kerk (large church) in 's-Hertogenbosch, Netherlands March 2 at 2022. 5.15 pm.     Голландці дзвонять у всі церковні дзвони за Україну. свобода д",
+   "hoerfassung": "https://cdn.freesound.org/previews/622/622816_1648170-hq.ogg",
+   "original_seite": "/people/klankbeeld/sounds/622816/download/622816__klankbeeld__church-bells-for-ukraine-220302_033.flac"
+  },
+  "691326": {
+   "kandidaten": [
+    "o-sb-wastefield"
+   ],
+   "freesound": "https://freesound.org/s/691326/",
+   "titel": "Single jingle bells shaking 044 - Weak - Short 8 by Wastefield",
+   "urheber": "Wastefield",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Wastefield Lab and GregMix universal sample pack",
+   "beschreibung": "The sound of a single shaking belt with jingle bells.",
+   "hoerfassung": "https://cdn.freesound.org/previews/691/691326_15046244-hq.ogg",
+   "original_seite": "/people/Wastefield/sounds/691326/download/691326__wastefield__single-jingle-bells-shaking-044-weak-short-8.wav"
+  },
+  "692561": {
+   "kandidaten": [
+    "r2-zungentrommel"
+   ],
+   "freesound": "https://freesound.org/s/692561/",
+   "titel": "A3 - steel tongue drum by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Steel Tongue Drum",
+   "beschreibung": "An 10-inch 11-note steel tongue drum in the key of F, played with a rubber mallet. Other notes do bleed into the sound; I have muted intrusive notes where possible, but I only have so many fingers :) \n\n Recorded with an AKG P220 using Ableton Live 11 Suite",
+   "hoerfassung": "https://cdn.freesound.org/previews/692/692561_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/692561/download/692561__hollandm__a3-steel-tongue-drum.wav"
+  },
+  "692562": {
+   "kandidaten": [
+    "r2-zungentrommel"
+   ],
+   "freesound": "https://freesound.org/s/692562/",
+   "titel": "Bb3 - steel tongue drum by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Steel Tongue Drum",
+   "beschreibung": "An 10-inch 11-note steel tongue drum in the key of F, played with a rubber mallet. Other notes do bleed into the sound; I have muted intrusive notes where possible, but I only have so many fingers :) \n\n Recorded with an AKG P220 using Ableton Live 11 Suite",
+   "hoerfassung": "https://cdn.freesound.org/previews/692/692562_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/692562/download/692562__hollandm__bb3-steel-tongue-drum.wav"
+  },
+  "692563": {
+   "kandidaten": [
+    "r2-zungentrommel"
+   ],
+   "freesound": "https://freesound.org/s/692563/",
+   "titel": "C4 - steel tongue drum by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Steel Tongue Drum",
+   "beschreibung": "An 10-inch 11-note steel tongue drum in the key of F, played with a rubber mallet. Other notes do bleed into the sound; I have muted intrusive notes where possible, but I only have so many fingers :) \n\n Recorded with an AKG P220 using Ableton Live 11 Suite",
+   "hoerfassung": "https://cdn.freesound.org/previews/692/692563_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/692563/download/692563__hollandm__c4-steel-tongue-drum.wav"
+  },
+  "692564": {
+   "kandidaten": [
+    "r2-zungentrommel"
+   ],
+   "freesound": "https://freesound.org/s/692564/",
+   "titel": "D4 - steel tongue drum by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Steel Tongue Drum",
+   "beschreibung": "An 10-inch 11-note steel tongue drum in the key of F, played with a rubber mallet. Other notes do bleed into the sound; I have muted intrusive notes where possible, but I only have so many fingers :) \n\n Recorded with an AKG P220 using Ableton Live 11 Suite",
+   "hoerfassung": "https://cdn.freesound.org/previews/692/692564_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/692564/download/692564__hollandm__d4-steel-tongue-drum.wav"
+  },
+  "692565": {
+   "kandidaten": [
+    "r2-zungentrommel"
+   ],
+   "freesound": "https://freesound.org/s/692565/",
+   "titel": "E4 - steel tongue drum by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Steel Tongue Drum",
+   "beschreibung": "An 10-inch 11-note steel tongue drum in the key of F, played with a rubber mallet. Other notes do bleed into the sound; I have muted intrusive notes where possible, but I only have so many fingers :) \n\n Recorded with an AKG P220 using Ableton Live 11 Suite",
+   "hoerfassung": "https://cdn.freesound.org/previews/692/692565_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/692565/download/692565__hollandm__e4-steel-tongue-drum.wav"
+  },
+  "692567": {
+   "kandidaten": [
+    "r2-zungentrommel"
+   ],
+   "freesound": "https://freesound.org/s/692567/",
+   "titel": "F4 - steel tongue drum by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Steel Tongue Drum",
+   "beschreibung": "An 10-inch 11-note steel tongue drum in the key of F, played with a rubber mallet. Other notes do bleed into the sound; I have muted intrusive notes where possible, but I only have so many fingers :) \n\n Recorded with an AKG P220 using Ableton Live 11 Suite",
+   "hoerfassung": "https://cdn.freesound.org/previews/692/692567_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/692567/download/692567__hollandm__f4-steel-tongue-drum.wav"
+  },
+  "692568": {
+   "kandidaten": [
+    "r2-zungentrommel"
+   ],
+   "freesound": "https://freesound.org/s/692568/",
+   "titel": "G3 - steel tongue drum by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Steel Tongue Drum",
+   "beschreibung": "An 10-inch 11-note steel tongue drum in the key of F, played with a rubber mallet. Other notes do bleed into the sound; I have muted intrusive notes where possible, but I only have so many fingers :) \n\n Recorded with an AKG P220 using Ableton Live 11 Suite",
+   "hoerfassung": "https://cdn.freesound.org/previews/692/692568_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/692568/download/692568__hollandm__g3-steel-tongue-drum.wav"
+  },
+  "692569": {
+   "kandidaten": [
+    "r2-zungentrommel"
+   ],
+   "freesound": "https://freesound.org/s/692569/",
+   "titel": "C3 - steel tongue drum by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Steel Tongue Drum",
+   "beschreibung": "An 10-inch 11-note steel tongue drum in the key of F, played with a rubber mallet. Other notes do bleed into the sound; I have muted intrusive notes where possible, but I only have so many fingers :) \n\n Recorded with an AKG P220 using Ableton Live 11 Suite",
+   "hoerfassung": "https://cdn.freesound.org/previews/692/692569_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/692569/download/692569__hollandm__c3-steel-tongue-drum.wav"
+  },
+  "692570": {
+   "kandidaten": [
+    "r2-zungentrommel"
+   ],
+   "freesound": "https://freesound.org/s/692570/",
+   "titel": "D3 - steel tongue drum by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Steel Tongue Drum",
+   "beschreibung": "An 10-inch 11-note steel tongue drum in the key of F, played with a rubber mallet. Other notes do bleed into the sound; I have muted intrusive notes where possible, but I only have so many fingers :) \n\n Recorded with an AKG P220 using Ableton Live 11 Suite",
+   "hoerfassung": "https://cdn.freesound.org/previews/692/692570_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/692570/download/692570__hollandm__d3-steel-tongue-drum.wav"
+  },
+  "692571": {
+   "kandidaten": [
+    "r2-zungentrommel"
+   ],
+   "freesound": "https://freesound.org/s/692571/",
+   "titel": "E3 - steel tongue drum by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Steel Tongue Drum",
+   "beschreibung": "An 10-inch 11-note steel tongue drum in the key of F, played with a rubber mallet. Other notes do bleed into the sound; I have muted intrusive notes where possible, but I only have so many fingers :) \n\n Recorded with an AKG P220 using Ableton Live 11 Suite",
+   "hoerfassung": "https://cdn.freesound.org/previews/692/692571_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/692571/download/692571__hollandm__e3-steel-tongue-drum.wav"
+  },
+  "692829": {
+   "kandidaten": [
+    "r2-zungentrommel"
+   ],
+   "freesound": "https://freesound.org/s/692829/",
+   "titel": "F3 - steel tongue drum by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Steel Tongue Drum",
+   "beschreibung": "A 10-inch 11-note steel tongue drum in the key of F, struck with a rubber mallet. Other notes do bleed into the sound; I have muted intrusive notes where possible, but I only have so many fingers :) \n\n Recorded with an AKG P220 large diaphragm condenser microphone using a Focusrite audio interface and Ableton Live 11 Suite software",
+   "hoerfassung": "https://cdn.freesound.org/previews/692/692829_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/692829/download/692829__hollandm__f3-steel-tongue-drum.wav"
+  },
+  "693338": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693338/",
+   "titel": "Glock-A#3.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of A#3 / Bb3, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693338_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693338/download/693338__hollandm__glock-a3.wav"
+  },
+  "693339": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693339/",
+   "titel": "Glock-A3.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of A3, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693339_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693339/download/693339__hollandm__glock-a3.wav"
+  },
+  "693340": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693340/",
+   "titel": "Glock-B3.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of B3, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693340_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693340/download/693340__hollandm__glock-b3.wav"
+  },
+  "693341": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693341/",
+   "titel": "Glock-C#3.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of C#3 / Db3, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693341_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693341/download/693341__hollandm__glock-c3.wav"
+  },
+  "693342": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693342/",
+   "titel": "Glock-C#4.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of C#4 / Db4, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693342_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693342/download/693342__hollandm__glock-c4.wav"
+  },
+  "693343": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693343/",
+   "titel": "Glock-C3.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of C3, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693343_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693343/download/693343__hollandm__glock-c3.wav"
+  },
+  "693344": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693344/",
+   "titel": "Glock-C4.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of C4, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693344_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693344/download/693344__hollandm__glock-c4.wav"
+  },
+  "693345": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693345/",
+   "titel": "Glock-D#3.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of D#3 / Eb3, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693345_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693345/download/693345__hollandm__glock-d3.wav"
+  },
+  "693346": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693346/",
+   "titel": "Glock-D#4.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of D#4 / Eb4, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693346_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693346/download/693346__hollandm__glock-d4.wav"
+  },
+  "693347": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693347/",
+   "titel": "Glock-D3.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of D3, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693347_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693347/download/693347__hollandm__glock-d3.wav"
+  },
+  "693348": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693348/",
+   "titel": "Glock-D4.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of D4, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693348_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693348/download/693348__hollandm__glock-d4.wav"
+  },
+  "693349": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693349/",
+   "titel": "Glock-E3.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of E3, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693349_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693349/download/693349__hollandm__glock-e3.wav"
+  },
+  "693350": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693350/",
+   "titel": "Glock-E4.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of E4, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693350_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693350/download/693350__hollandm__glock-e4.wav"
+  },
+  "693351": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693351/",
+   "titel": "Glock-F#3.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of F#3 / Gb3, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693351_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693351/download/693351__hollandm__glock-f3.wav"
+  },
+  "693352": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693352/",
+   "titel": "Glock-F#4.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of F#4 / Gb4, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693352_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693352/download/693352__hollandm__glock-f4.wav"
+  },
+  "693353": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693353/",
+   "titel": "Glock-F3.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of F3, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693353_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693353/download/693353__hollandm__glock-f3.wav"
+  },
+  "693354": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693354/",
+   "titel": "Glock-F4.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of F4, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693354_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693354/download/693354__hollandm__glock-f4.wav"
+  },
+  "693355": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693355/",
+   "titel": "Glock-G#3.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of G#3 / Ab3, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693355_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693355/download/693355__hollandm__glock-g3.wav"
+  },
+  "693356": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693356/",
+   "titel": "Glock-G3.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of G3, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693356_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693356/download/693356__hollandm__glock-g3.wav"
+  },
+  "693357": {
+   "kandidaten": [
+    "r2-spielzeug-glockenspiel"
+   ],
+   "freesound": "https://freesound.org/s/693357/",
+   "titel": "Glock-G4.wav by hollandm",
+   "urheber": "hollandm",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Toy Glockenspiel",
+   "beschreibung": "The note of G4, played with a plastic beater on a vintage 20-note toy glockenspiel. Recorded with an AKG P220 large diaphragm condenser microphone using Ableton Live Suite 11. No audio processing.",
+   "hoerfassung": "https://cdn.freesound.org/previews/693/693357_5309408-hq.ogg",
+   "original_seite": "/people/hollandm/sounds/693357/download/693357__hollandm__glock-g4.wav"
+  },
+  "764124": {
+   "kandidaten": [
+    "i-chor-ooh"
+   ],
+   "freesound": "https://freesound.org/s/764124/",
+   "titel": "CRWDSing_U Ooh Vowel Sung Near F 02_ShaneVincent_GSC24_FUMA-AmbeoVR.wav by ShangusBurger",
+   "urheber": "ShangusBurger",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "GameSoundCon2024 Walla FUMA-AmbeoVR",
+   "beschreibung": "Medium-sized crowd singing the vowel \"u\" generally on a concert F \n\n See all the packs here:  GameSoundCon2024 Walla BIN-AmbeoVR   GameSoundCon2024 Walla FUMA-AmbeoVR   GameSoundCon2024 Walla MS-MKH435-Spirit   GameSoundCon2024 Walla SpacedOmni-MK012   GameSoundCon2024 Walla XY-AKG214-96k  \n\n Voice Director, Recording Engineer, Sound Editor:  Shane Vincent  \n\n Additional Equipment Provided By:  Ja",
+   "hoerfassung": "https://cdn.freesound.org/previews/764/764124_11744683-hq.ogg",
+   "original_seite": "/people/ShangusBurger/sounds/764124/download/764124__shangusburger__crwdsing_u-ooh-vowel-sung-near-f-02_shanevincent_gsc24_fuma-ambeovr.wav"
+  },
+  "764221": {
+   "kandidaten": [
+    "i-chor-aah"
+   ],
+   "freesound": "https://freesound.org/s/764221/",
+   "titel": "CRWDSing_Ahh Vowel Sung Near F 02_ShaneVincent_GSC24_MSDEC-MKH435-Spirit.wav by ShangusBurger",
+   "urheber": "ShangusBurger",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "GameSoundCon2024 Walla MS-MKH435-Spirit",
+   "beschreibung": "Medium-sized crowd singing the vowel \"ä\" generally on a concert F \n\n See all the packs here:  GameSoundCon2024 Walla BIN-AmbeoVR   GameSoundCon2024 Walla FUMA-AmbeoVR   GameSoundCon2024 Walla MS-MKH435-Spirit   GameSoundCon2024 Walla SpacedOmni-MK012   GameSoundCon2024 Walla XY-AKG214-96k  \n\n Voice Director, Recording Engineer, Sound Editor:  Shane Vincent  \n\n Additional Equipment Provided By:  Ja",
+   "hoerfassung": "https://cdn.freesound.org/previews/764/764221_11744683-hq.ogg",
+   "original_seite": "/people/ShangusBurger/sounds/764221/download/764221__shangusburger__crwdsing_ahh-vowel-sung-near-f-02_shanevincent_gsc24_msdec-mkh435-spirit.wav"
+  },
+  "832332": {
+   "kandidaten": [
+    "i-spieluhr-kurbel"
+   ],
+   "freesound": "https://freesound.org/s/832332/",
+   "titel": "Hand Crank Music Box B [A5 Notes] by moodyfingers",
+   "urheber": "moodyfingers",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Hand Crank Music Box B (Notes) Pack",
+   "beschreibung": "Notes from another music box, at different intervals and velocities. \n\n 🎤 Recorded with a smartphone mic, post-processed to reduce background/ambient noises, normalized and converted to 44100 Hz sample rate. \n\n Recorded on 03rd of November 2025. \n\n   Credit/Attribution is not mandatory. However, if you choose to do so, you may provide the URL of this sound or mention my name (along with the title ",
+   "hoerfassung": "https://cdn.freesound.org/previews/832/832332_15504031-hq.ogg",
+   "original_seite": "/people/moodyfingers/sounds/832332/download/832332__moodyfingers__hand-crank-music-box-b-a5-notes.flac"
+  },
+  "832333": {
+   "kandidaten": [
+    "i-spieluhr-kurbel"
+   ],
+   "freesound": "https://freesound.org/s/832333/",
+   "titel": "Hand Crank Music Box B [A6 Notes] by moodyfingers",
+   "urheber": "moodyfingers",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Hand Crank Music Box B (Notes) Pack",
+   "beschreibung": "Notes from another music box, at different intervals and velocities. \n\n 🎤 Recorded with a smartphone mic, post-processed to reduce background/ambient noises, normalized and converted to 44100 Hz sample rate. \n\n Recorded on 03rd of November 2025. \n\n   Credit/Attribution is not mandatory. However, if you choose to do so, you may provide the URL of this sound or mention my name (along with the title ",
+   "hoerfassung": "https://cdn.freesound.org/previews/832/832333_15504031-hq.ogg",
+   "original_seite": "/people/moodyfingers/sounds/832333/download/832333__moodyfingers__hand-crank-music-box-b-a6-notes.flac"
+  },
+  "832334": {
+   "kandidaten": [
+    "i-spieluhr-kurbel"
+   ],
+   "freesound": "https://freesound.org/s/832334/",
+   "titel": "Hand Crank Music Box B [B5 Notes] by moodyfingers",
+   "urheber": "moodyfingers",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Hand Crank Music Box B (Notes) Pack",
+   "beschreibung": "Notes from another music box, at different intervals and velocities. \n\n 🎤 Recorded with a smartphone mic, post-processed to reduce background/ambient noises, normalized and converted to 44100 Hz sample rate. \n\n Recorded on 03rd of November 2025. \n\n   Credit/Attribution is not mandatory. However, if you choose to do so, you may provide the URL of this sound or mention my name (along with the title ",
+   "hoerfassung": "https://cdn.freesound.org/previews/832/832334_15504031-hq.ogg",
+   "original_seite": "/people/moodyfingers/sounds/832334/download/832334__moodyfingers__hand-crank-music-box-b-b5-notes.flac"
+  },
+  "832335": {
+   "kandidaten": [
+    "i-spieluhr-kurbel"
+   ],
+   "freesound": "https://freesound.org/s/832335/",
+   "titel": "Hand Crank Music Box B [B6 Notes] by moodyfingers",
+   "urheber": "moodyfingers",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Hand Crank Music Box B (Notes) Pack",
+   "beschreibung": "Notes from another music box, at different intervals and velocities. \n\n 🎤 Recorded with a smartphone mic, post-processed to reduce background/ambient noises, normalized and converted to 44100 Hz sample rate. \n\n Recorded on 03rd of November 2025. \n\n   Credit/Attribution is not mandatory. However, if you choose to do so, you may provide the URL of this sound or mention my name (along with the title ",
+   "hoerfassung": "https://cdn.freesound.org/previews/832/832335_15504031-hq.ogg",
+   "original_seite": "/people/moodyfingers/sounds/832335/download/832335__moodyfingers__hand-crank-music-box-b-b6-notes.flac"
+  },
+  "832336": {
+   "kandidaten": [
+    "i-spieluhr-kurbel"
+   ],
+   "freesound": "https://freesound.org/s/832336/",
+   "titel": "Hand Crank Music Box B [C6 Notes] by moodyfingers",
+   "urheber": "moodyfingers",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Hand Crank Music Box B (Notes) Pack",
+   "beschreibung": "Notes from another music box, at different intervals and velocities. \n\n 🎤 Recorded with a smartphone mic, post-processed to reduce background/ambient noises, normalized and converted to 44100 Hz sample rate. \n\n Recorded on 03rd of November 2025. \n\n   Credit/Attribution is not mandatory. However, if you choose to do so, you may provide the URL of this sound or mention my name (along with the title ",
+   "hoerfassung": "https://cdn.freesound.org/previews/832/832336_15504031-hq.ogg",
+   "original_seite": "/people/moodyfingers/sounds/832336/download/832336__moodyfingers__hand-crank-music-box-b-c6-notes.flac"
+  },
+  "832337": {
+   "kandidaten": [
+    "i-spieluhr-kurbel"
+   ],
+   "freesound": "https://freesound.org/s/832337/",
+   "titel": "Hand Crank Music Box B [C7 Notes] by moodyfingers",
+   "urheber": "moodyfingers",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Hand Crank Music Box B (Notes) Pack",
+   "beschreibung": "Notes from another music box, at different intervals and velocities. \n\n 🎤 Recorded with a smartphone mic, post-processed to reduce background/ambient noises, normalized and converted to 44100 Hz sample rate. \n\n Recorded on 03rd of November 2025. \n\n   Credit/Attribution is not mandatory. However, if you choose to do so, you may provide the URL of this sound or mention my name (along with the title ",
+   "hoerfassung": "https://cdn.freesound.org/previews/832/832337_15504031-hq.ogg",
+   "original_seite": "/people/moodyfingers/sounds/832337/download/832337__moodyfingers__hand-crank-music-box-b-c7-notes.flac"
+  },
+  "832338": {
+   "kandidaten": [
+    "i-spieluhr-kurbel"
+   ],
+   "freesound": "https://freesound.org/s/832338/",
+   "titel": "Hand Crank Music Box B [D6 Notes] by moodyfingers",
+   "urheber": "moodyfingers",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Hand Crank Music Box B (Notes) Pack",
+   "beschreibung": "Notes from another music box, at different intervals and velocities. \n\n 🎤 Recorded with a smartphone mic, post-processed to reduce background/ambient noises, normalized and converted to 44100 Hz sample rate. \n\n Recorded on 03rd of November 2025. \n\n   Credit/Attribution is not mandatory. However, if you choose to do so, you may provide the URL of this sound or mention my name (along with the title ",
+   "hoerfassung": "https://cdn.freesound.org/previews/832/832338_15504031-hq.ogg",
+   "original_seite": "/people/moodyfingers/sounds/832338/download/832338__moodyfingers__hand-crank-music-box-b-d6-notes.flac"
+  },
+  "832339": {
+   "kandidaten": [
+    "i-spieluhr-kurbel"
+   ],
+   "freesound": "https://freesound.org/s/832339/",
+   "titel": "Hand Crank Music Box B [E5 Notes] by moodyfingers",
+   "urheber": "moodyfingers",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Hand Crank Music Box B (Notes) Pack",
+   "beschreibung": "Notes from another music box, at different intervals and velocities. \n\n 🎤 Recorded with a smartphone mic, post-processed to reduce background/ambient noises, normalized and converted to 44100 Hz sample rate. \n\n Recorded on 03rd of November 2025. \n\n   Credit/Attribution is not mandatory. However, if you choose to do so, you may provide the URL of this sound or mention my name (along with the title ",
+   "hoerfassung": "https://cdn.freesound.org/previews/832/832339_15504031-hq.ogg",
+   "original_seite": "/people/moodyfingers/sounds/832339/download/832339__moodyfingers__hand-crank-music-box-b-e5-notes.flac"
+  },
+  "832341": {
+   "kandidaten": [
+    "i-spieluhr-kurbel"
+   ],
+   "freesound": "https://freesound.org/s/832341/",
+   "titel": "Hand Crank Music Box B [F6 Note] by moodyfingers",
+   "urheber": "moodyfingers",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Hand Crank Music Box B (Notes) Pack",
+   "beschreibung": "Notes from another music box, at different intervals and velocities. \n\n 🎤 Recorded with a smartphone mic, post-processed to reduce background/ambient noises, normalized and converted to 44100 Hz sample rate. \n\n Recorded on 03rd of November 2025. \n\n   Credit/Attribution is not mandatory. However, if you choose to do so, you may provide the URL of this sound or mention my name (along with the title ",
+   "hoerfassung": "https://cdn.freesound.org/previews/832/832341_15504031-hq.ogg",
+   "original_seite": "/people/moodyfingers/sounds/832341/download/832341__moodyfingers__hand-crank-music-box-b-f6-note.flac"
+  },
+  "832342": {
+   "kandidaten": [
+    "i-spieluhr-kurbel"
+   ],
+   "freesound": "https://freesound.org/s/832342/",
+   "titel": "Hand Crank Music Box B [G#6 Notes] by moodyfingers",
+   "urheber": "moodyfingers",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Hand Crank Music Box B (Notes) Pack",
+   "beschreibung": "Notes from another music box, at different intervals and velocities. \n\n 🎤 Recorded with a smartphone mic, post-processed to reduce background/ambient noises, normalized and converted to 44100 Hz sample rate. \n\n Recorded on 03rd of November 2025. \n\n   Credit/Attribution is not mandatory. However, if you choose to do so, you may provide the URL of this sound or mention my name (along with the title ",
+   "hoerfassung": "https://cdn.freesound.org/previews/832/832342_15504031-hq.ogg",
+   "original_seite": "/people/moodyfingers/sounds/832342/download/832342__moodyfingers__hand-crank-music-box-b-g6-notes.flac"
+  },
+  "832392": {
+   "kandidaten": [
+    "i-spieluhr-kurbel"
+   ],
+   "freesound": "https://freesound.org/s/832392/",
+   "titel": "Hand Crank Music Box B [E6 Notes] by moodyfingers",
+   "urheber": "moodyfingers",
+   "lizenz": "CC0 1.0",
+   "lizenz_link": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "geprueft": "2026-11-29",
+   "pack": "Hand Crank Music Box B (Notes) Pack",
+   "beschreibung": "Notes from another music box, at different intervals and velocities. \n\n 🎤 Recorded with a smartphone mic, post-processed to reduce background/ambient noises, normalized and converted to 44100 Hz sample rate. \n\n Recorded on 03rd of November 2025. \n\n   Credit/Attribution is not mandatory. However, if you choose to do so, you may provide the URL of this sound or mention my name (along with the title ",
+   "hoerfassung": "https://cdn.freesound.org/previews/832/832392_15504031-hq.ogg",
+   "original_seite": "/people/moodyfingers/sounds/832392/download/832392__moodyfingers__hand-crank-music-box-b-e6-notes.flac"
+  }
+ }
+}

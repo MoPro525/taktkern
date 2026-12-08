@@ -3,70 +3,18 @@
 // echte Bedienung) und einmal nur mit SKIP („erledige es für mich“); dazu BACK, Minimieren und die Frage am Anfang.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Maschine } from './maschine';
-import { einstimmig, spurFxListe } from './musik';
 import { werkseinstellung } from './projekt';
 import { SETUP_ITEMS, TOUR } from './setup';
-import { KAPITEL, SCHRITTE, ZEILE_MAX, imKapitel, istZeigen, tourStandEinsetzen } from './tour';
-import { tasten, v } from './bedien-hilfe';
-
-type Z = Record<string, unknown>;
-type Pad = { main: string; tour?: boolean; down: () => void; up: () => void };
-type Knopf = { label: string; ziel: boolean; tun: () => void };
-type Tour = { kopf: string; klein: boolean; zeilen: string[]; knoepfe: Knopf[] } | null;
-type Ziel = { teil?: string; stopp?: number; taste?: string };
+import { BASICS, KAPITEL, SCHRITTE, ZEILE_MAX, imKapitel, istZeigen } from './tour';
+import { tourStandEinsetzen } from './touren';
+import { lage, fluss, geraet, anz, tour, knopf, ziele, pads, zielPads, zellen, pad, taste, set, ansicht, seite, rad, regler, start, rec, schritt, zeile, stepsVon, anhoeren, spurWaehlen, gefuehrt } from './tour-hilfe';
+import type { Z } from './tour-hilfe';
+import { v } from './bedien-hilfe';
 
 // Der SEITE-Schieber ist ein Motorfader: Nach einem Funktions- oder Ansichtswechsel fährt er Raste für Raste.
 beforeEach(() => { vi.useFakeTimers(); });
 afterEach(() => { vi.useRealTimers(); });
-const fahren = () => { vi.advanceTimersByTime(900); };
 
-let zaehler = 0;
-/** Lage des Beats in Steps, wie der Motor sie beim Einspielen meldet. */
-const lage = { wert: 0 };
-const fluss = async () => { for (let i = 0; i < 10; i++) await Promise.resolve(); };
-/** Gerät wie nach dem allerersten Start: leeres FIRST BEAT, die Frage „TOUR“ steht da. */
-function geraet() {
-  const m: Maschine = new Maschine({
-    vorhoeren: () => undefined, spielen: () => undefined, loslassen: () => undefined,
-    spurFx: (s: number) => spurFxListe(m.state.tracks[s].sound, s, m.state.tracks[s].chain),
-    neueId: () => `p-tour-${++zaehler}`,
-    lage: () => Promise.resolve(lage.wert),
-    einstimmig: (i: number) => einstimmig(m.state.tracks[i].sound, i), // wie in der App: Bass und Lead ab Werk einstimmig
-    werk: () => werkseinstellung(new Maschine({}).state as Z),
-  });
-  m.tourProjekt();
-  m.tourAnbieten();
-  return m;
-}
-const anz = (m: Maschine) => v(m) as unknown as { tour: Tour; tourZiele: Ziel[]; tourHell: Ziel[]; rows: { groups: { cells: { tour?: boolean; soll?: boolean }[] }[] }[] };
-const tour = (m: Maschine) => anz(m).tour;
-const knopf = (m: Maschine, label: string) => { m.geste(); tour(m)!.knoepfe.find((k) => k.label === label)!.tun(); fahren(); };
-const ziele = (m: Maschine) => anz(m).tourZiele.map((z) => z.taste ?? z.teil + (z.stopp === undefined ? '' : ':' + z.stopp));
-const pads = (m: Maschine) => v(m).pads as unknown as Pad[];
-const zielPads = (m: Maschine) => pads(m).filter((p) => p.tour).map((p) => p.main);
-const zellen = (m: Maschine, feld: 'tour' | 'soll') => anz(m).rows[0].groups.flatMap((g) => g.cells).map((c, k) => (c[feld] ? k : -1)).filter((k) => k >= 0);
-const pad = (m: Maschine, p: number | string) => { m.geste(); const x = typeof p === 'number' ? pads(m)[p] : pads(m).find((q) => q.main === p)!; x.down(); x.up(); };
-const taste = (m: Maschine, name: string) => { m.geste(); const k = tasten(m).find((x: { label: string }) => x.label === name)!; k.down(); k.up(); fahren(); };
-const set = (m: Maschine) => { m.geste(); v(m).toggle(); };
-const ansicht = (m: Maschine, i: number) => { v(m).onViewSlide({ target: { value: String(i) } }); fahren(); };
-const seite = (m: Maschine, i: number) => v(m).onPageSlide({ target: { value: String(i) } });
-const rad = (m: Maschine, wert: number) => v(m).onWheel({ target: { value: String(wert) } });
-const regler = (m: Maschine, i: number, wert: number) => v(m).encs[i].change({ target: { value: String(wert) } });
-const start = (m: Maschine) => { m.geste(); v(m).togglePlay(); };
-const rec = (m: Maschine) => { m.geste(); v(m).recTaste(); };
-const schritt = (m: Maschine) => m.state.tour!.i;
-const zeile = (m: Maschine) => tour(m)!.zeilen[0];
-const stepsVon = (m: Maschine, i: number) => m.state.tracks[i].notes.map((n, k) => (n ? k : -1)).filter((k) => k >= 0);
-const anhoeren = (m: Maschine) => { expect(ziele(m)).toEqual(['play']); start(m); expect(m.state.playing).toBe(true); start(m); expect(m.state.playing).toBe(false); };
-const spurWaehlen = (m: Maschine, i: number) => { if (m.state.padMode !== 'spiel') taste(m, 'PLAY'); expect(ziele(m)).toEqual(['shift']); taste(m, 'SHIFT'); expect(pads(m)[i].tour).toBe(true); pad(m, i); };
-/** Schläge wie geführt: Der Rundgang zeigt erst SET (Cursor steht richtig) bzw. Rad und Step, dann SET. */
-const gefuehrt = (m: Maschine, steps: number[]) => {
-  for (const k of steps) {
-    if (m.state.cursor !== k) { expect(ziele(m)).toEqual(['rad']); expect(zellen(m, 'tour')).toEqual([k]); rad(m, k); }
-    expect(ziele(m)).toEqual(['set']);
-    set(m);
-  }
-};
 const AKKORD_PADS = [0, 5, 2, 6];
 
 describe('F12 · die Schritte', () => {
@@ -74,7 +22,7 @@ describe('F12 · die Schritte', () => {
     for (const s of SCHRITTE) for (const z of s.zeilen) expect(z.length, z).toBeLessThanOrEqual(ZEILE_MAX);
     expect(KAPITEL.every((_k, kap) => SCHRITTE.some((x) => x.kap === kap))).toBe(true);
     expect(KAPITEL).toHaveLength(10);
-    expect(imKapitel(0)).toEqual([1, 3]);
+    expect(imKapitel(BASICS, 0)).toEqual([1, 3]);
     // Wer etwas tun soll, sieht, wo (Ziel) — außer beim freien Einspielen; SKIP kann jeden Schritt erledigen, der einen
     // Stand hinterlässt (▶ zum Anhören hinterlässt keinen).
     const ohneZiel = SCHRITTE.filter((s) => !istZeigen(s) && !s.ziele).map((s) => s.zeilen[0]);
@@ -83,7 +31,7 @@ describe('F12 · die Schritte', () => {
     expect(ohneTun).toEqual(['TURN THE BIG WHEEL TO THE END OF THE LIST', 'PRESS ▶ (TOP LEFT) TO LISTEN', 'PRESS ▶ (TOP LEFT) TO LISTEN', 'PRESS ▶ (TOP LEFT) TO LISTEN', 'PRESS ▶ (TOP LEFT) TO LISTEN',
       'PRESS ▶ (TOP LEFT)', 'PRESS ▶ (TOP LEFT) TO LISTEN']);
     // Funktionstasten heißen im Text „FUNCTION BUTTON“ (PLAY ist sonst mit ▶ zu verwechseln).
-    expect(SCHRITTE.filter((s) => /^PRESS (PLAY|KIT|SOUND|CHORD|EDIT|MUTE|MIX|FX)\b/.test(s.zeilen[0]))).toEqual([]);
+    expect(SCHRITTE.filter((s) => /^PRESS (PLAY|STEP|SOUND|CHORD|EDIT|MUTE|MIX|FX)\b/.test(s.zeilen[0]))).toEqual([]);
     expect(tourStandEinsetzen({ gefragt: true, merk: 99999 }) /* ältere Gerätedatei */).toEqual({ gefragt: true });
     expect(tourStandEinsetzen('x')).toEqual({ gefragt: false });
   });
@@ -104,14 +52,14 @@ describe('F12 · die Frage beim Start', () => {
     const n = geraet();
     knopf(n, 'DISMISS');
     expect([n.state.tourFrage, n.state.tour, n.state.toast]).toEqual([false, null, { l: 'TOUR LATER', v: 'SETUP › TOUR' }]);
-    n.tourAnbieten();
+    n.startAnbieten();
     expect(n.state.tourFrage).toBe(false);
   });
 
   it('wer die App schon hat: START legt ein neues leeres FIRST BEAT an, statt im offenen Projekt zu beginnen', () => {
     const m = new Maschine({ neueId: () => 'p-neu', werk: () => werkseinstellung(new Maschine({}).state as Z) });
     const alt = m.state.projId;
-    m.tourAnbieten();
+    m.startAnbieten();
     knopf(m, 'START');
     expect(m.state).toMatchObject({ projName: 'FIRST BEAT', projId: 'p-neu', bpm: 90, view: 'alle', tour: { i: 0 } });
     expect(m.state.projId).not.toBe(alt);
@@ -148,17 +96,22 @@ describe('F12 · der ganze Rundgang von Hand über die echte Bedienung', () => {
     expect(ziele(m)).toEqual(['set']);
     set(m);
     expect([m.state.view, m.state.sel]).toEqual(['spur', 0]);
-    // KIT: ein anderes Kick-Sample wählen. Die Funktionstaste ist umrandet (kein helleres Lämpchen).
-    expect([zeile(m), ziele(m)]).toEqual(['PRESS FUNCTION BUTTON KIT', ['KIT']]);
-    taste(m, 'KIT');
+    // KIT (seit 1.2.0 SHIFT + STEP): ein anderes Kick-Sample wählen. Die Funktionstaste ist umrandet (kein helleres
+    // Lämpchen), danach der SHIFT-Hebel.
+    expect([zeile(m), ziele(m)]).toEqual(['PRESS FUNCTION BUTTON STEP', ['STEP']]);
+    taste(m, 'STEP');
+    expect([zeile(m), ziele(m)]).toEqual(['FLIP THE SHIFT LEVER', ['shift']]);
+    taste(m, 'SHIFT');
+    expect(m.state.padMode).toBe('kit');
     expect(zielPads(m)).toEqual(['PICK SAMPLE']);
     pad(m, 'PICK SAMPLE');
     expect(ziele(m)).toEqual(['rad']);
     for (let w = 0; w < 9 && ziele(m)[0] !== 'set'; w++) rad(m, w); // das Rad zählt die Zeile „‹ BACK“ mit
     expect(ziele(m)).toEqual(['set']);
-    // Solange das Feld offen ist, zeigt die Liste drei Zeilen: „‹ BACK“, die gewählte und die nächste — das Feld
-    // verdeckt keine. ALL zeigt sieben Spuren um die gewählte, verkleinert wieder alle 16.
-    expect(v(m).listRows.map((r: { name: string }) => r.name)).toEqual(['‹ BACK', 'Kick · Analog 909', 'Kick Distorted · Analog 909']);
+    // Solange das Feld offen ist, zeigt die Liste über dem Feld „‹ BACK“ und drei enge Zeilen, die gewählte in der Mitte
+    // (Willi, Build 58: Die Liste steht jetzt ganz über dem Feld). ALL zeigt sieben Spuren um die gewählte, verkleinert
+    // wieder alle 16.
+    expect(v(m).listRows.map((r: { name: string }) => r.name)).toEqual(['‹ BACK', 'Kick · Analog 808', 'Kick · Analog 909', 'Kick Distorted · Analog 909']);
     const ort = { view: m.state.view, overlay: m.state.overlay };
     m.setState({ view: 'alle', overlay: null, sel: 9 });
     expect(v(m).allRows.map((r: { label: string }) => r.label.slice(0, 2))).toEqual(['07', '08', '09', '10', '11', '12', '13']);
@@ -167,6 +120,9 @@ describe('F12 · der ganze Rundgang von Hand über die echte Bedienung', () => {
     m.setState({ tourKlein: false, sel: 0, ...ort });
     set(m);
     expect(m.state.tracks[0].sound).toBe('Kick · Analog 909');
+    expect([zeile(m), ziele(m)]).toEqual(['FLIP THE SHIFT LEVER BACK', ['shift']]);
+    taste(m, 'SHIFT');
+    expect([m.state.padMode, m.state.shift]).toEqual(['step', false]);
     expect([zeile(m), ziele(m)]).toEqual(['PRESS FUNCTION BUTTON PLAY', ['PLAY']]);
     taste(m, 'PLAY');
     // Kicks, geführt: Die Ziel-Steps leuchten, der nächste blinkt; steht der Cursor dort, blinkt SET.
@@ -548,9 +504,9 @@ describe('F12 · SKIP erledigt den Schritt, BACK geht zurück, das Feld lässt s
     expect([zeile(m), m.state.view, m.state.padMode, stepsVon(m, 0)]).toEqual(['KICK ON STEPS 1, 5, 9 AND 13', 'spur', 'spiel', []]);
     expect(ziele(m)).toEqual(['set']);
     // Noch weiter zurück: auch der geladene Klang und die Funktion stehen wie damals.
-    knopf(m, 'BACK'); knopf(m, 'BACK');
+    knopf(m, 'BACK'); knopf(m, 'BACK'); knopf(m, 'BACK');
     expect([zeile(m), m.state.tracks[0].sound === 'Kick · Analog 909', m.state.overlay]).toEqual(['TURN THE WHEEL TO KICK · ANALOG 909', false, 'samples']);
-    knopf(m, 'SKIP'); knopf(m, 'SKIP'); knopf(m, 'SKIP');
+    knopf(m, 'SKIP'); knopf(m, 'SKIP'); knopf(m, 'SKIP'); knopf(m, 'SKIP');
     expect([stepsVon(m, 0), m.state.tracks[0].sound, zeile(m)]).toEqual([[0, 4, 8, 12], 'Kick · Analog 909', 'PRESS ▶ (TOP LEFT) TO LISTEN']);
   });
 
@@ -574,7 +530,7 @@ describe('F12 · SKIP erledigt den Schritt, BACK geht zurück, das Feld lässt s
     expect(tour(m)!.kopf).toBe('DRUMS 1/' + SCHRITTE.filter((x) => x.kap === 1).length);
     knopf(m, 'END');
     expect([m.state.tour, m.state.tourStand, m.state.toast]).toEqual([null, { gefragt: true }, { l: 'TOUR ENDED', v: 'SETUP › TOUR' }]);
-    expect(SETUP_ITEMS[TOUR]).toEqual({ n: 'TOUR', v: ['START'], d: 0 });
+    expect(SETUP_ITEMS[TOUR]).toEqual({ n: 'TOUR', v: ['BASICS', 'XMAS'], d: 0 });
     // SET auf TOUR: keine Liste, erst die Nachfrage (der Rundgang legt ein neues Projekt an), dann beginnt er vorn.
     const id = m.state.projId;
     ansicht(m, 4);

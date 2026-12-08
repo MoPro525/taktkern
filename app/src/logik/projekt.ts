@@ -1,4 +1,4 @@
-import { AKKORD_GRUND, AKKORD_STUFEN, BRUECHE, DRUM_GENRE_START, istDrumGenre, klangLaden, klangSpeichern, presetLaden, ECHO_GRUND, formEinsetzen, istPreset, MASTER_FX, MASTER_PLAETZE, melodieOhneZuschlag, RAUM_GRUND, STEP_TOENE, pedaleEinsetzen, pedalMixEinsetzen, stimmFxEinsetzen, summeEinsetzen, takesEinsetzen, taktSteps, TEIL_FELDER, type SampleInfo } from './musik';
+import { crushNeu, ltiefeNeu, AKKORD_GRUND, AKKORD_STUFEN, BRUECHE, DRUM_GENRE_START, istDrumGenre, klangLaden, klangSpeichern, presetLaden, ECHO_GRUND, formEinsetzen, istPreset, MASTER_FX, MASTER_PLAETZE, melodieOhneZuschlag, RAUM_GRUND, STEP_TOENE, pedaleEinsetzen, pedalMixEinsetzen, stimmFxEinsetzen, summeEinsetzen, takesEinsetzen, taktSteps, TEIL_FELDER, type SampleInfo } from './musik';
 
 // Projekte behalten (G6, D8, S2; Lauf 4). Willis Regeln (2026-10-11):
 //   1. Auto-Speichern ab Werk AN: jede Änderung nach kurzer Pause, sofort beim Wechsel in den Hintergrund.
@@ -29,7 +29,7 @@ export const FELDER = [
 
 /** Geräte-Einstellungen (gelten für alle Projekte): SETUP-Werte, die feste Master-Lautstärke am Gehäuse und die eigenen
  * Kits (Lauf 7, T15, D4). */
-export const GERAET_FELDER = ['setup', 'master', 'kits', 'eigene', 'tourStand' /* F12: Rundgang einmal gefragt, bis wohin gekommen */] as const;
+export const GERAET_FELDER = ['setup', 'master', 'kits', 'eigene', 'tourStand' /* F12: Rundgang einmal gefragt, bis wohin gekommen */, 'season' /* XMAS-Update 1.2.0: Weihnachts-Inhalte freigeschaltet, Fenster gezeigt */] as const;
 
 /** Bedienzustand (Lauf 10, B18, Willi): Die App öffnet dort, wo man war — gewählte Spur, Pad-Funktion (samt SHIFT-Ebene),
  * Ansicht, Seite, Cursor und die zuletzt offene Seite je Funktion (Motorfader, B25). Liegt in einer eigenen kleinen Datei
@@ -113,7 +113,7 @@ function knobsEinsetzen(vor: Z, s: unknown): Z {
   return aus;
 }
 
-function spurEinsetzen(vorlage: Z, s: unknown): Z {
+function spurEinsetzen(vorlage: Z, s: unknown, altLfo = false): Z {
   if (!ist(s)) return leereSpur(vorlage);
   const t: Z = { ...vorlage, ...s };
   // Glossar A2: Kennung bzw. deutscher Name von vorher; ohne lesbaren Klang gilt der der Werkseinstellung.
@@ -156,6 +156,18 @@ function spurEinsetzen(vorlage: Z, s: unknown): Z {
   }
   if (Object.keys(tl).length) t.tl = tl;
   else delete t.tl;
+  // F27: DEPTH-, ZUFALL-PITCH- und BITCRUSH-Locks aus Ständen vor 1.2.0 gleich klingend umrechnen (die FORMEN rechnet
+  // `formEinsetzen` um).
+  if (altLfo) {
+    const um = (lk: Z | undefined) => {
+      if (!lk) return;
+      if (typeof lk.ltiefe === 'number') lk.ltiefe = ltiefeNeu(lk.ltiefe);
+      if (typeof lk.zton === 'number') lk.zton = ltiefeNeu(lk.zton); // B9
+      if (typeof lk.crush === 'number') lk.crush = crushNeu(lk.crush); // B12
+    };
+    for (const n of t.notes as (Z | null)[]) if (n) um(n.lk as Z);
+    for (const lk of Object.values(tl)) um(lk);
+  }
   return t;
 }
 
@@ -205,11 +217,11 @@ function teilFelder(t: Z): Z {
 /** Muster einer Spur in einem Teil aus einer Datei (wie `spurEinsetzen`): Noten, Länge und seit dem Teile-Umbau (T1) die
  * Einstellungen dieses Teils. Fehlt eine Einstellung (gespeichert vor dem Umbau), gilt die der Spur `spur` — so klingt
  * ein altes Projekt in jedem Teil wie vorher. */
-function teilSpurEinsetzen(vorlage: Z, spur: Z, s: unknown): Z {
+function teilSpurEinsetzen(vorlage: Z, spur: Z, s: unknown, altLfo = false): Z {
   if (!ist(s)) return teilFelder(spurEinsetzen(vorlage, s));
   const geerbt: Z = {};
   for (const f of TEIL_FELDER) if (f !== 'notes' && f !== 'tl' && f !== 'len' && !(f in s) && spur[f] !== undefined) geerbt[f] = spur[f];
-  return teilFelder(spurEinsetzen(vorlage, { ...geerbt, ...s }));
+  return teilFelder(spurEinsetzen(vorlage, { ...geerbt, ...s }, altLfo));
 }
 
 const LAENGE_OK = (x: unknown) => Number.isInteger(x) && (x as number) >= 1 && (x as number) <= 128;
@@ -244,7 +256,9 @@ export function einsetzen(vorlage: Z, text: string): Z {
   aus.pedaleDrums = pedaleEinsetzen(aus.pedaleDrums) ?? {};
   aus.pedaleMaster = pedaleEinsetzen(aus.pedaleMaster) ?? {};
   const spuren = vorlage.tracks as Z[];
-  aus.tracks = spuren.map((t, i) => spurEinsetzen(t, Array.isArray(p.tracks) ? p.tracks[i] : undefined));
+  // F27: Stand vor der neuen DEPTH-Kurve, wenn eine gespeicherte Spur FORMEN ohne Kennung `lv` hat.
+  const altLfo = Array.isArray(p.tracks) && p.tracks.some((t) => ist(t) && ist(t.form) && (t.form as Z).lv === undefined);
+  aus.tracks = spuren.map((t, i) => spurEinsetzen(t, Array.isArray(p.tracks) ? p.tracks[i] : undefined, altLfo));
   for (const t of aus.tracks as Z[]) if (!LAENGE_OK(t.len)) t.len = 16;
   // Lauf 9: Teile mit eigenen Mustern. Ist ein Muster kaputt, bekommt der Teil das Muster der Spuren, statt die App
   // zu stoppen. Der laufende Teil steht in `tracks`.
@@ -264,7 +278,7 @@ export function einsetzen(vorlage: Z, text: string): Z {
     if (t === laufend) return { mute, pat: null, ...mitTakes };
     const pat = Array.isArray(x.pat) && x.pat.length === 16
       ? (x.pat as unknown[]).map((y, i) => {
-        const e = teilSpurEinsetzen(spuren[i], (aus.tracks as Z[])[i], y);
+        const e = teilSpurEinsetzen(spuren[i], (aus.tracks as Z[])[i], y, altLfo);
         if (!LAENGE_OK(e.len)) e.len = 16;
         return e;
       })
@@ -342,6 +356,9 @@ export function sampleEinsetzen(x: unknown): SampleInfo | null {
     id: x.id, name: x.name.slice(0, 12), art, grundton: ganz(x.grundton, 0, 127, 60),
     laenge: typeof x.laenge === 'number' && Number.isFinite(x.laenge) && x.laenge >= 0 ? x.laenge : 0,
     zeit: typeof x.zeit === 'number' && Number.isFinite(x.zeit) ? x.zeit : 0,
+    // F21, F18: Gruppe und langer Name (fehlen in Beschreibungen vor 1.2.0).
+    ...(typeof x.gruppe === 'string' && x.gruppe.trim() ? { gruppe: x.gruppe.slice(0, 32) } : {}),
+    ...(typeof x.datei === 'string' && x.datei.trim() ? { datei: x.datei.slice(0, 48) } : {}),
   };
 }
 

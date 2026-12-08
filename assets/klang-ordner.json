@@ -15,6 +15,8 @@
     "kits": {
       "fischer-tr808-kit": "ANALOG 808/909",
       "r909-kit": "ANALOG 808/909",
+      "a78-kit": "ANALOG 808/909",
+      "a606-kit": "ANALOG 808/909",
       "jh-808-trap-kit": "HIP-HOP/TRAP",
       "mb-trap-drill-kit": "HIP-HOP/TRAP",
       "dr-lofi-kit": "LO-FI",
@@ -43,8 +45,7 @@
     { "name": "SWEEP", "kategorien": ["Sweep", "Downlifter"] },
     { "name": "SIREN · LASER", "kategorien": ["Siren", "Laser"] },
     { "name": "GLITCH", "kategorien": ["Glitch"] },
-    { "name": "VINYL", "kategorien": ["Vinyl"] },
-    { "name": "SCRATCH", "kategorien": ["Scratch"] }
+    { "name": "VINYL · SCRATCH", "kategorien": ["Vinyl", "Scratch"] }
   ],
   "melodisch": {
     "BASS": [
@@ -57,7 +58,8 @@
       { "name": "GRAND PIANO", "ids": ["vcsl-piano-kawai", "vcsl-piano-steinway", "karo-piano-osiris", "vcsl-piano-upright"] },
       { "name": "E-PIANO", "ids": ["tk-reed-epiano", "vcsl-tx81z-epiano", "tk-tine-epiano", "ta-cp30", "ta-pianet-t"] },
       { "name": "ORGAN", "ids": ["karo-caveman-organ", "vcsl-pipe-organ", "vcsl-renaissance-organ", "vcsl-harpsichord"] },
-      { "name": "MALLETS", "ids": ["vcsl-vibraphone", "vcsl-marimba", "vcsl-xylophone", "vcsl-glockenspiel", "ss-bells", "vcsl-kalimba", "vs-logdrum", "cf-phonk-cowbell"] },
+      { "name": "MALLETS", "ids": ["vcsl-vibraphone", "vcsl-marimba", "vcsl-xylophone", "vcsl-glockenspiel", "ss-bells", "vcsl-kalimba", "vs-logdrum", "cf-phonk-cowbell", "xm-tongue-drum"] },
+      { "name": "BELLS", "ids": ["xm-tubular-bells", "xm-hand-chimes", "xm-toy-glockenspiel", "xm-music-box"] },
       { "name": "PLUCKED", "ids": ["karo-guitar-emily", "karo-guitar-shiny-ac", "karo-guitar-black", "karo-guitar-green", "karo-guitar-shiny-el", "vcsl-concert-harp"] }
     ],
     "SYNTH": [
@@ -66,15 +68,17 @@
     ],
     "PADS": [
       { "name": "SYNTH PAD", "ids": ["ms-jx8p-dark-pad", "ms-juno6-pad", "ms-z1-bell-pad", "fp-newage-pad", "fp-sweep-pad", "ms-microwave-pad", "ms-chroma-moonbeamz", "ms-metasynth-moonpad"] },
-      { "name": "CHOIR", "ids": ["fp-choir-pad", "ms-hs80-choir-pad"] },
+      { "name": "CHOIR", "ids": ["fp-choir-pad", "ms-hs80-choir-pad", "xm-choir-aah", "xm-choir-ooh"] },
       { "name": "STRINGS", "ids": ["vsco-violin-section", "vsco-viola-section", "vsco-cello-section", "karo-string-cyborgs"] },
-      { "name": "SOLO STRINGS", "ids": ["vsco-violin-solo", "vsco-violin-solo-pizz", "karo-cello", "karo-cello-pizz"] }
+      { "name": "SOLO STRINGS", "ids": ["vsco-violin-solo", "vsco-violin-solo-pizz", "karo-cello", "karo-cello-pizz"] },
+      { "name": "BOWED", "ids": ["xm-bowed-psaltery", "xm-wine-glasses"] }
     ],
     "LEADS": [
       { "name": "SYNTH LEAD", "ids": ["ms-cs30l-lead", "ms-monopoly-lead", "ms-hs80-rave-lead", "ms-jupiter4-square", "ms-jupiter4-unison", "ms-supersaw", "fp-square-lead", "ms-chroma-wow-lead", "ms-jd800-techno"] },
       { "name": "SAX", "ids": ["karo-sax-alto", "vcsl-tenor-sax", "karo-sax-baritone"] },
-      { "name": "FLUTE", "ids": ["vsco-flute", "vcsl-recorder-soprano", "vcsl-recorder-alto", "vcsl-recorder-tenor"] },
+      { "name": "FLUTE", "ids": ["vsco-flute", "vcsl-recorder-soprano", "vcsl-recorder-alto", "vcsl-recorder-tenor", "xm-ocarina", "xm-piccolo"] },
       { "name": "WOODWIND", "ids": ["vsco-oboe", "vsco-clarinet", "vsco-bassoon"] },
+      { "name": "REED", "ids": ["xm-harmonica", "xm-accordion"] },
       { "name": "BRASS", "ids": ["vsco-trumpet", "vsco-horn", "vsco-trombone", "vsco-tuba", "karo-tuba"] }
     ]
   }

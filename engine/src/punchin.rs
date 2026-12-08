@@ -386,7 +386,8 @@ impl PunchIn {
                 1.0,
                 0.9,
                 4500.0,
-                0.6,
+                // B10: mit der achtfachen Leiern-Tiefe sonst ±21 Cent
+                0.3,
                 self.rate,
             );
             self.mischen(VINYL, x, rampe);

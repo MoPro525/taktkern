@@ -1,8 +1,9 @@
 // Lauf 15 (B33) · Eigene Samples: Datenmodell (T1, Regeln 2, 13, 14). Über die echte Bedienlogik, die Ablage und die
 // Befehle, die beim Motor ankommen.
 import { describe, expect, it, vi } from 'vitest';
+import { zeileVonEigenemKit } from './klanglisten';
 import { Maschine } from './maschine';
-import { befehleAus, fehlendeSamples, kennung, klangWahl, sampleSound, spurArt, spurName, type SampleInfo, type Zustand } from './musik';
+import { befehleAus, fehlendeSamples, kennung, klangWahl, sampleSound, spurArt, spurName, type Sammlung, type SampleInfo, type Zustand } from './musik';
 import { auszug, sampleEinsetzen, type Ablage } from './projekt';
 import { Speicherung } from './speicherung';
 
@@ -122,7 +123,7 @@ describe('Samples · Datenmodell (T1)', () => {
     const kit = { name: 'MEIN KIT', slots: m.state.tracks.slice(0, 8).map((t) => ({ sound: t.sound, pan: 0, vol: 80, decay: 100, filter: 50, form: {} })) };
     m.setState({ kits: [kit], samples: [{ ...SCHLAG, name: 'RENAMED' }, MELODIE] });
     m.updTrack(0, (t) => { t.sound = ''; });
-    m.setState({ overlay: 'kits', kitSel: 0 });
+    m.setState({ overlay: 'kits', kitSel: zeileVonEigenemKit(m.state, 0) });
     m.renderVals().toggle();
     expect(m.state.tracks[0].sound).toBe('sample:s-schlag');
     expect(kennung(m.state.tracks[0].sound, 0)).toBe('sample/s-schlag');
@@ -137,15 +138,10 @@ describe('Samples · Datenmodell (T1)', () => {
   });
 });
 
-/** SAMPLE (SHIFT + KIT, F15) öffnen und das Aktions-Pad `name` drücken. */
-function sampleOeffnen(m: Maschine) {
-  if (m.state.padMode === 'sample') return;
-  const taste = (name: string) => { const k = [m.renderVals().fkShift, ...m.renderVals().fkTop, ...m.renderVals().fkBottom].find((x: { label: string }) => x.label === name)!; k.down(); k.up(); };
-  if (!m.state.shift) taste('SHIFT');
-  taste('KIT');
-}
+/** SOUND › SAMPLE öffnen und das Aktions-Pad `name` drücken. */
 function aktion(m: Maschine, name: string) {
-  sampleOeffnen(m);
+  if (m.state.padMode !== 'sound') m.setState({ padMode: 'sound', shift: false, overlay: null, ovHide: false });
+  if (m.state.cat !== 7) m.renderVals().pads[7].down();
   m.renderVals().pads.find((p: { tag: string; main: string }) => p.tag === 'SAMPLE' && p.main === name)!.down();
 }
 const fluss = async () => {
@@ -194,7 +190,7 @@ describe('Prüfung nach Build 34 · AUFNEHMEN und Teilwechsel', () => {
 describe('IMPORTIEREN (T3, Regel 9)', () => {
   it('neues Sample steht vorn und ist markiert; abgeschnitten sagt das Display; zweiter Tipp öffnet keinen zweiten Dialog', async () => {
     let aufrufe = 0;
-    let fertig: (r: { info: SampleInfo; abgeschnitten: boolean } | null) => void = () => undefined;
+    let fertig: (r: Sammlung | null) => void = () => undefined;
     const m = new Maschine({ sampleImportieren: () => { aufrufe++; return new Promise((r) => { fertig = r; }); } });
     m.setState({ samples: [MELODIE] });
     aktion(m, 'IMPORT');
@@ -203,11 +199,12 @@ describe('IMPORTIEREN (T3, Regel 9)', () => {
     expect(aufrufe).toBe(1);
     expect(m.state.toast).toEqual({ l: 'IMPORT', v: 'FILES …' });
     const neu: SampleInfo = { id: 's-imp', name: 'BREAK', art: 'schlag', grundton: 60, laenge: 30, zeit: 9 };
-    fertig({ info: neu, abgeschnitten: true });
+    fertig({ infos: [neu], abgeschnitten: 1, fehler: 0, zuviel: false });
     await fluss();
     expect((m.state.samples as SampleInfo[]).map((x) => x.id)).toEqual(['s-imp', 's-ton']);
-    expect(m.renderVals().listRows[0]).toMatchObject({ name: 'BREAK' });
-    expect(m.state.sel2).toBe(0);
+    // F21: Die Gruppe IMPORTS (ältere Samples ohne Gruppe gehören dazu) ist offen, das neue Sample markiert.
+    expect(m.renderVals().listRows.slice(0, 2)).toMatchObject([{ name: 'IMPORTS', mark: '−' }, { name: 'BREAK' }]);
+    expect(m.state.sel2).toBe(1);
     expect(m.state.toast).toEqual({ l: 'CUT AT 30 S', v: 'BREAK' });
     // Danach geht es wieder.
     aktion(m, 'IMPORT');
@@ -293,7 +290,7 @@ describe('AUFNEHMEN (T4, Regeln 3–8)', () => {
     expect(r.m.state.tracks[13].sound).toBe('sample:s-aufn');
     // SHIFT + SET: das Laden auf die Spur wird zurückgenommen, das Sample bleibt in SAMPLE.
     r.m.geste();
-    r.m.setState({ padMode: 'spuren', shift: true }); // in SAMPLE (SHIFT + KIT) lädt und löscht SET; ZURÜCK geht in jeder anderen Funktion
+    r.m.setState({ shift: true });
     r.m.renderVals().toggle();
     expect(r.m.state.tracks[13].sound).toBe(vorher);
     expect((r.m.state.samples as SampleInfo[]).map((x) => x.id)).toContain('s-aufn');
@@ -324,8 +321,9 @@ describe('AUFNEHMEN (T4, Regeln 3–8)', () => {
   it('Ende kommt nie (E3): Funktions-, Ansichts-, Kategoriewechsel verwerfen — auch während iOS noch nach dem Mikro fragt', async () => {
     const wege: [string, (m: Maschine) => void][] = [
       ['Funktion', (m) => m.renderVals().fkTop[0].up()],
-      ['SHIFT (SAMPLE → KIT)', (m) => m.renderVals().fkShift.up()],
+      ['SHIFT (SOUND → FORMEN)', (m) => m.renderVals().fkShift.up()],
       ['Ansicht', (m) => m.renderVals().onViewSlide({ target: { value: '2' } })],
+      ['Kategorie', (m) => m.renderVals().pads[0].down()],
     ];
     for (const [name, weg] of wege) {
       const r = rekorder();
@@ -440,7 +438,7 @@ describe('ART, GRUNDTON, NAME, LÖSCHEN (T6, Regeln 11–13)', () => {
     expect(m.state.toast).toEqual({ l: 'REC 01', v: 'MELODIC · C4' });
     await s.fertig();
     expect(datei(ablage, 's-schlag')).toMatchObject({ art: 'melodie', grundton: 60 });
-    expect(m.renderVals().listRows[0]).toMatchObject({ tag: 'C4' });
+    expect(m.renderVals().listRows.find((r: { name: string }) => r.name === 'REC 01')).toMatchObject({ tag: 'C4' });
     const r1 = m.renderVals().encs[0];
     expect(r1).toMatchObject({ label: 'ROOT', val: 'C4', min: 21, max: 108 }); // A0–C8 wie die Erkennung (Befund 13)
     r1.change({ target: { value: '55' } });
@@ -515,8 +513,8 @@ describe('ART, GRUNDTON, NAME, LÖSCHEN (T6, Regeln 11–13)', () => {
 describe('Gegenprüfung Lauf 15 — Befunde', () => {
   it('Befund 1: Kategorie, VORHÖREN, Regler 1, Liste beenden die LÖSCHEN-Nachfrage — ein späteres SET lädt, statt zu löschen', async () => {
     const wege: [string, (m: Maschine) => void][] = [
-      ['Funktion', (m) => { m.setState({ padMode: 'sound', shift: false }); m.setState({ padMode: 'sample', shift: true }); }],
-      ['PREVIEW', (m) => m.renderVals().pads[7].down()],
+      ['Kategorie', (m) => { m.renderVals().pads[0].down(); m.renderVals().pads[7].down(); }],
+      ['PREVIEW', (m) => m.renderVals().pads[15].down()],
       ['Regler 1', (m) => m.renderVals().encs[0].change({ target: { value: '50' } })],
       ['NAME', (m) => { aktion(m, 'NAME'); m.setState({ overlay: null, nameEd: null }); }],
     ];
@@ -553,7 +551,7 @@ describe('Gegenprüfung Lauf 15 — Befunde', () => {
   it('Befund 8: hängt der Dateien-Dialog, öffnet ein Tipp nach der Frist ihn neu; die Antwort des alten zählt nicht', async () => {
     const jetzt = Date.now();
     const spy = vi.spyOn(Date, 'now').mockReturnValue(jetzt);
-    const offen: ((r: { info: SampleInfo; abgeschnitten: boolean } | null) => void)[] = [];
+    const offen: ((r: Sammlung | null) => void)[] = [];
     const m = new Maschine({ sampleImportieren: () => new Promise((r) => offen.push(r)) });
     aktion(m, 'IMPORT');
     await fluss();
@@ -567,7 +565,7 @@ describe('Gegenprüfung Lauf 15 — Befunde', () => {
     offen[0](null); // der alte meldet „abgebrochen“
     await fluss();
     expect(m.state.toast).toEqual({ l: 'IMPORT', v: 'FILES …' });
-    offen[1]({ info: { ...SCHLAG, id: 's-neu', name: 'NEW' }, abgeschnitten: false });
+    offen[1]({ infos: [{ ...SCHLAG, id: 's-neu', name: 'NEW' }], abgeschnitten: 0, fehler: 0, zuviel: false });
     await fluss();
     expect(m.state.toast).toEqual({ l: 'IMPORTED', v: 'NEW' });
     spy.mockRestore();
@@ -602,7 +600,7 @@ describe('Gegenprüfung Lauf 15 — Befunde', () => {
     await fluss();
     expect(m.state.toast).toEqual({ l: 'REC 01 · 1 USER', v: 'PRESS SET AGAIN · DELETE?' });
     const slot = { sound: sampleSound('s-weg'), pan: 0, vol: 80, decay: 100, filter: 50, form: {} };
-    m.setState({ kits: [{ name: 'K', slots: [slot, slot, ...Array.from({ length: 6 }, () => ({ ...slot, sound: 'Kick · TR-808' }))] }], overlay: 'kits', kitSel: 0, padMode: 'kit', shift: true });
+    m.setState({ kits: [{ name: 'K', slots: [slot, slot, ...Array.from({ length: 6 }, () => ({ ...slot, sound: 'Kick · TR-808' }))] }], overlay: 'kits', kitSel: zeileVonEigenemKit(m.state, 0), padMode: 'kit', shift: true });
     m.renderVals().toggle();
     expect(m.state.toast).toEqual({ l: 'SAMPLE MISSING', v: '2 SLOTS SILENT' });
   });

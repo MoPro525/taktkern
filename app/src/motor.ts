@@ -1,6 +1,7 @@
 // Verbindung zum Klangmotor (Tauri-Befehle aus `src-tauri/src/lib.rs`). Im normalen Browser (Vorschau, Tests)
 // gibt es keinen Motor; dann bleibt es still und die Oberfläche läuft trotzdem.
-import type { JsBefehl, SampleInfo } from './logik/musik';
+import type { JsBefehl, Sammlung, SampleInfo } from './logik/musik';
+import type { Konto } from './logik/season-konto';
 
 export interface Stand {
   laeuft: boolean;
@@ -129,10 +130,11 @@ export class MotorVerbindung {
     return this.aufruf<string[]>('exportieren', { liste, art, name, interpret, spurnamen });
   }
 
-  /** Lauf 15 (B33): IMPORTIEREN — Dateien-App; das neue Sample (schon angelegt) oder `null` bei Abbruch. */
-  async sampleImportieren(): Promise<{ info: SampleInfo; abgeschnitten: boolean } | null> {
+  /** Lauf 15 (B33), F21: IMPORT — Dateien-App mit mehreren Dateien und Ordnern; die neuen Samples (schon angelegt) oder
+   * `null` bei Abbruch. */
+  async sampleImportieren(): Promise<Sammlung | null> {
     if (!this.aufruf) throw new Error('no engine');
-    return this.aufruf<{ info: SampleInfo; abgeschnitten: boolean } | null>('sample_importieren');
+    return this.aufruf<Sammlung | null>('sample_importieren');
   }
 
   /** Lauf 15 (B33): RESAMPLE — ein Durchlauf von Teil `teil` des ganzen Stands; wartet wie der Export, bis die Klänge
@@ -222,6 +224,32 @@ export class MotorVerbindung {
   bewertungFragen() {
     if (!this.aufruf) return;
     this.aufruf<void>('bewertung_fragen').catch((e) => console.error('Bewertung:', e));
+  }
+
+  /** F19: der Link `taktkern://…`, mit dem die App geöffnet wurde (einmal; danach `null`). */
+  async linkAbholen(): Promise<string | null> {
+    if (!this.aufruf) return null;
+    return (await this.aufruf<string | null>('link_abholen').catch(() => null)) ?? null;
+  }
+
+  /** F19: meldet jeden Link, der die laufende App öffnet (Ereignis `link` aus `lib.rs`). */
+  beiLink(fn: () => void) {
+    if (!this.aufruf) return;
+    void import('@tauri-apps/api/event').then((e) => e.listen('link', fn)).catch((e) => console.error('Link:', e));
+  }
+
+  /** Season (Regeln 7–10): das iCloud-Konto für `season-konto.ts`; ohne Tauri `null`. Antwortet der Speicher nicht,
+   * gilt „nicht freigeschaltet“. */
+  get seasonKonto(): Konto | null {
+    const a = this.aufruf;
+    if (!a) return null;
+    return {
+      lesen: async () => (await a<boolean>('season_icloud_lesen').catch(() => false)) === true,
+      merken: () => void a<void>('season_icloud_merken').catch((e) => console.error('Season iCloud:', e)),
+      beiAenderung: (fn) => void import('@tauri-apps/api/event')
+        .then((e) => e.listen<boolean>('season-icloud', (x) => fn(x.payload === true)))
+        .catch((e) => console.error('Season iCloud:', e)),
+    };
   }
 
   /** F5 (W6): Bewertungsseite im App Store öffnen. */

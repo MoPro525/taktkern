@@ -1,10 +1,11 @@
 // Bedienung · Befunde der Gegenprüfungen je Lauf (gemischte Themen; der Titel jedes Blocks nennt Lauf und Befunde).
 // Jedes Verhalten bis zu den Befehlen, die beim Klangmotor ankommen. Lauf und Befund stehen im Titel des Blocks.
 import { describe, expect, it, vi } from 'vitest';
+import { zeileVonEigenemKit } from './klanglisten';
 import { Maschine } from './maschine';
 import { befehleAus, FORM_GRUND, ORDNER, rolle, SOUND0 as SOUND_START, SOUNDS, spurFxListe, type JsBefehl } from './musik';
 import { F, PAD } from '../design';
-import { befehle, drehen, fertig, neu, taste, v, z } from './bedien-hilfe';
+import { befehle, drehen, fertig, neu, taste, v, z, kitOeffnen } from './bedien-hilfe';
 
 describe('Lauf 5 · Gegenprüfung: Befunde 1, 6, 11', () => {
   function mitFx() {
@@ -20,7 +21,7 @@ describe('Lauf 5 · Gegenprüfung: Befunde 1, 6, 11', () => {
     taste(m, 'SHIFT');
     taste(m, 'FX');
     v(m).pads[3].down(); // RÜCKWÄRTS gehalten
-    taste(m, 'KIT'); // zweiter Finger: anderer Modus
+    kitOeffnen(m); // zweiter Finger: anderer Modus
     v(m).pads[3].up(); // Loslassen trifft jetzt ein DRUMS-Pad
     expect(maske(m)).toEqual({ art: 'punchIn', maske: 0 });
   });
@@ -313,7 +314,7 @@ describe('Lauf 8 · Zwischenhalt-Gegenprüfung (Befunde 1–6)', () => {
     m.setState({ cursor: 4 });
     geste(m, () => v(m).pads[12].down());
     expect(m.state.hold).toBe(4);
-    geste(m, () => taste(m, 'KIT'));
+    geste(m, () => kitOeffnen(m));
     expect(m.state.hold).toBeNull();
     geste(m, () => drehen(m, 'DJ FILTER', 20));
     geste(m, () => drehen(m, 'DJ FILTER', 10));
@@ -350,8 +351,9 @@ describe('Lauf 8 · Zwischenhalt-Gegenprüfung (Befunde 1–6)', () => {
     const name0 = m.state.kitName;
     m.setState({ kits: [{ name: 'MEINS', slots: Array.from({ length: 8 }, () => ({ sound: SOUNDS.DRUMS[0], pan: 0, vol: 80, decay: 100, form: { ...FORM_GRUND } })) }] });
     m.setState({ sel: 0 });
-    taste(m, 'KIT');
+    kitOeffnen(m);
     geste(m, () => v(m).pads.find((p: { main: string }) => p.main === 'LOAD KIT')!.down());
+    m.setState({ kitSel: zeileVonEigenemKit(m.state, 0) }); // F25: oben stehen die fertigen Kits
     geste(m, () => v(m).toggle()); // SET in der Liste lädt
     expect(m.state.kitName).toBe('MEINS');
     m.setState({ overlay: null, padMode: 'spuren', shift: true }); // KIT braucht seit F15 kein SHIFT; ZURÜCK ist SHIFT + SET
@@ -365,7 +367,7 @@ describe('Lauf 8 · Abschluss-Gegenprüfung (Befunde 2–5, 7)', () => {
   const pad = (m: Maschine, name: string) => v(m).pads.find((p: { main: string }) => p.main === name)!.down();
   const kit = (m: Maschine, sel: number) => {
     m.setState({ sel });
-    taste(m, 'KIT');
+    kitOeffnen(m);
   };
 
   it('Befund 2: SAMPLE WÄHLEN startet beim Teil des Slots und markiert ihn — auch bei alten Kit-Namen', () => {
@@ -432,31 +434,28 @@ describe('Lauf 8 · Abschluss-Gegenprüfung (Befunde 2–5, 7)', () => {
     expect(kat).toMatchObject({ main: 'SAMPLE', bg: PAD.dunkel, leer: false });
     kat.down();
     expect(m.state.cat).toBe(7);
-    // F15 (Willi 2026-11-27): In SOUND › SAMPLE liegen unten nur noch Ordner und PREVIEW; die Werkzeuge liegen auf
-    // SAMPLE (SHIFT + KIT), Reihe 1 und 2.
-    expect(v(m).pads.slice(8).map((p: { main: string }) => p.main)).toEqual(['ALL', '', '', '', '', '', '', 'PREVIEW']);
+    // XMAS-Update 1.2.0 (Regel 10, wie in 1.0.0): In SOUND › SAMPLE liegen unten die Werkzeuge und PREVIEW.
+    expect(v(m).pads.slice(8).map((p: { main: string }) => p.main)).toEqual(['RECORD', 'IMPORT', 'RESAMPLE', 'TYPE', 'NAME', 'DELETE', 'VOCALS', 'PREVIEW']);
     expect(v(m).pads[7]).toMatchObject({ bg: PAD.orange });
-    taste(m, 'SHIFT'); taste(m, 'KIT');
-    expect(m.state.padMode).toBe('sample');
-    expect(v(m).pads.map((p: { main: string }) => p.main)).toEqual(['RECORD', 'IMPORT', 'RESAMPLE', 'VOCALS', 'TYPE', 'NAME', 'DELETE', 'PREVIEW', '', '', '', '', '', '', '', '']);
     // Ohne Samples: ein Hinweis, nichts wählbar, SET tut nichts.
     expect(v(m).ctxLeft).toBe('SAMPLE · ALL');
     const klang = m.state.tracks[m.state.sel].sound;
     v(m).toggle();
     expect(m.state.tracks[m.state.sel].sound).toBe(klang);
-    // Mit Samples: neueste zuerst (so kommen sie aus der Ablage), das Rad blättert, SET lädt per ID.
+    // Mit Samples: neueste zuerst (so kommen sie aus der Ablage), in ihrer Gruppe (F21: ohne Gruppe = IMPORTS); das Rad
+    // blättert, SET lädt per ID.
     m.setState({ samples: [
       { id: 's-b', name: 'BRUMM', art: 'melodie', grundton: 43, laenge: 1, zeit: 2 },
       { id: 's-a', name: 'KLATSCH', art: 'schlag', grundton: 60, laenge: 0.3, zeit: 1 },
     ] });
-    expect(v(m).listRows.map((r: { name: string; tag: string }) => [r.name, r.tag])).toEqual([['BRUMM', 'G2'], ['KLATSCH', 'ONE-SHOT']]);
+    m.setState({ sel2: 1 });
+    expect(v(m).listRows.map((r: { name: string; tag: string }) => [r.name, r.tag])).toEqual([['IMPORTS', ''], ['BRUMM', 'G2'], ['KLATSCH', 'ONE-SHOT']]);
     v(m).next();
     v(m).toggle();
     expect(m.state.tracks[m.state.sel].sound).toBe('sample:s-a');
-    expect(v(m).listRows[1]).toMatchObject({ mark: '●', tag: 'LOADED' });
+    expect(v(m).listRows[2]).toMatchObject({ mark: '●', tag: 'LOADED' });
     expect(v(m).trackName).toBe('KLATSCH');
-    // Die anderen Kategorien bleiben wie sie sind (zurück in SOUND).
-    taste(m, 'SHIFT'); taste(m, 'SOUND');
+    // Die anderen Kategorien bleiben wie sie sind.
     v(m).pads[2].down();
     expect(m.state.cat).toBe(2);
     expect(v(m).pads[8].tag).toBe('FOLDER');
@@ -465,7 +464,7 @@ describe('Lauf 8 · Abschluss-Gegenprüfung (Befunde 2–5, 7)', () => {
   it('Lauf 15 (B33, Regel 2): Samples erscheinen auch in KIT › SAMPLE WÄHLEN, SET legt die ID in den Slot', () => {
     const { m } = neu();
     m.setState({ samples: [{ id: 's-a', name: 'KLATSCH', art: 'schlag', grundton: 60, laenge: 0.3, zeit: 1 }] });
-    taste(m, 'KIT');
+    kitOeffnen(m);
     v(m).pads.find((p: { main: string }) => p.main === 'PICK SAMPLE')!.down();
     const n = v(m).ctxRight.split('/')[1];
     v(m).onWheel({ target: { value: String(v(m).wheelMax) } });

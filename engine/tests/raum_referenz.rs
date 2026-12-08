@@ -184,8 +184,9 @@ fn raum_pruefsumme(neutral: impl Fn(u8, u8, u8, u8, u8) -> Step) -> u64 {
 }
 
 /// Gerendert mit Commit d4d86b6 (vor Lauf 12, T5) — fester Hall (Rückkopplung 0,84, Dämpfung 0,25) und Achtel-Echo
-/// (Rückkopplung 0,3, Dämpfung 0,3).
-const RAUM_VOR_LAUF12: u64 = 0x89cf_44b3_240c_ca7f;
+/// (Rückkopplung 0,3, Dämpfung 0,3). B6 (Effekt-Prüfung, Willi 2026-11-30): der Raum ist mit Absicht 6 dB lauter, die
+/// Prüfsumme deshalb neu (vorher `0x89cf_44b3_240c_ca7f`).
+const RAUM_VOR_LAUF12: u64 = 0x9b13_2e37_7bb9_d288;
 
 #[test]
 fn hall_und_echo_in_grundstellung_wie_vor_lauf_12() {

@@ -1,4 +1,20 @@
-import type { Page } from '@playwright/test';
+import { expect, test as basis, type Page } from '@playwright/test';
+
+export { expect };
+
+/** Season-Uhr (logik/season.ts) für jede Seite, bevor die App startet: Die Browser-Tests laufen nach der Season
+ * (Januar 2027), damit sie nicht vom echten Datum abhängen und der Start wie in 1.1.0 verläuft. Tests des
+ * Weihnachts-Fensters stellen sie mit `test.use({ seasonUhr: … })` in die Season. */
+export const test = basis.extend<{ seasonUhr: number }>({
+  seasonUhr: [new Date(2027, 0, 15, 12, 0, 0).getTime(), { option: true }],
+  page: async ({ page, seasonUhr }, nutzen) => {
+    await seasonUhrSetzen(page, seasonUhr);
+    await nutzen(page);
+  },
+});
+/** Dasselbe für eine Seite oder einen Kontext, die ein Test selbst öffnet (`browser.newContext`). */
+export const seasonUhrSetzen = (z: Pick<Page, 'addInitScript'>, t: number) =>
+  z.addInitScript((t) => { (globalThis as { __taktkernUhr?: number }).__taktkernUhr = t; }, t);
 
 /** Ordner für Bilder, die ein Test für den Menschen schreibt. Ohne `NACHWEIS` landen sie im ignorierten
  * `target/nachweis/<standard>/`, damit ein Testlauf keine versionierten Nachweise früherer Läufe überschreibt (Analyse
@@ -17,7 +33,8 @@ export async function bereit(p: Page, tourFrage = false) {
   // Listen und ALL. Gewartet wird, bis der Start die Frage gestellt hat; ohne Speicherung kommt sie nie.
   if (tourFrage) return;
   await p.waitForFunction(() => (globalThis as any).__groovebox.state.tourStand?.gefragt, undefined, { timeout: 5000 }).catch(() => undefined);
-  await p.evaluate(() => { const m = (globalThis as any).__groovebox; if (m.state.tourFrage) m.ohneVerlauf(() => m.setState({ tourFrage: false })); });
+  // Ebenso das Weihnachts-Fenster, wenn ein Test in der Season läuft (`seasonUhr`).
+  await p.evaluate(() => { const m = (globalThis as any).__groovebox; if (m.state.tourFrage || m.state.xmasFrage || m.state.tourWeiterFrage) m.ohneVerlauf(() => m.setState({ tourFrage: false, xmasFrage: false, tourWeiterFrage: false })); });
 }
 
 /** Grundstellung der Bedienlogik (Startzustand von `maschine.ts`), unabhängig vom Erststart: Seit Build 38 lädt ein

@@ -458,10 +458,36 @@ pub(crate) struct BausteinZustand {
     /// Pedale: OCTAVE FUZZ (Filter, Überabtastung, Hüllkurven) und die übrigen.
     fuzz: crate::fuzz::FuzzZustand,
     pedal: crate::pedale::PedalZustand,
+    /// A1: Übergang nach dem Leeren (MAXIMIZER, Chorus).
+    einlauf: Einlauf,
 }
 
 /// Leiern von VINYL in Hz.
 pub(crate) const VINYL_LEIERN_HZ: f32 = 0.55;
+
+/// A1 (Effekt-Prüfung 2026-11-30, Willi freigegeben): Bausteine, die das Signal verzögern (MAXIMIZER, OCTAVE FUZZ,
+/// HARD DRIVE) und der Chorus beginnen nach dem Leeren mit einer leeren Leitung. Damit sie beim Ein- und Ausschalten
+/// nicht knacken, blenden sie vom unverzögerten Eingang auf ihren Ausgang über: erst, wenn die Leitung voll ist, dann
+/// über `EINLAUF_S`; beim Ausschalten, sobald die Menge unter `MENGE_ZU` fällt, wieder zurück. Danach rechnen sie wie
+/// vorher (bitgleich). Vorbild: Mastering-Limiter halten ihre Verzögerung dauernd im Signalweg.
+#[derive(Debug, Clone, Copy, Default)]
+pub(crate) struct Einlauf {
+    seit: u32,
+}
+
+const EINLAUF_S: f32 = 0.005;
+const MENGE_ZU: f32 = 0.01;
+
+impl Einlauf {
+    /// Gewicht 0–1 des eigenen Ausgangs gegen den unverzögerten Eingang für den nächsten Frame.
+    #[inline]
+    pub(crate) fn gewicht(&mut self, verzoegerung: u32, rate: f32, menge: f32) -> f32 {
+        let blende = (EINLAUF_S * rate).max(1.0);
+        let ein = ((self.seit as f32 - verzoegerung as f32) / blende).clamp(0.0, 1.0);
+        self.seit = self.seit.saturating_add(1);
+        ein * (menge / MENGE_ZU).clamp(0.0, 1.0)
+    }
+}
 
 impl BausteinZustand {
     /// K5 (Willi 2026-11-19): Phase der Bewegung (Phaser, Flanger, Chorus, Leiern), wie sie `sekunden` nach dem
@@ -492,6 +518,7 @@ impl BausteinZustand {
             fenster_i: 0,
             fuzz: crate::fuzz::FuzzZustand::neu(rate),
             pedal: crate::pedale::PedalZustand::neu(rate),
+            einlauf: Einlauf::default(),
         }
     }
     pub(crate) fn leeren(&mut self) {
@@ -515,6 +542,7 @@ impl BausteinZustand {
         self.fenster_i = 0;
         self.fuzz.leeren();
         self.pedal.leeren();
+        self.einlauf = Einlauf::default();
     }
 }
 
@@ -842,7 +870,7 @@ impl Platz {
                     gewinn_db,
                     decke_db,
                     loslassen_ms,
-                } => maximizer(z, daten, gewinn_db * m, decke_db, loslassen_ms, rate),
+                } => maximizer(z, daten, gewinn_db * m, m, decke_db, loslassen_ms, rate),
                 Baustein::Stereo { breite, bass_hz } => {
                     stereo(z, daten, breite * m, m, bass_hz, rate)
                 }
@@ -934,6 +962,7 @@ fn maximizer(
     z: &mut BausteinZustand,
     d: &mut [f32],
     db: f32,
+    menge: f32,
     decke_db: f32,
     los_ms: f32,
     rate: f32,
@@ -967,8 +996,14 @@ fn maximizer(
         z.fenster_i = (i + 1) % l;
         let v = z.minimum.iter().sum::<f32>() / l as f32;
         z.leitung.schreiben(a, b);
-        frame[0] = z.leitung.lesen(l as f32, 0) * v;
-        frame[1] = z.leitung.lesen(l as f32, 1) * v;
+        let k = z.einlauf.gewicht(l as u32, rate, menge);
+        let (va, vb) = (
+            z.leitung.lesen(l as f32, 0) * v,
+            z.leitung.lesen(l as f32, 1) * v,
+        );
+        // A1: bis die Vorausschau voll ist und beim Ausschalten der unverzögerte Eingang (mit derselben Verstärkung).
+        frame[0] = a * v + k * (va - a * v);
+        frame[1] = b * v + k * (vb - b * v);
     }
 }
 
@@ -1266,7 +1301,10 @@ pub(crate) fn kompressor(
 
 fn chorus(z: &mut BausteinZustand, d: &mut [f32], anteil: f32, hz: f32, tiefe: f32, rate: f32) {
     let schritt = 2.0 * PI * hz / rate;
+    // A1: der verzögerte Anteil setzt ein, wenn die Leitung bis zur größten Verzögerung gefüllt ist (sonst knackt er).
+    let voll = ((0.012 + 0.008 * tiefe.abs()) * rate).ceil() as u32 + 2;
     for frame in d.as_chunks_mut::<2>().0 {
+        let anteil = anteil * z.einlauf.gewicht(voll, rate, 1.0);
         z.leitung.schreiben(frame[0], frame[1]);
         for (k, x) in frame.iter_mut().enumerate() {
             // Zwei Kanäle um 90° versetzt: Breite.
@@ -1302,8 +1340,10 @@ pub(crate) fn zerren(
         return;
     }
     let antrieb = 1.0 + staerke * 20.0;
-    // Pegelausgleich: Vollaussteuerung bleibt Vollaussteuerung.
-    let norm = 1.0 / antrieb.tanh();
+    // A2 (Effekt-Prüfung 2026-11-30, Willi freigegeben): Pegelausgleich wie DRIVE in SHAPE (`drive_werte`). Vorher
+    // `1 / tanh(Antrieb)`: das hielt nur Vollaussteuerung gleich und hob alles darunter um bis zum Antrieb an (Dirtier
+    // +12 bis +14 dB, PUNCH-IN DISTORT +15,6 dB).
+    let norm = 1.0 / antrieb.powf(0.7);
     let koef = Koef::neu(tp_hz, rate);
     for frame in d.as_chunks_mut::<2>().0 {
         let nass = [
@@ -1336,8 +1376,15 @@ pub(crate) fn vinyl(
     let los = (-1.0 / (0.3 * rate)).exp();
     // Leiern auf dem ganzen Signal (Prüfbefund 5: nass verzögert gegen trocken ergab einen Kammfilter, −16 dB bei
     // 100 Hz). Verzögerung 1 Sample bis 1 + 1,5 ms × Leiern.
-    let tiefe = 0.0015 * leiern * anteil.min(1.0) * rate;
+    // B10 (Effekt-Prüfung, Willi 2026-11-30): achtfach, damit das Leiern zu hören ist (Off the Record etwa ±6 Cent,
+    // VINYL in MASTER etwa ±3 Cent; vorher ±0,7 bzw. ±0,4).
+    let tiefe = 0.012 * leiern * anteil.min(1.0) * rate;
+    // N3 (Effekt-Prüfung, 2026-12-01): nach dem Leeren ist die Leitung leer; erst wenn sie bis zur größten Verzögerung
+    // gefüllt ist, blendet der geleierte Weg über (A1) — vorher fiel direkt nach dem Einschalten ein Wert auf 0.
+    let voll = (1.0 + tiefe).ceil() as u32 + 1;
     for frame in d.as_chunks_mut::<2>().0 {
+        let ein = *frame;
+        let gew = z.einlauf.gewicht(voll, rate, 1.0);
         z.leitung.schreiben(frame[0], frame[1]);
         let spitze = frame[0].abs().max(frame[1].abs());
         z.huelle = if spitze > z.huelle {
@@ -1363,7 +1410,10 @@ pub(crate) fn vinyl(
         z.knack *= 0.6;
         let verz = 1.0 + tiefe * (0.5 + 0.5 * z.phase.sin());
         z.phase = (z.phase + schritt) % (2.0 * PI);
-        let geleiert = [z.leitung.lesen(verz, 0), z.leitung.lesen(verz, 1)];
+        let geleiert = [
+            ein[0] + gew * (z.leitung.lesen(verz, 0) - ein[0]),
+            ein[1] + gew * (z.leitung.lesen(verz, 1) - ein[1]),
+        ];
         let nass = z
             .filter
             .frame([geleiert[0] + k_wert, geleiert[1] + k_wert], &koef, false);
@@ -2455,7 +2505,13 @@ mod tests {
             let ein = schlaege(rate as f32, 2.0);
             let aus = maximiert(&ein, 1.0, rate, 512);
             let decke = 10f32.powf(-1.0 / 20.0);
-            assert!(spitze(&aus) <= decke + 1e-5, "{rate}: {}", spitze(&aus)); // Rundung des Mittels
+            // A1: die ersten Frames nach dem Leeren laufen unverzögert (Einlauf), danach hält die Vorausschau die Decke.
+            let einlauf = (vorausschau(rate) + (EINLAUF_S * rate as f32) as usize + 1) * 2;
+            assert!(
+                spitze(&aus[einlauf..]) <= decke + 1e-5,
+                "{rate}: {}",
+                spitze(&aus[einlauf..])
+            ); // Rundung des Mittels
             assert!(
                 spitze(&aus) > decke * 0.98,
                 "{rate}: die Decke wird erreicht"
@@ -2481,16 +2537,20 @@ mod tests {
         for (menge, db) in [(1.0f32, 8.0f32), (0.5, 4.0), (0.01, 0.08)] {
             let aus = maximiert(&ein, menge, 48_000, 256);
             let g = 10f32.powf(db / 20.0);
-            for i in 0..ein.len() / 2 - l {
+            // A1: nach dem Einlauf genau verzögert; davor unverzögert statt Stille (kein Knack beim Einschalten).
+            let einlauf = vorausschau(48_000) + (EINLAUF_S * 48_000.0) as usize + 1;
+            for i in einlauf - l..ein.len() / 2 - l {
                 assert!(
                     (aus[(i + l) * 2] - ein[i * 2] * g).abs() < 1e-5,
                     "Menge {menge}, Frame {i}"
                 );
             }
-            assert!(
-                aus[..l * 2].iter().all(|&x| x == 0.0),
-                "Vorausschau: erst Stille"
-            );
+            for i in 0..l {
+                assert!(
+                    (aus[i * 2] - ein[i * 2] * g).abs() < 1e-5,
+                    "Menge {menge}: erst unverzögert, Frame {i}"
+                );
+            }
         }
         // Menge 0 und ohne Preset: unverändert, ohne Verzögerung.
         assert_eq!(maximiert(&ein, 0.0, 48_000, 256), ein);

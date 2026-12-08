@@ -117,13 +117,16 @@ export const STIL = {
   zelleGlide: 'position:absolute; left:0; width:10px; height:2px; top:{{cell.gTop}}px; background:{{cell.tickColor}}; transform-origin:0 50%; transform:rotate({{cell.gAng}}deg); display:{{cell.gDisplay}}',
   alleFlagge: 'width:9px; flex:none; font-size:9px; font-weight:600',
   alleZelle: 'flex:1; height:7px; margin-left:{{ac.ml}}px; background:{{ac.bg}}; box-shadow:{{ac.shadow}}; display:block',
-  songListe: 'flex:1; display:flex; flex-direction:column; gap:3px',
+  songListe: 'flex:1; display:flex; flex-direction:column; gap:3px; min-height:0; overflow:hidden',
   teilZeile: 'height:22px; flex:none; display:flex; align-items:center; gap:8px; padding:0 6px; border:none; position:relative; background:{{bl.bg}}; color:{{bl.fg}}; font-size:11px; text-align:left',
   songFortschritt: 'position:absolute; left:0; top:0; bottom:0; width:{{bl.prog}}%; background:rgba(236,231,218,0.16); display:block',
   songNummer: 'width:14px; font-size:9px; letter-spacing:1px; letter-spacing:0; opacity:0.7; position:relative',
   songName: 'flex:1; position:relative',
   songWiederh: 'width:30px; text-align:right; position:relative',
-  liste: 'flex:1; display:flex; flex-direction:column; gap:2px',
+  liste: 'flex:1; display:flex; flex-direction:column; gap:2px; min-height:0; overflow:hidden',
+  /** Mit dem Feld der Tour: vier engere Zeilen über dem Feld statt drei (Willi, Build 58: die Auswahl verlor man beim
+   * Scrollen); vier passen in jedem Layout ganz über das Feld. */
+  listenZeileEng: 'height:14px; gap:6px',
   listenZeile: 'height:20px; flex:none; display:flex; align-items:center; gap:8px; padding:0 6px; font-size:11px; background:{{li.bg}}; color:{{li.fg}}',
   listenMarke: 'width:10px; font-size:9px; letter-spacing:1px',
   listenTag: 'font-size:9px; letter-spacing:1px; opacity:0.75',
@@ -135,12 +138,12 @@ export const STIL = {
   meldungWert: 'font-size:16px; font-weight:600; line-height:1.2',
   // F12 · Rundgang: helles Feld am unteren Rand des Display-Inhalts (wie die Meldung: helle Fläche, dunkle Schrift) —
   // Kapitel und Schritt, zwei Tippflächen, zwei Zeilen Anweisung. Die Reglerzeile darunter bleibt frei.
-  tourFeld: `position:absolute; left:0; right:0; bottom:0; padding:4px 6px 5px; background:${F.displayHell}; color:${F.displayGrund}; box-shadow:0 0 0 2px ${F.displayGrund}; display:flex; flex-direction:column; gap:2px`,
+  tourFeld: `flex:none; position:relative; margin-top:auto; padding:4px 6px 5px; background:${F.displayHell}; color:${F.displayGrund}; box-shadow:0 0 0 2px ${F.displayGrund}; display:flex; flex-direction:column; gap:2px`,
   tourKopf: 'height:28px; display:flex; align-items:center; justify-content:space-between; gap:4px',
   tourKapitel: `font-size:9px; letter-spacing:1px; color:${F.meldungLabel}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0`,
   tourKnoepfe: 'display:flex; gap:4px; flex:none',
   // Verkleinert (Willi 2026-11-28): nur die Kopfzeile, damit das Feld nichts verdeckt; „+“ öffnet es wieder.
-  tourFeldKlein: `position:absolute; left:0; right:0; bottom:0; padding:2px 6px; background:${F.displayHell}; color:${F.displayGrund}; box-shadow:0 0 0 2px ${F.displayGrund}`,
+  tourFeldKlein: `flex:none; position:relative; margin-top:auto; padding:2px 6px; background:${F.displayHell}; color:${F.displayGrund}; box-shadow:0 0 0 2px ${F.displayGrund}`,
   // Rahmen um das Bedienteil, das der Rundgang verlangt (Schieber, Rad, Regler, SET, ▶, REC, SHIFT, Funktionstasten).
   tourSchatten: 'position:absolute; inset:0; width:100%; height:100%; pointer-events:none',
   tourRahmen: 'position:absolute; box-sizing:border-box; border-radius:7px; pointer-events:none',
@@ -167,12 +170,13 @@ export const STIL = {
   teilSpalteFest: 'line-height:1.2; flex:1 0 auto; text-align:center',
   teilKopfFest: `font-size:9px; letter-spacing:0.5px; color:${F.displayGrau}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; width:0; min-width:100%`,
   mittel11UmbruchfreiFest: 'font-size:11px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis',
-  nameFeldFest: 'flex:1; display:flex; flex-direction:column; align-items:stretch; justify-content:center; gap:14px',
+  nameFeldFest: 'flex:1; display:flex; flex-direction:column; align-items:stretch; justify-content:center; gap:14px; min-height:0',
   nameLeisteFest: 'display:grid; grid-template-columns:repeat(41, minmax(0, 1fr)); width:100%',
   nameLeisteZeichenFest: 'height:16px; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; overflow:hidden; background:{{lz.bg}}; color:{{lz.fg}}',
   titelzeileFest: `height:18px; flex:none; display:grid; grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr); column-gap:14px; align-items:center; border-bottom:1px solid ${F.displayLinie}; padding-bottom:3px`,
   titelKlangFest: `justify-self:end; max-width:100%; min-width:0; font-size:9px; letter-spacing:1px; color:${F.displayGrau}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis`,
-  spalteVerteiltFest: 'flex:1; display:flex; flex-direction:column; justify-content:space-between; min-height:0',
+  spalteVerteiltFest: 'flex:1; display:flex; flex-direction:column; justify-content:space-between; min-height:0; overflow:hidden',
+  rasterPfeil: 'flex:none; height:14px; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; letter-spacing:1px',
   taktzeileFest: 'display:flex; align-items:center; gap:5px; height:19px; opacity:{{row.opacity}}; min-height:0',
   alleZeileFest: 'height:10px; display:flex; align-items:center; gap:4px; border:none; padding:0 2px; background:{{ar.bg}}; opacity:{{ar.opacity}}; color:{{ar.fg}}; min-height:0',
   alleLaengeFest: `width:24px; flex:none; font-size:8px; letter-spacing:0; text-align:left; white-space:nowrap; color:${F.displayGrau}`,
@@ -192,15 +196,19 @@ export const STIL = {
 
 /** Pad-Schrift wie eingraviert: Füllung dunkelt die Kappe ab, dunkle Kante oben links, helle Lippe unten rechts
  * (Prüfseite der App-Bilder, `.s-hell` usw.). Je Pad-Farbe eine CSS-Variable, weil dieselbe Pad-Farbe je Skin hell oder
- * dunkel ist (S4: in BUTTER sind die normalen Pads dunkel, ihre Schrift hell). */
+ * dunkel sein kann (S4: in XMAS sind die normalen Pads weiß, die Akzent-Pads rot, die Tasten tannengrün). */
 const GRAVUR_DUNKEL = 'rgba(38,24,16,0.34)|-0.34px -0.34px 0 rgba(0,0,0,0.30), 0.34px 0.42px 0 rgba(255,255,255,0.50)';
 const GRAVUR_ORANGE = 'rgba(60,18,0,0.40)|-0.34px -0.34px 0 rgba(40,8,0,0.35), 0.34px 0.42px 0 rgba(255,220,190,0.45)';
 // Dunkle Kappe: helle Füllung wie die eingravierte Schrift der Funktionstasten im Blender-Bild (dort ≈ 140 auf 80 von
 // 255); die dunkle Füllung der Prüfseite war auf Graphit kaum lesbar (die Prüfseite zeigte dunkle Pads nur leer).
 const GRAVUR_HELL = 'rgba(205,207,202,0.55)|-0.34px -0.34px 0 rgba(0,0,0,0.55), 0.34px 0.42px 0 rgba(255,255,255,0.10)';
-// Farbige Akzent-Kappe (ROOT in BUTTER und SAGE): Blau und Grün sind mittelhell, die halbdurchsichtige Füllung von
-// GRAVUR_HELL verschwand darauf; deckender und heller.
+// Farbige Kappe (Grün, Rot): mittelhell, die halbdurchsichtige Füllung von GRAVUR_HELL verschwände darauf; deckender
+// und heller.
 const GRAVUR_AKZENT = 'rgba(236,240,236,0.82)|-0.34px -0.34px 0 rgba(0,0,0,0.45), 0.34px 0.42px 0 rgba(255,255,255,0.12)';
+// Tannengrüne Kappe (XMAS): goldene Füllung wie die Schrift der Funktionstasten im Blender-Bild.
+const GRAVUR_GOLD = 'rgba(226,190,118,0.85)|-0.34px -0.34px 0 rgba(0,0,0,0.55), 0.34px 0.42px 0 rgba(255,236,190,0.12)';
+// Rote Kappe (XMAS): cremefarben wie SET im Blender-Bild; Gold war auf Rot kaum lesbar.
+const GRAVUR_CREME = 'rgba(250,240,216,0.92)|-0.34px -0.34px 0 rgba(70,0,6,0.45), 0.34px 0.42px 0 rgba(255,255,255,0.14)';
 // Grüne und rote Kappe (DONE, DELETE): in jedem Skin dieselbe dunkle Signalfarbe, darum überall die helle, deckende
 // Schrift der Akzent-Kappen.
 const SIGNAL = { gruen: GRAVUR_AKZENT, rot: GRAVUR_AKZENT };
@@ -218,7 +226,10 @@ export const GRAVUR = {
  * (`docs/design/produktbibel/farbvarianten.py`); hier die Live-Farben darüber, als CSS-Variablen auf dem Rahmen
  * (Rahmen.tsx). Akzent = derselbe Farbton wie die Walze im Release-Film (`docs/release-film/scripts/geraet.py`, RAUM).
  * Gravur je Pad-Farbe nach der Helligkeit der Kappe im jeweiligen Skin. */
-export const SKINS = ['silver', 'butter', 'sage'] as const;
+// BUTTER und SAGE sind entfallen (Willi 2026-11-29, XMAS-Update 1.2.0: „die hat wahrscheinlich bisher noch nicht mal
+// jemand bemerkt“); eine gespeicherte Wahl fällt auf SILVER zurück (`setupEinsetzen`). XMAS (Willi 2026-11-30, Entwurf
+// „Tannenbaum“): Bilder aus `docs/design/xmas-skin/xmas_tanne.py`.
+export const SKINS = ['silver', 'xmas'] as const;
 export type Skin = (typeof SKINS)[number];
 function skinFarben(akzent: string, led: string, glut: [string, string, string, string], gravuren: Record<keyof typeof GRAVUR, string>) {
   const werte: Record<string, string> = {
@@ -235,12 +246,10 @@ export const SKIN_FARBEN: Record<Skin, Record<string, string>> = {
   // SILVER: Silber/Graphit/Cognac, Signalorange (v10-Orange; Leuchten wie Lauf 14, C10)
   silver: skinFarben('#FF5A1F', '#FF7A3A', ['rgba(255,110,40,0.85)', 'rgba(255,90,31,0.35)', 'rgba(255,120,50,0.95)', 'rgba(255,90,31,0.55)'],
     { hell: GRAVUR_DUNKEL, hellorange: GRAVUR_DUNKEL, orange: GRAVUR_ORANGE, dunkel: GRAVUR_HELL, ...SIGNAL }),
-  // BUTTER: Pastellgelb/Graphit/Blau — normale und Akzent-Pads dunkel, darum helle Schrift
-  butter: skinFarben('#21B4D9', '#4CC6E8', ['rgba(60,195,235,0.85)', 'rgba(33,180,217,0.35)', 'rgba(75,205,240,0.95)', 'rgba(33,180,217,0.55)'],
-    { hell: GRAVUR_HELL, hellorange: GRAVUR_DUNKEL, orange: GRAVUR_AKZENT, dunkel: GRAVUR_HELL, ...SIGNAL }),
-  // SAGE: Hellgrau/Grün — Akzent-Pads dunkelgrün, darum helle Schrift
-  sage: skinFarben('#21D983', '#4CE39C', ['rgba(60,225,150,0.85)', 'rgba(33,217,131,0.35)', 'rgba(75,232,162,0.95)', 'rgba(33,217,131,0.55)'],
-    { hell: GRAVUR_DUNKEL, hellorange: GRAVUR_DUNKEL, orange: GRAVUR_AKZENT, dunkel: GRAVUR_HELL, ...SIGNAL }),
+  // XMAS: Tannengrün/Gold/Rot — Signalfarbe Weihnachtsrot wie Reglerkappen und SET, Leuchten warm wie eine Lichterkette;
+  // Pads weiß (dunkle Schrift), Champagner (dunkle Schrift), Rot (Creme), Tannengrün (Gold).
+  xmas: skinFarben('#F2363D', '#FFC24D', ['rgba(255,196,84,0.85)', 'rgba(255,170,50,0.35)', 'rgba(255,210,110,0.95)', 'rgba(255,180,60,0.55)'],
+    { hell: GRAVUR_DUNKEL, hellorange: GRAVUR_DUNKEL, orange: GRAVUR_CREME, dunkel: GRAVUR_GOLD, ...SIGNAL }),
 };
 
 // SVG-Attribute der Bilder im Display.

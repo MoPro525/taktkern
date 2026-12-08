@@ -10,17 +10,17 @@ type V = ReturnType<Maschine['renderVals']>;
 interface Taste { label: string; slash?: string; shiftLabel?: string; led: number; gedrueckt: boolean; down: () => void; up: () => void }
 interface Zustand { view: string; padMode: string; shift: boolean; playing: boolean; rec: boolean; sel: number; overlay: string | null; pressed?: string; page: string; masterSeite?: unknown }
 
-/** Taste → [Funktion ohne SHIFT, Funktion mit SHIFT]. SHIFT + CHORD ist KEY (F15, Willi 2026-11-27). */
+/** Taste → [Funktion ohne SHIFT, Funktion mit SHIFT] (XMAS-Update 1.2.0, Regel 1: STEP·KIT, CHORD·KEY). */
 const EBENEN: Record<string, [string, string | null]> = {
-  PLAY: ['spiel', 'spuren'], CHORD: ['akkord', 'tonart'], EDIT: ['bearbeiten', 'teil'], MUTE: ['stumm', 'solo'],
-  KIT: ['kit', 'sample'], FX: ['spurfx', 'fx'], SOUND: ['sound', 'formen'], MIX: ['mix', 'master'],
+  PLAY: ['spiel', 'spuren'], STEP: ['step', 'kit'], EDIT: ['bearbeiten', 'teil'], MUTE: ['stumm', 'solo'],
+  CHORD: ['akkord', 'tonart'], FX: ['spurfx', 'fx'], SOUND: ['sound', 'formen'], MIX: ['mix', 'master'],
 };
 const TASTE_VON: Record<string, string> = {};
 for (const [k, [ohne, mit]] of Object.entries(EBENEN)) { TASTE_VON[ohne] = k; if (mit) TASTE_VON[mit] = k; }
 const gegenstueck = (funktion: string, shift: boolean) => EBENEN[TASTE_VON[funktion]][shift ? 1 : 0] ?? funktion;
 const ANSICHTEN = ['spur', 'alle', 'song', 'projekt', 'setup'];
 /** Funktionen, deren Liste über dem Display liegt, bis ANSICHT sie ausblendet. */
-const LISTEN = ['sound', 'sample', 'spurfx', 'master'];
+const LISTEN = ['sound', 'spurfx', 'master'];
 const FUNKTIONEN = Object.keys(TASTE_VON);
 const TASTEN = Object.keys(EBENEN);
 

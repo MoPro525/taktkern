@@ -205,7 +205,7 @@ fn k1_resonanz_und_frequenz_des_formen_filters_gleiten() {
         })
         .ok();
     };
-    // RESONANZ auf voll: Ihr Pegelausgleich (×0,24) sprang vorher sofort.
+    // RESONANZ auf voll: Ihr Pegelausgleich (seit B4 ×0,49, vorher ×0,24) sprang vorher sofort.
     let (vor, nach) = um_eine_aenderung(&|st| form(st, 0.0, 0.9), &|st| form(st, 1.0, 0.9), 4_800);
     let alt = spitze(&vor, 0, 4_320, 4_800);
     let erste = spitze(&nach, 0, 0, 48);
@@ -215,7 +215,7 @@ fn k1_resonanz_und_frequenz_des_formen_filters_gleiten() {
         "kein Sprung: {erste} bei vorher {alt}"
     );
     assert!(
-        ende < alt * 0.35 && ende > alt * 0.15,
+        ende < alt * 0.6 && ende > alt * 0.4,
         "am Ende leiser: {ende} bei {alt}"
     );
     // FREQUENZ zu: der Ton (1 kHz) verschwindet allmählich hinter dem Tiefpass.

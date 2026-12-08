@@ -438,7 +438,9 @@ const STEREO_VERSATZ: usize = 23;
 const RUECKKOPPLUNG: f32 = 0.84;
 const DAEMPFUNG: f32 = 0.25;
 const EINGANG: f32 = 0.015;
-const AUSGANG: f32 = 3.0;
+// B6 (Effekt-Prüfung, Willi 2026-11-30): 6 dB mehr Raum (vorher 3,0) — REVERB 100 liegt jetzt etwa 6 dB unter dem
+// Klang statt 12; wie bei B5/B7 gilt das auch für alte Projekte.
+const AUSGANG: f32 = 6.0;
 /// Längste VORVERZÖGERUNG (Regler 100).
 pub const VOR_MAX_S: f32 = 0.2;
 /// Mittlere Kammlänge der Freeverb-Abstimmung in Sekunden (1378 Frames bei 44,1 kHz) — für die Nachhallzeit.

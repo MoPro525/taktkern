@@ -1,11 +1,13 @@
 // Bedienung · DRUMS, Kit-Pads, Kick-Spuren, Drums zusammenkleben, eigene Kits, Drum-Listen.
 // Jedes Verhalten bis zu den Befehlen, die beim Klangmotor ankommen. Lauf und Befund stehen im Titel des Blocks.
 import { describe, expect, it } from 'vitest';
+import { zeileVonEigenemKit } from './klanglisten';
+import type { Stand } from './typen';
 import { Maschine } from './maschine';
 import { befehleAus, FORM_GRUND, kennung, klangWahl, ORDNER, rolle, SOUNDS, spurFxListe, type JsBefehl, type Spur } from './musik';
 import { FELDER } from './projekt';
 import { F, PAD } from '../design';
-import { befehle, drehen, fertig, neu, taste, v, z } from './bedien-hilfe';
+import { befehle, drehen, fertig, neu, taste, v, z, kitOeffnen } from './bedien-hilfe';
 
 // Die Funktion DRUMS gibt es seit F15 (Willi 2026-11-27) nicht mehr: PLAY zeigt auf einer Drum-Spur dieselben Kit-Pads.
 describe('D3 · Kit-Pads in PLAY (Lauf 13, D15–D16)', () => {
@@ -81,7 +83,7 @@ describe('Lauf 13, T2 (Regeln D15–D16): 16 Pads in SPIEL auf einer Kit-Spur', 
   it('jede Ansicht hat 16 Pads (eine Pad-Geometrie, D15)', () => {
     const f = neu();
     for (const t of ['PLAY', 'CHORD', 'EDIT', 'MUTE', 'KIT', 'FX', 'SOUND', 'MIX']) {
-      taste(f.m, t);
+      if (t === 'KIT') kitOeffnen(f.m); else taste(f.m, t);
       expect(v(f.m).pads.length).toBe(16);
     }
   });
@@ -163,7 +165,7 @@ describe('Lauf 6, T3 · „Drums zusammenkleben“ als Kit-Einstellung (K6)', ()
 describe('Lauf 7, T15 · KIT-Seite und eigene Kits (D4)', () => {
   const kitSeite = (m: Maschine, sel = 0) => {
     m.setState({ sel });
-    taste(m, 'KIT'); // KIT
+    kitOeffnen(m); // KIT
     m.setState({ page: 'modus' });
   };
   // Lauf 9, T11: Der Kit-Editor ist in FORMEN (Abschnitte auf MODUS); DECAY/DJ-FILTER auf KLANG, LAUTST. auf SPUR. PAN
@@ -252,7 +254,8 @@ describe('Lauf 7, T15 · KIT-Seite und eigene Kits (D4)', () => {
     const { m } = neu();
     kitSeite(m, 2);
     pad(m, 'LOAD KIT');
-    expect(m.state.overlay).toBe(null); // ohne eigene Kits keine leere Liste
+    expect(m.state.overlay).toBe('kits'); // F25: öffnet auch ohne eigene Kits, oben die fertigen
+    m.setState({ overlay: null });
     kdrehen(m, 'TUNE', 3);
     kdrehen(m, 'PAN', 10);
     kdrehen(m, 'LEVEL', 55);
@@ -335,7 +338,7 @@ describe('Lauf 9, T13 · D17 eigene Kits umbenennen und löschen', () => {
     const m = mitKits();
     expect(m.state.overlay).toBe('kits');
     expect(v(m).pads.slice(0, 2).map((p: { main: string }) => p.main)).toEqual(['RENAME', 'DELETE']);
-    expect(m.state.kitSel).toBe(1); // auf dem geladenen
+    expect(m.state.kitSel).toBe(zeileVonEigenemKit(m.state, 1)); // auf dem geladenen
     v(m).next();
     v(m).toggle();
     expect(m.state).toMatchObject({ kitName: 'DREI', overlay: null });
@@ -352,7 +355,7 @@ describe('Lauf 9, T13 · D17 eigene Kits umbenennen und löschen', () => {
     expect(kits(m)).toEqual(['EINS', 'ZWEIX', 'DREI']);
     expect(m.state).toMatchObject({ kitName: 'ZWEIX', overlay: 'kits' });
     // Name eines anderen Kits: abgelehnt, die Eingabe bleibt offen.
-    m.setState({ kitSel: 0 });
+    m.setState({ kitSel: zeileVonEigenemKit(m.state, 0) });
     pad(m, 'RENAME');
     m.setState({ nameEd: { ...m.state.nameEd!, chars: 'DREI        '.split('') } });
     fertig(m);
@@ -360,7 +363,7 @@ describe('Lauf 9, T13 · D17 eigene Kits umbenennen und löschen', () => {
     expect(kits(m)).toEqual(['EINS', 'ZWEIX', 'DREI']);
   });
 
-  it('LÖSCHEN fragt nach (zweites Tippen); ein anderes Kit im Rad bricht ab; das letzte schließt die Liste', () => {
+  it('LÖSCHEN fragt nach (zweites Tippen); ein anderes Kit im Rad bricht ab; nach dem letzten bleiben die fertigen Kits', () => {
     const m = mitKits();
     pad(m, 'DELETE');
     expect(m.state.toast).toEqual({ l: 'DELETE ZWEI?', v: 'TAP AGAIN' });
@@ -373,7 +376,8 @@ describe('Lauf 9, T13 · D17 eigene Kits umbenennen und löschen', () => {
     expect(m.state.toast).toEqual({ l: 'DREI', v: 'DELETED' });
     for (const _ of [0, 1]) { pad(m, 'DELETE'); pad(m, 'DELETE'); }
     expect(kits(m)).toEqual([]);
-    expect(m.state.overlay).toBe(null);
+    expect(m.state.overlay).toBe('kits'); // F25: die fertigen Kits bleiben in der Liste
+    expect(v(m).listRows.map((r: { name: string }) => r.name)).not.toContain('USER');
   });
 
   it('Abschluss-Prüfung: die LÖSCHEN-Nachfrage endet mit Moduswechsel, Ansichtswechsel und Rad (hin und zurück)', () => {
@@ -457,3 +461,73 @@ describe('D1–D3 (Willi 2026-10-27) · Drum-Listen: nur das zuletzt gewählte G
     expect(FELDER).toContain('drumGenre');
   });
 });
+
+describe('F25 (Willi 2026-11-30) · fertige Kits unter KIT › LOAD KIT', () => {
+  const pad = (m: Maschine, n: string) => v(m).pads.find((p: { main: string }) => p.main === n)!.down();
+  const ALPH = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-';
+  const offen = (kits: Stand['kits'] = []) => {
+    const { m } = neu();
+    m.setState({ kits, padMode: 'kit', shift: true, sel: 0 });
+    pad(m, 'LOAD KIT');
+    return m;
+  };
+
+  it('öffnet auch ohne eigene Kits; oben PRESETS mit den fertigen Kits, markiert ist das erste', () => {
+    const m = offen();
+    expect(m.state.overlay).toBe('kits');
+    expect(v(m).ctxLeft).toBe('KITS');
+    const zeilen = v(m).listRows.map((r: { mark: string; name: string; tag: string }) => [r.mark + r.name, r.tag]);
+    expect(zeilen.slice(0, 4)).toEqual([['‹ BACK', ''], ['■PRESETS', ''], ['808 CLASSIC', 'PRESET'], ['RHYTHM 78', 'PRESET']] /* F24: die Klassiker gleich hinter 808 */);
+    expect(m.state.kitSel).toBe(1);
+  });
+
+  it('SET lädt ein fertiges Kit auf die Spuren 1–8 (Teile in Grundstellung) und schließt die Liste', () => {
+    const m = offen();
+    v(m).toggle();
+    expect(m.state).toMatchObject({ kitName: '808 CLASSIC', overlay: null });
+    expect(m.state.tracks.slice(0, 8).map((t: Spur) => kennung(t.sound, 0))).toEqual(
+      ['r808-kick', 'r808-snare', 'r808-clap', 'r808-hat-closed', 'r808-hat-open', 'r808-tom-lo', 'r808-rim', 'r808-cowbell'].map((x) => 'fischer-tr808-kit/' + x));
+    expect(m.state.tracks[2]).toMatchObject({ pan: 0, vol: 80, form: FORM_GRUND });
+    expect(m.state.toast).toEqual({ l: 'KIT LOADED', v: '808 CLASSIC' });
+  });
+
+  it('fertige Kits lassen sich nicht umbenennen oder löschen (PRESET KIT)', () => {
+    const m = offen();
+    pad(m, 'RENAME');
+    expect([m.state.overlay, m.state.toast]).toEqual(['kits', { l: '808 CLASSIC', v: 'PRESET KIT' }]);
+    pad(m, 'DELETE');
+    pad(m, 'DELETE');
+    expect([m.state.overlay, m.state.kitLoesch, m.state.toast]).toEqual(['kits', null, { l: '808 CLASSIC', v: 'PRESET KIT' }]);
+  });
+
+  it('eigene Kits stehen unter USER nach den fertigen; SAVE KIT und Umbenennen mit dem Namen eines fertigen Kits melden NAME TAKEN', () => {
+    const slot = { sound: SOUNDS.DRUMS[0], pan: 0, vol: 80, decay: 100, form: { ...FORM_GRUND } };
+    const m = offen([{ name: 'MEINS', slots: Array(8).fill(slot) }]);
+    m.setState({ kitSel: zeileVonEigenemKit(m.state, 0) - 1 });
+    expect(v(m).listRows.map((r: { mark: string; name: string }) => r.mark + r.name)).toContain('■USER');
+    m.setState({ kitSel: zeileVonEigenemKit(m.state, 0) });
+    expect(v(m).listRows.find((r: { name: string }) => r.name === 'MEINS')!.tag).toBe('USER');
+    pad(m, 'RENAME');
+    m.setState({ nameEd: { ...m.state.nameEd!, chars: 'TRAP        '.split('') } });
+    fertig(m);
+    expect(m.state.toast).toEqual({ l: 'RENAME', v: 'NAME TAKEN' });
+    m.setState({ overlay: null, nameEd: null });
+    pad(m, 'SAVE KIT');
+    for (const [i, ch] of [...'TRAP'].entries()) { if (i) v(m).next(); v(m).onWheel({ target: { value: String(ALPH.indexOf(ch)) } }); }
+    fertig(m);
+    expect(m.state.toast).toEqual({ l: 'SAVE KIT', v: 'NAME TAKEN' });
+    expect(m.state.kits.map((k: { name: string }) => k.name)).toEqual(['MEINS']);
+  });
+});
+
+describe('F24 (Willi 2026-11-30) · klassische Drumcomputer als Kits Analog 78 und Analog 606', () => {
+  it('beide im Genre ANALOG 808/909; ganze Kits legen Kick, Snare, Hats, Tom und Rim auf die richtigen Spuren', async () => {
+    const { default: ordner } = await import('../../../assets/klang-ordner.json');
+    expect([ordner.drums.kits['a78-kit' as keyof typeof ordner.drums.kits], ordner.drums.kits['a606-kit' as keyof typeof ordner.drums.kits]]).toEqual(['ANALOG 808/909', 'ANALOG 808/909']);
+    const a606 = (spur: number) => kennung('Kit Analog 606 · 80s analog', spur);
+    expect([0, 1, 3, 4, 5, 6].map(a606)).toEqual(['a606-kick', 'a606-snare', 'a606-hat-closed', 'a606-hat-open', 'a606-tom-lo', 'a606-rim'].map((x) => 'a606-kit/' + x));
+    const a78 = (spur: number) => kennung('Kit Analog 78 · rhythm box', spur);
+    expect([0, 1, 3, 4, 6, 7].map(a78)).toEqual(['a78-kick', 'a78-snare', 'a78-hat-closed', 'a78-open-cymbal', 'a78-rim', 'a78-maracas'].map((x) => 'a78-kit/' + x));
+  });
+});
+

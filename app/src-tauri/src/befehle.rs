@@ -24,6 +24,14 @@ pub(super) fn unison_grund() -> u8 {
     1
 }
 
+pub(super) fn unison_cent_grund() -> u8 {
+    motor::formen::UNISON_CENT as u8
+}
+
+pub(super) fn lfo_einblende_grund() -> u16 {
+    motor::formen::LFO_EINBLENDE_MS
+}
+
 /// Wo ein Pedal sitzt (Feld `ort` des Befehls `pedal`).
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -242,6 +250,12 @@ pub(super) enum JsBefehl {
         zufall_start: f32,
         #[serde(default, rename = "zufallFilter")]
         zufall_filter: f32,
+        /// F27: UNISON-Verstimmung in Cent und Einblende des Vibratos in Sekunden; fehlt = wie vor F27.
+        #[serde(default = "unison_cent_grund", rename = "unisonCent")]
+        unison_cent: u8,
+        /// Millisekunden.
+        #[serde(default = "lfo_einblende_grund", rename = "lfoEinblende")]
+        lfo_einblende: u16,
     },
     /// PAN einer Spur −1…+1 (Lauf 7, T15).
     Pan {
@@ -529,6 +543,8 @@ impl From<JsBefehl> for Befehl {
                 zufall_lautst,
                 zufall_start,
                 zufall_filter,
+                unison_cent,
+                lfo_einblende,
             } => {
                 use motor::formen::{FilterTyp, LfoForm, LfoZiel, SchleifeArt, Stimmen};
                 Befehl::Form {
@@ -559,6 +575,7 @@ impl From<JsBefehl> for Befehl {
                             1 => LfoForm::Dreieck,
                             2 => LfoForm::Rechteck,
                             3 => LfoForm::Saege,
+                            4 => LfoForm::SaegeAb,
                             _ => LfoForm::Sinus,
                         },
                         drive,
@@ -590,6 +607,8 @@ impl From<JsBefehl> for Befehl {
                         zufall_lautst,
                         zufall_start,
                         zufall_filter,
+                        unison_cent,
+                        lfo_einblende_ms: lfo_einblende,
                     },
                 }
             }

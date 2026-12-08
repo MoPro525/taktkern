@@ -261,6 +261,8 @@ fn render(k: &std::collections::HashMap<String, Arc<Klang>>, block: usize) -> Ve
         teil: None,
         spur: 8,
         form: motor::formen::Form {
+            // F27: mit der Grundstellung blendet das Vibrato über `LFO_EINBLENDE_MS` ein (an den Frames der Stimme
+            // gezählt) — dieser Fall prüft damit auch die Einblende auf Blockgleichheit.
             lfo_ziel: motor::formen::LfoZiel::Tonhoehe,
             lfo_tempo: 4,
             lfo_tiefe: 0.1,

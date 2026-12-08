@@ -20,6 +20,37 @@ type Taste = V['fkShift'];
  * dreistelligem Tempo ganz lesbar bleiben. */
 const eng = (s: string) => s.replace(/ → /g, '→');
 
+/** F18 (Willi 2026-11-29, Reddit-Feedback): Der Name der markierten Listenzeile läuft langsam durch, wenn er nicht
+ * passt (Vorbild Laufschrift am Autoradio und am MPC-Browser): stehen, nach links bis zum Ende, stehen, von vorn. Die
+ * anderen Zeilen bleiben, wie sie sind (abgeschnitten mit „…“). */
+const LAUF_PX_JE_S = 24, LAUF_PAUSE_MS = 1200;
+function ListenName({ text, an }: { text: string; an: boolean }) {
+  const aussen = useRef<HTMLSpanElement>(null), innen = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const a = aussen.current, i = innen.current;
+    if (!an || !a || !i || typeof i.animate !== 'function') return;
+    const weg = i.scrollWidth - a.clientWidth;
+    if (weg <= 1) return;
+    const fahrt = (weg / LAUF_PX_JE_S) * 1000, dauer = fahrt + 2 * LAUF_PAUSE_MS;
+    const anim = i.animate(
+      [
+        { transform: 'translateX(0)', offset: 0 },
+        { transform: 'translateX(0)', offset: LAUF_PAUSE_MS / dauer },
+        { transform: `translateX(${-weg}px)`, offset: (LAUF_PAUSE_MS + fahrt) / dauer },
+        { transform: `translateX(${-weg}px)`, offset: 1 },
+      ],
+      { duration: dauer, iterations: Infinity, easing: 'linear' },
+    );
+    return () => anim.cancel();
+  }, [text, an]);
+  if (!an) return <span style={css(STIL.listenNameFest)}>{text}</span>;
+  return (
+    <span ref={aussen} data-lauf style={css(STIL.listenNameFest + '; text-overflow:clip')}>
+      <span ref={innen} style={{ display: 'inline-block' }}>{text}</span>
+    </span>
+  );
+}
+
 /** Bedienfläche an ihrem Rechteck (x, y, Breite, Höhe) der Front. */
 const lage = (r: number[]): React.CSSProperties => ({ position: 'absolute', left: r[0], top: r[1], width: r[2], height: r[3], pointerEvents: 'auto' });
 /** Zone als Ebene über die ganze Front; nur ihre Bedienflächen nehmen Berührungen an. */
@@ -50,6 +81,8 @@ function tourRechtecke(G: Geraet, z: { teil?: string; stopp?: number; taste?: st
     case 'play': return [G.tasten.play.teil];
     case 'rec': return [G.tasten.rec.teil];
     case 'shift': return [G.shift.teil];
+    case 'vor': return [G.tasten.vor.teil];
+    case 'zurueck': return [G.tasten.zurueck.teil];
     default: return [];
   }
 }
@@ -280,6 +313,9 @@ export function Maschine({ v }: { v: V }) {
           <div data-zone="inhalt" style={css(STIL.inhalt)}>
             {v.showSeq && (
               <div style={css(STIL.spalteVerteiltFest)}>
+                {/* Willi, Build 58: Liegt das Ziel der Tour in einem Takt, den das Raster gerade nicht zeigt, zeigt eine Zeile
+                    am Rand dorthin. */}
+                {v.rasterPfeil && !v.rasterPfeil.unten && <div data-zone="rasterpfeil" className="tour-soll" style={css(STIL.rasterPfeil)}>{v.rasterPfeil.text}</div>}
                 {v.rows.map((row, r) => (
                   <div key={r} style={css(STIL.taktzeileFest, { row })}>
                     <span style={css(STIL.taktNummer, { row })}>{row.num}</span>
@@ -299,6 +335,7 @@ export function Maschine({ v }: { v: V }) {
                     ))}
                   </div>
                 ))}
+                {v.rasterPfeil && v.rasterPfeil.unten && <div data-zone="rasterpfeil" className="tour-soll" style={css(STIL.rasterPfeil)}>{v.rasterPfeil.text}</div>}
               </div>
             )}
             {v.showAll && (
@@ -333,9 +370,9 @@ export function Maschine({ v }: { v: V }) {
             {v.showList && (
               <div style={css(STIL.liste)}>
                 {v.listRows.map((li, i) => (
-                  <div key={i} data-wahl={li.bg !== 'transparent' || undefined} style={css(STIL.listenZeile, { li })}>
+                  <div key={i} data-wahl={li.bg !== 'transparent' || undefined} style={v.tour && !v.tour.klein ? { ...css(STIL.listenZeile, { li }), ...css(STIL.listenZeileEng) } : css(STIL.listenZeile, { li })}>
                     <span style={css(STIL.listenMarke)}>{li.mark}</span>
-                    <span style={css(STIL.listenNameFest)}>{li.name}</span>
+                    <ListenName text={li.name} an={li.bg !== 'transparent'} />
                     <span style={css(STIL.listenTag)}>{li.tag}</span>
                   </div>
                 ))}
@@ -470,7 +507,7 @@ export function Maschine({ v }: { v: V }) {
               />
             </div>
             <button aria-label="Forward" {...mitDruck('vor', { onPointerDown: taste(v.next) })} style={{ ...css(STIL.pfeilTaste), ...lage(G.tasten.vor.teil) }}></button>
-            <button aria-label="Set or load (Shift: undo)" {...mitDruck('set', { onPointerDown: taste(v.toggle) })} style={{ ...css(STIL.setTasteFest), ...lage(G.tasten.set.teil) }}></button>
+            <button aria-label="Set or load (Shift: undo)" {...mitDruck('set', { onPointerDown: taste(() => { v.toggle(); v.setHalten(); }), onPointerUp: v.setLos, onPointerLeave: v.setLos, onPointerCancel: v.setLos /* F23 */ })} style={{ ...css(STIL.setTasteFest), ...lage(G.tasten.set.teil) }}></button>
           </div>
           <div style={DURCH}>
             <div style={DURCH}>

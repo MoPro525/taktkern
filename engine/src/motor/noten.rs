@@ -3,6 +3,10 @@
 
 use super::*;
 
+/// F27 (Effekt-Prüfung, Willi 2026-11-30): Verstärkung je UNISON-Stimme bei 1–4 Stimmen. `1/√n` rechnete das Panorama
+/// nicht ein (2 Stimmen waren 2 dB leiser als eine); genau ist 1/√(Summe der Quadrate der Verstärkungen eines Kanals).
+const UNISON_PEGEL: [f32; 4] = [1.0, 0.894, 0.667, 0.583];
+
 impl Motor {
     /// Schlägt eine Note an; gibt die Stimme zurück, die sie spielt (für die LOCK-Werte des Steps).
     pub fn note_an(&mut self, a: Anschlag, gleiten_s: f32) -> Option<usize> {
@@ -117,8 +121,8 @@ impl Motor {
             self.wegwerfen(Some(klang));
             return None;
         }
-        // UNISON (T10): 1–4 Stimmen, gleichmäßig um ±15 Cent verstimmt und im Panorama verteilt, zusammen so laut wie
-        // eine (1/√n). Mit einer Stimme unverändert (bitgleich).
+        // UNISON (T10): 1–4 Stimmen, gleichmäßig um ±`unison_cent` (Grundstellung 15) verstimmt und im Panorama verteilt, zusammen so laut wie
+        // eine (`UNISON_PEGEL`, mit Panorama gerechnet). Mit einer Stimme unverändert (bitgleich).
         let n = form.unison.clamp(1, 4) as usize;
         // Lauf 13 (B35): Zufall dieser Note für GRANULAR und ZUFALL — aus dem Seed des Projekts, Spur, Ton und der
         // Songposition des Anschlags in 1/64 Sechzehnteln (wie die Chance der Steps: gleich bei jedem Abspielen und im
@@ -196,7 +200,7 @@ impl Motor {
         }
         if n > 1 {
             let x = u as f32 / (n - 1) as f32 * 2.0 - 1.0;
-            self.stimmen[frei].verstimmen(x * crate::formen::UNISON_CENT, 1.0 / (n as f32).sqrt());
+            self.stimmen[frei].verstimmen(x * form.unison_cent as f32, UNISON_PEGEL[n - 1]);
             self.stimmen[frei].pan = x * crate::formen::UNISON_BREITE;
         }
         frei

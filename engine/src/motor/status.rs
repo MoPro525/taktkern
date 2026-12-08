@@ -95,6 +95,9 @@ pub struct Steuerung {
 
 impl Steuerung {
     /// Schickt einen Befehl. Bei voller Warteschlange kommt er zurück (die Bedienung versucht es erneut).
+    // Ausnahme (F27): `Befehl::Form` ist mit UNISON-Cent und Vibrato-Einblende 130 statt 128 Byte groß. Der Befehl geht
+    // als Wert durch den lock-freien Ring zum Audio-Thread; eine Box würde dort Speicher freigeben (AGENTS.md, Rust-Regeln).
+    #[allow(clippy::result_large_err)]
     pub fn senden(&mut self, b: Befehl) -> Result<(), Befehl> {
         self.aufraeumen();
         match &b {

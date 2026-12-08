@@ -57,6 +57,10 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+        # F19 (XMAS-Update 1.2.0): Link taktkern://tour für das In-App-Event (die geltende Info.plist trägt es schon).
+        CFBundleURLTypes:
+          - CFBundleURLName: de.mopro.groovebox
+            CFBundleURLSchemes: [taktkern]
         CFBundleShortVersionString: 0.1.0
         CFBundleVersion: "0.1.0"
     entitlements:

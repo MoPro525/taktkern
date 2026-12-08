@@ -97,8 +97,8 @@ pub fn begrenzt(w: PedalWerte) -> PedalWerte {
 #[derive(Debug, Clone, Copy, Default)]
 struct HartKanal {
     hoch1: Hoch,
-    hoch2: [Hoch; 2],
-    runter2: [Runter; 2],
+    hoch2: Hoch,
+    runter2: Runter,
     runter1: Runter,
     tp: [f32; 2],
 }
@@ -122,6 +122,8 @@ pub(crate) struct PedalZustand {
     hart: [HartKanal; 2],
     trocken: [[f32; 2]; 16],
     i: usize,
+    /// A1: Übergang vom unverzögerten Eingang nach dem Leeren und beim Ausschalten (HARD DRIVE).
+    einlauf: crate::effekte::Einlauf,
     /// Einblenden: offen (ein Schlag läuft) und die Verstärkung 0–1; dazu eine träge Hüllkurve, gegen die ein neuer
     /// Anschlag auffällt, und wie viele Frames nach einem Anschlag noch geschlossen wird bzw. kein neuer zählt.
     auf: bool,
@@ -150,6 +152,7 @@ impl PedalZustand {
             hart: [HartKanal::default(); 2],
             trocken: [[0.0; 2]; 16],
             i: 0,
+            einlauf: crate::effekte::Einlauf::default(),
             auf: false,
             tor: 0.0,
             traeg: 0.0,
@@ -277,6 +280,8 @@ pub(crate) fn hart(z: &mut PedalZustand, daten: &mut [f32], menge: f32, werte: P
         // (Der Faktor gleicht aus, dass eine abgeschnittene Welle lauter ist als eine runde gleicher Höhe.)
         let aus = if z.pegel < STILL { 0.0 } else { bezug * 0.55 };
         let alt = z.trocken[(z.i + 16 - TROCKEN) % 16];
+        let jetzt = *frame;
+        let gew = z.einlauf.gewicht(TROCKEN as u32, rate, menge);
         z.trocken[z.i] = *frame;
         z.i = (z.i + 1) % 16;
         for (c, x) in frame.iter_mut().enumerate() {
@@ -284,7 +289,7 @@ pub(crate) fn hart(z: &mut PedalZustand, daten: &mut [f32], menge: f32, werte: P
             let a = kn.hoch1.schritt(*x / bezug);
             let mut vier = [0.0f32; 4];
             for (j, &y) in a.iter().enumerate() {
-                let b = kn.hoch2[j].schritt(y);
+                let b = kn.hoch2.schritt(y);
                 vier[j * 2] = b[0];
                 vier[j * 2 + 1] = b[1];
             }
@@ -295,8 +300,8 @@ pub(crate) fn hart(z: &mut PedalZustand, daten: &mut [f32], menge: f32, werte: P
                 *s = kn.tp[1];
             }
             let h = [
-                kn.runter2[0].schritt(vier[0], vier[1]),
-                kn.runter2[1].schritt(vier[2], vier[3]),
+                kn.runter2.schritt(vier[0], vier[1]),
+                kn.runter2.schritt(vier[2], vier[3]),
             ];
             let nass = kn.runter1.schritt(h[0], h[1]);
             for v in kn.tp.iter_mut() {
@@ -304,7 +309,8 @@ pub(crate) fn hart(z: &mut PedalZustand, daten: &mut [f32], menge: f32, werte: P
                     *v = 0.0;
                 }
             }
-            *x = alt[c] + menge * (nass * aus - alt[c]);
+            let y = alt[c] + menge * (nass * aus - alt[c]);
+            *x = jetzt[c] + gew * (y - jetzt[c]);
         }
     }
 }
@@ -426,15 +432,18 @@ mod tests {
         // Lehre K1/K3: Menge bei 1 % fast unverändert — über das ganze Raster der Regler.
         let ein = schlag(180.0, 0.4, 0.4, 24_000);
         for (name, f, verz) in ALLE {
+            // A1: MIX 0 ist der unverzögerte Eingang (auch bei HARD DRIVE, dessen sauberer Weg sonst verzögert läuft).
             let aus = rechnen(f, ein.clone(), 0.0, [0.5, 0.5, 0.5]);
-            for i in verz..24_000 {
-                assert_eq!(aus[i * 2], ein[(i - verz) * 2], "{name} MIX 0, Frame {i}");
+            for i in 0..24_000 {
+                assert_eq!(aus[i * 2], ein[i * 2], "{name} MIX 0, Frame {i}");
             }
+            // Mit MIX nach dem Einlauf (A1: Verzögerung, dann 5 ms Blende) verzögert.
+            let ab = if verz > 0 { verz + 260 } else { 0 };
             for a in RASTER {
                 for b in RASTER {
                     for c in RASTER {
                         let aus = rechnen(f, ein.clone(), 0.01, [a, b, c]);
-                        let diff: Vec<f32> = (verz..24_000)
+                        let diff: Vec<f32> = (ab..24_000)
                             .map(|i| aus[i * 2] - ein[(i - verz) * 2])
                             .collect();
                         assert!(

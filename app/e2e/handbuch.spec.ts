@@ -1,6 +1,5 @@
-import { expect, test } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
-import { bereit, nachweisOrdner } from './hilfe';
+import { expect, test, bereit, nachweisOrdner } from './hilfe';
 
 // F13 (Willi 2026-11-28): SETUP › MANUAL ist der letzte Eintrag der SETUP-Liste; SET zeigt in der App das Handbuch-PDF
 // (Apples PDF-Ansicht). Im Browser gibt es die Ansicht nicht: das Display sagt „ONLY ON IPHONE“. Bilder nach

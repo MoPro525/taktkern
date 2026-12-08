@@ -2,16 +2,18 @@
 // und Pads samt dem, was ein Tipp oder Dreh auslöst. Jedes Bild ruft `anzeige` neu; sie hält selbst nichts fest.
 import { F, PAD, S, SKINS } from '../design';
 import type { Formbild, Liste, Pad, ReglerDef, Wertereignis, Zeilenzusatz, Zelle } from './anzeige-typen';
-import { CATS, ORDNER_PADS, eigenVon, eintragKlang, ersterKlang, genreUmschalten, istKlang, kitSampleListe, ordnerVon, waehlbar } from './klanglisten';
+import { CATS, ORDNER_PADS, gruppeVon, eigenVon, eintragKlang, ersterKlang, genreUmschalten, istKlang, istWerkKit, kitSampleListe, kitVonZeile, kitZeilen, ordnerVon, waehlbar, zeileVonEigenemKit } from './klanglisten';
+import { setupWahl } from './season';
 import { LOCK_SEITEN } from './konstanten';
-import { ALPH, ARP_TEMPI, CONDS, COND_MARK, EDIT_ACTIONS, EDIT_PAD, EXPORT_WAHL, FILTER_TYPEN, FORM_AB, GRUNDTON_MAX, GRUNDTON_MIN, HELP_TOPICS, KEYS_BOTTOM, KEYS_TOP, KEY_MODES, KIT_ACTIONS, KIT_SPUREN, LAGE, LEERER_NAME, LFO_FORMEN, LFO_TEMPI_N, LFO_ZIELE, MODUS_OF, NAME_PADS, OR, PAD_NAMES, PAGES_FIXED, PEGEL_MIN, PFX, REC_LEN, ROOTS, SAMPLE_AKTIONEN, SCALES, SCHWELLE_MAX, SCHWELLE_MIN, SETUP_VORZ, SFX, SPIELARTEN, TEMPO_F, VIEWS, VIEW_NAMES, aufnahmeZeilen, counterpart, hzText, padStyle, pegelHoehe, tickTop, zeitText } from './konstanten';
+import { keyOfMode, ALPH, ARP_TEMPI, CONDS, COND_MARK, EDIT_ACTIONS, EDIT_PAD, EXPORT_WAHL, FILTER_TYPEN, FORM_AB, GRUNDTON_MAX, GRUNDTON_MIN, HELP_TOPICS, KEYS_BOTTOM, KEYS_TOP, KEY_MODES, KIT_ACTIONS, KIT_SPUREN, LAGE, LEERER_NAME, LFO_FORMEN, LFO_TEMPI_N, LFO_ZIELE, MODUS_OF, NAME_PADS, OR, PAD_NAMES, PAGES_FIXED, PEGEL_MIN, PFX, REC_LEN, ROOTS, SAMPLE_AKTIONEN, SCALES, SCHWELLE_MAX, SCHWELLE_MIN, SETUP_VORZ, SFX, SPIELARTEN, TEMPO_F, VIEWS, VIEW_NAMES, aufnahmeZeilen, counterpart, hzText, padStyle, pegelHoehe, tickTop, zeitText } from './konstanten';
 import { formbild, raumbild } from './formbild';
 import type { Maschine } from './maschine';
 import type { AkkordWahl, Eintrag, Lk, Note, Spur, StimmFx, TeilSpur } from './musik';
-import { AKKORD_GRUND, BRUECHE, CREDITS, ECHO_GRUND, ECHO_ZEITEN, FORM_GRUND, PEDALE, mitDrumPedalen, mitPedalen, pedalDrums, pedalPreset, pedalSumme, pedalVon, pedalWerte, pedalLock, drumMixLock, summeMenge, INTERVALLE, INTERVALLE_KURZ, LOCK_SCHLUESSEL, MASTER_FX, MASTER_PLAETZE, OPEN_SOURCE, RAUM_GRUND, SCHLEIFE_ARTEN, SLOT_ORDNER, STIMMEN_NAMEN, STIMMUNG_MAX, VERSATZ_MS, VORSCHUB_NAMEN, akkordGrundton, akkordName, akkordToene, dreiklangToene, fehlendeSamples, formEinsetzen, frequenzHz, glideSek, harmonieQuelle, istStimmFx, istVocals, kategorieVon, kornJeSek, kornSek, lizenzZeilen, miniBruch, nachhallSek, padTon, releaseSek, slotName, stimmFxAnzeige, stimmWerte, takeVersatz, takesVon, taktSteps, teilName, toeneRuecken, tonBereich, tonName, tonZeitSek, vocoderKandidaten, vocoderQuelle, vorSek, weiterAkkorde, zeitQuadrat, zuschlaegeEinrechnen } from './musik';
+import { decaySek, lfoTiefe, AKKORD_GRUND, BRUECHE, CREDITS, ECHO_GRUND, ECHO_ZEITEN, FORM_GRUND, PEDALE, mitDrumPedalen, mitPedalen, pedalDrums, pedalPreset, pedalSumme, pedalVon, pedalWerte, pedalLock, drumMixLock, summeMenge, INTERVALLE, INTERVALLE_KURZ, LOCK_SCHLUESSEL, MASTER_FX, MASTER_PLAETZE, OPEN_SOURCE, RAUM_GRUND, SCHLEIFE_ARTEN, SLOT_ORDNER, STIMMEN_NAMEN, STIMMUNG_MAX, VERSATZ_MS, VORSCHUB_NAMEN, akkordGrundton, akkordName, akkordToene, dreiklangToene, fehlendeSamples, formEinsetzen, frequenzHz, glideSek, harmonieQuelle, istStimmFx, istVocals, kategorieVon, kornJeSek, kornSek, lizenzZeilen, miniBruch, nachhallSek, padTon, releaseSek, slotName, stimmFxAnzeige, stimmWerte, takeVersatz, takesVon, taktSteps, teilName, toeneRuecken, tonBereich, tonName, tonZeitSek, vocoderKandidaten, vocoderQuelle, vorSek, weiterAkkorde, zeitQuadrat, zuschlaegeEinrechnen } from './musik';
 import { OKT_MAX, akkordWerte, kitSlot, lockSicht, locksAn, mitTon, oktaveVon, owners, sichtbareNoten, slotSetzen, stepGrenze, teilNameVon } from './noten';
-import { APP_NAME, AUDIO_PUFFER, BEWERTEN, HANDBUCH, HELL, HELLIGKEIT, HILFE, INFO, SETUP_ITEMS, SKIN, TASTEN_LICHT, TOUR, VERSION, WERKSEINSTELLUNG } from './setup';
-import { KAPITEL, SCHRITTE, imKapitel, istZeigen, zieleVon } from './tour';
+import { AUDIO_PUFFER, BEWERTEN, HANDBUCH, HELL, HELLIGKEIT, HILFE, INFO, SETUP_ITEMS, SKIN, TASTEN_LICHT, TOUR, INFO_KOPF, WERKSEINSTELLUNG } from './setup';
+import { imKapitel, istZeigen, sollVon, zieleVon } from './tour';
+import { TOUREN } from './touren';
 import type { Aenderung, Klangzeile, NameEingabe } from './typen';
 
 export function anzeige(self: Maschine) {
@@ -27,6 +29,7 @@ export function anzeige(self: Maschine) {
   const ordnerListe = ordnerVon(st, st.cat), ordnerNr = Math.max(0, Math.min(st.ordner || 0, ordnerListe.length - 1)), ordnerJetzt = ordnerListe[ordnerNr] || { name: '—', eintraege: [] };
   const list = ordnerJetzt.eintraege; // App (Lauf 8, B13): der gewählte Unterordner, Zwischenzeilen (Genre) inklusive
   const smpListe = kitSampleListe(st); // Lauf 15 (B33): KIT › SAMPLE WÄHLEN mit den eigenen Samples
+  const kitListe = kitZeilen(st); // F25: KIT › LOAD KIT, fertige Kits oben, eigene darunter
   const anySolo = Object.keys(st.solo).length > 0;
   // App (Lauf 9): Der Motor meldet den laufenden Teil und seinen Anfang (`tStart`); `tracks` zeigt immer ihn.
   const TL = st.teile[st.teil], tLaenge = self.teilLaenge(st.teil), tPos = Math.max(0, st.g - (st.tStart || 0));
@@ -35,7 +38,7 @@ export function anzeige(self: Maschine) {
   function audible(i: number) { return !TL.mute[i] && (!anySolo || !!st.solo[i]); }
   function active(i: number) { if (!st.playing || !audible(i)) return false; return !!T[i].notes[pos(T[i])]; }
   // Listen von SOUND/SPUR-FX liegen über dem Display, bis ANSICHT gedrückt wird (ANSICHT bestimmt immer das Display).
-  const overlay = st.aufnahme ? 'aufnahme' /* Lauf 15: BEREIT/LÄUFT steht vor allem anderen im Display */ : st.overlay ? st.overlay : st.view === 'projekt' ? 'projekt' /* App: Ansicht PROJEKT zeigt die Projekt-Liste (Lauf 6) */ : st.view === 'setup' ? 'setup' /* Lauf 9: Stellung SETUP */ : (!st.ovHide && (st.padMode === 'sound' || st.padMode === 'sample') ? 'sound' : (!st.ovHide && st.padMode === 'spurfx' ? 'spurfx' : (!st.ovHide && st.padMode === 'master' && (!st.masterSeite || (st.masterSeite !== 'hall' && st.masterSeite !== 'echo') /* F11: bei einem Pedal bleibt die Liste der Summen-Effekte stehen */) ? 'master' : null)));
+  const overlay = st.aufnahme ? 'aufnahme' /* Lauf 15: BEREIT/LÄUFT steht vor allem anderen im Display */ : st.overlay ? st.overlay : st.view === 'projekt' ? 'projekt' /* App: Ansicht PROJEKT zeigt die Projekt-Liste (Lauf 6) */ : st.view === 'setup' ? 'setup' /* Lauf 9: Stellung SETUP */ : (!st.ovHide && st.padMode === 'sound' ? 'sound' : (!st.ovHide && st.padMode === 'spurfx' ? 'spurfx' : (!st.ovHide && st.padMode === 'master' && (!st.masterSeite || (st.masterSeite !== 'hall' && st.masterSeite !== 'echo') /* F11: bei einem Pedal bleibt die Liste der Summen-Effekte stehen */) ? 'master' : null)));
   const playPos = pos(tr);
   const keyRoot = ROOTS[st.root];
   // Lauf 9, T6: Pad-Töne aus der Tonart des Projekts.
@@ -125,7 +128,7 @@ export function anzeige(self: Maschine) {
       }
       groups.push({ cells: cells });
     }
-    rows.push({ num: String(r + 1), numColor: r === curBar ? OR : F.displayGrau, opacity: r * B >= tr.len ? 0.3 : 1, groups: groups });
+    rows.push({ takt: r, num: String(r + 1), numColor: r === curBar ? OR : F.displayGrau, opacity: r * B >= tr.len ? 0.3 : 1, groups: groups });
   }
   // ---------- Display: Bild der FORMEN (Lauf 9, T11; Wellenform seit Lauf 8, B12; Vorbild Digitakt/MPC/Digitone) ----------
   // SAMPLE: Wellenform mit Ausschnitt und Hüllkurve; HÜLLKURVE: ADSR; FILTER: Kurve über 20 Hz … 20 kHz; BEWEGUNG:
@@ -164,7 +167,7 @@ export function anzeige(self: Maschine) {
   }
   // F12: Solange das Feld des Rundgangs offen ist, zeigen Listen, ALL und SONG nur so viele Zeilen, wie über dem Feld
   // Platz haben, und die gewählte Zeile steht darin: Das Feld verdeckt nie, was gerade gewählt ist (Willi 2026-11-28).
-  const tourOffen = !!st.tourFrage || (!!st.tour && !st.tourKlein);
+  const tourOffen = !!st.tourFrage || !!st.xmasFrage || !!st.tourWeiterFrage || (!!st.tour && !st.tourKlein);
   // ---------- Display: ALLE ----------
   const alleRows = T.map(function (t, i) {
     const p = pos(t), barStart = Math.floor(p / B) * B, o2 = owners(sichtbareNoten(t)), cells = [];
@@ -178,7 +181,12 @@ export function anzeige(self: Maschine) {
       bg: i === st.sel ? F.displayHell : 'transparent', fg: i === st.sel ? F.displayGrund : (ART[i] === 'leer' ? F.leerSchrift : F.displayHell),
       pick: function () { self.setState({ sel: i, view: 'spur', kitWahl: null }); } };
   });
-  const alleAb = tourOffen ? Math.max(0, Math.min(st.sel - 3, alleRows.length - 7)) : 0, allRows = tourOffen ? alleRows.slice(alleAb, alleAb + 7) : alleRows;
+  // Beim Vorhören in der Tour (Schritt mit `wandern`) blättert das Fenster mit jedem Takt weiter: 1–7, 8–14, 10–16
+  // (Willi, Build 58: man sah nur die Spuren 1 bis 7).
+  const tourJetzt = st.tour ? TOUREN[st.tour.t].schritte[st.tour.i] : null;
+  const alleWandern = tourOffen && !!tourJetzt && !!tourJetzt.wandern && !!st.playing;
+  const alleAb = !tourOffen ? 0 : alleWandern ? [0, 7, alleRows.length - 7][Math.floor(tPos / B) % 3] : Math.max(0, Math.min(st.sel - 3, alleRows.length - 7));
+  const allRows = tourOffen ? alleRows.slice(alleAb, alleAb + 7) : alleRows;
   // ---------- Display: SONG (Lauf 9: Liste der Teile) ----------
   function teilWaehlen(i: number) {
     if (i < 0 || i >= st.teile.length) return;
@@ -377,12 +385,13 @@ export function anzeige(self: Maschine) {
         ['TUNE', (fw.tune > 0 ? '+' : '') + fw.tune, fw.tune, -STIMMUNG_MAX, STIMMUNG_MAX, fs('tune')] /* Hotfix B43 (H2): ±24 */,
         ['REVERSE', fw.rev ? 'ON' : 'OFF', fw.rev, 0, 1, fs('rev')] /* für alle Klänge (Befund 14) */],
       [['ATTACK', zeitText(zeitQuadrat(fw.att)), fw.att, 0, 100, fs('att')],
-        ['DECAY', dk >= 100 ? 'NATURAL' : dk + '', dk, 0, 100, function (v: number) { self.updTrack(st.sel, function (t) { t.knobs = Object.assign({}, t.knobs, { DECAY: v }); }); }],
-        ['SUSTAIN', fw.sus + '%', fw.sus, 0, 100, fs('sus')], ['RELEASE', fw.rel >= 100 ? 'NATURAL' : zeitText(releaseSek(fw.rel) as number), fw.rel, 0, 100, fs('rel')]],
+        // B13 (Effekt-Prüfung, Willi 2026-11-30): DECAY zeigt die Zeit bis zur Stille wie ATTACK und RELEASE.
+        ['DECAY', dk >= 100 ? 'NATURAL' : zeitText(decaySek(dk)), dk, 0, 100, function (v: number) { self.updTrack(st.sel, function (t) { t.knobs = Object.assign({}, t.knobs, { DECAY: v }); }); }],
+        ['SUSTAIN', dk >= 100 ? '—' /* B13: wirkt erst mit DECAY unter NATURAL */ : fw.sus + '%', fw.sus, 0, 100, fs('sus')], ['RELEASE', fw.rel >= 100 ? 'NATURAL' : zeitText(releaseSek(fw.rel) as number), fw.rel, 0, 100, fs('rel')]],
       [['TYPE', FILTER_TYPEN[fw.typ], fw.typ, 0, 2, fs('typ')], ['CUTOFF', hzText(frequenzHz(fw.freq)), fw.freq, 0, 100, fs('freq')],
         ['RESONANCE', fw.reso + '%', fw.reso, 0, 100, fs('reso')], ['ENV AMT', fw.fenv + '%', fw.fenv, 0, 100, fs('fenv')]],
-      [['TARGET', LFO_ZIELE[fw.lziel], fw.lziel, 0, 2, fs('lziel')], ['RATE', LFO_TEMPI_N[fw.ltempo], fw.ltempo, 0, 6, fs('ltempo')],
-        ['DEPTH', fw.ltiefe ? fw.ltiefe + '%' : 'OFF', fw.ltiefe, 0, 100, fs('ltiefe')], ['WAVE', LFO_FORMEN[fw.lform], fw.lform, 0, 3, fs('lform')]],
+      [['TARGET', LFO_ZIELE[fw.lziel], fw.lziel, 0, 2, fs('lziel')], ['RATE', st.meter && fw.ltempo < 3 ? ['64 STEPS', '32 STEPS', '16 STEPS'][fw.ltempo] /* B13: in 3/4 und 6/8 ist das kein Takt */ : LFO_TEMPI_N[fw.ltempo], fw.ltempo, 0, LFO_TEMPI_N.length - 1, fs('ltempo')],
+        ['DEPTH', fw.ltiefe ? (fw.lziel === 0 ? '±' + Math.round(1200 * lfoTiefe(fw.ltiefe)) + ' CT' /* F27: Vibrato in Cent */ : Math.max(1, Math.round(100 * lfoTiefe(fw.ltiefe))) + '%') : 'OFF', fw.ltiefe, 0, 100, fs('ltiefe')], ['WAVE', LFO_FORMEN[fw.lform], fw.lform, 0, LFO_FORMEN.length - 1, fs('lform')]],
       [['DRIVE', fw.drive ? fw.drive + '%' : 'OFF', fw.drive, 0, 100, fs('drive')], ['BITCRUSH', fw.crush ? fw.crush + '%' : 'OFF', fw.crush, 0, 100, fs('crush')], strich('—'), strich('—')],
       [einmalSchlag ? strich('MONO/POLY') : ['MONO/POLY', ['SOUND', 'MONO', 'POLY'][fw.mono], fw.mono, 0, 2, fs('mono')],
         // GLIDE wirkt nur einstimmig (Befund 16).
@@ -398,7 +407,7 @@ export function anzeige(self: Maschine) {
         ['CURVE', fw.pkurve ? fw.pkurve + '%' : 'LINEAR', fw.pkurve, 0, 100, fs('pkurve')], strich('—')],
       [['MODE', SCHLEIFE_ARTEN[fw.sart], fw.sart, 0, 2, fs('sart')], ['START', fw.sstart + '%', fw.sstart, 0, 99, fs('sstart')],
         ['LENGTH', fw.slaenge + '%', fw.slaenge, 1, 100, fs('slaenge')], ['X-FADE' /* ÜBERBLENDEN */, fw.sblende ? fw.sblende + '%' : 'OFF', fw.sblende, 0, 100, fs('sblende')]],
-      [['PITCH', fw.zton ? fw.zton + '%' : 'OFF', fw.zton, 0, 100, fs('zton')], ['LEVEL', fw.zlaut ? fw.zlaut + '%' : 'OFF', fw.zlaut, 0, 100, fs('zlaut')],
+      [['PITCH', fw.zton ? (lfoTiefe(fw.zton) < 1 / 12 ? '±' + Math.max(1, Math.round(1200 * lfoTiefe(fw.zton))) + ' CT' : '±' + (12 * lfoTiefe(fw.zton)).toFixed(1) + ' ST') /* B9: quadratisch, Cent bzw. Halbtöne */ : 'OFF', fw.zton, 0, 100, fs('zton')], ['LEVEL', fw.zlaut ? fw.zlaut + '%' : 'OFF', fw.zlaut, 0, 100, fs('zlaut')],
         ['START', fw.zstart ? fw.zstart + '%' : 'OFF', fw.zstart, 0, 100, fs('zstart')], ['FILTER', fw.zfilter ? fw.zfilter + '%' : 'OFF', fw.zfilter, 0, 100, fs('zfilter')]]
     ];
     encDefs = formSeiten[ab];
@@ -463,7 +472,8 @@ export function anzeige(self: Maschine) {
     ];
   } else if (page === 'setup') {
     const si0 = SETUP_ITEMS[st.setupSel], sv = st.setup[st.setupSel];
-    encDefs = ([['VALUE', si0.v[sv], sv, 0, Math.max(1, si0.v.length - 1), function (v: number) { const x = st.setup.slice(); x[st.setupSel] = Math.min(v, si0.v.length - 1); self.setState({ setup: x }); }, 'VALUE · ' + si0.n]] as ReglerDef[]).concat(dash(['—', '—', '—']));
+    const sn = setupWahl(st, st.setupSel); /* Season: ohne Freischaltung kein XMAS unter SKIN */
+    encDefs = ([['VALUE', si0.v[sv], sv, 0, Math.max(1, sn - 1), function (v: number) { const x = st.setup.slice(); x[st.setupSel] = Math.min(v, sn - 1); self.setState({ setup: x }); }, 'VALUE · ' + si0.n]] as ReglerDef[]).concat(dash(['—', '—', '—']));
   } else if (page === 'leer') {
     encDefs = dash(['—', '—', '—', '—']);
   } else if (page === 'projekt') {
@@ -491,7 +501,7 @@ export function anzeige(self: Maschine) {
   else if (mitlauf !== null) encDefs = encDefs.map(function (e): ReglerDef { const f = e[5]; return [e[0], e[1], e[2], e[3], e[4], function (v: number) { self.mitlaufDreh(f, v, mitlauf, e[0]); }]; });
   if (sichtStep !== null) { tr = trGrund; fo = foGrund; dk = dkGrund; }
   // Lauf 15 (Regel 11): In SOUND › SAMPLE stellt Regler 1 den Grundton des markierten Samples (MELODIE), auf jeder Seite.
-  const mSmp = ((st.padMode === 'sound' || st.padMode === 'sample') && CATS[st.cat] === 'SAMPLE' && list[st.sel2] && list[st.sel2].sample) || null;
+  const mSmp = (st.padMode === 'sound' && CATS[st.cat] === 'SAMPLE' && list[st.sel2] && list[st.sel2].sample) || null;
   if (mSmp && !st.aufnahme) encDefs = ([mSmp.art === 'melodie'
     ? ['ROOT', tonName(mSmp.grundton).join(''), mSmp.grundton, GRUNDTON_MIN, GRUNDTON_MAX, function (v: number) { const x = (self.state.samples || []).find(function (y) { return y.id === mSmp.id; }); if (x && x.grundton !== v) self.sampleAendern(Object.assign({}, x, { grundton: v })); }]
     : ['ROOT', 'ONE-SHOT', 0, 0, 1, noop]] as ReglerDef[]).concat(encDefs.slice(1));
@@ -526,7 +536,7 @@ export function anzeige(self: Maschine) {
     if (st.aufnahme) self.aufnahmeEnde(false);
     // Gegenprüfung Lauf 9, Befund 3 (FEHLER 72): Das Loslassen eines Pads aus dem alten Modus kommt nie an —
     // gehaltene Pads und offene Aufnahmen enden mit dem Wechsel.
-    self.allesVerklingen(); self._aufnahme = {}; self._offen = {};
+    self.allesVerklingen(); self._aufnahme = {}; self._offen = {}; self.stepHaltEnde() /* F22: ein liegendes Step-Pad endet */;
     // Lauf 10 (B25): die Seite der alten Funktion merken, dann fährt der Schieber zur Seite der neuen.
     const seiten = Object.assign({}, st.seiten), alt = self.seiteDerFunktion(st);
     if (alt) seiten[st.padMode] = alt;
@@ -534,41 +544,53 @@ export function anzeige(self: Maschine) {
     // In PROJEKT/SETUP fährt der Schieber nicht; die neue Funktion bekommt ihre Seite für die Rückkehr gemerkt.
     if ((st.view === 'projekt' || st.view === 'setup') && !seiten[m]) seiten[m] = ziel;
     const p: Aenderung = { seiten: seiten, padMode: m, masterSeite: null /* Lauf 12, T5 */, overlay: null, ovHide: false, nameEd: null, newConfirm: false, projFrage: null, teilFrage: false, formFrage: false, eigenFrage: null, kitLoesch: null, sampleLoesch: null /* Lauf 15 */, takeLoesch: null /* Lauf 16 */, held: {} /* App: gehaltene PUNCH-IN-Pads lassen beim Moduswechsel los (Prüfbefund 1, Lauf 5) */, hold: null /* App (Lauf 8, Gegenprüfung Befund 2): ein gehaltenes SPIEL-Pad endet mit dem Moduswechsel — sonst blieb `hold` und jede weitere Bedienung verschmolz zu einer Rückgängig-Stufe */ };
-    // F15: SAMPLE zeigt die Kategorie SAMPLE mit ihrem ersten Eintrag.
-    if (m === 'sample') { const ci = CATS.indexOf('SAMPLE'), os = ordnerVon(st, ci); Object.assign(p, { cat: ci, ordner: 0, sel2: os.length ? ersterKlang(os[0].eintraege) : 0 }); }
+    // Regel 2: die Funktion der ersten Ebene merken (dorthin kehrt die Spurwahl über TRACK zurück, wenn es STEP war).
+    const k1 = keyOfMode(m); if (k1 && KEY_MODES[k1][0] === m) p.ebene1 = m;
     self.setState(p);
     if (st.view !== 'projekt' && st.view !== 'setup') self.seiteFahren(ziel);
   }
   // ---- F12 · Rundgang ----
-  const tourSchritt = st.tour ? SCHRITTE[st.tour.i] : null;
+  const tourDef = st.tour ? TOUREN[st.tour.t] : null, tourSchritt = st.tour && tourDef ? tourDef.schritte[st.tour.i] : null;
   // NEXT statt SKIP: Tipps, die nur erklären, und Tipps zum Umschauen. Umrandet ist NEXT bei einem Erklär-Tipp nach
   // 5 Sekunden, beim Umschauen, sobald das Ziel erreicht ist, spätestens nach 10 (`tourReif`; Willi 2026-11-28). Ist
   // NEXT umrandet, ist es das einzige gezeigte Ziel; sonst sind es die Bedienteile, die der Schritt verlangt.
   const tourNext = !!tourSchritt && !!st.tour && (istZeigen(tourSchritt) || !!tourSchritt.vonHand);
   const tourFertig = tourNext && !!st.tour && (!!st.tourReif || (!!tourSchritt && !!tourSchritt.vonHand && !!st.tour.ok));
   const tourVerlangt = tourSchritt ? zieleVon(tourSchritt, st) : [];
-  const tourZiele = !tourSchritt || overlay === 'name' ? [] : tourFertig ? [{ teil: 'next' as const }] : tourVerlangt;
+  const tourZiele = !tourSchritt ? [] : tourFertig ? [{ teil: 'next' as const }] : tourVerlangt;
   // Einrasten (Willi 2026-11-28): Läuft der Rundgang, wirkt nur, was der Tipp verlangt (`tourVerlangt`, dazu `darf`).
   // Die Bedienwege, die SKIP und BACK selbst gehen (`_tourIn`), bleiben frei.
   const tourAn = !!tourSchritt && !self._tourIn;
   const tourDarf = tourSchritt && tourSchritt.darf ? tourSchritt.darf : [];
   const tourTeil = function (t: string) { return tourVerlangt.some(function (z) { return z.teil === t; }) || tourDarf.some(function (d) { return d === t || (d === 'regler' && t.indexOf('regler') === 0); }); };
   // Das Rad gehört auch dann dazu, wenn gerade SET dran ist (wer zu weit gedreht hat, dreht zurück).
+  // Bei einem Step, der gehalten wird, nennt der Schritt das Rad erst, wenn er liegt (sonst wechselte es in STEP die Spur).
   const tourRad = tourTeil('rad') || tourTeil('set');
   const tourPad = function (i: number, name: string) { return tourVerlangt.some(function (z) { return z.pad === i || (typeof z.pad === 'string' && z.pad === name); }); };
+  /** Ein Step-Pad, das gehalten wird (STEP): Halten wählt den Step, ein kurzer Tipp setzt oder löscht dann nichts. */
+  const tourStepHalten = function (i: number) { return st.padMode === 'step' && tourVerlangt.some(function (z) { return z.pad === i && (!!z.halten || !!z.los); }); };
   /** Im Rundgang: `fn` wirkt nur, wenn der Tipp dieses Bedienteil verlangt; sonst kommt der Schatten. */
   function nur<A extends unknown[]>(frei: boolean, fn: (...a: A) => void): (...a: A) => void {
     if (!tourAn) return fn;
     return frei ? function (...a: A) { fn(...a); self.tourRege(); } : function () { self.tourFalsch(); };
   }
   const tourSteps = tourZiele.filter(function (z) { return z.step !== undefined; }).map(function (z) { return z.step as number; });
+  const tourSoll = tourSchritt ? sollVon(tourSchritt, st) : [];
   // Die Zeilen des Rundgangs im Display: Kapitel und Schritt, zwei Zeilen Anweisung, Tippflächen (Ausnahme von „alles
   // ohne Display“). `ziel` = diese Tippfläche blinkt.
-  const tourAnzeige = st.tourFrage
+  // Weihnachts-Fenster (season.ts, Regeln 2–3): einmal beim ersten Start mit 1.2.0 in der Season.
+  const tourAnzeige = st.xmasFrage
+    ? { kopf: 'XMAS UPDATE', klein: false, dunkel: false, zeilen: ['THE XMAS SKIN IS ON', 'TOUR: BUILD A CHRISTMAS SONG'],
+      knoepfe: [{ label: 'START', ziel: false, tun: function () { self.xmasStarten(); } }, { label: 'SWITCH SKIN', ziel: false, tun: function () { self.xmasSkinWechseln(); } }, { label: 'DISMISS', ziel: false, tun: function () { self.xmasAblehnen(); } }] }
+    : st.tourWeiterFrage && st.tourStand.stelle
+    // Weitermachen (Regel 3 bei `tourWaehlen` in maschine.ts): das Kapitel, in dem man war, beim Namen.
+    ? { kopf: 'XMAS TOUR', klein: false, dunkel: false, zeilen: ['YOU STOPPED IN ' + TOUREN[st.tourStand.stelle.tour].kapitel[st.tourStand.stelle.kap], 'CONTINUE THERE OR START OVER?'],
+      knoepfe: [{ label: 'CONTINUE', ziel: false, tun: function () { self.tourFortsetzen(); } }, { label: 'RESTART', ziel: false, tun: function () { self.tourVonVorn(); } }, { label: 'DISMISS', ziel: false, tun: function () { self.tourWeiterAblehnen(); } }] }
+    : st.tourFrage
     ? { kopf: 'TOUR', klein: false, dunkel: false, zeilen: ['GUIDED TOUR: BUILD YOUR FIRST OWN BEAT', 'NEW TO DEVICES LIKE THIS? START HERE'],
       knoepfe: [{ label: 'START', ziel: false, tun: function () { self.tourAnnehmen(); } }, { label: 'DISMISS', ziel: false, tun: function () { self.tourAblehnen(); } }] }
-    : tourSchritt && st.tour
-      ? { kopf: KAPITEL[tourSchritt.kap] + ' ' + imKapitel(st.tour.i).join('/'), klein: !!st.tourKlein, dunkel: !!st.tourDunkel, zeilen: tourSchritt.zeilen,
+    : tourSchritt && tourDef && st.tour
+      ? { kopf: tourDef.kapitel[tourSchritt.kap] + ' ' + imKapitel(tourDef, st.tour.i).join('/'), klein: !!st.tourKlein, dunkel: !!st.tourDunkel, zeilen: tourSchritt.zeilen,
         knoepfe: [
           { label: 'BACK', ziel: false, tun: function () { self.tourZurueck(); } },
           { label: tourNext ? 'NEXT' : 'SKIP', ziel: tourFertig, tun: function () { self.tourWeiter(); } },
@@ -592,10 +614,13 @@ export function anzeige(self: Maschine) {
         self.setState({ pressed: null });
         if (k === 'SHIFT') {
           const ns = !st.shift, nm = counterpart(st.padMode, ns);
+          // Erst SHIFT, dann die Funktion: Wer auf die neue Funktion wartet (ein Tipp der Tour merkt sich dann den Stand
+          // für BACK und fürs Ergänzen), sieht SHIFT und Funktion zusammenpassend, nie die neue Funktion mit altem SHIFT.
+          self.setState({ shift: ns });
           if (nm !== st.padMode) setMode(nm);
           // Lauf 13 (B8; Gegenprüfung Befund 5): der Hebel klingt, wenn er umlegt — an und aus verschieden.
           if (self.props.hebel) self.props.hebel(ns);
-          self.setState({ shift: ns }); return;
+          return;
         }
         const m = KEY_MODES[k] && KEY_MODES[k][st.shift ? 1 : 0];
         if (m) setMode(m);
@@ -609,6 +634,39 @@ export function anzeige(self: Maschine) {
     return tourAn ? Object.assign(k, { down: nur(frei, k.down), up: frei ? k.up : function () { /* gesperrt */ } }) : k;
   };
   const fkTop = KEYS_TOP.map(tourTaste), fkBottom = KEYS_BOTTOM.map(tourTaste), fkShift = tourTaste(['SHIFT', '']); // Lauf 9: SHIFT eigene Taste
+  // ---------- STEP (XMAS-Update 1.2.0, F22, Regeln 3–9; Vorbild Step-Tasten von Roland TR, Elektron, Novation Circuit) ----------
+  // Die 16 Pads sind die Steps des Takts am Cursor. F28 (Regeln 2, 3; Willi 2026-12-01): Das Rad wählt die Spur, alle 16
+  // (Vorbild Roland TR: Instrument wählen, Steps tippen); auf einer melodischen Spur setzt ein Tipp den zuletzt gewählten
+  // der 14 Töne der PLAY-Pads (mit ihrer Oktave), gewählt mit dem Rad bei gehaltenem Step (`stepTonDrehen`).
+  const istStepDrum = function (i: number) { return (ART[i] !== 'melodie' && i < 8) || ART[i] === 'schlag'; };
+  const stepDrum = istStepDrum(st.sel);
+  const tonIdxVon = function (i: number) { return Math.max(0, Math.min(13, (st.stepTon || {})[i] || 0)); };
+  const tonVon = function (i: number, k: number) { return Math.max(0, Math.min(127, padTon(k, st.root, st.scale) + 12 * oktaveVon(st, i))); };
+  const stepTonIdx = tonIdxVon(st.sel), stepTon = tonVon(st.sel, stepTonIdx);
+  const stepTakte = Math.max(1, Math.ceil(tr.len / B));
+  /** Der Takt, den Pads und Raster zeigen: der am Cursor, auf einer kürzeren Spur ihr letzter. */
+  const sichtTakt = Math.min(curBar, stepTakte - 1);
+  // Willi, Build 58 (7, 11, 13, 21): Mit offenem Tour-Feld passen vier Takte über das Feld (eingeklappt sechs). Das
+  // Raster folgt dann dem Cursor wie sonst auch; liegt das Ziel des Schritts (der umrandete Step, sonst die leicht
+  // leuchtenden) nah genug, sind beide zu sehen. Sonst zeigt eine Zeile am Rand in seine Richtung (▼ BAR 7).
+  const rasterSicht = tourOffen ? 4 : st.tour && st.tourKlein ? 6 : 8;
+  const zielTakt = !st.tour ? null : tourSteps.length ? Math.floor(tourSteps[0] / B) : tourSoll.length ? Math.floor(tourSoll[0] / B) : null;
+  let rasterAb = 0, rasterZeilen = 8, rasterPfeil: { unten: boolean; text: string } | null = null;
+  if (rasterSicht < 8) {
+    const c = sichtTakt, lo = zielTakt === null ? c : Math.min(c, zielTakt), hi = zielTakt === null ? c : Math.max(c, zielTakt);
+    const klemmen = function (w: number, n: number) { return Math.max(0, Math.min(w, 8 - n)); };
+    if (hi - lo < rasterSicht) {
+      rasterZeilen = rasterSicht;
+      // Ein Takt Luft über dem oberen der beiden, wenn er noch Platz hat.
+      rasterAb = klemmen(hi - lo <= rasterSicht - 2 && lo > 0 ? lo - 1 : lo, rasterSicht);
+    } else {
+      rasterZeilen = rasterSicht - 1;
+      const unten = (zielTakt as number) > c;
+      rasterAb = klemmen(unten ? c : c - rasterZeilen + 1, rasterZeilen);
+      rasterPfeil = { unten: unten, text: (unten ? '▼' : '▲') + ' BAR ' + ((zielTakt as number) + 1) };
+    }
+  }
+  const stepWahl = stepDrum ? String(st.sel + 1).padStart(2, '0') + ' ' + trName : tonName(stepTon).join('');
   // ---------- Pads ----------
   let drumSpur = false, akVor = null as number | null; // nur in AKKORD gesetzt (Pads und Kontextzeile)
   const pads: Pad[] = []; // Lauf 13 (D15): immer 16 Pads in vier Reihen, eine Pad-Geometrie
@@ -693,6 +751,26 @@ export function anzeige(self: Maschine) {
         up: function () { self.verklingen('stufe:' + k); } }));
     });
   }
+  // STEP (Regeln 3–8): Reihe für Reihe von oben links die Steps des Takts am Cursor; jede Reihe ist ein Viertel (in 3/4
+  // und 6/8 bleibt die letzte Reihe dunkel). Gesetzt = orange, das Ende einer langen Note blassorange, leer = dunkel, die
+  // Abspielstelle hell. Ein Tipp setzt oder löscht, Halten wählt den Step (Cursor) für TIMING, LOCK und NOTE.
+  function stepPads() {
+    const takt = Math.min(curBar, stepTakte - 1), ohne = vocals;
+    // Ein Schlag hat die Steps, die die Taktart ihm gibt (Willi 2026-12-01): vier in 4/4 und 3/4, drei in 6/8 (zwölf
+    // Steps = vier Schläge). In 6/8 steht BEAT 2, 3, 4 also über Pad 4, 7 und 10.
+    const schlag = st.meter === 2 ? 3 : 4;
+    for (let p = 0; p < 16; p++) (function (p) {
+      const idx = takt * B + p;
+      if (ohne || p >= B || idx >= tr.len) { pads.push(base({ bg: PAD.dunkel, leer: true, tag: '', main: '', size: 9, down: noop })); return; }
+      const o = own[idx], gesetzt = o === idx, rest = o !== undefined && !gesetzt, lauf = st.playing && idx === playPos;
+      const n = gesetzt ? klingender(notes[idx] as Note) : null;
+      const name = n && !stepDrum ? (n.akk ? akkordName(n.akk.c, st.root, st.scale) : tonName(n.toene[0]).join('')) : String(p + 1);
+      pads.push(base({ bg: lauf ? PAD.hell : gesetzt ? PAD.orange : rest ? PAD.hellorange : PAD.dunkel, rahmen: idx === cur ? 3 : 0, leer: !gesetzt && !rest && !lauf,
+        tag: p === 0 ? 'BAR ' + (takt + 1) : p % schlag === 0 ? 'BEAT ' + (p / schlag + 1) : '' /* das erste Pad nennt den Takt, jeder Schlag seine Zählzeit */, main: name, size: name.length > 3 ? 12 : 16, led: lauf ? 1 : 0,
+        down: function () { self.stepDruck(idx); },
+        up: function () { self.stepLos(idx, stepDrum ? 57 : stepTon); } }));
+    })(p);
+  }
   // Reihenfolge von n Pads, Index 0 links unten (wie die SPIEL-Pads): oberste Reihe zuerst.
   function unten(n: number) { const f: number[] = []; for (let r = n / 4 - 1; r >= 0; r--) for (let c = 0; c < 4; c++) f.push(r * 4 + c); return f; }
   // Lauf 10 (B19, Willi), Lauf 13 (A2): FORMEN anspielen — Grundton, Terz, Quinte, Oktave der Tonart (Vorbild Elektron:
@@ -725,6 +803,8 @@ export function anzeige(self: Maschine) {
       self.setState({ projects: pa, projName: nm, seedVon: st.seedVon || st.projId, projId: self.props.neueId ? self.props.neueId() : st.projId + '-kopie' }); self.say(nm, 'SAVED AS'); return;
     }
     if (ed.mode === 'kit') {
+      // F25: der Name eines fertigen Kits ist vergeben (fertige Kits bleiben, wie sie ab Werk sind).
+      if (istWerkKit(nm)) { self.say('NAME TAKEN', 'SAVE KIT'); return; }
       const gleich = st.kits.findIndex(function (k) { return k.name === nm; });
       if (gleich < 0 && st.kits.length >= 99) { self.say('99 KITS', 'STORAGE FULL'); return; } // Grenze der Geräte-Datei
       if (gleich >= 0 && st.kitFrage !== nm) { self.setState({ kitFrage: nm }); self.say('PRESS DONE AGAIN', 'REPLACE KIT ' + nm + '?'); return; }
@@ -756,9 +836,9 @@ export function anzeige(self: Maschine) {
       // Lauf 9, T13 (D17): eigenes Kit umbenennen; ein Name, den ein anderes Kit trägt, geht nicht.
       const ki = ed.kit as number, alt = st.kits[ki];
       if (!alt) { self.setState({ nameEd: null, overlay: null }); return; }
-      if (st.kits.some(function (k, i) { return i !== ki && k.name === nm; })) { self.say('NAME TAKEN', 'RENAME'); return; }
+      if (istWerkKit(nm) || st.kits.some(function (k, i) { return i !== ki && k.name === nm; })) { self.say('NAME TAKEN', 'RENAME'); return; }
       const kn = st.kits.slice(); kn[ki] = Object.assign({}, alt, { name: nm });
-      self.setState({ kits: kn, kitName: st.kitName === alt.name ? nm : st.kitName, nameEd: null, overlay: 'kits', kitSel: ki });
+      self.setState({ kits: kn, kitName: st.kitName === alt.name ? nm : st.kitName, nameEd: null, overlay: 'kits', kitSel: zeileVonEigenemKit(st, ki) });
       self.say(nm, 'RENAMED'); return;
     }
     if (ed.mode === 'teil') {
@@ -792,15 +872,19 @@ export function anzeige(self: Maschine) {
   } else if (overlay === 'kits') {
     // Lauf 9, T13 (D17, Willi): Solange die Liste der eigenen Kits offen ist: SET lädt, UMBENENNEN, LÖSCHEN (★ mit
     // Nachfrage — eigene Kits liegen auf dem Gerät, Rückgängig erreicht sie nicht).
-    const kAkt = st.kits[st.kitSel], frage = kAkt && st.kitLoesch === kAkt.name;
+    // F25 (Willi 2026-11-30): fertige Kits lassen sich nicht umbenennen oder löschen — das Display sagt PRESET KIT.
+    const zAkt = kitZeilen(st)[st.kitSel], kAkt = zAkt && !zAkt.werk ? kitVonZeile(st, zAkt) : null, frage = kAkt && st.kitLoesch === kAkt.name;
+    const werkGewaehlt = !!(zAkt && zAkt.werk);
     pads.push(base({ bg: PAD.hell, tag: 'KIT', main: 'RENAME', size: 9,
-      down: function () { if (!kAkt) return; self.setState({ overlay: 'name', kitLoesch: null, nameEd: { chars: (kAkt.name + LEERER_NAME).slice(0, 12).split(''), pos: Math.min(11, kAkt.name.length), mode: 'kitname', kit: st.kitSel } }); } }));
+      down: function () { if (werkGewaehlt) { self.say('PRESET KIT', zAkt.name); return; } if (!kAkt || !zAkt || zAkt.i === undefined) return; self.setState({ overlay: 'name', kitLoesch: null, nameEd: { chars: (kAkt.name + LEERER_NAME).slice(0, 12).split(''), pos: Math.min(11, kAkt.name.length), mode: 'kitname', kit: zAkt.i } }); } }));
     pads.push(base({ bg: frage ? PAD.orange : PAD.dunkel, tag: 'KIT', main: 'DELETE', size: 9,
       down: function () {
+        if (werkGewaehlt) { self.say('PRESET KIT', zAkt.name); return; }
         if (!kAkt) return;
         if (!frage) { self.setState({ kitLoesch: kAkt.name }); self.say('TAP AGAIN', 'DELETE ' + kAkt.name + '?'); return; }
         const rest = st.kits.filter(function (k) { return k.name !== kAkt.name; });
-        self.setState({ kits: rest, kitLoesch: null, kitSel: Math.max(0, Math.min(st.kitSel, rest.length - 1)), overlay: rest.length ? 'kits' : null });
+        const neu = kitZeilen(Object.assign({}, st, { kits: rest }));
+        self.setState({ kits: rest, kitLoesch: null, kitSel: waehlbar(neu, Math.min(st.kitSel, neu.length - 1), -1), overlay: 'kits' });
         self.say('DELETED', kAkt.name);
       } }));
     for (let ki0 = 2; ki0 < 16; ki0++) pads.push(base({ bg: PAD.dunkel, leer: true, tag: '', main: '', size: 9, down: noop }));
@@ -811,7 +895,8 @@ export function anzeige(self: Maschine) {
       const on = ti === st.sel, own = owners(sichtbareNoten(t)), spielt = st.playing && audible(ti) && own[pos(t)] !== undefined; /* Prüfbefund 7: stumme Spuren leuchten nicht */
       const leer = ART[ti] === 'leer';
       pads.push(base({ bg: on ? PAD.orange : (leer ? PAD.dunkel : PAD.hell), leer: !on && leer, tag: String(ti + 1).padStart(2, '0'), main: NAMEN[ti], size: 9,
-        led: spielt ? 1 : 0, down: function () { setMode('spiel'); self.setState({ sel: ti, shift: false, kitWahl: null }); } }));
+        // XMAS-Update 1.2.0 (Regel 2): zurück nach STEP, wenn ich aus STEP kam, sonst nach PLAY.
+        led: spielt ? 1 : 0, down: function () { setMode(st.ebene1 === 'step' ? 'step' : 'spiel'); self.setState({ sel: ti, shift: false, kitWahl: null }); } }));
     });
   } else if (st.padMode === 'bearbeiten') {
     // App (Willi, Lauf 9): Teil-Aktionen, dann Spur und Takt — gewählte Spur im laufenden Teil, Takt unter dem Cursor,
@@ -847,6 +932,8 @@ export function anzeige(self: Maschine) {
       pads.push(base({ bg: isNow ? PAD.orange : (da ? PAD.hell : PAD.dunkel), leer: !da, rahmen: isQ ? 3 : 0, tag: (isQ ? '→ ' : '') + 'PART ' + (i + 1) /* Gegenprüfung Lauf 9, Befund 11: „· NÄCHSTER“ brach bei 16 um */, main: tn ? tn : da ? takteJe[i] + (takteJe[i] === 1 ? ' BAR' : ' BARS') : '—', size: tn ? 9 : 10,
         down: function () { if (!da) { self.say('EDIT · NEW PART', 'PART ' + (i + 1) + ' MISSING'); return; } teilWaehlen(i); } }));
     })(ti);
+  } else if (st.padMode === 'step') {
+    stepPads();
   } else if (st.padMode === 'spiel' && vocals) {
     takePads();
   } else if (st.padMode === 'spiel' && ((ART[st.sel] !== 'melodie' && st.sel < 8) || (ART[st.sel] === 'schlag' && st.kitWahl === st.sel))) {
@@ -1000,7 +1087,7 @@ export function anzeige(self: Maschine) {
           // App (Lauf 8, B12/B5, Willi): KIT SPEICHERN fragt nach einem Namen (Rad = Buchstabe, FERTIG = fertig, Lauf 11), leer
           // beginnend; die 8 Slots samt FORMEN gerätweit. Gleicher Name ersetzt erst nach Nachfrage.
           else if (a === 'SAVE KIT') self.setState({ overlay: 'name', nameEd: { chars: LEERER_NAME.split(''), pos: 0, mode: 'kit' }, kitFrage: null });
-          else if (a === 'LOAD KIT') { if (!st.kits.length) self.say('NONE YET', 'USER KITS'); /* App: leere Liste nicht öffnen */ else self.setState({ overlay: 'kits', kitLoesch: null, kitSel: Math.max(0, st.kits.findIndex(function (k) { return k.name === st.kitName; })) }); }
+          else if (a === 'LOAD KIT') { const kz = kitZeilen(st), gel = kz.findIndex(function (z) { return !z.kopf && z.name === st.kitName; }); self.setState({ overlay: 'kits', kitLoesch: null, kitSel: gel >= 0 ? gel : 1 }); } /* F25: öffnet immer, die fertigen Kits stehen oben */
           else if (a === 'COPY SLOT') { self.setState({ slotClip: kitSlot(T[slot]) }); self.say(NAMEN[slot], 'SLOT COPIED'); }
           else if (a === 'PASTE SLOT') { const clip = st.slotClip; if (clip) { self.updTrack(slot, function (t) { slotSetzen(t, clip); }); self.say(NAMEN[slot], 'PASTED'); } else self.say('EMPTY', 'CLIPBOARD'); }
           else if (a === 'CLEAR SLOT') { self.updTrack(slot, function (t) { t.sound = ''; }); self.say(NAMEN[slot], 'SLOT CLEARED'); }
@@ -1089,16 +1176,6 @@ export function anzeige(self: Maschine) {
       pads.push(base({ bg: on ? PAD.orange : PAD.grau, tag: 'ADVANCE', main: vn, size: 10,
         down: function () { self.akkordWahl({ vor: j }); self.say(vn, 'ADVANCE'); } }));
     });
-  } else if (st.padMode === 'sample') {
-    // F15 (Willi 2026-11-27): SAMPLE = SHIFT + KIT. Das Display zeigt die eigenen Samples (Kategorie SAMPLE); Reihe 1
-    // RECORD · IMPORT · RESAMPLE · VOCALS, Reihe 2 TYPE · NAME · DELETE · PREVIEW (Lauf 15, B33, Regel 1: bis dahin in SOUND).
-    SAMPLE_AKTIONEN.forEach(function (a, ai) {
-      const h = st.hit === 820 + ai;
-      pads.push(base({ bg: h ? PAD.orange : PAD.hell, gedrueckt: h, tag: 'SAMPLE', main: a, size: a.length > 10 ? 8 : 9,
-        down: function () { self.flash(820 + ai); self.sampleAktion(a, list[st.sel2]); } }));
-    });
-    pads.push(vorhoerPad());
-    for (let li = 8; li < 16; li++) pads.push(base({ bg: PAD.dunkel, leer: true, tag: '', main: '', size: 9, down: noop }));
   } else if (st.padMode === 'sound') {
     // Lauf 10 (B20, Willi): Eine Kategorie ohne Ordner ist dunkel und ohne Wirkung (seit Lauf 15 hat jede einen).
     CATS.forEach(function (cname, ci) {
@@ -1106,9 +1183,16 @@ export function anzeige(self: Maschine) {
       const on = ci === st.cat; pads.push(base({ bg: on ? PAD.orange : PAD.dunkel, tag: 'CATEGORY', main: cname, size: 10, down: function () { if (st.aufnahme && !on) self.aufnahmeEnde(false) /* Lauf 15: SAMPLE verlassen verwirft */; self.setState({ cat: ci, ordner: 0, sel2: ersterKlang(ordnerVon(st, ci)[0].eintraege), ovHide: false }); } }));
     });
     // App (Lauf 8, B13, Willi): untere Pads = Unterordner der Kategorie; Lauf 11 (B29): das letzte Pad ist VORHÖREN.
-    // Auch in SAMPLE (F15): die Werkzeuge liegen seit 2026-11-27 auf SHIFT + KIT.
-    const mehr = ordnerListe.length > ORDNER_PADS;
-    for (let oi = 0; oi < ORDNER_PADS; oi++) (function (o) {
+    // XMAS-Update 1.2.0 (Regel 10, wie in 1.0.0): in SAMPLE liegen dort RECORD · IMPORT · RESAMPLE · TYPE · NAME · DELETE ·
+    // VOCALS · PREVIEW; die Gruppen der Samples klappen in der Liste auf (Regel 12).
+    const mehr = ordnerListe.length > ORDNER_PADS, inSample = CATS[st.cat] === 'SAMPLE';
+    if (inSample) SAMPLE_AKTIONEN.forEach(function (a, ai) {
+      const h = st.hit === 820 + ai;
+      // „RESAMPLE“ ist das längste Wort ohne Trennstelle: eine Stufe kleiner, sonst bricht es mitten im Wort um.
+      pads.push(base({ bg: h ? PAD.orange : PAD.hell, gedrueckt: h, tag: 'SAMPLE', main: a, size: a.length > 7 ? 8 : 9,
+        down: function () { self.flash(820 + ai); self.sampleAktion(a, list[st.sel2]); } }));
+    });
+    else for (let oi = 0; oi < ORDNER_PADS; oi++) (function (o) {
       // Letztes Ordner-Pad bei mehr Ordnern: zeigt den gewählten der übrigen, ein Tipp darauf schaltet weiter.
       const bank = mehr && o === ORDNER_PADS - 1, z = bank && ordnerNr >= o ? ordnerNr : o, ord = ordnerListe[z];
       if (!ord) { pads.push(base({ bg: PAD.dunkel, leer: true, tag: '', main: '', size: 9, down: noop })); return; }
@@ -1124,7 +1208,7 @@ export function anzeige(self: Maschine) {
   // ---------- Listen ----------
   const chain = [0, 1, 2].map(function (i) { const f = tr.chain[i], m = (tr.chainMenge || [])[i]; return { mark: String(i + 1), name: f ? f.toUpperCase() : '— empty —', tag: f ? (m === undefined ? 100 : m) + '%' : '' /* App: echte Menge (Lauf 5) */, bg: 'transparent', fg: f ? F.displayHell : F.leerSchrift }; });
   const PROJ = ['NAME: ' + st.projName, 'ARTIST: ' + (st.interpret || '—') /* B60 (P2) */, 'SAVE', 'SAVE AS' /* B59 (P1) */, 'LOAD', 'DELETE' /* Willi 2026-10-25: wie LADEN */, 'NEW PROJECT', 'EXPORT WAV', 'EXPORT STEMS', 'TAP TEMPO' /* KEY liegt seit F15 auf SHIFT + CHORD */] /* Lauf 9: SETUP ist eine Stellung des ANSICHT-Schiebers */;
-  function win(items: string[], sel: number, mk?: Liste['mk'], zeilen = tourOffen ? 3 : 6, markiert = true) { const t0 = Math.max(0, Math.min(sel - (!tourOffen ? 2 : zeilen >= 3 ? 1 : 0 /* unter ‹ BACK: die gewählte Zeile und die nächste */), items.length - zeilen)); return items.slice(t0, t0 + zeilen).map(function (it, k) { const i = t0 + k, on = markiert && i === sel, m: Zeilenzusatz = mk ? mk(it, i) : {}; return { mark: m.mark || '', name: m.name || it, tag: m.tag || '', bg: on ? F.displayHell : 'transparent', fg: on ? F.displayGrund : (m.kopf === 'genre' ? F.displayGrau : F.displayHell) }; }); }
+  function win(items: string[], sel: number, mk?: Liste['mk'], zeilen = tourOffen ? 4 : 6, markiert = true) { const t0 = Math.max(0, Math.min(sel - (!tourOffen ? 2 : zeilen >= 3 ? 1 : 0 /* unter ‹ BACK: die gewählte Zeile und die nächste */), items.length - zeilen)); return items.slice(t0, t0 + zeilen).map(function (it, k) { const i = t0 + k, on = markiert && i === sel, m: Zeilenzusatz = mk ? mk(it, i) : {}; return { mark: m.mark || '', name: m.name || it, tag: m.tag || '', bg: on ? F.displayHell : 'transparent', fg: on ? F.displayGrund : (m.kopf === 'genre' ? F.displayGrau : F.displayHell) }; }); }
   function projAction(a: string) {
     if (a === 'NAME' || a === 'ARTIST' || a === 'SAVE AS') {
       // B59/B60: Namenseingabe mit dem jetzigen Wert (SPEICHERN ALS: dem Projektnamen), Stelle hinter dem letzten Zeichen.
@@ -1152,7 +1236,8 @@ export function anzeige(self: Maschine) {
     self.say(st.projName + (a === 'EXPORT WAV' ? '.WAV' : ' · 16 TRACKS'), a + ' · SHARE');
   }
   // App (Lauf 8, B13): Klang-Listen mit Zwischenzeilen — Unterordner hell mit ■, Genre grau; nie wählbar.
-  const mkKlang = function (e: Klangzeile): Zeilenzusatz { if (e.sample) return eintragKlang(e) === tr.sound ? { mark: '●', tag: 'LOADED' } : { tag: e.sample.art === 'melodie' ? tonName(e.sample.grundton).join('') : 'ONE-SHOT' } /* Lauf 15: Art bzw. Grundton */; if (e.eigen) return eigenVon(st, tr) === e.eigen ? { mark: '●', tag: 'LOADED' } : { tag: 'USER' }; if (e.klapp) return { mark: e.offen ? '−' : '+', name: e.name, tag: e.offen ? '' : 'SET OPENS' } /* D2 */; if (e.kopf) return { kopf: e.kopf, mark: e.kopf === 'ordner' ? '■' : '', name: e.kopf === 'genre' ? '· ' + e.name : e.name }; return e.name === teilName(tr.sound, st.sel) /* ganze Kits (ältere Projekte): ihr Teil */ ? { mark: '●', tag: 'LOADED' } : {}; };
+  // F18: Ein Sample zeigt seinen langen Namen aus dem Dateinamen (in der markierten Zeile läuft er durch, Maschine.tsx).
+  const mkKlang = function (e: Klangzeile): Zeilenzusatz { if (e.sample) return Object.assign({ name: e.sample.datei || e.sample.name }, eintragKlang(e) === tr.sound ? { mark: '●', tag: 'LOADED' } : { tag: e.sample.art === 'melodie' ? tonName(e.sample.grundton).join('') : 'ONE-SHOT' }) /* Lauf 15: Art bzw. Grundton */; if (e.eigen) return eigenVon(st, tr) === e.eigen ? { mark: '●', tag: 'LOADED' } : { tag: e.werk ? 'PRESET' : 'USER' } /* F26 */; if (e.klapp) return { mark: e.offen ? '−' : '+', name: e.name, tag: e.offen ? '' : 'SET OPENS' } /* D2 */; if (e.kopf) return { kopf: e.kopf, mark: e.kopf === 'ordner' ? '■' : '', name: e.kopf === 'genre' ? '· ' + e.name : e.name }; return e.name === teilName(tr.sound, st.sel) /* ganze Kits (ältere Projekte): ihr Teil */ ? { mark: '●', tag: 'LOADED' } : {}; };
   const namenVon = function (es: Eintrag[]) { return es.map(function (e) { return e.name; }); };
   const ossZeilen = overlay === 'osstext' ? lizenzZeilen(st.ossSel || 0) : [];
   const LISTS: Record<string, Liste> = {
@@ -1166,7 +1251,7 @@ export function anzeige(self: Maschine) {
         // Davor ist SET ohne Wirkung (kein Laden, kein Löschen).
         if (st.sampleLoesch && e.sample && e.sample.id === st.sampleLoesch.id) { if (st.sampleLoesch.n) self.sampleLoeschen(e.sample); return; }
         // Lauf 15 (B33): ein Sample liegt danach mit seiner ID auf der Spur (Regel 1, SET lädt es wie jeden Klang).
-        if (e.sample) { self.updTrack(st.sel, function (t) { t.sound = eintragKlang(e); }); self.say(e.name, 'LOADED'); return; }
+        if (e.sample) { self.updTrack(st.sel, function (t) { t.sound = eintragKlang(e); }); self.setState({ sampleGruppe: gruppeVon(e.sample) } /* F21: zuletzt benutzte Gruppe */); self.say(e.name, 'LOADED'); return; }
         // Lauf 9, T11: ein eigener Klang bringt Klang, FORMEN und DECAY mit.
         const eigen = e.eigen;
         if (eigen) {
@@ -1178,20 +1263,20 @@ export function anzeige(self: Maschine) {
     projekt: { items: PROJ, sel: Math.min(st.projSel, PROJ.length - 1) /* ein gemerkter Platz hinter dem Ende (früher KEY) */, key: 'projSel', left: 'PROJECT · ' + st.projName, set: function () { projAction(['NAME', 'ARTIST', 'SAVE', 'SAVE AS', 'LOAD', 'DELETE', 'NEW', 'EXPORT WAV', 'EXPORT STEMS', 'TAP TEMPO'][Math.min(st.projSel, PROJ.length - 1)]); } },
     setup: { items: SETUP_ITEMS.map(function (x) { return x.n; }), sel: st.setupSel, key: 'setupSel', left: 'SETUP',
       // App (Lauf 7, T16): AUDIO-PUFFER zeigt dazu, was das System wirklich liefert (Backlog T1); INFO öffnet die Credits.
-      mk: function (_n, i) { return { tag: i === AUDIO_PUFFER && st.pufferIst && String(st.pufferIst) !== SETUP_ITEMS[i].v[st.setup[i]] ? SETUP_ITEMS[i].v[st.setup[i]] + ' · ACTUAL ' + st.pufferIst : i === INFO || i === BEWERTEN || i === TOUR || i === HANDBUCH ? '▸' : SETUP_ITEMS[i].v[st.setup[i]] }; },
+      mk: function (_n, i) { return { tag: i === AUDIO_PUFFER && st.pufferIst && String(st.pufferIst) !== SETUP_ITEMS[i].v[st.setup[i]] ? SETUP_ITEMS[i].v[st.setup[i]] + ' · ACTUAL ' + st.pufferIst : i === INFO || i === BEWERTEN || i === HANDBUCH ? '▸' : i === TOUR ? SETUP_ITEMS[i].v[Math.min(st.setup[i], setupWahl(st, i) - 1)] + ' ▸' : SETUP_ITEMS[i].v[st.setup[i]] }; },
       set: function () {
         if (st.setupSel === INFO) { self.setState({ overlay: 'info', infoSel: 0 }); return; }
-        // F12: SET startet den ganzen Rundgang von vorn, nach einer Nachfrage, weil er ein neues Projekt anlegt (Willi
-        // 2026-11-29: keine Kapitel zur Auswahl, nur die ganze Tour).
+        // F12: SET startet die gewählte Tour von vorn, nach einer Nachfrage, weil sie ein neues Projekt anlegt (Willi
+        // 2026-11-29: keine Kapitel zur Auswahl; 2026-12-01: VALUE wählt zwischen BASICS und XMAS).
         if (st.setupSel === TOUR) { self.tourStarten(); return; }
         // F5 (W6): Bewertungsseite im App Store; außerhalb der App (Browser) gibt es sie nicht.
         if (st.setupSel === BEWERTEN) { if (self.props.bewertungOeffnen) { self.props.bewertungOeffnen(); self.say('APP STORE', 'RATE TAKTKERN'); } else self.say('ONLY ON IPHONE', 'RATE TAKTKERN'); return; }
         // F13: die Anleitung als PDF (Apples PDF-Ansicht, Teilen-Knopf); außerhalb der App (Browser) gibt es sie nicht.
         if (st.setupSel === HANDBUCH) { if (self.props.handbuchZeigen) { self.props.handbuchZeigen(); self.say('PDF', 'MANUAL'); } else self.say('ONLY ON IPHONE', 'MANUAL'); return; }
         // Lauf 9 (Willi): HILFE in der Stellung SETUP; sie beginnt beim Thema der gerade benutzten Funktion.
-        if (st.setupSel === HILFE) { self.setState({ overlay: 'hilfe', helpIdx: Math.max(0, HELP_TOPICS.indexOf(st.padMode === 'sample' ? 'sample' : st.padMode === 'spiel' && vocals ? 'vocals' /* Lauf 16 */ : st.padMode) /* Lauf 15 */) }); return; }
+        if (st.setupSel === HILFE) { self.setState({ overlay: 'hilfe', helpIdx: Math.max(0, HELP_TOPICS.indexOf(st.padMode === 'sound' && CATS[st.cat] === 'SAMPLE' ? 'sample' : st.padMode === 'spiel' && vocals ? 'vocals' /* Lauf 16 */ : st.padMode) /* Lauf 15 */) }); return; }
         if (st.setupSel === WERKSEINSTELLUNG) { if (!st.resetConfirm) { self.setState({ resetConfirm: true }); self.say('PRESS SET AGAIN', 'FACTORY RESET?'); return; } self.setState({ setup: SETUP_ITEMS.map(function (x) { return x.d; }), resetConfirm: false }) /* App (T16): nur die SETUP-Werte; Projekte und eigene Kits bleiben */; self.say('RESET', 'SETUP'); return; }
-        const x = st.setup.slice(); x[st.setupSel] = (x[st.setupSel] + 1) % SETUP_ITEMS[st.setupSel].v.length; self.setState({ setup: x });
+        const x = st.setup.slice(); x[st.setupSel] = (x[st.setupSel] + 1) % setupWahl(st, st.setupSel); self.setState({ setup: x });
         if (st.setupSel === SKIN) self.say('SKIN · ' + SETUP_ITEMS[SKIN].v[x[SKIN]], 'SETUP'); /* Skins (S2) */
       } },
     samples: { items: namenVon(smpListe), eintraege: smpListe, sel: st.smpSel, key: 'smpSel', left: 'SAMPLE · ' + trName, mk: function (_n, i) { return mkKlang(smpListe[i]); },
@@ -1199,6 +1284,7 @@ export function anzeige(self: Maschine) {
         const e = smpListe[st.smpSel]; if (!e || e.kopf) return;
         if (e.klapp) { genreUmschalten(self, e, 'smpSel', kitSampleListe); return; }
         if (e.genre) self.setState({ drumGenre: e.genre });
+        if (e.sample) self.setState({ sampleGruppe: gruppeVon(e.sample) }); // F21: zuletzt benutzte Gruppe
         self.updTrack(st.sel, function (t) { t.sound = eintragKlang(e); }); self.say(e.name, 'IN SLOT ' + trName);
       } },
     // App (Lauf 7, T16, O3): Credits aus dem Klangverzeichnis (alle CC0 oder gemeinfrei, Runde 26); SET zeigt den Titel.
@@ -1207,18 +1293,19 @@ export function anzeige(self: Maschine) {
       set: function () { self.setState({ overlay: null }); } },
     // Willi 2026-10-30: als letzte Zeile SOFTWARE LICENSES (erst OPEN SOURCE, Willi: „klingt komisch“) — SET öffnet die Bibliotheken der App, SET auf einer den vollen
     // Lizenztext (Rad blättert), SET dort führt zurück zur Liste.
-    info: { items: CREDITS.map(function (c) { return c.name; }).concat('SOFTWARE LICENSES'), sel: st.infoSel || 0, key: 'infoSel', left: APP_NAME + ' ' + VERSION /* Lauf 14 (D14): Name und Version der App; die Liste sind die Credits */, mk: function (_n, i) { return { tag: i < CREDITS.length ? CREDITS[i].lizenz : '▸' }; },
+    info: { items: CREDITS.map(function (c) { return c.name; }).concat('SOFTWARE LICENSES'), sel: st.infoSel || 0, key: 'infoSel', left: INFO_KOPF /* Lauf 14 (D14): Name und Version der App; die Liste sind die Credits */, mk: function (_n, i) { return { tag: i < CREDITS.length ? CREDITS[i].lizenz : '▸' }; },
       set: function () { const c = CREDITS[st.infoSel || 0]; if (c) self.say(c.titel, c.lizenz); else self.setState({ overlay: 'oss', ossSel: 0 }); } },
     oss: { items: OPEN_SOURCE.map(function (b) { return b.name; }), sel: st.ossSel || 0, key: 'ossSel', left: 'SOFTWARE LICENSES', mk: function (_n, i) { return { tag: OPEN_SOURCE[i].lizenz }; },
       set: function () { self.setState({ overlay: 'osstext', ossZeile: 0 }); } },
     // Rad = erste sichtbare Zeile; es hält an, wenn die letzte Zeile unten steht.
     osstext: { items: ossZeilen.slice(0, Math.max(1, ossZeilen.length - 5)), sel: st.ossZeile || 0, key: 'ossZeile', left: (OPEN_SOURCE[st.ossSel || 0] || {}).name,
       set: function () { self.setState({ overlay: 'oss' }); } },
-    kits: { items: st.kits.map(function (k) { return k.name; }), sel: st.kitSel, key: 'kitSel', left: 'USER KITS', mk: function (n) { return n === st.kitName ? { mark: '●', tag: 'LOADED' } : {}; },
+    kits: { items: kitListe.map(function (z) { return z.name; }), eintraege: kitListe, sel: st.kitSel, key: 'kitSel', left: 'KITS',
+      mk: function (n, i) { const z = kitListe[i]; if (z.kopf) return { kopf: 'ordner', mark: '■', name: n }; return n === st.kitName ? { mark: '●', tag: 'LOADED' } : { tag: z.werk ? 'PRESET' : 'USER' }; },
       // App (Lauf 7, T15; Lauf 8): Laden setzt die 8 Drum-Spuren (Klang, Stimmung, Pan, Lautstärke, Decay, Filter und
       // die FORMEN-Werte) — erst mit SET.
       set: function () {
-        const kit = st.kits[st.kitSel]; if (!kit) return;
+        const kit = kitVonZeile(st, kitListe[st.kitSel]); if (!kit) return;
         const tracks = st.tracks.slice();
         drumIdx.forEach(function (ti, j) { const slot = kit.slots[j]; if (!slot) return; const t = Object.assign({}, tracks[ti]); slotSetzen(t, slot); tracks[ti] = t; });
         // Lauf 9, T13: Laden schließt die Liste (auf den Pads liegen sonst UMBENENNEN/LÖSCHEN statt der Slots).
@@ -1270,8 +1357,24 @@ export function anzeige(self: Maschine) {
   // Lauf 10 (B19): der markierte Klang der Liste SOUND bzw. SAMPLE WÄHLEN (ein eigener Klang: sein Grundklang).
   const markiert = overlay === 'sound' ? list[st.sel2] : overlay === 'samples' ? smpListe[st.smpSel] : null;
   const vorhoerName = istKlang(markiert) ? eintragKlang(markiert) : null;
-  const wheelCtx = overlay === 'name' ? 'name' : LC ? 'list' : (!overlay && st.view === 'song' ? 'song' : (!overlay && st.view === 'alle' ? 'track' : 'cursor'));
-  const radWert = wheelCtx === 'name' && st.nameEd ? ALPH.indexOf(st.nameEd.chars[st.nameEd.pos]) : LC ? (LC.setVal ? LC.val : LC.sel) : (wheelCtx === 'song' ? st.tSel : (wheelCtx === 'track' ? st.sel : cur)); // Lauf 14: Die Rillen des Rads folgen dem Finger (Maschine.tsx), nicht dem Wert.
+  // F28: In STEP wählt das Rad die Spur ('step'); liegt ein Step einer melodischen Spur, dessen Ton ('stepTon'); bei
+  // gehaltenem SET fährt es den Cursor und löscht (F23, 'cursor').
+  const stepHalt = st.stepHalt != null && !vocals ? st.stepHalt : null;
+  const wheelCtx = overlay === 'name' ? 'name' : LC ? 'list' : (!overlay && st.view === 'song' ? 'song' : (!overlay && st.view === 'alle' ? 'track' : (!overlay && st.padMode === 'step' && st.view === 'spur' && st.setZug == null ? (stepHalt === null ? 'step' : stepDrum ? 'stepFest' : 'stepTon') : 'cursor')));
+  // Ton des gehaltenen Steps als Platz 0–13 (ein Ton außerhalb der 14: der nächste), sonst der Ton für den nächsten Tipp.
+  const haltNote = stepHalt !== null ? notes[stepHalt] : null;
+  let stepTonRad = stepTonIdx;
+  if (haltNote && haltNote.toene.length) { let best = Infinity; for (let k = 0; k < 14; k++) { const d = Math.abs(tonVon(st.sel, k) - haltNote.toene[0]); if (d < best) { best = d; stepTonRad = k; } } }
+  const stepWaehlen = function (v: number) {
+    const ti = Math.max(0, Math.min(15, v));
+    if (ti === st.sel) return;
+    // Der Takt bleibt, solange es ihn auf der neuen Spur gibt; sonst ihr letzter.
+    const nt = Math.max(1, Math.ceil(T[ti].len / B)), c = Math.min(cur, (nt - 1) * B + cur % B), drum = istStepDrum(ti);
+    self.setState({ sel: ti, kitWahl: drum ? ti : null, cursor: c });
+    // Die Spur klingt an, mit dem Schlag bzw. dem Ton, den ein Tipp setzt (Vorbild Novation Circuit); leer und Vocals nicht.
+    if (self.props.vorhoeren && ART[ti] !== 'leer' && ART[ti] !== 'vocals') self.props.vorhoeren(ti, drum ? 57 : tonVon(ti, tonIdxVon(ti)), 0, drum ? 0 : 1);
+  };
+  const radWert = wheelCtx === 'name' && st.nameEd ? ALPH.indexOf(st.nameEd.chars[st.nameEd.pos]) : LC ? (LC.setVal ? LC.val : LC.sel) : (wheelCtx === 'song' ? st.tSel : (wheelCtx === 'track' || wheelCtx === 'step' || wheelCtx === 'stepFest' ? st.sel : wheelCtx === 'stepTon' ? stepTonRad : cur)); // Lauf 14: Die Rillen des Rads folgen dem Finger (Maschine.tsx), nicht dem Wert.
   // ---------- Statuszeile ----------
   // Lauf 9: alle Töne des Steps (ab drei: Grundton + Anzahl).
   const curKlingt = curNote && klingender(curNote), nameEd = st.nameEd;
@@ -1303,6 +1406,7 @@ export function anzeige(self: Maschine) {
   else if (st.padMode === 'master' && st.masterSeite === 'hall' && st.view === 'spur') { ctxLeft = 'MASTER · REVERB'; ctxRight = 'DECAY ' + zeitText(nachhallSek(self.summeWert('rg', Object.assign({}, RAUM_GRUND, st.raum).g))); }
   else if (st.padMode === 'master' && st.masterSeite === 'echo' && st.view === 'spur') { const ec = Object.assign({}, ECHO_GRUND, st.echoW); ctxLeft = 'MASTER · ECHO'; ctxRight = ECHO_ZEITEN[ec.z] + (ec.pp ? ' · PING-PONG' : ''); }
   else if (st.padMode === 'mix' && st.view === 'spur') { ctxLeft = 'MIX · ' + String(st.sel + 1).padStart(2, '0') + ' ' + trName; ctxRight = 'PAN ' + (!tr.pan ? 'CENTER' : (tr.pan < 0 ? 'L' + (-tr.pan) : 'R' + tr.pan)); }
+  else if (st.setZug != null && wheelCtx === 'cursor') { ctxLeft = 'HOLD SET · WHEEL CLEARS'; ctxRight = st.setZug ? 'CLEARED ' + st.setZug : ''; } // F23
   else if (st.takeLoesch) { ctxLeft = 'PRESS SET AGAIN · DELETE TAKE?'; ctxRight = 'TAKE ' + (st.takeLoesch.platz + 1); }
   else if (st.takeAufn && st.view === 'spur') {
     // Lauf 16 (Regeln 3, 5): Was die Aufnahme gerade tut; rechts das Mikro bzw. „OHNE KOPFHÖRER“.
@@ -1311,6 +1415,10 @@ export function anzeige(self: Maschine) {
     ctxRight = ta.kopfhoerer ? ta.mikro : 'NO HEADPHONES';
   }
   else if (st.padMode === 'formen' && vocals && st.view === 'spur') { ctxLeft = 'VOCALS · NO SHAPE'; ctxRight = ''; }
+  else if (st.padMode === 'step' && st.view === 'spur') {
+    // F22 (Regeln 6, 7): Takt und Step am Cursor, rechts, was ein Tipp setzt.
+    ctxLeft = vocals ? 'VOCALS · NO STEPS' : 'BAR ' + (Math.min(curBar, stepTakte - 1) + 1) + '/' + stepTakte + ' · STEP ' + (cur % B + 1); ctxRight = vocals ? '' : 'SETS ' + stepWahl;
+  }
   else if (st.view === 'alle') { ctxLeft = 'PART ' + (st.teil + 1) + ' · ' + nMute + ' MUTED'; ctxRight = nSolo ? nSolo + ' SOLO' : ''; }
   else if (st.view === 'song') { ctxLeft = st.teile.length + (st.teile.length === 1 ? ' PART · ' : ' PARTS · ') + totalBars + ' BARS'; ctxRight = st.kette ? 'CHAIN' : 'LOOP'; }
   else {
@@ -1329,21 +1437,22 @@ export function anzeige(self: Maschine) {
   const HILFE_TEXTE: Record<string, string[][]> = {
     bedienung: [['VIEW', 'TRACK … SETUP: display'], ['PAGE', 'knob page, motor fader'], ['NAME', 'SET next, DONE ends'], ['WHEEL', 'selects · SET runs it'], ['SHIFT', 'second label · +SET undo'] /* Lauf 14: im Blender-Bild nicht mehr orange; Lauf 18: ZURÜCK hierher */, ['REC', 'on while stopped: REC page'] /* Lauf 18 (R1) */],
     spiel: [['PADS', '14 notes, top OCT ↓ ↑'], ['TRACK 1–8', 'drums: 16 kit pads'], ['TRACK 9–16', 'drums: 16 velocities'], ['HOLD', '+ pads = chord in step'], ['PLAYING', 'play, REC records'], ['LIGHT', 'orange on step, BEST fits']],
-    spuren: [['PADS', '16 tracks: tap selects'], ['THEN', 'back to PLAY'], ['LIGHT', 'track is playing']],
+    step: [['TAP', 'sets or clears a step'], ['HOLD', 'selects: TIMING LOCK NOTE'], ['HOLD + WHEEL', 'note of the step'], ['WHEEL', 'picks the track, all 16'], ['SET + WHEEL', 'clears steps'], ['◀ ▶', 'previous / next bar']] /* F22, F28 */,
+    spuren: [['PADS', '16 tracks: tap selects'], ['THEN', 'back to PLAY or STEP'], ['LIGHT', 'track is playing']],
     akkord: [['ROW 1–2', '7 chords, ARP'], ['ROW 3', '4 borrowed chords (dark)'], ['ROW 4', 'cursor advance'], ['BEST', 'often follows, ALSO less'], ['STOPPED', 'lasts until the next'], ['MODE', 'type, range, arp']],
     tonart: [['PADS', '12 roots, 4 scales'], ['OPEN', 'SHIFT + CHORD'], ['MODE', 'tempo, swing, time sig'], ['APPLIES', 'PLAY, CHORD, light'], ['NOTES', 'stay as they are']],
     teil: [['PADS', 'select part (up to 16)'], ['PLAYING', 'switch at bar end'], ['NAME', 'large on the pad'], ['NO SHIFT', 'EDIT'], ['START', 'at cursor · SHIFT: top'] /* T1–T3 */],
-    bearbeiten: [['ROW 1', 'copy/paste part …'], ['ROW 2', 'copy track …, with sound'], ['ROW 3', 'copy bar …'], ['ROW 4', '← →, new part, chain'], ['PASTE', 'into the current part']],
+    bearbeiten: [['ROW 1', 'copy/paste part …'], ['ROW 2', 'copy track …, with sound'], ['ROW 3', 'copy bar …'], ['ROW 4', '← →, new part, chain'], ['PASTE', 'into the current part'], ['CLEAR', 'hold SET, turn the wheel'] /* F23 */],
     song: [['LIST', 'parts with their bars'], ['WHEEL', 'selects · SET jumps'], ['CHAIN', 'parts in a row'], ['START', 'at cursor · SHIFT: top'] /* T1–T3 */],
     projekt: [['LIST', 'wheel selects · SET runs it'], ['SAVE', 'same name: asks first'], ['EXPORT', 'render WAV or stems'], ['THEN', 'save to files, share'], ['DONE', 'file stays in the app'], ['MODE', 'tempo, swing, time sig']],
     stumm: [['PADS', 'track muted in part'], ['SHIFT', 'SOLO']],
     solo: [['PADS', 'hear only these tracks'], ['APPLIES', 'in the whole song']],
-    kit: [['ROW 1–2', 'slot = track 1–8'], ['ROW 3–4', 'sample, kit, slot'], ['PREVIEW', 'the marked entry'], ['LIST', 'rename, delete'], ['SHAPE', 'SHIFT + SOUND shapes'], ['SHIFT', 'SAMPLE: record, import']],
+    kit: [['ROW 1–2', 'slot = track 1–8'], ['ROW 3–4', 'sample, kit, slot'], ['PREVIEW', 'the marked entry'], ['LIST', 'rename, delete'], ['SHAPE', 'SHIFT + SOUND shapes'], ['OPEN', 'SHIFT + STEP']],
     spurfx: [['PADS', 'add / remove effect'], ['LIMIT', 'max 3 per track'], ['MODE', 'amount per effect'], ['PEDALS', 'tap: knobs · again: off'] /* F11; wich „MATCHING“ */, ['IN TIME', 'Chopped, Wander'], ['REVERSE', 'reverb swells to hit']],
     fx: [['HOLD', 'effect on'], ['2× TAP', 'latch on / off'], ['APPLIES', 'on the whole mix']],
     sound: [['TOP', 'category'], ['BOTTOM', 'folders; ▸ pages on'], ['WHEEL', 'marked sound plays'], ['PREVIEW', 'bottom right pad'], ['SET', 'loads it onto the track'], ['NAME', 'track is named after folder']],
     // Lauf 15 (B33): SAMPLE — Aufnehmen mit Schwelle, Ende, Import-Formate, Resample, Art/Grundton, Löschen.
-    sample: [['OPEN', 'SHIFT + KIT'], ['REC', 'threshold K1 · SET ends'], ['IMPORT', 'WAV AIFF MP3 M4A FLAC'], ['RESAMPLE', 'the part as a sample'], ['TYPE', 'one-shot/melodic, K1 root'], ['VOCALS', 'makes a vocal track']],
+    sample: [['OPEN', 'SOUND, category SAMPLE'], ['REC', 'threshold K1 · SET ends'], ['IMPORT', 'many files or a folder'] /* F21 */, ['RESAMPLE', 'the part as a sample'], ['TYPE', 'one-shot/melodic, K1 root'], ['VOCALS', 'makes a vocal track']],
     // Lauf 16 (B34): VOCALS — anlegen, Aufnahme, Takes, Löschen, Latenz, kein Dehnen.
     // Lauf 17 (B46): die drei Stimm-Effekte; REC und Takes in einer Zeile. Lauf 18 (R2): Tipp statt Halten.
     // V1/V2 (Willi 2026-11-16): STOP behält, OFFSET verschiebt; ANLEGEN fällt weg (die Hilfe erscheint nur auf einer
@@ -1360,7 +1469,7 @@ export function anzeige(self: Maschine) {
   const hilfeRows = HILFE_TEXTE[topic].map(function (r) { return { mark: '', name: r[0] + ' · ' + r[1], tag: '', bg: 'transparent', fg: F.displayHell }; });
   const masterRows = [0, 1, 2, 3].map(function (i) { const x = (st.masterFx || [])[i]; return { mark: String(i + 1), name: x ? x.n : '— empty —', tag: x ? self.summeWert(summeMenge(x.n), x.m) /* B4: wie der Regler */ + '%' : '', bg: 'transparent', fg: x ? F.displayHell : F.leerSchrift }; });
   const ossRows = ossZeilen.slice(st.ossZeile || 0, (st.ossZeile || 0) + 6).map(function (t) { return { mark: '', name: t, tag: '', bg: 'transparent', fg: F.displayHell }; });
-  const listRows = overlay === 'aufnahme' && st.aufnahme ? aufnahmeZeilen(st.aufnahme, st.schwelle) : overlay === 'hilfe' ? hilfeRows : overlay === 'osstext' ? ossRows : LC && rueck ? win(['‹ BACK'], aufRueck ? 0 : -1).concat(win(LC.items, LC.sel, LC.mk, tourOffen ? 2 : 5, !aufRueck)) : LC ? win(LC.items, LC.sel, LC.mk) : overlay === 'spurfx' ? chain : overlay === 'master' ? masterRows : [];
+  const listRows = overlay === 'aufnahme' && st.aufnahme ? aufnahmeZeilen(st.aufnahme, st.schwelle) : overlay === 'hilfe' ? hilfeRows : overlay === 'osstext' ? ossRows : LC && rueck ? win(['‹ BACK'], aufRueck ? 0 : -1).concat(win(LC.items, LC.sel, LC.mk, tourOffen ? 3 : 5, !aufRueck)) : LC ? win(LC.items, LC.sel, LC.mk) : overlay === 'spurfx' ? chain : overlay === 'master' ? masterRows : [];
   const nameChars = nameEd ? nameEd.chars.map(function (c, i) { const on = i === nameEd.pos; return { ch: c === ' ' ? '·' : c, bg: on ? F.displayHell : F.zelle, fg: on ? F.displayGrund : (c === ' ' ? F.zelleStumm : F.displayHell) }; }) : [];
   // Lauf 10 (B16, Willi): Zeichenleiste unter dem Namensfeld — alle Zeichen des Rads in Reihe (Leerzeichen als „·“),
   // das Zeichen an der Stelle hervorgehoben. So sieht man, was als Nächstes kommt, und findet die Zahlen.
@@ -1382,13 +1491,20 @@ export function anzeige(self: Maschine) {
       if (rueck) { if (aufRueck) { if (d < 0) return; o[LC.key] = LC.eintraege ? waehlbar(LC.eintraege, 0, 1) : 0; o.zurueckZeile = false; } else if (d < 0 && (LC.sel + d < 0 || o[LC.key] === LC.sel)) { nachRueck(); return; } } o.newConfirm = false; o.projFrage = null; o.kitLoesch = null; o.sampleLoesch = null; self.setState(o); if (overlay === 'sound' || overlay === 'samples') self.vorhoerenPlanen(); } }
     else if (wheelCtx === 'song') self.setState({ tSel: Math.max(0, Math.min(st.teile.length - 1, st.tSel + d)) });
     else if (wheelCtx === 'track') self.setState({ sel: Math.max(0, Math.min(15, st.sel + d)), kitWahl: null });
+    // F22, Regel 6: ◀ ▶ blättern in STEP einen Takt weiter; am ersten und letzten Takt bleiben sie stehen.
+    else if (st.padMode === 'step' && st.view === 'spur' && !overlay) {
+      const takt = Math.min(curBar, stepTakte - 1) + d;
+      if (takt < 0 || takt >= stepTakte) { self.say('BAR ' + (takt < 0 ? 1 : stepTakte) + '/' + stepTakte, takt < 0 ? 'FIRST BAR' : 'LAST BAR'); return; }
+      self.setState({ cursor: takt * B + cur % B });
+    }
     else self.setCursor(cur + d);
   }
   const ergebnis = {
     // T1–T3 (Willi 2026-11-27): PLAY im Stand spielt am Cursor los, mit SHIFT am Anfang des Teils; läuft der Beat, hält
     // PLAY an (auch mit SHIFT).
     // ▶ wirkt im Rundgang immer: Wer spontan reinhören will, kann das (Willi 2026-11-29).
-    togglePlay: nur(true, function () { self.play(!st.playing && !!st.shift); }),
+    // Willi, Build 58 (6, 12, 23): Fordert die Tour zum Anhören auf (`vonVorn`), spielt ▶ vom Anfang des Teils.
+    togglePlay: nur(true, function () { self.play(!st.playing && (!!st.shift || !!(tourSchritt && tourSchritt.vonVorn))); }),
     spielt: !!st.playing /* Lauf 14: PLAY leuchtet */, bpm: st.bpm,
     keyLabel: keyRoot + ' ' + SCALES[st.scale],
     masterV: st.master,
@@ -1413,17 +1529,22 @@ export function anzeige(self: Maschine) {
     // Lauf 10 (B25): Finger auf dem SEITE-Schieber hält den Motorfader fest.
     onSeiteHalten: function (an: boolean) { if (!!st.seiteGehalten !== !!an) self.setState({ seiteGehalten: !!an }); },
     // App (Lauf 8, B12): KIT-Modus, Ansicht SPUR = Wellenform des Slots statt der Steps.
-    showSeq: !overlay && st.view === 'spur' && !welle && !mix, showWelle: !!welle, welle: welle, showMix: !!mix, mix: mix, summe: summe /* Lauf 12, T6 */, showAll: !overlay && st.view === 'alle', showSong: !overlay && st.view === 'song',
+    // Willi, Build 58 (21): Soll der Cursor auf einen Step, während das Display SHAPE oder MIX zeigt, zeigt es für diesen
+    // Schritt der Tour das Raster: Man sieht, wo der Cursor steht und wohin er soll.
+    showSeq: !overlay && st.view === 'spur' && ((!welle && !mix) || tourSteps.length > 0), showWelle: !!welle && !tourSteps.length, welle: tourSteps.length ? null : welle, showMix: !!mix && !tourSteps.length, mix: tourSteps.length ? null : mix, summe: summe /* Lauf 12, T6 */, showAll: !overlay && st.view === 'alle', showSong: !overlay && st.view === 'song',
     showList: !!overlay && overlay !== 'name', listRows: listRows, showToast: !!st.toast, toastLabel: toastLabel, toastVal: toastVal,
     viewName: VIEW_NAMES[st.view],
     // Lauf 10 (B23, Willi): rechts in der Titelzeile der Klang der gewählten Spur (statt „PADS …“).
     trackLabel: String(st.sel + 1).padStart(2, '0') + ' ' + trName, klangLabel: vocals ? 'MICRO' /* Lauf 16 */ : ART[st.sel] === 'leer' ? '—' : teilName(tr.sound, st.sel) /* Befund 12: ein Klang, den es nicht gibt, ist leer */, ctxLeft: ctxLeft, ctxRight: ctxRight,
     // F12: Der Ziel-Step blinkt, die übrigen Soll-Steps leuchten; antippen lässt sich im Rundgang nur der Ziel-Step.
-    rows: !tourSchritt ? rows : rows.map(function (row, r) {
+    // Mit dem Feld der Tour zeigt das Raster nur die Takte, die darüber Platz haben (`rasterAb`, `rasterZeilen`).
+    rasterPfeil: rasterPfeil,
+    rows: rows.slice(rasterAb, rasterAb + rasterZeilen).map(function (row) {
+      if (!tourSchritt) return row;
       let n = 0;
       return Object.assign({}, row, { groups: row.groups.map(function (grp) { return { cells: grp.cells.map(function (cell) {
-        const k = r * B + n++;
-        const c = tourSteps.indexOf(k) >= 0 ? Object.assign({}, cell, { tour: true }) : tourSchritt.soll && tourSchritt.soll.indexOf(k) >= 0 ? Object.assign({}, cell, { soll: true }) : cell;
+        const k = row.takt * B + n++;
+        const c = tourSteps.indexOf(k) >= 0 ? Object.assign({}, cell, { tour: true }) : tourSoll.indexOf(k) >= 0 ? Object.assign({}, cell, { soll: true }) : cell;
         return tourAn ? Object.assign({}, c, { pick: nur(tourVerlangt.some(function (z) { return z.step === k; }), c.pick) }) : c;
       }) }; }) });
     }),
@@ -1444,6 +1565,8 @@ export function anzeige(self: Maschine) {
       // `steht`: Das Ziel-Pad schreibt nur im Stand (Akkorde, Teile). Läuft der Beat gerade (▶ ist immer frei), hält der
       // Druck ihn an und gilt dann wie im Stand.
       if (tourPad(i, q.main) && tourSchritt && tourSchritt.steht && st.playing) return Object.assign({}, q, { tour: marke, down: function () { self.play(); (self.renderVals().pads as Pad[])[i].down(); } });
+      // `halten`: Der Step soll gehalten werden; wer ihn nur antippt, setzt oder löscht damit nichts.
+      if (tourStepHalten(i)) return Object.assign({}, q, { tour: marke, down: function () { down(); self.tourRege(); }, up: function () { const h = self._stepHalt; if (h && !h.gewaehlt) self.stepHaltEnde(); else up(); } });
       if (tourPad(i, q.main) || tourDarf.indexOf('pads') >= 0) return Object.assign({}, q, { tour: marke, hell: tourDarf.indexOf('pads') >= 0, down: function () { down(); self.tourRege(); self.tourTipp(); } });
       // Pads, die nur klingen: in PLAY und CHORD, und in SHAPE (dort spielen sie den Klang, an dem man gerade dreht).
       if (((st.padMode === 'spiel' || st.padMode === 'akkord') && !st.shift) || st.padMode === 'formen') return Object.assign({}, q, { down: function () { self.tourProbe(down); }, up: function () { self.tourProbe(up); } });
@@ -1464,9 +1587,9 @@ export function anzeige(self: Maschine) {
     dispFilter: HELL[st.setup[HELLIGKEIT]] === 1 ? 'none' : 'brightness(' + HELL[st.setup[HELLIGKEIT]] + ')',
     chain: chain,
     trackName: trName,
-    wheelMax: wheelCtx === 'name' ? ALPH.length - 1 : LC ? (LC.setVal ? LC.max : Math.max(0, LC.items.length - 1) + (rueck ? 1 : 0)) : (wheelCtx === 'song' ? Math.max(0, st.teile.length - 1) : (wheelCtx === 'track' ? 15 : stepGrenze(st.meter) - 1)), wheelVal: rueck ? (aufRueck ? 0 : (radWert as number) + 1) : radWert,
-    onWheel: function (e: Wertereignis) { const v = Number(e.target.value); if (st.aufnahme) return; if (wheelCtx === 'name') { if (!nameEd) return; const ch = nameEd.chars.slice(); ch[nameEd.pos] = ALPH.charAt(v); self.setState({ nameEd: Object.assign({}, nameEd, { chars: ch }) }); return; } if (LC) { if (LC.setVal) { LC.setVal(v); return; } if (LC.key) { const o: Aenderung = {}, w = rueck ? v - 1 : v; if (rueck && w < 0) { nachRueck(); return; } o[LC.key] = LC.eintraege ? waehlbar(LC.eintraege, w, w < LC.sel ? -1 : 1) : w; if (rueck) { if (!aufRueck && w < LC.sel && o[LC.key] === LC.sel) { nachRueck(); return; } o.zurueckZeile = false; } o.newConfirm = false; o.resetConfirm = false; o.projFrage = null; o.kitLoesch = null; o.sampleLoesch = null; self.setState(o); if (overlay === 'sound' || overlay === 'samples') self.vorhoerenPlanen(); } return; } if (wheelCtx === 'song') self.setState({ tSel: v }); else if (wheelCtx === 'track') self.setState({ sel: v, kitWahl: null }); else self.setCursor(v); },
-    prev: nur(tourRad, function () { mv(-1); }), next: nur(tourRad, function () { mv(1); }),
+    wheelMax: wheelCtx === 'name' ? ALPH.length - 1 : LC ? (LC.setVal ? LC.max : Math.max(0, LC.items.length - 1) + (rueck ? 1 : 0)) : (wheelCtx === 'song' ? Math.max(0, st.teile.length - 1) : (wheelCtx === 'track' || wheelCtx === 'step' || wheelCtx === 'stepFest' ? 15 : wheelCtx === 'stepTon' ? 13 : stepGrenze(st.meter) - 1)), wheelVal: rueck ? (aufRueck ? 0 : (radWert as number) + 1) : radWert,
+    onWheel: function (e: Wertereignis) { const v = Number(e.target.value); if (st.aufnahme) return; if (wheelCtx === 'name') { if (!nameEd) return; const ch = nameEd.chars.slice(); ch[nameEd.pos] = ALPH.charAt(v); self.setState({ nameEd: Object.assign({}, nameEd, { chars: ch }) }); return; } if (LC) { if (LC.setVal) { LC.setVal(v); return; } if (LC.key) { const o: Aenderung = {}, w = rueck ? v - 1 : v; if (rueck && w < 0) { nachRueck(); return; } o[LC.key] = LC.eintraege ? waehlbar(LC.eintraege, w, w < LC.sel ? -1 : 1) : w; if (rueck) { if (!aufRueck && w < LC.sel && o[LC.key] === LC.sel) { nachRueck(); return; } o.zurueckZeile = false; } o.newConfirm = false; o.resetConfirm = false; o.projFrage = null; o.kitLoesch = null; o.sampleLoesch = null; self.setState(o); if (overlay === 'sound' || overlay === 'samples') self.vorhoerenPlanen(); } return; } if (wheelCtx === 'song') self.setState({ tSel: v }); else if (wheelCtx === 'track') self.setState({ sel: v, kitWahl: null }); else if (wheelCtx === 'step') stepWaehlen(v); else if (wheelCtx === 'stepTon') self.stepTonDrehen(v); else if (wheelCtx === 'stepFest') { /* F28: ein gehaltener Drum-Step hält die Spur */ } else if (st.setZug != null) self.setZugDrehen(v); else self.setCursor(v); },
+    prev: nur(tourRad || tourTeil('zurueck'), function () { mv(-1); }), next: nur(tourRad || tourTeil('vor'), function () { mv(1); }),
     toggle: function () {
       // Lauf 15 (Regel 4): SET beendet die Aufnahme (auch mit SHIFT — sie ist dann das Einzige, was SET meint).
       if (st.aufnahme) { if (st.aufnahme.phase === 'bereit' || st.aufnahme.phase === 'laeuft') self.aufnahmeEnde(true); return; }
@@ -1474,13 +1597,16 @@ export function anzeige(self: Maschine) {
       // SHIFT in SHAPE und MASTER immer leuchtet (die Frage ist dann das Einzige, was SET meint; ZURÜCK holt sie wieder).
       if (st.moveFrage) { const mf = st.moveFrage; self.setState({ moveFrage: null }); self.bewegungLoeschen(mf.spur, mf.keys); self.say('MOVE CLEARED', mf.name); return; }
       // App (Lauf 8, B4, Willi): SHIFT + SET = ZURÜCK. Ausnahme nur, wo SHIFT zwangsläufig leuchtet und SET gebraucht
-      // wird: die KIT-Listen SAMPLE WÄHLEN und KIT LADEN (KIT = SHIFT + DRUMS) und die Namenseingabe (B5; seit Lauf 11 geht SET dort
+      // wird: die KIT-Listen SAMPLE WÄHLEN und KIT LADEN (KIT = SHIFT + STEP) und die Namenseingabe (B5; seit Lauf 11 geht SET dort
       // eine Stelle weiter, auch bei KIT SPEICHERN). In allen anderen Listen nimmt SHIFT + SET zurück (Gegenprüfung, Befund 1).
-      if (st.shift && wheelCtx !== 'name' && overlay !== 'samples' && overlay !== 'kits' && st.padMode !== 'sample' /* F15: SAMPLE = SHIFT + KIT, SET lädt und löscht dort */) { if (st.sampleLoesch) self.setState({ sampleLoesch: null }); if (st.takeLoesch) self.setState({ takeLoesch: null }); self.zurueck(); return; }
+      if (st.shift && wheelCtx !== 'name' && overlay !== 'samples' && overlay !== 'kits') { if (st.sampleLoesch) self.setState({ sampleLoesch: null }); if (st.takeLoesch) self.setState({ takeLoesch: null }); self.zurueck(); return; }
       // Rückweg aus Listen: SET auf „‹ BACK“ führt in die Liste davor.
       if (aufRueck && rueck) { self.setState(Object.assign({ zurueckZeile: false }, rueck)); return; }
       // Lauf 16 (Regel 9): SET nach „NOCHMAL SET · TAKE LÖSCHEN?“ löscht den Take.
       if (st.takeLoesch) { self.takeLoeschen(); return; }
+      // F23: Kam das Loslassen des letzten SET nie an (iOS), endet dieser Löschzug hier, bevor ein neuer beginnt.
+      if (st.setZug != null) self.setLos();
+      self._setZugKann = null;
       // Lauf 11 (B27, Willi): SET bestätigt das Zeichen und geht eine Stelle weiter (wie ▶); fertig nur mit FERTIG.
       if (wheelCtx === 'name') { mv(1); return; }
       if (LC) { LC.set(); return; }
@@ -1490,11 +1616,19 @@ export function anzeige(self: Maschine) {
       // Lauf 16: Eine Vocals-Spur hat keine Noten (REC nimmt dort die Stimme auf).
       if (vocals) { self.say('NO NOTES · REC RECORDS', 'VOCALS'); return; }
       if (curStart !== null) self.delNote(st.sel, curStart); else {
-        self.putNote(st.sel, cur, { toene: [ART[st.sel] === 'schlag' ? 57 : 45], len: 1 });
+        // F28: In STEP setzt SET auf einer melodischen Spur denselben Ton wie ein Tipp (Anzeige SETS …).
+        const sm = ART[st.sel] === 'schlag' ? 57 : wheelCtx === 'step' && !stepDrum ? stepTon : 45;
+        self.putNote(st.sel, cur, { toene: [sm], len: 1 });
         // App (Lauf 2, F4; Lauf 3, Willi: „immer, auch bei laufendem Beat“): die gesetzte Note erklingt einmal in ihrer Länge.
-        if (self.props.vorhoeren) self.props.vorhoeren(st.sel, ART[st.sel] === 'schlag' ? 57 : 45, 0, ART[st.sel] === 'schlag' ? 0 : 1);
+        if (self.props.vorhoeren) self.props.vorhoeren(st.sel, sm, 0, ART[st.sel] === 'schlag' ? 0 : 1);
       }
-    }
+      // F23: Bleibt SET gehalten, löscht das Rad ab hier jede Note, über die der Cursor fährt (`setZugDrehen`).
+      // Gezählt wird, was am Ende weg ist: die Note, die SET hier gelöscht hat, ja; eine, die SET hier gesetzt hat, nicht.
+      // Der Zug selbst beginnt erst mit `setHalten`, das nur die Taste ruft (der Finger liegt dann noch auf SET).
+      if (wheelCtx === 'cursor' || wheelCtx === 'step') self._setZugKann = { neu: curStart === null ? cur : null, weg: curStart !== null ? 1 : 0 };
+    },
+    setHalten: function () { self.setHalten(); },
+    setLos: function () { self.setLos(); },
   };
   // F12 · Einrasten: Rad und SET wirken im Rundgang nur, wenn der Tipp sie verlangt.
   if (tourAn) { ergebnis.onWheel = nur(tourRad, ergebnis.onWheel); ergebnis.toggle = nur(tourTeil('set'), ergebnis.toggle); }

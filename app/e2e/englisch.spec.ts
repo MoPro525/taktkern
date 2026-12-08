@@ -1,12 +1,11 @@
-import { expect, test } from '@playwright/test';
-import { bereit, stellung } from './hilfe';
+import { expect, test, bereit, stellung } from './hilfe';
 
 // Englisch überall (Willi 2026-10-27): Build 34 zeigte trotz grüner Prüfungen „SPUR“ (Ansichtsname aus der internen
 // Kennung) und „TONART“ (fest in Maschine.tsx). Darum hier der sichtbare Text selbst: jede Ansicht, jede Regler-Seite,
 // jede Funktion mit und ohne SHIFT.
 const DEUTSCH =
   /[äöüÄÖÜß„]|\b(SPUR|SPUREN|ALLE|PROJEKT|TONART|TEIL|TAKT|TAKTE|KLANG|SEITE|ANSICHT|LÄNGE|STUMM|BEARBEITEN|AKKORD|SPIEL|FORMEN|LEER|LÖSCHEN|FERTIG|SPEICHERN|LADEN|KOPIEREN|EINFÜGEN|IMMER|JEDES|MENGE|TIEF|HOCH|FLÄCHEN|BECKEN|MOLL|DUR|GRUNDTON|TIPP|KLINGT|WÄHLEN|AUS|AN|VON|UND|MIT|Glas|offen|geschlossen)\b/;
-const TASTEN = ['PLAY', 'CHORD', 'EDIT', 'MUTE', 'KIT', 'FX', 'SOUND', 'MIX'];
+const TASTEN = ['PLAY', 'STEP', 'EDIT', 'MUTE', 'CHORD', 'FX', 'SOUND', 'MIX'];
 
 test('sichtbarer Text ohne deutsche Wörter in allen Ansichten, Seiten und Funktionen', async ({ page }) => {
   test.setTimeout(120_000);

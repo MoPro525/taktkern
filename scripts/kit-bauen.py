@@ -34,7 +34,9 @@ ZIEL = {"Kick": -20.0, "Snare": -21.5, "Clap": -22.5, "Perc": -26.0, "Hat": -29.
         # FX-Teile (Runde 25): gemessen an fx-modern, Backspin −21,8, Downlifter −21,8 … −20,7
         "Scratch": -22.0,
         # Runde 26: Mittel der zwei ersetzten Riser in fx-modern (−24,8 und −26,2)
-        "Riser": -25.5}
+        "Riser": -25.5,
+        # XMAS-Update 1.2.0 (F20): Weihnachts-Effekte (Feuer, Glocken, Stimme), etwas leiser als die Riser-Spitzen
+        "Xmas": -24.0}
 
 
 def momentan_max(x: np.ndarray) -> float:

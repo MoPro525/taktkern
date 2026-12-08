@@ -355,13 +355,14 @@ mod tests {
     use crate::testhilfe::klaenge;
 
     #[test]
-    fn verzeichnis_hat_134_instrumente_und_nur_freie_quellen() {
+    fn verzeichnis_hat_149_instrumente_und_nur_freie_quellen() {
         let b = Bibliothek::oeffnen(&klaenge()).expect("Verzeichnis");
         // Lauf 12 (B39): 12 lange 808er als Bass dazu; Runde 23 (Klangpalette): 12 Klänge; Runde 24: Hardtekk-Kit;
         // Runde 25 (Hip-Hop): Kits Boom-Bap und Lo-Fi Staub, FX Scratch, drei E-Pianos; Runde 26: fünf Klänge mit
         // Nennungspflicht raus (Salamander, Wurlitzer, mda ePiano, Hardstyle-Kit, Reverse Bass), CC0-Ersatz dazu
-        // (Kawai-Flügel, Hardstyle-Kit); Runde 27: Tine und Reed E-Piano aus eigener Synthese
-        assert_eq!(b.verzeichnis.instruments.len(), 134);
+        // (Kawai-Flügel, Hardstyle-Kit); Runde 27: Tine und Reed E-Piano aus eigener Synthese; XMAS-Update 1.2.0
+        // (F20): 13 Instrumente, Kit XMAS Pop und FX Christmas; F24: Kits Analog 78 und Analog 606
+        assert_eq!(b.verzeichnis.instruments.len(), 149); // öffentlich ohne Kit XMAS Pop und FX › XMAS
         // Willi 2026-10-30: Nutzer veröffentlichen ihre Musik ohne Kleingedrucktes, darum nur CC0 oder gemeinfrei.
         for c in &b.verzeichnis.credits {
             assert!(!c.required, "{} verlangt eine Namensnennung", c.id);

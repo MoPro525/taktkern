@@ -17,6 +17,9 @@ pub const STREUUNG_TON: f32 = 0.03;
 pub const STREUUNG_DB: f32 = 1.5;
 /// Schieber-Raste beim Gleiten und Motorfader: wie in der Hörprobe 70 % (sehr leise unter dem Gleiten).
 pub const RASTE_PEGEL: f32 = 0.7;
+/// F16 (Willi 2026-11-29: „das Klicken vom großen Rad ist zu laut“): Pegel der Rad-Raste. Aus der Hörprobe mit −4, −8
+/// und −12 dB (`docs/design/hoerproben/rad-klick/`) hat Willi −8 dB gewählt (2026-11-29): 10^(−8/20) ≈ 0,398.
+pub const RAD_PEGEL: f32 = 0.398;
 /// Dauerklänge (Gleiten, Motor): Überblende der Schleife als Anteil der Aufnahme, Glättung des Pegels.
 const SCHLEIFE_BLENDE: f32 = 0.2;
 const GLAETTUNG_S: f32 = 0.03;
@@ -253,7 +256,7 @@ impl Geraeusche {
         let (satz, fest, pegel) = match art {
             Einzel::Taste => (0, None, 1.0),
             Einzel::Regler => (1, None, 1.0),
-            Einzel::Rad => (2, None, 1.0),
+            Einzel::Rad => (2, None, RAD_PEGEL),
             Einzel::Schieber => (3, None, RASTE_PEGEL),
             Einzel::HebelAn => (4, Some(0), 1.0),
             Einzel::HebelAus => (4, Some(1), 1.0),
@@ -410,6 +413,27 @@ mod tests {
             (rechnen(&mut g, 1)[0] + 0.5).abs() < 1e-6,
             "Hebel aus = Aufnahme 2"
         );
+    }
+
+    #[test]
+    fn rad_klickt_8_db_leiser_als_seine_aufnahme() {
+        // F16 (Willi 2026-11-29: −8 dB): die Raste des Rads mit RAD_PEGEL, die Taste unverändert (Streuung ±1,5 dB).
+        let mut g = Geraeusche::neu(48_000);
+        g.bank(test_bank());
+        g.pegel(1.0);
+        g.ereignis(Ereignis::Einzel(Einzel::Rad));
+        let rad = rechnen(&mut g, 1)[0] / 0.3;
+        let streu = 10f32.powf(STREUUNG_DB / 20.0);
+        assert!(
+            rad > RAD_PEGEL / streu - 1e-4 && rad < RAD_PEGEL * streu + 1e-4,
+            "{rad}"
+        );
+        assert!((RAD_PEGEL - 10f32.powf(-8.0 / 20.0)).abs() < 1e-3);
+        g.ereignis(Ereignis::Einzel(Einzel::Taste));
+        rechnen(&mut g, 200);
+        g.ereignis(Ereignis::Einzel(Einzel::Taste));
+        let taste = rechnen(&mut g, 1)[0] / 0.1;
+        assert!(taste > 1.0 / streu - 1e-4, "{taste}");
     }
 
     #[test]

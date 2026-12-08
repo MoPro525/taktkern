@@ -158,13 +158,10 @@ describe('T2 · Takes je Teil und Spur', () => {
 
 // ---------- T3 · VOCALS-Pad und Spurart (Regeln 1, 13) ----------
 const v = (m: Maschine) => m.renderVals();
-/** SAMPLE (SHIFT + KIT, F15) öffnen und ein Aktions-Pad drücken (wie samples.test.ts). */
+/** SOUND › SAMPLE öffnen und ein Aktions-Pad drücken (wie samples.test.ts). */
 function samplePad(m: Maschine, name: string) {
-  if (m.state.padMode !== 'sample') {
-    const taste = (n: string) => { const k = [v(m).fkShift, ...v(m).fkTop, ...v(m).fkBottom].find((x: { label: string }) => x.label === n)!; k.down(); k.up(); };
-    if (!m.state.shift) taste('SHIFT');
-    taste('KIT');
-  }
+  if (m.state.padMode !== 'sound') m.setState({ padMode: 'sound', shift: false, overlay: null, ovHide: false });
+  if (m.state.cat !== 7) v(m).pads[7].down();
   v(m).pads.find((p: { tag: string; main: string }) => p.tag === 'SAMPLE' && p.main === name)!.down();
 }
 const zelle = (m: Maschine, i: number) => v(m).rows[Math.floor(i / 16)].groups[Math.floor((i % 16) / 4)].cells[i % 4];

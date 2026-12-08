@@ -59,8 +59,10 @@ else:
     griffe = [(1, 50, 4, H_PX - 100), (W_PX - 5, 50, 4, H_PX - 100)]
 housing = W.gehaeuse(round(W_PX, 2), round(H_PX, 2), griffe)
 
-FUNKTION = {'PLAY': 'SPIEL', 'CHORD': 'AKKORD', 'EDIT': 'BEARBEITEN', 'MUTE': 'STUMM',
-            'KIT': 'DRUMS', 'FX': 'FX', 'SOUND': 'SOUND', 'MIX': 'MIX'}
+# Gravur → Bauteil. Die Bauteilnamen bleiben, weil die App die Bilder so lädt (akkord-oben.png …): seit 2026-11-29
+# (Willi) trägt AKKORD (Reihe 1, Platz 2) STEP/KIT und DRUMS (Reihe 2, Platz 1) CHORD/KEY.
+FUNKTION = {'PLAY': 'SPIEL', 'STEP': 'AKKORD', 'EDIT': 'BEARBEITEN', 'MUTE': 'STUMM',
+            'CHORD': 'DRUMS', 'FX': 'FX', 'SOUND': 'SOUND', 'MIX': 'MIX'}
 FARBE = {'dunkel': 'dark', 'hell': 'light', 'hellorange': 'pale', 'orange': 'orange'}
 MONO = .62  # Vorschub der Martian Mono je Zeichen, in Schriftgrößen
 

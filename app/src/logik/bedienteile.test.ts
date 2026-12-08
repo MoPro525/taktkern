@@ -36,8 +36,12 @@ describe('Lauf 10, T7 · SEITE-Schieber als Motorfader (B25)', () => {
         fahren(m, 400);
         expect([m.state.padMode, m.state.page]).toEqual([{ SOUND: 'formen', CHORD: 'tonart', MIX: shift ? 'master' : 'mix' }[k], 'modus']);
       }
+      // STEP und KIT (SHIFT + STEP, seit 1.2.0) haben keine eigene MODE-Seite und fahren nicht.
       m.setState({ shift: false, page: 'klang' });
-      taste(m, 'KIT');
+      taste(m, 'STEP');
+      fahren(m, 400);
+      expect([m.state.padMode, m.state.page]).toEqual(['step', 'klang']);
+      taste(m, 'SHIFT');
       fahren(m, 400);
       expect([m.state.padMode, m.state.page]).toEqual(['kit', 'klang']);
     } finally { vi.useRealTimers(); }
@@ -101,7 +105,7 @@ describe('Lauf 10, T7 · SEITE-Schieber als Motorfader (B25)', () => {
       v(m).onPageSlide({ target: { value: '1' } }); // NOTE
       v(m).onViewSlide({ target: { value: '3' } }); fahren(m, 400);
       expect([m.state.page, v(m).pageName]).toEqual(['modus', 'MODE · PROJECT']);
-      taste(m, 'KIT'); fahren(m, 400);
+      taste(m, 'STEP'); fahren(m, 400);
       expect(m.state.page).toBe('modus');
       v(m).onViewSlide({ target: { value: '4' } }); fahren(m, 400);
       expect(v(m).pageName).toBe('MODE · DEVICE');
